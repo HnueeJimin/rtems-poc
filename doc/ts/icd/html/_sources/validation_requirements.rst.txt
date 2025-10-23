@@ -1,0 +1,80 @@
+.. _ValidationRequirements:
+
+Validation Requirements
+***********************
+
+Top-level validation methods are considered fully validated only if all their children are validated as well. The ``-`` lines indicate that they refer to the specification indicated above
+
+.. list-table:: Validation Requirements
+    :header-rows: 1
+    :widths: 40, 10, 50
+
+    * - Interface Requirement
+      - Fully Validated
+      - Validation Items
+    * - :ref:`spec:/req/api <SpecReqApi>`
+      - Yes
+      - /c/if/group
+    * - ``-``
+      - ``-``
+      - /if/group
+    * - ``-``
+      - ``-``
+      - /newlib/if/group
+    * - ``-``
+      - ``-``
+      - /req/applconfig
+    * - :ref:`spec:/req/applconfig <SpecReqApplconfig>`
+      - Yes
+      - /acfg/if/group-bdbuf
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-classic
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-classicinit
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-devdrv
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-eventrecord
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-face
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-filesystem
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-general
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-idle
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-mpci
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-posix
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-posixinit
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-schedgeneral
+    * - ``-``
+      - ``-``
+      - /acfg/if/group-stackalloc
+    * - :ref:`spec:/req/external-interface <SpecReqExternalInterface>`
+      - Yes
+      - /build-options/if/group
+    * - ``-``
+      - ``-``
+      - /compiler/if/group
+    * - ``-``
+      - ``-``
+      - /doc/if/group
+    * - ``-``
+      - ``-``
+      - /user/if/group

@@ -1,0 +1,201 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 Trinity College Dublin
+
+.. _section_PLANNING:
+
+PLANNING
+********
+
+
+
+We start with a high-level overview of what we propose
+for Task 3.2.
+We then propose some specific details regarding which algorithms
+and tools might be deployed.
+
+Task 3.2 Overview
+=================
+
+For each algorithm, or collection of related algorithms,
+that we propose to verify, we then need to
+deploy those tools to work with those algorithms.
+This will require:
+
+    1. Integrating the tools into the toolchain.
+    2. Developing external models of requirements and specifications as needed.
+    3. Modifying the RTEMS code if required, either to avoid false positives, or because the tool requires code annotations.
+
+Task 3.2 in effect has 3 phases of roughly equal length,
+punctuated by the DDR and CDR in that order.
+We see the phase leading up to the DDR focusing on
+evaluating proposed algorithm/tool combinations
+and getting the tools into the toolchain,
+and the reports into the form required for the datapack.
+The focus from DDR onwards would be mainly on using the established toolchain
+to fill out the datapack.
+Consideration may be given at the CDR to adjusting the algorithm/tool choices.
+
+.. Given the agile process to be used in
+
+.. (Manuel Coutinho) incomplete sentence.
+.. (Andrew Butterfield) deleted
+
+The precise nature of the DDR deliverables
+will depend on decisions regarding code scope,
+formalisms, approaches and tooling.
+Given that the DDR is notionally 5 months into a 15month Task 3.2 timeline,
+we should expect to have all tooling in place with the various verification
+processes working, and perhaps 20-25% of the code scope covered.
+
+The CDR deliverables are due in another 5 months along.
+We would expect this time to be spent increasing the
+coverage of the targeted code,
+given the tools developed for the DDR.
+
+Post CDR, leading up to QR,
+we might anticipate broadening the tool-base,
+based on how the tools chosen earlier are performing.
+
+
+DDR Deliverables
+================
+
+The focus here is really on identifying the tools for the chosen algorithms,
+and getting them deployed in the toolchain
+with some proof of concept demonstrations to populate the datapack.
+
+We propose that an early focus should be on the use of Promela/SPIN,
+because it can most easily
+address the modelling of atomics and synchronisation.
+It can also be used in a more general setting
+to assist with test generation.
+
+Frama-C is worth applying to code that is more sequential in nature.
+
+
+For each algorithm group already identified,
+we suggest which tools might be effective:
+
+    Scheduling Algorithms, Synchronisation Primitives
+
+      Promela/SPIN, or TLAplus.
+      SPIN is preferred because atomicity is a built-in concept
+      in its model.
+      Use of Frama-C is currently problematic.
+      However, there may be parts of the scheduler that
+      are effectively "single-threaded" in that they don't
+      run concurrently with the tasks they are scheduling.
+      However the SMP aspect of the scheduler along with
+      task migration means this might not be quite so clear cut.
+
+    ContextSwitching
+
+      Isabelle/HOL using the SPARCv8  model developed at Singapore.
+
+    Key Datastructures
+
+      Frama-C/WP for code that does not try to be atomic.
+      Any API calls that involve atomicity and/or synchronisation
+      would require Promela/SPIN modelling.
+
+    RTEMS API Specifications
+
+      Again, it depends on the expected atomicity.
+
+
+CDR Deliverables
+================
+
+We would expect to apply the tools to generate the datapack
+based on progress made by the DDR
+and decisions made then on which algorithm/tool combinations
+are most worth pursuing.
+
+The CDR review may then revise some of these decisions
+for the final phase of Task 3.2 up to the QR.
+
+
+The Plan
+========
+
+Given the discussion spurred by asking the RTEMS community about Docker,
+the plan for Task 3.2 should be informed by the following summary
+of the most recent email:
+
+Approach 1: use formal models (of requirements and/or specifications) in a behind the scenes way
+to produce tests. These tests would be deployed to RTEMS just like any other tests from other
+sources, and would be amenable to code review.
+The models and any tools use to produce these tests would not be part of RTEMS proper,
+but we would make them freely available for those who are interested.
+
+Approach 2: use a formal tool to analyse RTEMS code,
+ideally as part of a standard CI/regression testing process.
+This would require us to ensure that such tools had a "reasonably sized" footprint,
+and that there was a mechanism for long-term maintenance of any code annotations.
+
+We propose to start with approach 1 - see how far this can go.
+Approach 2 requires us to do some thinking and work.
+
+Timeline
+========
+
+Kick-off: Feb 13th 2019
+
+.. list-table:: Reviews and Milestones
+    :header-rows: 1
+
+    * - What
+      - Date
+      - M/S
+      - Deliverable
+      - R/B?
+    * - KO
+      - 2019-02-13
+      -
+      -
+      -
+    * - SRR/SwRR
+      - 2019-07-10
+      -
+      -
+      -
+    * - PDR
+      - 2019-10-09
+      - MS1
+      - Algorithm Selection
+      - B
+    * - DDR#1
+      - 2020-07-09
+      -
+      - Formal Verification Execution
+      - R
+    * - DDR#2
+      - 2020-10-16
+      - MS2
+      - Formal Verification Execution
+      - R
+    * - CDR
+      - 2021-01-21
+      - MS3
+      - Formal Verification Execution
+      - R
+    * - QR
+      - 2021-04-01
+      -
+      - Formal Verification Execution
+      - R
+    * - FR/AR
+      - 2021-05-15
+      - MS4
+      - Formal Verification Execution
+      - B
+    * - FR/AR
+      - 2021-05-15
+      - MS4
+      - Verification Report
+      - B
+
+
+R : Review,
+B : Baseline

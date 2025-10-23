@@ -1,0 +1,5795 @@
+.. _ValidationRequirements:
+
+Validation Requirements
+***********************
+
+Top-level validation methods are considered fully validated only if all their children are validated as well. The ``-`` lines indicate that they refer to the specification indicated above
+
+.. list-table:: Validation Requirements
+    :header-rows: 1
+    :widths: 40, 10, 50
+
+    * - SRS Requirement
+      - Fully Validated
+      - Validation Items
+    * - :ref:`spec:/acfg/if/group <SpecAcfgIfGroup>`
+      - Yes
+      - /acfg/if/header-confdefs
+    * - ``-``
+      - ``-``
+      - /acfg/if/header-scheduler
+    * - :ref:`spec:/acfg/req/appl-disable-filesystem <SpecAcfgReqApplDisableFilesystem>`
+      - Yes
+      - /acfg/val/appl-disable-filesystem
+    * - :ref:`spec:/acfg/req/appl-does-not-need-clock-driver <SpecAcfgReqApplDoesNotNeedClockDriver>`
+      - Yes
+      - /acfg/val/appl-does-not-need-clock-driver
+    * - :ref:`spec:/acfg/req/appl-needs-clock-driver <SpecAcfgReqApplNeedsClockDriver>`
+      - Yes
+      - /acfg/val/appl-needs-clock-driver
+    * - :ref:`spec:/acfg/req/bsp-initial-extension <SpecAcfgReqBspInitialExtension>`
+      - Yes
+      - /acfg/val/default
+    * - ``-``
+      - ``-``
+      - /acfg/val/disabled-bsp-settings
+    * - :ref:`spec:/acfg/req/bsp-prerequisite-drivers <SpecAcfgReqBspPrerequisiteDrivers>`
+      - Yes
+      - /acfg/val/bsp-prerequisite-drivers
+    * - :ref:`spec:/acfg/req/disable-bsp-settings <SpecAcfgReqDisableBspSettings>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/disable-newlib-reentrancy <SpecAcfgReqDisableNewlibReentrancy>`
+      - Yes
+      - /acfg/val/disable-newlib-reentrancy
+    * - :ref:`spec:/acfg/req/fatal-init-task-construct-failed <SpecAcfgReqFatalInitTaskConstructFailed>`
+      - Yes
+      - /acfg/val/fatal-init-task-construct-failed
+    * - :ref:`spec:/acfg/req/fatal-too-large-tls-size <SpecAcfgReqFatalTooLargeTlsSize>`
+      - Yes
+      - /acfg/val/fatal-too-large-tls-size
+    * - :ref:`spec:/acfg/req/group <SpecAcfgReqGroup>`
+      - Yes
+      - /acfg/req/appl-disable-filesystem
+    * - ``-``
+      - ``-``
+      - /acfg/req/appl-does-not-need-clock-driver
+    * - ``-``
+      - ``-``
+      - /acfg/req/appl-needs-clock-driver
+    * - ``-``
+      - ``-``
+      - /acfg/req/disable-bsp-settings
+    * - ``-``
+      - ``-``
+      - /acfg/req/disable-newlib-reentrancy
+    * - ``-``
+      - ``-``
+      - /acfg/req/idle-task-body
+    * - ``-``
+      - ``-``
+      - /acfg/req/idle-task-init-appl
+    * - ``-``
+      - ``-``
+      - /acfg/req/idle-task-stack-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/idle-task-storage-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/init
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-arguments
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-attributes
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-construct-storage-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-entrypoint
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-initial-modes
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-name
+    * - ``-``
+      - ``-``
+      - /acfg/req/init-task-priority
+    * - ``-``
+      - ``-``
+      - /acfg/req/initial-extensions
+    * - ``-``
+      - ``-``
+      - /acfg/req/interrupt-stack-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-barriers
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-file-descriptors
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-message-queues
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-partitions
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-periods
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-priority
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-processors
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-semaphores
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-tasks
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-thread-local-storage-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-timers
+    * - ``-``
+      - ``-``
+      - /acfg/req/max-user-extensions
+    * - ``-``
+      - ``-``
+      - /acfg/req/microseconds-per-tick
+    * - ``-``
+      - ``-``
+      - /acfg/req/min-task-stack-size
+    * - ``-``
+      - ``-``
+      - /acfg/req/min-tasks-with-user-provided-storage
+    * - ``-``
+      - ``-``
+      - /acfg/req/rtems-init-tasks-table
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-assignments
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-control-edf-smp
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-control-priority
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-edf-smp
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-name
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-priority
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-table-entries
+    * - ``-``
+      - ``-``
+      - /acfg/req/task-stack-allocator
+    * - ``-``
+      - ``-``
+      - /acfg/req/task-stack-allocator-for-idle
+    * - ``-``
+      - ``-``
+      - /acfg/req/task-stack-deallocator
+    * - ``-``
+      - ``-``
+      - /acfg/req/task-stack-no-workspace
+    * - ``-``
+      - ``-``
+      - /acfg/req/ticks-per-time-slice
+    * - :ref:`spec:/acfg/req/idle-task-body <SpecAcfgReqIdleTaskBody>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/idle-task-init-appl <SpecAcfgReqIdleTaskInitAppl>`
+      - Yes
+      - /acfg/val/default
+    * - :ref:`spec:/acfg/req/idle-task-stack-size <SpecAcfgReqIdleTaskStackSize>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/idle-task-storage-size <SpecAcfgReqIdleTaskStorageSize>`
+      - Yes
+      - /score/thread/val/fatal-idle-thread-stack-too-small
+    * - :ref:`spec:/acfg/req/init <SpecAcfgReqInit>`
+      - Yes
+      - /acfg/req/bsp-initial-extension
+    * - ``-``
+      - ``-``
+      - /acfg/req/bsp-prerequisite-drivers
+    * - ``-``
+      - ``-``
+      - /acfg/req/malloc-bsp-supports-sbrk
+    * - ``-``
+      - ``-``
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-arguments <SpecAcfgReqInitTaskArguments>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-attributes <SpecAcfgReqInitTaskAttributes>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-construct-storage-size <SpecAcfgReqInitTaskConstructStorageSize>`
+      - Yes
+      - /acfg/req/fatal-init-task-construct-failed
+    * - ``-``
+      - ``-``
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-entrypoint <SpecAcfgReqInitTaskEntrypoint>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-initial-modes <SpecAcfgReqInitTaskInitialModes>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-name <SpecAcfgReqInitTaskName>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/init-task-priority <SpecAcfgReqInitTaskPriority>`
+      - Yes
+      - /acfg/val/acfg
+    * - ``-``
+      - ``-``
+      - /acfg/val/fatal-init-task-construct-failed
+    * - :ref:`spec:/acfg/req/initial-extensions <SpecAcfgReqInitialExtensions>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/acfg/req/interrupt-stack-size <SpecAcfgReqInterruptStackSize>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/malloc-bsp-supports-sbrk <SpecAcfgReqMallocBspSupportsSbrk>`
+      - Yes
+      - /acfg/val/malloc-bsp-supports-sbrk
+    * - :ref:`spec:/acfg/req/max-barriers <SpecAcfgReqMaxBarriers>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-file-descriptors <SpecAcfgReqMaxFileDescriptors>`
+      - Yes
+      - /acfg/val/max-file-descriptors
+    * - :ref:`spec:/acfg/req/max-message-queues <SpecAcfgReqMaxMessageQueues>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-partitions <SpecAcfgReqMaxPartitions>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-periods <SpecAcfgReqMaxPeriods>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-priority <SpecAcfgReqMaxPriority>`
+      - Yes
+      - /acfg/val/one-cpu
+    * - :ref:`spec:/acfg/req/max-processors <SpecAcfgReqMaxProcessors>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-semaphores <SpecAcfgReqMaxSemaphores>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-tasks <SpecAcfgReqMaxTasks>`
+      - Yes
+      - /acfg/val/acfg
+    * - ``-``
+      - ``-``
+      - /acfg/val/default
+    * - :ref:`spec:/acfg/req/max-thread-local-storage-size <SpecAcfgReqMaxThreadLocalStorageSize>`
+      - Yes
+      - /acfg/req/fatal-too-large-tls-size
+    * - :ref:`spec:/acfg/req/max-timers <SpecAcfgReqMaxTimers>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/max-user-extensions <SpecAcfgReqMaxUserExtensions>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/microseconds-per-tick <SpecAcfgReqMicrosecondsPerTick>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/min-task-stack-size <SpecAcfgReqMinTaskStackSize>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/min-tasks-with-user-provided-storage <SpecAcfgReqMinTasksWithUserProvidedStorage>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/rtems-init-tasks-table <SpecAcfgReqRtemsInitTasksTable>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/scheduler-assign-attributes <SpecAcfgReqSchedulerAssignAttributes>`
+      - Yes
+      - /acfg/req/scheduler-assign-processor-mandatory
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-assign-processor-optional
+    * - :ref:`spec:/acfg/req/scheduler-assign-no-scheduler <SpecAcfgReqSchedulerAssignNoScheduler>`
+      - Yes
+      - /score/smp/val/fatal-boot-processor-not-assigned-to-scheduler
+    * - :ref:`spec:/acfg/req/scheduler-assign-processor-mandatory <SpecAcfgReqSchedulerAssignProcessorMandatory>`
+      - Yes
+      - /score/smp/val/fatal-mandatory-processor-not-present
+    * - ``-``
+      - ``-``
+      - /score/smp/val/fatal-start-of-mandatory-processor-failed
+    * - ``-``
+      - ``-``
+      - /score/smp/val/fatal-start-on-not-online-processor
+    * - :ref:`spec:/acfg/req/scheduler-assign-processor-optional <SpecAcfgReqSchedulerAssignProcessorOptional>`
+      - Yes
+      - /score/smp/val/start-of-optional-processor-failed
+    * - :ref:`spec:/acfg/req/scheduler-assign-scheduler <SpecAcfgReqSchedulerAssignScheduler>`
+      - Yes
+      - /rtems/scheduler/val/smp-only
+    * - :ref:`spec:/acfg/req/scheduler-assignments <SpecAcfgReqSchedulerAssignments>`
+      - Yes
+      - /acfg/req/scheduler-assign-attributes
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-assign-no-scheduler
+    * - ``-``
+      - ``-``
+      - /acfg/req/scheduler-assign-scheduler
+    * - :ref:`spec:/acfg/req/scheduler-control-edf-smp <SpecAcfgReqSchedulerControlEdfSmp>`
+      - Yes
+      - /rtems/scheduler/val/smp-only
+    * - :ref:`spec:/acfg/req/scheduler-control-priority <SpecAcfgReqSchedulerControlPriority>`
+      - Yes
+      - /acfg/val/scheduler-table-entries-one-cpu
+    * - :ref:`spec:/acfg/req/scheduler-edf-smp <SpecAcfgReqSchedulerEdfSmp>`
+      - Yes
+      - /acfg/val/scheduler-edf-smp
+    * - :ref:`spec:/acfg/req/scheduler-name <SpecAcfgReqSchedulerName>`
+      - Yes
+      - /acfg/val/one-cpu
+    * - :ref:`spec:/acfg/req/scheduler-priority <SpecAcfgReqSchedulerPriority>`
+      - Yes
+      - /acfg/val/one-cpu
+    * - :ref:`spec:/acfg/req/scheduler-table-entries <SpecAcfgReqSchedulerTableEntries>`
+      - Yes
+      - /acfg/val/scheduler-table-entries-one-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/val/smp-only
+    * - :ref:`spec:/acfg/req/task-stack-allocator <SpecAcfgReqTaskStackAllocator>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/task-stack-allocator-for-idle <SpecAcfgReqTaskStackAllocatorForIdle>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/task-stack-deallocator <SpecAcfgReqTaskStackDeallocator>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/task-stack-no-workspace <SpecAcfgReqTaskStackNoWorkspace>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/acfg/req/ticks-per-time-slice <SpecAcfgReqTicksPerTimeSlice>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/bsp/if/group <SpecBspIfGroup>`
+      - Yes
+      - /bsp/if/acfg-idle-task-body
+    * - ``-``
+      - ``-``
+      - /bsp/if/acfg-idle-task-stack-size
+    * - ``-``
+      - ``-``
+      - /bsp/if/acfg-initial-extension
+    * - ``-``
+      - ``-``
+      - /bsp/if/acfg-interrupt-stack-size
+    * - ``-``
+      - ``-``
+      - /bsp/if/acfg-malloc-supports-sbrk
+    * - ``-``
+      - ``-``
+      - /bsp/if/acfg-prerequisite-drivers
+    * - ``-``
+      - ``-``
+      - /bsp/if/bsp-header
+    * - ``-``
+      - ``-``
+      - /bsp/if/group-shared
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/if/group
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/if/idle-thread
+    * - :ref:`spec:/bsp/if/group-clock <SpecBspIfGroupClock>`
+      - Yes
+      - /bsp/req/mem-clock
+    * - :ref:`spec:/bsp/if/group-fatal <SpecBspIfGroupFatal>`
+      - Yes
+      - /bsp/if/fatal-extension
+    * - ``-``
+      - ``-``
+      - /bsp/if/fatal-extension-header
+    * - ``-``
+      - ``-``
+      - /bsp/if/fatal-header
+    * - ``-``
+      - ``-``
+      - /bsp/if/fatal-leon3-clock-initialization
+    * - ``-``
+      - ``-``
+      - /bsp/if/fatal-leon3-invalid-cache-config-boot-processor
+    * - ``-``
+      - ``-``
+      - /bsp/if/fatal-leon3-invalid-cache-config-secondary-processor
+    * - :ref:`spec:/bsp/if/group-interrupt <SpecBspIfGroupInterrupt>`
+      - Yes
+      - /bsp/if/header-2
+    * - ``-``
+      - ``-``
+      - /bsp/if/interrupt-handler-dispatch-unchecked
+    * - :ref:`spec:/bsp/if/group-shared <SpecBspIfGroupShared>`
+      - Yes
+      - /bsp/if/group-clock
+    * - ``-``
+      - ``-``
+      - /bsp/if/group-fatal
+    * - ``-``
+      - ``-``
+      - /bsp/if/group-interrupt
+    * - ``-``
+      - ``-``
+      - /bsp/if/group-startup
+    * - :ref:`spec:/bsp/if/group-startup <SpecBspIfGroupStartup>`
+      - Yes
+      - /bsp/if/boot-card
+    * - ``-``
+      - ``-``
+      - /bsp/if/header
+    * - :ref:`spec:/bsp/req/interrupt-handler-dispatch-unchecked <SpecBspReqInterruptHandlerDispatchUnchecked>`
+      - Yes
+      - /bsp/req/interrupt-handler-dispatch-unchecked
+    * - :ref:`spec:/bsp/req/mem-clock <SpecBspReqMemClock>`
+      - Yes
+      - /bsp/val/mem-clock
+    * - :ref:`spec:/bsp/sparc/if/group <SpecBspSparcIfGroup>`
+      - Yes
+      - /bsp/sparc/leon3/if/group
+    * - :ref:`spec:/bsp/sparc/leon3/if/group <SpecBspSparcLeon3IfGroup>`
+      - Yes
+      - /bsp/sparc/leon3/if/gr740-bootstrap
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/if/gr740-iopll
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/if/gr740-thsens
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-1
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-2
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-3
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-4
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-20-1
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-20-2
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-grlib-tn-0021
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-cache-snooping-disabled-boot
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-cache-snooping-disabled-secondary
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-clock-initialization
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-18-1 <SpecBspSparcLeon3ReqErrataGr740181>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-18-1
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-18-2 <SpecBspSparcLeon3ReqErrataGr740182>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-18-2
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-18-3 <SpecBspSparcLeon3ReqErrataGr740183>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-18-3
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-18-4 <SpecBspSparcLeon3ReqErrataGr740184>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-18-4
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-20-1 <SpecBspSparcLeon3ReqErrataGr740201>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-20-1
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-gr740-20-2 <SpecBspSparcLeon3ReqErrataGr740202>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr740-20-2
+    * - :ref:`spec:/bsp/sparc/leon3/req/errata-grlib-tn-0021 <SpecBspSparcLeon3ReqErrataGrlibTn0021>`
+      - Yes
+      - /bsp/sparc/leon3/req/l2c-accc-128wf
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/l2c-accc-dbpf
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/l2c-accc-split
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/l2c-err-comp
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/val/errata-grlib-tn-0021
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-cache-snooping-disabled-boot <SpecBspSparcLeon3ReqFatalCacheSnoopingDisabledBoot>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-cache-snooping-disabled-boot
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-cache-snooping-disabled-secondary <SpecBspSparcLeon3ReqFatalCacheSnoopingDisabledSecondary>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-cache-snooping-disabled-secondary
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-clock-initialization <SpecBspSparcLeon3ReqFatalClockInitialization>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-clock-initialization
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-shutdown-halt-smp <SpecBspSparcLeon3ReqFatalShutdownHaltSmp>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-shutdown-halt
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-shutdown-request <SpecBspSparcLeon3ReqFatalShutdownRequest>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-shutdown-request
+    * - :ref:`spec:/bsp/sparc/leon3/req/fatal-shutdown-response <SpecBspSparcLeon3ReqFatalShutdownResponse>`
+      - Yes
+      - /bsp/sparc/leon3/val/fatal-shutdown-request
+    * - :ref:`spec:/bsp/sparc/leon3/req/idle-task-body <SpecBspSparcLeon3ReqIdleTaskBody>`
+      - Yes
+      - /bsp/sparc/leon3/req/idle-task-power-down
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/idle-task-power-down-errata
+    * - :ref:`spec:/bsp/sparc/leon3/req/idle-task-power-down <SpecBspSparcLeon3ReqIdleTaskPowerDown>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr712rc-08
+    * - :ref:`spec:/bsp/sparc/leon3/req/idle-task-power-down-errata <SpecBspSparcLeon3ReqIdleTaskPowerDownErrata>`
+      - Yes
+      - /bsp/sparc/leon3/val/errata-gr712rc-08
+    * - :ref:`spec:/bsp/sparc/leon3/req/l2c-accc-128wf <SpecBspSparcLeon3ReqL2cAccc128wf>`
+      - Yes
+      - /bsp/sparc/leon3/val/gr740
+    * - :ref:`spec:/bsp/sparc/leon3/req/l2c-accc-dbpf <SpecBspSparcLeon3ReqL2cAcccDbpf>`
+      - Yes
+      - /bsp/sparc/leon3/val/gr740
+    * - :ref:`spec:/bsp/sparc/leon3/req/l2c-accc-split <SpecBspSparcLeon3ReqL2cAcccSplit>`
+      - Yes
+      - /bsp/sparc/leon3/val/gr740
+    * - :ref:`spec:/bsp/sparc/leon3/req/l2c-err-comp <SpecBspSparcLeon3ReqL2cErrComp>`
+      - Yes
+      - /bsp/sparc/leon3/val/gr740
+    * - :ref:`spec:/build-options/if/group <SpecBuildOptionsIfGroup>`
+      - Yes
+      - /build-options/if/ada
+    * - ``-``
+      - ``-``
+      - /build-options/if/cpuopts
+    * - ``-``
+      - ``-``
+      - /build-options/if/debug
+    * - ``-``
+      - ``-``
+      - /build-options/if/drvmgr
+    * - ``-``
+      - ``-``
+      - /build-options/if/multiprocessing
+    * - ``-``
+      - ``-``
+      - /build-options/if/networking
+    * - ``-``
+      - ``-``
+      - /build-options/if/paravirt
+    * - ``-``
+      - ``-``
+      - /build-options/if/posix
+    * - ``-``
+      - ``-``
+      - /build-options/if/profiling
+    * - ``-``
+      - ``-``
+      - /build-options/if/smp
+    * - :ref:`spec:/c/if/group <SpecCIfGroup>`
+      - Yes
+      - /c/if/atexit
+    * - ``-``
+      - ``-``
+      - /c/if/bintime
+    * - ``-``
+      - ``-``
+      - /c/if/bool
+    * - ``-``
+      - ``-``
+      - /c/if/caddr-t
+    * - ``-``
+      - ``-``
+      - /c/if/chmod
+    * - ``-``
+      - ``-``
+      - /c/if/chown
+    * - ``-``
+      - ``-``
+      - /c/if/clock-monotonic
+    * - ``-``
+      - ``-``
+      - /c/if/clock-nanosleep
+    * - ``-``
+      - ``-``
+      - /c/if/clock-realtime
+    * - ``-``
+      - ``-``
+      - /c/if/clock-settime
+    * - ``-``
+      - ``-``
+      - /c/if/cpu_set_t
+    * - ``-``
+      - ``-``
+      - /c/if/eagain
+    * - ``-``
+      - ``-``
+      - /c/if/ebusy
+    * - ``-``
+      - ``-``
+      - /c/if/einval
+    * - ``-``
+      - ``-``
+      - /c/if/enomem
+    * - ``-``
+      - ``-``
+      - /c/if/enotsup
+    * - ``-``
+      - ``-``
+      - /c/if/errno
+    * - ``-``
+      - ``-``
+      - /c/if/errno-header
+    * - ``-``
+      - ``-``
+      - /c/if/etimedout
+    * - ``-``
+      - ``-``
+      - /c/if/exit
+    * - ``-``
+      - ``-``
+      - /c/if/false
+    * - ``-``
+      - ``-``
+      - /c/if/flsl
+    * - ``-``
+      - ``-``
+      - /c/if/free
+    * - ``-``
+      - ``-``
+      - /c/if/getchar
+    * - ``-``
+      - ``-``
+      - /c/if/int16_t
+    * - ``-``
+      - ``-``
+      - /c/if/int32_t
+    * - ``-``
+      - ``-``
+      - /c/if/int64_t
+    * - ``-``
+      - ``-``
+      - /c/if/int8_t
+    * - ``-``
+      - ``-``
+      - /c/if/intmax_t
+    * - ``-``
+      - ``-``
+      - /c/if/intptr_t
+    * - ``-``
+      - ``-``
+      - /c/if/ioccom-io
+    * - ``-``
+      - ``-``
+      - /c/if/ioccom-ior
+    * - ``-``
+      - ``-``
+      - /c/if/ioccom-iow
+    * - ``-``
+      - ``-``
+      - /c/if/ioccom-iowr
+    * - ``-``
+      - ``-``
+      - /c/if/ioctl
+    * - ``-``
+      - ``-``
+      - /c/if/link
+    * - ``-``
+      - ``-``
+      - /c/if/malloc
+    * - ``-``
+      - ``-``
+      - /c/if/memcpy
+    * - ``-``
+      - ``-``
+      - /c/if/memset
+    * - ``-``
+      - ``-``
+      - /c/if/mkfifo
+    * - ``-``
+      - ``-``
+      - /c/if/mknod
+    * - ``-``
+      - ``-``
+      - /c/if/null
+    * - ``-``
+      - ``-``
+      - /c/if/offsetof
+    * - ``-``
+      - ``-``
+      - /c/if/on-exit
+    * - ``-``
+      - ``-``
+      - /c/if/posix-memalign
+    * - ``-``
+      - ``-``
+      - /c/if/printf
+    * - ``-``
+      - ``-``
+      - /c/if/pthread
+    * - ``-``
+      - ``-``
+      - /c/if/pthread-create
+    * - ``-``
+      - ``-``
+      - /c/if/pthread-setname-np
+    * - ``-``
+      - ``-``
+      - /c/if/pthread_setspecific
+    * - ``-``
+      - ``-``
+      - /c/if/readdir
+    * - ``-``
+      - ``-``
+      - /c/if/readlink
+    * - ``-``
+      - ``-``
+      - /c/if/rename
+    * - ``-``
+      - ``-``
+      - /c/if/rmnod
+    * - ``-``
+      - ``-``
+      - /c/if/sbrk
+    * - ``-``
+      - ``-``
+      - /c/if/sem_init
+    * - ``-``
+      - ``-``
+      - /c/if/sem_open
+    * - ``-``
+      - ``-``
+      - /c/if/semaphore
+    * - ``-``
+      - ``-``
+      - /c/if/size_max
+    * - ``-``
+      - ``-``
+      - /c/if/size_t
+    * - ``-``
+      - ``-``
+      - /c/if/stdarg
+    * - ``-``
+      - ``-``
+      - /c/if/stdatomic
+    * - ``-``
+      - ``-``
+      - /c/if/stdbool
+    * - ``-``
+      - ``-``
+      - /c/if/stddef
+    * - ``-``
+      - ``-``
+      - /c/if/stdint
+    * - ``-``
+      - ``-``
+      - /c/if/stdio
+    * - ``-``
+      - ``-``
+      - /c/if/stdlib
+    * - ``-``
+      - ``-``
+      - /c/if/string
+    * - ``-``
+      - ``-``
+      - /c/if/strings
+    * - ``-``
+      - ``-``
+      - /c/if/symlink
+    * - ``-``
+      - ``-``
+      - /c/if/sys-cpuset
+    * - ``-``
+      - ``-``
+      - /c/if/sys-impl-timespec
+    * - ``-``
+      - ``-``
+      - /c/if/sys-impl-timeval
+    * - ``-``
+      - ``-``
+      - /c/if/sys-ioccom
+    * - ``-``
+      - ``-``
+      - /c/if/sys-stat
+    * - ``-``
+      - ``-``
+      - /c/if/sys-types
+    * - ``-``
+      - ``-``
+      - /c/if/time
+    * - ``-``
+      - ``-``
+      - /c/if/time_t
+    * - ``-``
+      - ``-``
+      - /c/if/timer-abstime
+    * - ``-``
+      - ``-``
+      - /c/if/timespec
+    * - ``-``
+      - ``-``
+      - /c/if/timeval
+    * - ``-``
+      - ``-``
+      - /c/if/true
+    * - ``-``
+      - ``-``
+      - /c/if/uint16_t
+    * - ``-``
+      - ``-``
+      - /c/if/uint32_max
+    * - ``-``
+      - ``-``
+      - /c/if/uint32_t
+    * - ``-``
+      - ``-``
+      - /c/if/uint64_t
+    * - ``-``
+      - ``-``
+      - /c/if/uint8_t
+    * - ``-``
+      - ``-``
+      - /c/if/uintmax_t
+    * - ``-``
+      - ``-``
+      - /c/if/uintptr_max
+    * - ``-``
+      - ``-``
+      - /c/if/uintptr_t
+    * - ``-``
+      - ``-``
+      - /c/if/unistd
+    * - ``-``
+      - ``-``
+      - /c/if/utime
+    * - ``-``
+      - ``-``
+      - /c/if/va_list
+    * - :ref:`spec:/c/req/clock-nanosleep <SpecCReqClockNanosleep>`
+      - Yes
+      - /c/req/clock-nanosleep
+    * - :ref:`spec:/c/req/flsl <SpecCReqFlsl>`
+      - Yes
+      - /c/req/flsl
+    * - :ref:`spec:/c/req/memcpy <SpecCReqMemcpy>`
+      - Yes
+      - /c/val/c
+    * - :ref:`spec:/c/req/memset <SpecCReqMemset>`
+      - Yes
+      - /c/val/c
+    * - :ref:`spec:/c/req/posix-memalign <SpecCReqPosixMemalign>`
+      - Yes
+      - /c/req/posix-memalign
+    * - :ref:`spec:/compiler/if/group <SpecCompilerIfGroup>`
+      - Yes
+      - /compiler/if/asm
+    * - ``-``
+      - ``-``
+      - /compiler/if/builtin-choose-expr
+    * - ``-``
+      - ``-``
+      - /compiler/if/builtin-expect
+    * - ``-``
+      - ``-``
+      - /compiler/if/builtin-return-address
+    * - ``-``
+      - ``-``
+      - /compiler/if/builtin-types-compatible-p
+    * - ``-``
+      - ``-``
+      - /compiler/if/builtin-unreachable
+    * - ``-``
+      - ``-``
+      - /compiler/if/coverity
+    * - ``-``
+      - ``-``
+      - /compiler/if/cplusplus
+    * - ``-``
+      - ``-``
+      - /compiler/if/file
+    * - ``-``
+      - ``-``
+      - /compiler/if/func
+    * - ``-``
+      - ``-``
+      - /compiler/if/gnuc
+    * - ``-``
+      - ``-``
+      - /compiler/if/line
+    * - ``-``
+      - ``-``
+      - /compiler/if/pretty-function
+    * - ``-``
+      - ``-``
+      - /compiler/if/stdc-version
+    * - ``-``
+      - ``-``
+      - /compiler/if/typeof
+    * - ``-``
+      - ``-``
+      - /compiler/if/user-label-prefix
+    * - :ref:`spec:/dev/grlib/req/apbuart-inbyte-nonblocking <SpecDevGrlibReqApbuartInbyteNonblocking>`
+      - Yes
+      - /dev/grlib/req/apbuart-inbyte-nonblocking
+    * - :ref:`spec:/dev/grlib/req/apbuart-outbyte-polled <SpecDevGrlibReqApbuartOutbytePolled>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/apbuart-outbyte-wait <SpecDevGrlibReqApbuartOutbyteWait>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/irqamp-get-timestamp <SpecDevGrlibReqIrqampGetTimestamp>`
+      - Yes
+      - /dev/grlib/req/irqamp-get-timestamp
+    * - :ref:`spec:/dev/grlib/req/load-08 <SpecDevGrlibReqLoad08>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/load-16 <SpecDevGrlibReqLoad16>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/load-32 <SpecDevGrlibReqLoad32>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/load-64 <SpecDevGrlibReqLoad64>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/store-08 <SpecDevGrlibReqStore08>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/store-16 <SpecDevGrlibReqStore16>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/store-32 <SpecDevGrlibReqStore32>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/dev/grlib/req/store-64 <SpecDevGrlibReqStore64>`
+      - Yes
+      - /dev/grlib/val/io
+    * - :ref:`spec:/doc/if/group <SpecDocIfGroup>`
+      - Yes
+      - /doc/if/config-scheduler-clustered
+    * - ``-``
+      - ``-``
+      - /doc/if/config-scheduler-table
+    * - ``-``
+      - ``-``
+      - /doc/if/config-unlimited-objects
+    * - ``-``
+      - ``-``
+      - /doc/if/global-construction
+    * - ``-``
+      - ``-``
+      - /doc/if/mp-proxies
+    * - ``-``
+      - ``-``
+      - /doc/if/mrsp
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-cbs
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-concepts
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-edf
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-priority
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-priority-simple
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-smp-edf
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-smp-priority
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-smp-priority-affinity
+    * - ``-``
+      - ``-``
+      - /doc/if/scheduler-smp-priority-simple
+    * - ``-``
+      - ``-``
+      - /doc/if/terminate
+    * - :ref:`spec:/newlib/if/group <SpecNewlibIfGroup>`
+      - Yes
+      - /newlib/if/futex-wait
+    * - ``-``
+      - ``-``
+      - /newlib/if/futex-wake
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-acquire-timed
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-recursive-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-recursive-acquire-timed
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-recursive-release
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-recursive-try-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-release
+    * - ``-``
+      - ``-``
+      - /newlib/if/sys-lock-mutex-try-acquire
+    * - :ref:`spec:/newlib/req/futex <SpecNewlibReqFutex>`
+      - Yes
+      - /newlib/req/futex-wait
+    * - ``-``
+      - ``-``
+      - /newlib/req/futex-wake
+    * - :ref:`spec:/newlib/req/futex-wait <SpecNewlibReqFutexWait>`
+      - Yes
+      - /newlib/req/futex-wait
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-fifo
+    * - :ref:`spec:/newlib/req/futex-wake <SpecNewlibReqFutexWake>`
+      - Yes
+      - /newlib/req/futex-wake
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-fifo
+    * - :ref:`spec:/newlib/req/sys-lock <SpecNewlibReqSysLock>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-acquire-timed
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-acquire-timed
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-release
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-try-acquire
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-release
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-try-acquire
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-acquire <SpecNewlibReqSysLockMutexAcquire>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-fatal
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-acquire-timed <SpecNewlibReqSysLockMutexAcquireTimed>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-clock-realtime
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-invalid-timeout
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-fatal
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-clock-realtime <SpecNewlibReqSysLockMutexClockRealtime>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-invalid-timeout <SpecNewlibReqSysLockMutexInvalidTimeout>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-omip <SpecNewlibReqSysLockMutexOmip>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-acquire <SpecNewlibReqSysLockMutexRecursiveAcquire>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-allowed
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-acquire-timed <SpecNewlibReqSysLockMutexRecursiveAcquireTimed>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-clock-realtime
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-invalid-timeout
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-allowed
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-allowed <SpecNewlibReqSysLockMutexRecursiveAllowed>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-busy <SpecNewlibReqSysLockMutexRecursiveBusy>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-fatal <SpecNewlibReqSysLockMutexRecursiveFatal>`
+      - Yes
+      - /newlib/val/sys-lock
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-release <SpecNewlibReqSysLockMutexRecursiveRelease>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock-mutex-recursive-allowed
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/surrender
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-recursive-try-acquire <SpecNewlibReqSysLockMutexRecursiveTryAcquire>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-recursive-allowed
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-try
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-release <SpecNewlibReqSysLockMutexRelease>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-omip
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/surrender
+    * - :ref:`spec:/newlib/req/sys-lock-mutex-try-acquire <SpecNewlibReqSysLockMutexTryAcquire>`
+      - Yes
+      - /newlib/req/sys-lock-mutex-recursive-busy
+    * - ``-``
+      - ``-``
+      - /newlib/val/sys-lock
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-try
+    * - :ref:`spec:/req/dev <SpecReqDev>`
+      - Yes
+      - /dev/grlib/if/group
+    * - :ref:`spec:/req/domains <SpecReqDomains>`
+      - Yes
+      - /acfg/if/domain
+    * - ``-``
+      - ``-``
+      - /bsp/if/domain
+    * - ``-``
+      - ``-``
+      - /build-options/if/domain
+    * - ``-``
+      - ``-``
+      - /c/if/domain
+    * - ``-``
+      - ``-``
+      - /compiler/if/domain
+    * - ``-``
+      - ``-``
+      - /dev/if/domain
+    * - ``-``
+      - ``-``
+      - /doc/if/domain
+    * - ``-``
+      - ``-``
+      - /if/domain
+    * - ``-``
+      - ``-``
+      - /newlib/if/domain
+    * - ``-``
+      - ``-``
+      - /score/if/domain
+    * - ``-``
+      - ``-``
+      - /user/if/domain
+    * - :ref:`spec:/req/errata <SpecReqErrata>`
+      - Yes
+      - /bsp/sparc/leon3/req/errata-gr740-18-1
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-2
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-3
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-18-4
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-20-1
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-gr740-20-2
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/errata-grlib-tn-0021
+    * - :ref:`spec:/req/fatal-error <SpecReqFatalError>`
+      - Yes
+      - /acfg/req/fatal-init-task-construct-failed
+    * - ``-``
+      - ``-``
+      - /acfg/req/fatal-too-large-tls-size
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-cache-snooping-disabled-boot
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-cache-snooping-disabled-secondary
+    * - ``-``
+      - ``-``
+      - /bsp/sparc/leon3/req/fatal-clock-initialization
+    * - ``-``
+      - ``-``
+      - /score/interr/req/terminate
+    * - ``-``
+      - ``-``
+      - /score/object/req/fatal-allocator-mutex-deadlock
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-boot-processor-not-assigned-to-scheduler
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-mandatory-processor-not-present
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-multitasking-start-on-invalid-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-multitasking-start-on-unassigned-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-scheduler-requires-exactly-one-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-shutdown-response
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-start-of-mandatory-processor-failed
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-start-on-not-online-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-wrong-cpu-state-to-perform-jobs
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-bad-thread-dispatch-disable-level
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-bad-thread-dispatch-environment-ipi
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-idle-thread-create-failed
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-idle-thread-stack-too-small
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-thread-exitted
+    * - ``-``
+      - ``-``
+      - /score/tq/req/fatal-enqueue-sticky-from-bad-state
+    * - :ref:`spec:/req/fine-grained-locking <SpecReqFineGrainedLocking>`
+      - Yes
+      - /score/tq/req/lock
+    * - ``-``
+      - ``-``
+      - /score/tq/req/priority-change
+    * - :ref:`spec:/req/impl <SpecReqImpl>`
+      - Yes
+      - /acfg/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/req/group
+    * - ``-``
+      - ``-``
+      - /score/if/group
+    * - :ref:`spec:/req/mem-benchmark <SpecReqMemBenchmark>`
+      - Yes
+      - /rtems/req/mem-basic
+    * - :ref:`spec:/req/perf-runtime <SpecReqPerfRuntime>`
+      - Yes
+      - /req/perf-runtime-environment
+    * - ``-``
+      - ``-``
+      - /rtems/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /score/cpu/val/perf
+    * - :ref:`spec:/req/perf-runtime-environment <SpecReqPerfRuntimeEnvironment>`
+      - Yes
+      - /req/perf-runtime-environment-dirty-cache
+    * - ``-``
+      - ``-``
+      - /req/perf-runtime-environment-full-cache
+    * - ``-``
+      - ``-``
+      - /req/perf-runtime-environment-hot-cache
+    * - ``-``
+      - ``-``
+      - /req/perf-runtime-environment-load
+    * - :ref:`spec:/req/perf-runtime-environment-dirty-cache <SpecReqPerfRuntimeEnvironmentDirtyCache>`
+      - Yes
+      - /val/perf-environment
+    * - :ref:`spec:/req/perf-runtime-environment-full-cache <SpecReqPerfRuntimeEnvironmentFullCache>`
+      - Yes
+      - /val/perf-environment
+    * - :ref:`spec:/req/perf-runtime-environment-hot-cache <SpecReqPerfRuntimeEnvironmentHotCache>`
+      - Yes
+      - /val/perf-environment
+    * - :ref:`spec:/req/perf-runtime-environment-load <SpecReqPerfRuntimeEnvironmentLoad>`
+      - Yes
+      - /req/perf-runtime-environment-load-steps
+    * - :ref:`spec:/req/perf-runtime-environment-load-steps <SpecReqPerfRuntimeEnvironmentLoadSteps>`
+      - Yes
+      - /val/perf-environment
+    * - :ref:`spec:/req/root <SpecReqRoot>`
+      - Yes
+      - /bsp/if/group
+    * - ``-``
+      - ``-``
+      - /glossary-general
+    * - ``-``
+      - ``-``
+      - /req/api
+    * - ``-``
+      - ``-``
+      - /req/dev
+    * - ``-``
+      - ``-``
+      - /req/domains
+    * - ``-``
+      - ``-``
+      - /req/errata
+    * - ``-``
+      - ``-``
+      - /req/external-interface
+    * - ``-``
+      - ``-``
+      - /req/fine-grained-locking
+    * - ``-``
+      - ``-``
+      - /req/glossary
+    * - ``-``
+      - ``-``
+      - /req/impl
+    * - ``-``
+      - ``-``
+      - /req/mem-benchmark
+    * - ``-``
+      - ``-``
+      - /req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /req/target
+    * - ``-``
+      - ``-``
+      - /req/terminate
+    * - ``-``
+      - ``-``
+      - /req/test-suites
+    * - ``-``
+      - ``-``
+      - /req/unit-test-compiler-builtins
+    * - ``-``
+      - ``-``
+      - /req/unit-test-data-structures
+    * - ``-``
+      - ``-``
+      - /req/unit-test-dead-code
+    * - ``-``
+      - ``-``
+      - /req/usage-constraints
+    * - :ref:`spec:/req/target <SpecReqTarget>`
+      - Yes
+      - /target/sparc/gr740
+    * - :ref:`spec:/req/terminate <SpecReqTerminate>`
+      - Yes
+      - /req/fatal-error
+    * - :ref:`spec:/req/test-suites <SpecReqTestSuites>`
+      - Yes
+      - /testsuites/membench
+    * - ``-``
+      - ``-``
+      - /testsuites/unit
+    * - ``-``
+      - ``-``
+      - /testsuites/validation
+    * - :ref:`spec:/req/unit-test-compiler-builtins <SpecReqUnitTestCompilerBuiltins>`
+      - Yes
+      - /compiler/unit/builtins
+    * - :ref:`spec:/req/unit-test-data-structures <SpecReqUnitTestDataStructures>`
+      - Yes
+      - /score/rbtree/unit/rbtree
+    * - :ref:`spec:/req/unit-test-dead-code <SpecReqUnitTestDeadCode>`
+      - Yes
+      - /rtems/config/unit/config
+    * - ``-``
+      - ``-``
+      - /score/msgq/unit/msgq
+    * - :ref:`spec:/req/usage-constraints <SpecReqUsageConstraints>`
+      - Yes
+      - /acfg/constraint/clock-ticks-per-second
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/idle-task-min-stack-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/imfs-memfile-bytes-per-block
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-driver-table
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-idle-task-body
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-mpci-table
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-posix-thread-entry-point
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-task-entry-point
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-task-stack-allocator
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-task-stack-allocator-for-idle
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-task-stack-allocator-init
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-task-stack-deallocator
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/init-userext-table
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-clock-ticks
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-drivers
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-obj
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-priority
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-processors
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-tasks
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-uint32
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/max-uintptr
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/memory-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-16
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-bsp-app
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-clock-ticks
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-one
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-task-stack-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/min-zero
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/mpci-receive-server-stack
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/multiple-of-bdbuf-buffer-min-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/multiple-of-task-storage-alignment
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/option-not-pre-qualified
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/option-pre-qualified-mandatory
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/option-pre-qualified-zero
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/posix-api
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/power-of-two
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/scheduler-assignments-count
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/scheduler-assignments-macros
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/scheduler-table-entry-count
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/scheduler-table-entry-macros
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/stack-space
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/task-stack-allocator-for-idle-do-or-die
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/task-stack-allocator-for-idle-increase-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/task-stack-from-alloc
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/type-rtems-name
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/type-task-argument
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/unlimited
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/unlimited-allocation-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/use-task-storage-size
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-idle-stack-area
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-isr-stack-alignment
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-isr-stack-area
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-task-attributes
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-task-modes
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/valid-task-priority
+    * - ``-``
+      - ``-``
+      - /acfg/constraint/wkspace
+    * - ``-``
+      - ``-``
+      - /constraint/affinity-may-preempt
+    * - ``-``
+      - ``-``
+      - /constraint/api-only
+    * - ``-``
+      - ``-``
+      - /constraint/clock-driver
+    * - ``-``
+      - ``-``
+      - /constraint/clock-tick
+    * - ``-``
+      - ``-``
+      - /constraint/constant-not-pre-qualified
+    * - ``-``
+      - ``-``
+      - /constraint/cpu-simple-vectored-interrupts
+    * - ``-``
+      - ``-``
+      - /constraint/directive-creator-only
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-any
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-const
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-devinit
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-fatal
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-isr
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-isr-local
+    * - ``-``
+      - ``-``
+      - /constraint/directive-ctx-task
+    * - ``-``
+      - ``-``
+      - /constraint/directive-no-preempt
+    * - ``-``
+      - ``-``
+      - /constraint/directive-no-preempt-local
+    * - ``-``
+      - ``-``
+      - /constraint/directive-no-return
+    * - ``-``
+      - ``-``
+      - /constraint/directive-not-pre-qualified
+    * - ``-``
+      - ``-``
+      - /constraint/directive-remote
+    * - ``-``
+      - ``-``
+      - /constraint/extensions-fatal
+    * - ``-``
+      - ``-``
+      - /constraint/fatal-bad-thread-dispatch-disable-level
+    * - ``-``
+      - ``-``
+      - /constraint/fatal-bad-thread-dispatch-environment
+    * - ``-``
+      - ``-``
+      - /constraint/interrupt-enable
+    * - ``-``
+      - ``-``
+      - /constraint/interrupts-disabled-smp
+    * - ``-``
+      - ``-``
+      - /constraint/mp-send
+    * - ``-``
+      - ``-``
+      - /constraint/no-atexit
+    * - ``-``
+      - ``-``
+      - /constraint/no-impl
+    * - ``-``
+      - ``-``
+      - /constraint/no-underscore-interfaces
+    * - ``-``
+      - ``-``
+      - /constraint/obj-unlimited-alloc
+    * - ``-``
+      - ``-``
+      - /constraint/obj-unlimited-free
+    * - ``-``
+      - ``-``
+      - /constraint/object-allocator
+    * - ``-``
+      - ``-``
+      - /constraint/object-allocator-not-owner
+    * - ``-``
+      - ``-``
+      - /constraint/object-allocator-owner
+    * - ``-``
+      - ``-``
+      - /constraint/priority-may-preempt
+    * - ``-``
+      - ``-``
+      - /constraint/request-response
+    * - ``-``
+      - ``-``
+      - /constraint/terminate
+    * - ``-``
+      - ``-``
+      - /constraint/thread-dispatching-disabled
+    * - ``-``
+      - ``-``
+      - /constraint/thread-dispatching-disabled-init
+    * - ``-``
+      - ``-``
+      - /constraint/thread-dispatching-enabled
+    * - ``-``
+      - ``-``
+      - /constraint/thread-dispatching-enabled-multitasking
+    * - ``-``
+      - ``-``
+      - /constraint/thread-life-protected
+    * - ``-``
+      - ``-``
+      - /constraint/tls-alignment-power-of-2
+    * - ``-``
+      - ``-``
+      - /constraint/type-opaque
+    * - ``-``
+      - ``-``
+      - /constraint/unblock-may-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/clock/constraint/tod-begin
+    * - ``-``
+      - ``-``
+      - /rtems/clock/constraint/tod-end
+    * - ``-``
+      - ``-``
+      - /rtems/constraint/delete-by-any-task
+    * - ``-``
+      - ``-``
+      - /rtems/constraint/directive-ctx-isr-no-wait
+    * - ``-``
+      - ``-``
+      - /rtems/constraint/mp-max-global-objects
+    * - ``-``
+      - ``-``
+      - /rtems/constraint/request-may-block
+    * - ``-``
+      - ``-``
+      - /rtems/dpmem/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/init/constraint/directive-ctx-boot
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/entry-initialized
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/entry-installed
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/no-smp
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/not-within-server
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-entry-initialized
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-entry-not-while-action-prepend
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-entry-not-while-move
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-entry-not-while-pending
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-entry-not-while-submit
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-request-initialized
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-request-not-while-set-vector
+    * - ``-``
+      - ``-``
+      - /rtems/intr/constraint/server-request-not-while-submit
+    * - ``-``
+      - ``-``
+      - /rtems/io/constraint/no-floating-point
+    * - ``-``
+      - ``-``
+      - /rtems/message/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/message/constraint/receive-isr
+    * - ``-``
+      - ``-``
+      - /rtems/part/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/region/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/sem/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/sem/constraint/obtain-devinit
+    * - ``-``
+      - ``-``
+      - /rtems/sem/constraint/obtain-isr
+    * - ``-``
+      - ``-``
+      - /rtems/sem/constraint/release-devinit
+    * - ``-``
+      - ``-``
+      - /rtems/sem/constraint/release-isr
+    * - ``-``
+      - ``-``
+      - /rtems/task/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/task/constraint/preempt-enable
+    * - ``-``
+      - ``-``
+      - /rtems/timer/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/userext/constraint/max
+    * - ``-``
+      - ``-``
+      - /rtems/userext/constraint/object-allocator-pthread-create
+    * - ``-``
+      - ``-``
+      - /rtems/userext/constraint/object-allocator-system
+    * - ``-``
+      - ``-``
+      - /rtems/userext/constraint/object-allocator-task-construct
+    * - ``-``
+      - ``-``
+      - /rtems/userext/constraint/object-allocator-task-create
+    * - :ref:`spec:/rtems/attr/req/bit-set <SpecRtemsAttrReqBitSet>`
+      - Yes
+      - /rtems/attr/val/attr
+    * - :ref:`spec:/rtems/attr/req/default <SpecRtemsAttrReqDefault>`
+      - Yes
+      - /rtems/attr/val/attr
+    * - :ref:`spec:/rtems/attr/req/default-equals <SpecRtemsAttrReqDefaultEquals>`
+      - Yes
+      - /rtems/attr/val/attr
+    * - :ref:`spec:/rtems/attr/req/group <SpecRtemsAttrReqGroup>`
+      - Yes
+      - /rtems/attr/if/header
+    * - :ref:`spec:/rtems/attr/req/semaphore-class <SpecRtemsAttrReqSemaphoreClass>`
+      - Yes
+      - /rtems/attr/val/attr
+    * - :ref:`spec:/rtems/attr/req/unique <SpecRtemsAttrReqUnique>`
+      - Yes
+      - /rtems/attr/val/attr
+    * - :ref:`spec:/rtems/barrier/req/create <SpecRtemsBarrierReqCreate>`
+      - Yes
+      - /rtems/barrier/req/create
+    * - :ref:`spec:/rtems/barrier/req/delete <SpecRtemsBarrierReqDelete>`
+      - Yes
+      - /rtems/barrier/req/delete
+    * - :ref:`spec:/rtems/barrier/req/group <SpecRtemsBarrierReqGroup>`
+      - Yes
+      - /rtems/barrier/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/mem-wait-rel
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/mem-wait-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-runtime
+    * - :ref:`spec:/rtems/barrier/req/ident <SpecRtemsBarrierReqIdent>`
+      - Yes
+      - /rtems/barrier/val/ident
+    * - :ref:`spec:/rtems/barrier/req/mem-wait-rel <SpecRtemsBarrierReqMemWaitRel>`
+      - Yes
+      - /rtems/barrier/val/mem-wait-rel
+    * - :ref:`spec:/rtems/barrier/req/mem-wait-rel-del <SpecRtemsBarrierReqMemWaitRelDel>`
+      - Yes
+      - /rtems/barrier/val/mem-wait-rel-del
+    * - :ref:`spec:/rtems/barrier/req/perf-release-auto <SpecRtemsBarrierReqPerfReleaseAuto>`
+      - Yes
+      - /rtems/barrier/req/perf-release-auto
+    * - :ref:`spec:/rtems/barrier/req/perf-release-auto-other-cpu <SpecRtemsBarrierReqPerfReleaseAutoOtherCpu>`
+      - Yes
+      - /rtems/barrier/req/perf-release-auto-other-cpu
+    * - :ref:`spec:/rtems/barrier/req/perf-release-manual <SpecRtemsBarrierReqPerfReleaseManual>`
+      - Yes
+      - /rtems/barrier/req/perf-release-manual
+    * - :ref:`spec:/rtems/barrier/req/perf-release-manual-preempt <SpecRtemsBarrierReqPerfReleaseManualPreempt>`
+      - Yes
+      - /rtems/barrier/req/perf-release-manual-preempt
+    * - :ref:`spec:/rtems/barrier/req/perf-runtime <SpecRtemsBarrierReqPerfRuntime>`
+      - Yes
+      - /rtems/barrier/req/perf-release-auto
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-auto-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/val/perf
+    * - :ref:`spec:/rtems/barrier/req/release <SpecRtemsBarrierReqRelease>`
+      - Yes
+      - /rtems/barrier/req/release
+    * - :ref:`spec:/rtems/barrier/req/wait <SpecRtemsBarrierReqWait>`
+      - Yes
+      - /rtems/barrier/req/wait
+    * - :ref:`spec:/rtems/basedefs/req/alias-0 <SpecRtemsBasedefsReqAlias0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/align-down-0 <SpecRtemsBasedefsReqAlignDown0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/align-up-0 <SpecRtemsBasedefsReqAlignUp0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/aligned-0 <SpecRtemsBasedefsReqAligned0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alignof-0 <SpecRtemsBasedefsReqAlignof0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alignof-1 <SpecRtemsBasedefsReqAlignof1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alignof-2 <SpecRtemsBasedefsReqAlignof2>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alignof-3 <SpecRtemsBasedefsReqAlignof3>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alloc-align-0 <SpecRtemsBasedefsReqAllocAlign0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alloc-size-0 <SpecRtemsBasedefsReqAllocSize0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/alloc-size-2-0 <SpecRtemsBasedefsReqAllocSize20>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/array-size-0 <SpecRtemsBasedefsReqArraySize0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-deprecated-attribute-0 <SpecRtemsBasedefsReqCompilerDeprecatedAttribute0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-memory-barrier-0 <SpecRtemsBasedefsReqCompilerMemoryBarrier0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-no-return-attribute-0 <SpecRtemsBasedefsReqCompilerNoReturnAttribute0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-packed-attribute-0 <SpecRtemsBasedefsReqCompilerPackedAttribute0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-pure-attribute-0 <SpecRtemsBasedefsReqCompilerPureAttribute0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/compiler-unused-attribute-0 <SpecRtemsBasedefsReqCompilerUnusedAttribute0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/concat-0 <SpecRtemsBasedefsReqConcat0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/concat-1 <SpecRtemsBasedefsReqConcat1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/concat-2 <SpecRtemsBasedefsReqConcat2>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/const-0 <SpecRtemsBasedefsReqConst0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/container-of-0 <SpecRtemsBasedefsReqContainerOf0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/declare-global-symbol-0 <SpecRtemsBasedefsReqDeclareGlobalSymbol0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/deconst-0 <SpecRtemsBasedefsReqDeconst0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/define-global-symbol-0 <SpecRtemsBasedefsReqDefineGlobalSymbol0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/define-global-symbol-1 <SpecRtemsBasedefsReqDefineGlobalSymbol1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/deprecated-0 <SpecRtemsBasedefsReqDeprecated0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/dequalify-0 <SpecRtemsBasedefsReqDequalify0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/dequalify-depthx-0 <SpecRtemsBasedefsReqDequalifyDepthx0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/devolatile-0 <SpecRtemsBasedefsReqDevolatile0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/expand-0 <SpecRtemsBasedefsReqExpand0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/false-0 <SpecRtemsBasedefsReqFalse0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/function-name <SpecRtemsBasedefsReqFunctionName>`
+      - Yes
+      - /rtems/basedefs/val/basedefs-no-debug
+    * - :ref:`spec:/rtems/basedefs/req/have-member-same-type-0 <SpecRtemsBasedefsReqHaveMemberSameType0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/inline-routine-0 <SpecRtemsBasedefsReqInlineRoutine0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/malloclike-0 <SpecRtemsBasedefsReqMalloclike0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/no-inline-0 <SpecRtemsBasedefsReqNoInline0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/no-return-0 <SpecRtemsBasedefsReqNoReturn0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/no-static-analysis <SpecRtemsBasedefsReqNoStaticAnalysis>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/noinit-0 <SpecRtemsBasedefsReqNoinit0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/obfuscate-variable-0 <SpecRtemsBasedefsReqObfuscateVariable0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/packed-0 <SpecRtemsBasedefsReqPacked0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/packed-1 <SpecRtemsBasedefsReqPacked1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/packed-2 <SpecRtemsBasedefsReqPacked2>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/predict-false-0 <SpecRtemsBasedefsReqPredictFalse0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/predict-true-0 <SpecRtemsBasedefsReqPredictTrue0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/printflike-0 <SpecRtemsBasedefsReqPrintflike0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/printflike-1 <SpecRtemsBasedefsReqPrintflike1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/pure-0 <SpecRtemsBasedefsReqPure0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/return-address-0 <SpecRtemsBasedefsReqReturnAddress0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/section-0 <SpecRtemsBasedefsReqSection0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/static-assert-0 <SpecRtemsBasedefsReqStaticAssert0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/string-0 <SpecRtemsBasedefsReqString0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/symbol-name <SpecRtemsBasedefsReqSymbolName>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/symbol-name-expand <SpecRtemsBasedefsReqSymbolNameExpand>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/true-0 <SpecRtemsBasedefsReqTrue0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/typeof-refx-0 <SpecRtemsBasedefsReqTypeofRefx0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/unreachable-0 <SpecRtemsBasedefsReqUnreachable0>`
+      - Yes
+      - /rtems/basedefs/req/unreachable-gnuc
+    * - ``-``
+      - ``-``
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/unreachable-gnuc <SpecRtemsBasedefsReqUnreachableGnuc>`
+      - Yes
+      - /rtems/basedefs/val/basedefs-no-debug
+    * - :ref:`spec:/rtems/basedefs/req/unused-0 <SpecRtemsBasedefsReqUnused0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/unused-1 <SpecRtemsBasedefsReqUnused1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/unused-2 <SpecRtemsBasedefsReqUnused2>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/unused-3 <SpecRtemsBasedefsReqUnused3>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/used-0 <SpecRtemsBasedefsReqUsed0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/warn-unused-result-0 <SpecRtemsBasedefsReqWarnUnusedResult0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/weak-0 <SpecRtemsBasedefsReqWeak0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/weak-1 <SpecRtemsBasedefsReqWeak1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/weak-alias-0 <SpecRtemsBasedefsReqWeakAlias0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/weak-alias-1 <SpecRtemsBasedefsReqWeakAlias1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/xconcat-0 <SpecRtemsBasedefsReqXconcat0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/xconcat-1 <SpecRtemsBasedefsReqXconcat1>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/xconcat-2 <SpecRtemsBasedefsReqXconcat2>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/xconcat-3 <SpecRtemsBasedefsReqXconcat3>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/xstring-0 <SpecRtemsBasedefsReqXstring0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/basedefs/req/zero-length-array-0 <SpecRtemsBasedefsReqZeroLengthArray0>`
+      - Yes
+      - /rtems/basedefs/val/basedefs
+    * - :ref:`spec:/rtems/cache/req/disable-data <SpecRtemsCacheReqDisableData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/disable-instruction <SpecRtemsCacheReqDisableInstruction>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/enable-data <SpecRtemsCacheReqEnableData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/enable-instruction <SpecRtemsCacheReqEnableInstruction>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/flush-entire-data <SpecRtemsCacheReqFlushEntireData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/flush-multiple-data-lines <SpecRtemsCacheReqFlushMultipleDataLines>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/freeze-data <SpecRtemsCacheReqFreezeData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/freeze-instruction <SpecRtemsCacheReqFreezeInstruction>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-data-line-size <SpecRtemsCacheReqGetDataLineSize>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-data-size <SpecRtemsCacheReqGetDataSize>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-data-size-level-zero <SpecRtemsCacheReqGetDataSizeLevelZero>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-data-size-no-level <SpecRtemsCacheReqGetDataSizeNoLevel>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-instruction-line-size <SpecRtemsCacheReqGetInstructionLineSize>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-instruction-size <SpecRtemsCacheReqGetInstructionSize>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-instruction-size-level-zero <SpecRtemsCacheReqGetInstructionSizeLevelZero>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-instruction-size-no-level <SpecRtemsCacheReqGetInstructionSizeNoLevel>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/get-maximal-line-size <SpecRtemsCacheReqGetMaximalLineSize>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/group <SpecRtemsCacheReqGroup>`
+      - Yes
+      - /rtems/cache/if/header
+    * - :ref:`spec:/rtems/cache/req/instruction-sync-after-code-change <SpecRtemsCacheReqInstructionSyncAfterCodeChange>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/invalidate-entire-data <SpecRtemsCacheReqInvalidateEntireData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/invalidate-entire-instruction <SpecRtemsCacheReqInvalidateEntireInstruction>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/invalidate-multiple-data-lines <SpecRtemsCacheReqInvalidateMultipleDataLines>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/invalidate-multiple-instruction-lines <SpecRtemsCacheReqInvalidateMultipleInstructionLines>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/unfreeze-data <SpecRtemsCacheReqUnfreezeData>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/cache/req/unfreeze-instruction <SpecRtemsCacheReqUnfreezeInstruction>`
+      - Yes
+      - /rtems/cache/val/cache
+    * - :ref:`spec:/rtems/clock/req/get-boot-time <SpecRtemsClockReqGetBootTime>`
+      - Yes
+      - /score/timecounter/req/get-coarse
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/install
+    * - :ref:`spec:/rtems/clock/req/get-monotonic <SpecRtemsClockReqGetMonotonic>`
+      - Yes
+      - /score/timecounter/req/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/install
+    * - :ref:`spec:/rtems/clock/req/get-monotonic-coarse <SpecRtemsClockReqGetMonotonicCoarse>`
+      - Yes
+      - /score/timecounter/req/get-coarse
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/install
+    * - :ref:`spec:/rtems/clock/req/get-realtime <SpecRtemsClockReqGetRealtime>`
+      - Yes
+      - /score/timecounter/req/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/install
+    * - :ref:`spec:/rtems/clock/req/get-realtime-coarse <SpecRtemsClockReqGetRealtimeCoarse>`
+      - Yes
+      - /score/timecounter/req/get-coarse
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/install
+    * - :ref:`spec:/rtems/clock/req/get-ticks-per-second <SpecRtemsClockReqGetTicksPerSecond>`
+      - Yes
+      - /rtems/clock/val/clock
+    * - :ref:`spec:/rtems/clock/req/get-ticks-per-second-macro <SpecRtemsClockReqGetTicksPerSecondMacro>`
+      - Yes
+      - /rtems/clock/val/clock
+    * - :ref:`spec:/rtems/clock/req/get-ticks-since-boot <SpecRtemsClockReqGetTicksSinceBoot>`
+      - Yes
+      - /rtems/clock/val/clock
+    * - :ref:`spec:/rtems/clock/req/get-ticks-since-boot-macro <SpecRtemsClockReqGetTicksSinceBootMacro>`
+      - Yes
+      - /rtems/clock/val/clock
+    * - :ref:`spec:/rtems/clock/req/get-tod <SpecRtemsClockReqGetTod>`
+      - Yes
+      - /rtems/clock/req/get-tod
+    * - :ref:`spec:/rtems/clock/req/get-uptime <SpecRtemsClockReqGetUptime>`
+      - Yes
+      - /rtems/clock/req/get-uptime
+    * - :ref:`spec:/rtems/clock/req/group <SpecRtemsClockReqGroup>`
+      - Yes
+      - /rtems/clock/if/bintime
+    * - ``-``
+      - ``-``
+      - /rtems/clock/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-get-uptime
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-set
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-set-get-tod
+    * - :ref:`spec:/rtems/clock/req/mem-get-uptime <SpecRtemsClockReqMemGetUptime>`
+      - Yes
+      - /rtems/clock/val/mem-get-uptime
+    * - :ref:`spec:/rtems/clock/req/mem-set <SpecRtemsClockReqMemSet>`
+      - Yes
+      - /rtems/clock/val/mem-set
+    * - :ref:`spec:/rtems/clock/req/mem-set-get-tod <SpecRtemsClockReqMemSetGetTod>`
+      - Yes
+      - /rtems/clock/val/mem-set-get-tod
+    * - :ref:`spec:/rtems/clock/req/set <SpecRtemsClockReqSet>`
+      - Yes
+      - /rtems/clock/req/set
+    * - :ref:`spec:/rtems/config/req/get-idle-task <SpecRtemsConfigReqGetIdleTask>`
+      - Yes
+      - /acfg/val/default
+    * - :ref:`spec:/rtems/config/req/get-idle-task-stack-size <SpecRtemsConfigReqGetIdleTaskStackSize>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-interrupt-stack-size <SpecRtemsConfigReqGetInterruptStackSize>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-barriers <SpecRtemsConfigReqGetMaximumBarriers>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-extensions <SpecRtemsConfigReqGetMaximumExtensions>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-message-queues <SpecRtemsConfigReqGetMaximumMessageQueues>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-partitions <SpecRtemsConfigReqGetMaximumPartitions>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-periods <SpecRtemsConfigReqGetMaximumPeriods>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-ports <SpecRtemsConfigReqGetMaximumPorts>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-processors <SpecRtemsConfigReqGetMaximumProcessors>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-regions <SpecRtemsConfigReqGetMaximumRegions>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-semaphores <SpecRtemsConfigReqGetMaximumSemaphores>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-maximum-tasks <SpecRtemsConfigReqGetMaximumTasks>`
+      - Yes
+      - /acfg/val/acfg
+    * - ``-``
+      - ``-``
+      - /acfg/val/default
+    * - :ref:`spec:/rtems/config/req/get-maximum-timers <SpecRtemsConfigReqGetMaximumTimers>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-microseconds-per-tick <SpecRtemsConfigReqGetMicrosecondsPerTick>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-milliseconds-per-tick <SpecRtemsConfigReqGetMillisecondsPerTick>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-nanoseconds-per-tick <SpecRtemsConfigReqGetNanosecondsPerTick>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-stack-allocate-for-idle-hook <SpecRtemsConfigReqGetStackAllocateForIdleHook>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-stack-allocate-hook <SpecRtemsConfigReqGetStackAllocateHook>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-stack-allocator-avoids-work-space <SpecRtemsConfigReqGetStackAllocatorAvoidsWorkSpace>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-stack-free-hook <SpecRtemsConfigReqGetStackFreeHook>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/config/req/get-ticks-per-timeslice <SpecRtemsConfigReqGetTicksPerTimeslice>`
+      - Yes
+      - /acfg/val/acfg
+    * - :ref:`spec:/rtems/cpuuse/req/reset <SpecRtemsCpuuseReqReset>`
+      - Yes
+      - /rtems/cpuuse/val/cpuuse
+    * - :ref:`spec:/rtems/dpmem/req/group <SpecRtemsDpmemReqGroup>`
+      - Yes
+      - /rtems/dpmem/if/header
+    * - :ref:`spec:/rtems/event/req/all-events <SpecRtemsEventReqAllEvents>`
+      - Yes
+      - /rtems/event/val/events
+    * - :ref:`spec:/rtems/event/req/event-constant <SpecRtemsEventReqEventConstant>`
+      - Yes
+      - /rtems/event/val/event-constant
+    * - :ref:`spec:/rtems/event/req/event-number <SpecRtemsEventReqEventNumber>`
+      - Yes
+      - /rtems/event/val/event-constant
+    * - :ref:`spec:/rtems/event/req/group <SpecRtemsEventReqGroup>`
+      - Yes
+      - /rtems/event/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/event-number
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/send-receive
+    * - :ref:`spec:/rtems/event/req/mem-snd-rcv <SpecRtemsEventReqMemSndRcv>`
+      - Yes
+      - /rtems/event/val/mem-snd-rcv
+    * - :ref:`spec:/rtems/event/req/pending-events <SpecRtemsEventReqPendingEvents>`
+      - Yes
+      - /rtems/event/val/events
+    * - :ref:`spec:/rtems/event/req/perf-isr-preempt <SpecRtemsEventReqPerfIsrPreempt>`
+      - Yes
+      - /rtems/event/req/perf-isr-preempt
+    * - :ref:`spec:/rtems/event/req/perf-other <SpecRtemsEventReqPerfOther>`
+      - Yes
+      - /rtems/event/req/perf-other
+    * - :ref:`spec:/rtems/event/req/perf-other-cpu <SpecRtemsEventReqPerfOtherCpu>`
+      - Yes
+      - /rtems/event/req/perf-other-cpu
+    * - :ref:`spec:/rtems/event/req/perf-other-not-satisfied <SpecRtemsEventReqPerfOtherNotSatisfied>`
+      - Yes
+      - /rtems/event/req/perf-other-not-satisfied
+    * - :ref:`spec:/rtems/event/req/perf-other-preempt <SpecRtemsEventReqPerfOtherPreempt>`
+      - Yes
+      - /rtems/event/req/perf-other-preempt
+    * - :ref:`spec:/rtems/event/req/perf-runtime <SpecRtemsEventReqPerfRuntime>`
+      - Yes
+      - /rtems/event/req/perf-isr-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-not-satisfied
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/perf
+    * - :ref:`spec:/rtems/event/req/receive <SpecRtemsEventReqReceive>`
+      - Yes
+      - /rtems/event/req/send-receive
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/send-receive
+    * - :ref:`spec:/rtems/event/req/send <SpecRtemsEventReqSend>`
+      - Yes
+      - /rtems/event/req/send-receive
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/send-receive
+    * - :ref:`spec:/rtems/event/req/send-receive <SpecRtemsEventReqSendReceive>`
+      - Yes
+      - /rtems/event/req/send-receive
+    * - :ref:`spec:/rtems/event/req/system-receive <SpecRtemsEventReqSystemReceive>`
+      - Yes
+      - /rtems/event/req/send-receive
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/system-send-receive
+    * - :ref:`spec:/rtems/event/req/system-send <SpecRtemsEventReqSystemSend>`
+      - Yes
+      - /rtems/event/req/send-receive
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/system-send-receive
+    * - :ref:`spec:/rtems/fatal/req/fatal <SpecRtemsFatalReqFatal>`
+      - Yes
+      - /score/interr/req/terminate
+    * - ``-``
+      - ``-``
+      - /score/val/fatal
+    * - :ref:`spec:/rtems/fatal/req/mem-fatal <SpecRtemsFatalReqMemFatal>`
+      - Yes
+      - /rtems/fatal/val/mem-fatal
+    * - :ref:`spec:/rtems/intr/req/clear <SpecRtemsIntrReqClear>`
+      - Yes
+      - /rtems/intr/req/clear
+    * - :ref:`spec:/rtems/intr/req/disable-interrupts <SpecRtemsIntrReqDisableInterrupts>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - ``-``
+      - ``-``
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/entry-initialize-arg <SpecRtemsIntrReqEntryInitializeArg>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initialize-handler <SpecRtemsIntrReqEntryInitializeHandler>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initialize-info <SpecRtemsIntrReqEntryInitializeInfo>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initialize-next <SpecRtemsIntrReqEntryInitializeNext>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initializer-arg <SpecRtemsIntrReqEntryInitializerArg>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initializer-handler <SpecRtemsIntrReqEntryInitializerHandler>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initializer-info <SpecRtemsIntrReqEntryInitializerInfo>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-initializer-next <SpecRtemsIntrReqEntryInitializerNext>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/entry-install <SpecRtemsIntrReqEntryInstall>`
+      - Yes
+      - /rtems/intr/req/entry-install
+    * - :ref:`spec:/rtems/intr/req/entry-remove <SpecRtemsIntrReqEntryRemove>`
+      - Yes
+      - /rtems/intr/req/entry-remove
+    * - :ref:`spec:/rtems/intr/req/get-affinity <SpecRtemsIntrReqGetAffinity>`
+      - Yes
+      - /rtems/intr/req/get-affinity
+    * - :ref:`spec:/rtems/intr/req/get-attributes <SpecRtemsIntrReqGetAttributes>`
+      - Yes
+      - /rtems/intr/req/get-attributes
+    * - :ref:`spec:/rtems/intr/req/handler-iterate <SpecRtemsIntrReqHandlerIterate>`
+      - Yes
+      - /rtems/intr/req/handler-iterate
+    * - :ref:`spec:/rtems/intr/req/is-pending <SpecRtemsIntrReqIsPending>`
+      - Yes
+      - /rtems/intr/req/is-pending
+    * - :ref:`spec:/rtems/intr/req/local-disable-assign <SpecRtemsIntrReqLocalDisableAssign>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/local-enable <SpecRtemsIntrReqLocalEnable>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - :ref:`spec:/rtems/intr/req/lock-acquire <SpecRtemsIntrReqLockAcquire>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-declare-identifier <SpecRtemsIntrReqLockDeclareIdentifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-declare-specifier <SpecRtemsIntrReqLockDeclareSpecifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-define-identifier <SpecRtemsIntrReqLockDefineIdentifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-define-specifier <SpecRtemsIntrReqLockDefineSpecifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-destroy <SpecRtemsIntrReqLockDestroy>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-initialize <SpecRtemsIntrReqLockInitialize>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-initializer <SpecRtemsIntrReqLockInitializer>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-member-identifier <SpecRtemsIntrReqLockMemberIdentifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-member-type <SpecRtemsIntrReqLockMemberType>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-reference-identifier <SpecRtemsIntrReqLockReferenceIdentifier>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-reference-target <SpecRtemsIntrReqLockReferenceTarget>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-reference-type <SpecRtemsIntrReqLockReferenceType>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-release <SpecRtemsIntrReqLockRelease>`
+      - Yes
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-restore-interrupts <SpecRtemsIntrReqLockRestoreInterrupts>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - ``-``
+      - ``-``
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/lock-store-interrupt-status <SpecRtemsIntrReqLockStoreInterruptStatus>`
+      - Yes
+      - /rtems/intr/val/intr
+    * - ``-``
+      - ``-``
+      - /rtems/intr/val/intr-smp-only
+    * - :ref:`spec:/rtems/intr/req/raise <SpecRtemsIntrReqRaise>`
+      - Yes
+      - /rtems/intr/req/raise
+    * - :ref:`spec:/rtems/intr/req/raise-on <SpecRtemsIntrReqRaiseOn>`
+      - Yes
+      - /rtems/intr/req/raise-on
+    * - :ref:`spec:/rtems/intr/req/set-affinity <SpecRtemsIntrReqSetAffinity>`
+      - Yes
+      - /rtems/intr/req/set-affinity
+    * - :ref:`spec:/rtems/intr/req/vector-disable <SpecRtemsIntrReqVectorDisable>`
+      - Yes
+      - /rtems/intr/req/vector-disable
+    * - :ref:`spec:/rtems/intr/req/vector-enable <SpecRtemsIntrReqVectorEnable>`
+      - Yes
+      - /rtems/intr/req/vector-enable
+    * - :ref:`spec:/rtems/intr/req/vector-is-enabled <SpecRtemsIntrReqVectorIsEnabled>`
+      - Yes
+      - /rtems/intr/req/vector-is-enabled
+    * - :ref:`spec:/rtems/io/if/group-io <SpecRtemsIoIfGroupIo>`
+      - Yes
+      - /rtems/io/if/group-print-support
+    * - :ref:`spec:/rtems/io/if/group-print-support <SpecRtemsIoIfGroupPrintSupport>`
+      - Yes
+      - /rtems/io/if/group-print-support-rtems
+    * - :ref:`spec:/rtems/io/if/group-print-support-rtems <SpecRtemsIoIfGroupPrintSupportRtems>`
+      - Yes
+      - /rtems/io/if/header-4
+    * - ``-``
+      - ``-``
+      - /rtems/io/if/print-printer
+    * - ``-``
+      - ``-``
+      - /rtems/io/if/printer
+    * - :ref:`spec:/rtems/io/req/bsp-output-char <SpecRtemsIoReqBspOutputChar>`
+      - Yes
+      - /rtems/io/val/kernel
+    * - :ref:`spec:/rtems/io/req/bsp-poll-char-dequeue <SpecRtemsIoReqBspPollCharDequeue>`
+      - Yes
+      - /rtems/io/val/kernel
+    * - :ref:`spec:/rtems/io/req/bsp-poll-char-empty <SpecRtemsIoReqBspPollCharEmpty>`
+      - Yes
+      - /rtems/io/val/kernel
+    * - :ref:`spec:/rtems/io/req/getchark <SpecRtemsIoReqGetchark>`
+      - Yes
+      - /rtems/io/req/getchark
+    * - :ref:`spec:/rtems/io/req/put-char <SpecRtemsIoReqPutChar>`
+      - Yes
+      - /rtems/io/req/put-char
+    * - :ref:`spec:/rtems/io/req/putc <SpecRtemsIoReqPutc>`
+      - Yes
+      - /rtems/io/req/putc
+    * - :ref:`spec:/rtems/malloc/req/calloc <SpecRtemsMallocReqCalloc>`
+      - Yes
+      - /rtems/malloc/req/calloc
+    * - :ref:`spec:/rtems/malloc/req/malloc <SpecRtemsMallocReqMalloc>`
+      - Yes
+      - /rtems/malloc/req/malloc
+    * - :ref:`spec:/rtems/message/req/broadcast <SpecRtemsMessageReqBroadcast>`
+      - Yes
+      - /rtems/message/req/broadcast
+    * - :ref:`spec:/rtems/message/req/buffer <SpecRtemsMessageReqBuffer>`
+      - Yes
+      - /rtems/message/val/message-macros
+    * - :ref:`spec:/rtems/message/req/construct <SpecRtemsMessageReqConstruct>`
+      - Yes
+      - /rtems/message/req/construct
+    * - :ref:`spec:/rtems/message/req/delete <SpecRtemsMessageReqDelete>`
+      - Yes
+      - /rtems/message/req/delete
+    * - :ref:`spec:/rtems/message/req/flush-pending <SpecRtemsMessageReqFlushPending>`
+      - Yes
+      - /rtems/message/req/flush-pending
+    * - :ref:`spec:/rtems/message/req/group <SpecRtemsMessageReqGroup>`
+      - Yes
+      - /rtems/message/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-bcst-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-snd-rcv-del
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-ugt-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-runtime
+    * - :ref:`spec:/rtems/message/req/ident <SpecRtemsMessageReqIdent>`
+      - Yes
+      - /rtems/message/val/ident
+    * - :ref:`spec:/rtems/message/req/mem-bcst-rcv <SpecRtemsMessageReqMemBcstRcv>`
+      - Yes
+      - /rtems/message/val/mem-bcst-rcv
+    * - :ref:`spec:/rtems/message/req/mem-snd-rcv <SpecRtemsMessageReqMemSndRcv>`
+      - Yes
+      - /rtems/message/val/mem-snd-rcv
+    * - :ref:`spec:/rtems/message/req/mem-snd-rcv-del <SpecRtemsMessageReqMemSndRcvDel>`
+      - Yes
+      - /rtems/message/val/mem-snd-rcv-del
+    * - :ref:`spec:/rtems/message/req/mem-ugt-rcv <SpecRtemsMessageReqMemUgtRcv>`
+      - Yes
+      - /rtems/message/val/mem-ugt-rcv
+    * - :ref:`spec:/rtems/message/req/perf-receive-try <SpecRtemsMessageReqPerfReceiveTry>`
+      - Yes
+      - /rtems/message/req/perf-receive-try
+    * - :ref:`spec:/rtems/message/req/perf-receive-wait-forever <SpecRtemsMessageReqPerfReceiveWaitForever>`
+      - Yes
+      - /rtems/message/req/perf-receive-wait-forever
+    * - :ref:`spec:/rtems/message/req/perf-receive-wait-timed <SpecRtemsMessageReqPerfReceiveWaitTimed>`
+      - Yes
+      - /rtems/message/req/perf-receive-wait-timed
+    * - :ref:`spec:/rtems/message/req/perf-runtime <SpecRtemsMessageReqPerfRuntime>`
+      - Yes
+      - /rtems/message/req/perf-receive-try
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/message/val/perf
+    * - :ref:`spec:/rtems/message/req/perf-send <SpecRtemsMessageReqPerfSend>`
+      - Yes
+      - /rtems/message/req/perf-send
+    * - :ref:`spec:/rtems/message/req/perf-send-other <SpecRtemsMessageReqPerfSendOther>`
+      - Yes
+      - /rtems/message/req/perf-send-other
+    * - :ref:`spec:/rtems/message/req/perf-send-other-cpu <SpecRtemsMessageReqPerfSendOtherCpu>`
+      - Yes
+      - /rtems/message/req/perf-send-other-cpu
+    * - :ref:`spec:/rtems/message/req/perf-send-preempt <SpecRtemsMessageReqPerfSendPreempt>`
+      - Yes
+      - /rtems/message/req/perf-send-preempt
+    * - :ref:`spec:/rtems/message/req/receive <SpecRtemsMessageReqReceive>`
+      - Yes
+      - /rtems/message/req/receive
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority
+    * - :ref:`spec:/rtems/message/req/urgent-send <SpecRtemsMessageReqUrgentSend>`
+      - Yes
+      - /rtems/message/req/urgent-send
+    * - :ref:`spec:/rtems/mode/req/bit-set <SpecRtemsModeReqBitSet>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/default <SpecRtemsModeReqDefault>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/group <SpecRtemsModeReqGroup>`
+      - Yes
+      - /rtems/mode/if/header
+    * - :ref:`spec:/rtems/mode/req/interrupt-level <SpecRtemsModeReqInterruptLevel>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/masks <SpecRtemsModeReqMasks>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/masks-all <SpecRtemsModeReqMasksAll>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/masks-unique <SpecRtemsModeReqMasksUnique>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/mode/req/unique <SpecRtemsModeReqUnique>`
+      - Yes
+      - /rtems/mode/val/modes
+    * - :ref:`spec:/rtems/object/req/build-name <SpecRtemsObjectReqBuildName>`
+      - Yes
+      - /rtems/object/val/object
+    * - :ref:`spec:/rtems/object/req/build-name-macro <SpecRtemsObjectReqBuildNameMacro>`
+      - Yes
+      - /rtems/object/val/object
+    * - :ref:`spec:/rtems/object/req/get-local-node <SpecRtemsObjectReqGetLocalNode>`
+      - Yes
+      - /rtems/object/val/object
+    * - :ref:`spec:/rtems/object/req/group <SpecRtemsObjectReqGroup>`
+      - Yes
+      - /rtems/object/if/header
+    * - :ref:`spec:/rtems/option/req/bit-set <SpecRtemsOptionReqBitSet>`
+      - Yes
+      - /rtems/option/val/options
+    * - :ref:`spec:/rtems/option/req/default <SpecRtemsOptionReqDefault>`
+      - Yes
+      - /rtems/option/val/options
+    * - :ref:`spec:/rtems/option/req/default-equals <SpecRtemsOptionReqDefaultEquals>`
+      - Yes
+      - /rtems/option/val/options
+    * - :ref:`spec:/rtems/option/req/unique <SpecRtemsOptionReqUnique>`
+      - Yes
+      - /rtems/option/val/options
+    * - :ref:`spec:/rtems/part/req/alignment <SpecRtemsPartReqAlignment>`
+      - Yes
+      - /rtems/part/val/part
+    * - :ref:`spec:/rtems/part/req/buffers <SpecRtemsPartReqBuffers>`
+      - Yes
+      - /rtems/part/val/part
+    * - :ref:`spec:/rtems/part/req/create <SpecRtemsPartReqCreate>`
+      - Yes
+      - /rtems/part/req/create
+    * - :ref:`spec:/rtems/part/req/delete <SpecRtemsPartReqDelete>`
+      - Yes
+      - /rtems/part/req/delete
+    * - :ref:`spec:/rtems/part/req/fifo <SpecRtemsPartReqFifo>`
+      - Yes
+      - /rtems/part/val/part
+    * - :ref:`spec:/rtems/part/req/get-buffer <SpecRtemsPartReqGetBuffer>`
+      - Yes
+      - /rtems/part/req/get-buffer
+    * - :ref:`spec:/rtems/part/req/group <SpecRtemsPartReqGroup>`
+      - Yes
+      - /rtems/part/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/mem-get-ret
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/mem-get-ret-del
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-runtime
+    * - :ref:`spec:/rtems/part/req/ident <SpecRtemsPartReqIdent>`
+      - Yes
+      - /rtems/part/val/ident
+    * - :ref:`spec:/rtems/part/req/mem-get-ret <SpecRtemsPartReqMemGetRet>`
+      - Yes
+      - /rtems/part/val/mem-get-ret
+    * - :ref:`spec:/rtems/part/req/mem-get-ret-del <SpecRtemsPartReqMemGetRetDel>`
+      - Yes
+      - /rtems/part/val/mem-get-ret-del
+    * - :ref:`spec:/rtems/part/req/perf-get-buffer <SpecRtemsPartReqPerfGetBuffer>`
+      - Yes
+      - /rtems/part/req/perf-get-buffer
+    * - :ref:`spec:/rtems/part/req/perf-get-no-buffer <SpecRtemsPartReqPerfGetNoBuffer>`
+      - Yes
+      - /rtems/part/req/perf-get-no-buffer
+    * - :ref:`spec:/rtems/part/req/perf-return-buffer <SpecRtemsPartReqPerfReturnBuffer>`
+      - Yes
+      - /rtems/part/req/perf-return-buffer
+    * - :ref:`spec:/rtems/part/req/perf-runtime <SpecRtemsPartReqPerfRuntime>`
+      - Yes
+      - /rtems/part/req/perf-get-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-get-no-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-return-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/val/perf
+    * - :ref:`spec:/rtems/part/req/return-buffer <SpecRtemsPartReqReturnBuffer>`
+      - Yes
+      - /rtems/part/req/return-buffer
+    * - :ref:`spec:/rtems/ratemon/req/cancel <SpecRtemsRatemonReqCancel>`
+      - Yes
+      - /rtems/ratemon/req/cancel
+    * - :ref:`spec:/rtems/ratemon/req/create <SpecRtemsRatemonReqCreate>`
+      - Yes
+      - /rtems/ratemon/req/create
+    * - :ref:`spec:/rtems/ratemon/req/delete <SpecRtemsRatemonReqDelete>`
+      - Yes
+      - /rtems/ratemon/req/delete
+    * - :ref:`spec:/rtems/ratemon/req/get-status <SpecRtemsRatemonReqGetStatus>`
+      - Yes
+      - /rtems/ratemon/req/get-status
+    * - :ref:`spec:/rtems/ratemon/req/group <SpecRtemsRatemonReqGroup>`
+      - Yes
+      - /rtems/ratemon/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/if/printer
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/req/mem-period
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/req/mem-period-del
+    * - :ref:`spec:/rtems/ratemon/req/ident <SpecRtemsRatemonReqIdent>`
+      - Yes
+      - /rtems/ratemon/val/ident
+    * - :ref:`spec:/rtems/ratemon/req/mem-period <SpecRtemsRatemonReqMemPeriod>`
+      - Yes
+      - /rtems/ratemon/val/mem-period
+    * - :ref:`spec:/rtems/ratemon/req/mem-period-del <SpecRtemsRatemonReqMemPeriodDel>`
+      - Yes
+      - /rtems/ratemon/val/mem-period-del
+    * - :ref:`spec:/rtems/ratemon/req/period <SpecRtemsRatemonReqPeriod>`
+      - Yes
+      - /rtems/ratemon/req/period
+    * - :ref:`spec:/rtems/ratemon/req/timeout <SpecRtemsRatemonReqTimeout>`
+      - Yes
+      - /rtems/ratemon/req/timeout
+    * - :ref:`spec:/rtems/region/req/group <SpecRtemsRegionReqGroup>`
+      - Yes
+      - /rtems/region/if/header
+    * - :ref:`spec:/rtems/req/group <SpecRtemsReqGroup>`
+      - Yes
+      - /rtems/attr/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/cache/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/config/if/header-2
+    * - ``-``
+      - ``-``
+      - /rtems/cpuuse/if/printer
+    * - ``-``
+      - ``-``
+      - /rtems/dpmem/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/fatal/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/fatal/req/mem-fatal
+    * - ``-``
+      - ``-``
+      - /rtems/init/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/intr/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/mode/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/object/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/option/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/region/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/req/ident
+    * - ``-``
+      - ``-``
+      - /rtems/req/ident-local
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-basic
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-1
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-global-2
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-global-4
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-part-2
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-part-4
+    * - ``-``
+      - ``-``
+      - /rtems/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/req/mem-add-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/req/mem-rm-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/signal/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/status/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/support/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/group
+    * - ``-``
+      - ``-``
+      - /rtems/type/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/group
+    * - :ref:`spec:/rtems/req/ident <SpecRtemsReqIdent>`
+      - Yes
+      - /rtems/req/ident
+    * - :ref:`spec:/rtems/req/ident-local <SpecRtemsReqIdentLocal>`
+      - Yes
+      - /rtems/req/ident-local
+    * - :ref:`spec:/rtems/req/mem-basic <SpecRtemsReqMemBasic>`
+      - Yes
+      - /bsp/req/mem-clock
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/mem-wait-rel
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/mem-wait-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-get-uptime
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-set
+    * - ``-``
+      - ``-``
+      - /rtems/clock/req/mem-set-get-tod
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/fatal/req/mem-fatal
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-bcst-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-snd-rcv-del
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/mem-ugt-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/mem-get-ret
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/mem-get-ret-del
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/req/mem-period
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/req/mem-period-del
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-1
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/mem-obt-rel
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/mem-obt-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/signal/req/mem-catch-snd
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-exit
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-mode
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-sus-res
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-wake-after
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-wake-when
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-cancel
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-reset
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-init
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-when
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-when
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/mem-create
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-basic
+    * - :ref:`spec:/rtems/req/mem-smp-1 <SpecRtemsReqMemSmp1>`
+      - Yes
+      - /rtems/req/mem-smp-global-2
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-global-4
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-part-2
+    * - ``-``
+      - ``-``
+      - /rtems/req/mem-smp-part-4
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/req/mem-add-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/req/mem-rm-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-1
+    * - :ref:`spec:/rtems/req/mem-smp-global-2 <SpecRtemsReqMemSmpGlobal2>`
+      - Yes
+      - /rtems/val/mem-smp-global-2
+    * - :ref:`spec:/rtems/req/mem-smp-global-4 <SpecRtemsReqMemSmpGlobal4>`
+      - Yes
+      - /rtems/val/mem-smp-global-4
+    * - :ref:`spec:/rtems/req/mem-smp-part-2 <SpecRtemsReqMemSmpPart2>`
+      - Yes
+      - /rtems/val/mem-smp-part-2
+    * - :ref:`spec:/rtems/req/mem-smp-part-4 <SpecRtemsReqMemSmpPart4>`
+      - Yes
+      - /rtems/val/mem-smp-part-4
+    * - :ref:`spec:/rtems/req/perf-runtime <SpecRtemsReqPerfRuntime>`
+      - Yes
+      - /rtems/barrier/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-runtime
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-runtime
+    * - :ref:`spec:/rtems/scheduler/req/add-processor <SpecRtemsSchedulerReqAddProcessor>`
+      - Yes
+      - /rtems/scheduler/req/add-processor
+    * - :ref:`spec:/rtems/scheduler/req/get-maximum-priority <SpecRtemsSchedulerReqGetMaximumPriority>`
+      - Yes
+      - /rtems/scheduler/req/get-maximum-priority
+    * - :ref:`spec:/rtems/scheduler/req/get-processor <SpecRtemsSchedulerReqGetProcessor>`
+      - Yes
+      - /rtems/scheduler/val/scheduler
+    * - :ref:`spec:/rtems/scheduler/req/get-processor-maximum <SpecRtemsSchedulerReqGetProcessorMaximum>`
+      - Yes
+      - /rtems/scheduler/val/scheduler
+    * - :ref:`spec:/rtems/scheduler/req/get-processor-maximum-smp-only <SpecRtemsSchedulerReqGetProcessorMaximumSmpOnly>`
+      - Yes
+      - /rtems/scheduler/val/smp-only
+    * - :ref:`spec:/rtems/scheduler/req/get-processor-set <SpecRtemsSchedulerReqGetProcessorSet>`
+      - Yes
+      - /rtems/scheduler/req/get-processor-set
+    * - :ref:`spec:/rtems/scheduler/req/get-processor-smp-only <SpecRtemsSchedulerReqGetProcessorSmpOnly>`
+      - Yes
+      - /rtems/scheduler/val/smp-only
+    * - :ref:`spec:/rtems/scheduler/req/group <SpecRtemsSchedulerReqGroup>`
+      - Yes
+      - /rtems/scheduler/if/header
+    * - :ref:`spec:/rtems/scheduler/req/ident <SpecRtemsSchedulerReqIdent>`
+      - Yes
+      - /rtems/scheduler/req/ident
+    * - :ref:`spec:/rtems/scheduler/req/ident-by-processor <SpecRtemsSchedulerReqIdentByProcessor>`
+      - Yes
+      - /rtems/scheduler/req/ident-by-processor
+    * - :ref:`spec:/rtems/scheduler/req/ident-by-processor-set <SpecRtemsSchedulerReqIdentByProcessorSet>`
+      - Yes
+      - /rtems/scheduler/req/ident-by-processor-set
+    * - :ref:`spec:/rtems/scheduler/req/mem-add-cpu <SpecRtemsSchedulerReqMemAddCpu>`
+      - Yes
+      - /rtems/scheduler/val/mem-add-cpu
+    * - :ref:`spec:/rtems/scheduler/req/mem-rm-cpu <SpecRtemsSchedulerReqMemRmCpu>`
+      - Yes
+      - /rtems/scheduler/val/mem-rm-cpu
+    * - :ref:`spec:/rtems/scheduler/req/remove-processor <SpecRtemsSchedulerReqRemoveProcessor>`
+      - Yes
+      - /rtems/scheduler/req/remove-processor
+    * - :ref:`spec:/rtems/sem/req/create <SpecRtemsSemReqCreate>`
+      - Yes
+      - /rtems/sem/req/create
+    * - :ref:`spec:/rtems/sem/req/delete <SpecRtemsSemReqDelete>`
+      - Yes
+      - /rtems/sem/req/delete
+    * - :ref:`spec:/rtems/sem/req/flush <SpecRtemsSemReqFlush>`
+      - Yes
+      - /rtems/sem/req/flush
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority-inherit
+    * - :ref:`spec:/rtems/sem/req/group <SpecRtemsSemReqGroup>`
+      - Yes
+      - /rtems/sem/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/mem-obt-rel
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/mem-obt-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-runtime
+    * - :ref:`spec:/rtems/sem/req/ident <SpecRtemsSemReqIdent>`
+      - Yes
+      - /rtems/sem/val/ident
+    * - :ref:`spec:/rtems/sem/req/mem-obt-rel <SpecRtemsSemReqMemObtRel>`
+      - Yes
+      - /rtems/sem/val/mem-obt-rel
+    * - :ref:`spec:/rtems/sem/req/mem-obt-rel-del <SpecRtemsSemReqMemObtRelDel>`
+      - Yes
+      - /rtems/sem/val/mem-obt-rel-del
+    * - :ref:`spec:/rtems/sem/req/mrsp-obtain <SpecRtemsSemReqMrspObtain>`
+      - Yes
+      - /rtems/sem/req/mrsp-obtain
+    * - :ref:`spec:/rtems/sem/req/mrsp-prio-change-while-waiting <SpecRtemsSemReqMrspPrioChangeWhileWaiting>`
+      - Yes
+      - /rtems/sem/val/smp
+    * - :ref:`spec:/rtems/sem/req/mrsp-uniprocessor-scheduler <SpecRtemsSemReqMrspUniprocessorScheduler>`
+      - Yes
+      - /rtems/sem/val/uni
+    * - :ref:`spec:/rtems/sem/req/obtain <SpecRtemsSemReqObtain>`
+      - Yes
+      - /rtems/sem/req/obtain
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-try
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - ``-``
+      - ``-``
+      - /score/sem/req/seize-try
+    * - ``-``
+      - ``-``
+      - /score/sem/req/seize-wait
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-obtain <SpecRtemsSemReqPerfMtxPiObtain>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-obtain
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-release <SpecRtemsSemReqPerfMtxPiRelease>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-release
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-release-one <SpecRtemsSemReqPerfMtxPiReleaseOne>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-release-one
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-release-other-cpu <SpecRtemsSemReqPerfMtxPiReleaseOtherCpu>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-release-other-cpu
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-release-preempt <SpecRtemsSemReqPerfMtxPiReleasePreempt>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-release-preempt
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-try <SpecRtemsSemReqPerfMtxPiTry>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-try
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-wait-forever <SpecRtemsSemReqPerfMtxPiWaitForever>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-wait-forever
+    * - :ref:`spec:/rtems/sem/req/perf-mtx-pi-wait-timed <SpecRtemsSemReqPerfMtxPiWaitTimed>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-wait-timed
+    * - :ref:`spec:/rtems/sem/req/perf-runtime <SpecRtemsSemReqPerfRuntime>`
+      - Yes
+      - /rtems/sem/req/perf-mtx-pi-obtain
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-one
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-try
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/sem/val/perf
+    * - :ref:`spec:/rtems/sem/req/release <SpecRtemsSemReqRelease>`
+      - Yes
+      - /rtems/sem/req/release
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/surrender
+    * - ``-``
+      - ``-``
+      - /score/sem/req/surrender
+    * - :ref:`spec:/rtems/sem/req/set-priority <SpecRtemsSemReqSetPriority>`
+      - Yes
+      - /rtems/sem/req/set-priority
+    * - :ref:`spec:/rtems/sem/req/timeout <SpecRtemsSemReqTimeout>`
+      - Yes
+      - /rtems/sem/req/timeout
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout-priority-inherit
+    * - :ref:`spec:/rtems/signal/req/catch <SpecRtemsSignalReqCatch>`
+      - Yes
+      - /rtems/signal/req/catch
+    * - :ref:`spec:/rtems/signal/req/group <SpecRtemsSignalReqGroup>`
+      - Yes
+      - /rtems/signal/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/signal/if/header-2
+    * - ``-``
+      - ``-``
+      - /rtems/signal/req/mem-catch-snd
+    * - ``-``
+      - ``-``
+      - /rtems/signal/req/signal-count
+    * - :ref:`spec:/rtems/signal/req/mem-catch-snd <SpecRtemsSignalReqMemCatchSnd>`
+      - Yes
+      - /rtems/signal/val/mem-catch-snd
+    * - :ref:`spec:/rtems/signal/req/send <SpecRtemsSignalReqSend>`
+      - Yes
+      - /rtems/signal/req/send
+    * - :ref:`spec:/rtems/signal/req/signal-constant <SpecRtemsSignalReqSignalConstant>`
+      - Yes
+      - /rtems/signal/val/signal-constant
+    * - :ref:`spec:/rtems/signal/req/signal-count <SpecRtemsSignalReqSignalCount>`
+      - Yes
+      - /rtems/signal/req/signal-number
+    * - ``-``
+      - ``-``
+      - /rtems/signal/val/signals
+    * - :ref:`spec:/rtems/signal/req/signal-delivery <SpecRtemsSignalReqSignalDelivery>`
+      - Yes
+      - /rtems/signal/val/signal-constant
+    * - :ref:`spec:/rtems/signal/req/signal-number <SpecRtemsSignalReqSignalNumber>`
+      - Yes
+      - /rtems/signal/val/signal-constant
+    * - :ref:`spec:/rtems/signal/req/signal-set <SpecRtemsSignalReqSignalSet>`
+      - Yes
+      - /rtems/signal/val/signals
+    * - :ref:`spec:/rtems/status/req/first <SpecRtemsStatusReqFirst>`
+      - Yes
+      - /rtems/status/val/status
+    * - :ref:`spec:/rtems/status/req/is-equal <SpecRtemsStatusReqIsEqual>`
+      - Yes
+      - /rtems/status/req/is-equal
+    * - :ref:`spec:/rtems/status/req/is-successful <SpecRtemsStatusReqIsSuccessful>`
+      - Yes
+      - /rtems/status/req/is-successful
+    * - :ref:`spec:/rtems/status/req/last <SpecRtemsStatusReqLast>`
+      - Yes
+      - /rtems/status/val/status
+    * - :ref:`spec:/rtems/status/req/text <SpecRtemsStatusReqText>`
+      - Yes
+      - /rtems/status/req/text
+    * - :ref:`spec:/rtems/support/req/is-name-valid <SpecRtemsSupportReqIsNameValid>`
+      - Yes
+      - /rtems/support/req/is-name-valid
+    * - :ref:`spec:/rtems/support/req/name-to-characters-1 <SpecRtemsSupportReqNameToCharacters1>`
+      - Yes
+      - /rtems/support/val/support
+    * - :ref:`spec:/rtems/support/req/name-to-characters-2 <SpecRtemsSupportReqNameToCharacters2>`
+      - Yes
+      - /rtems/support/val/support
+    * - :ref:`spec:/rtems/support/req/name-to-characters-3 <SpecRtemsSupportReqNameToCharacters3>`
+      - Yes
+      - /rtems/support/val/support
+    * - :ref:`spec:/rtems/support/req/name-to-characters-4 <SpecRtemsSupportReqNameToCharacters4>`
+      - Yes
+      - /rtems/support/val/support
+    * - :ref:`spec:/rtems/task/req/configured-minimum-stack-size <SpecRtemsTaskReqConfiguredMinimumStackSize>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/construct <SpecRtemsTaskReqConstruct>`
+      - Yes
+      - /rtems/task/req/construct
+    * - :ref:`spec:/rtems/task/req/construct-home-scheduler <SpecRtemsTaskReqConstructHomeScheduler>`
+      - Yes
+      - /rtems/task/val/smp
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/create-errors <SpecRtemsTaskReqCreateErrors>`
+      - Yes
+      - /rtems/task/req/create-errors
+    * - :ref:`spec:/rtems/task/req/create-home-scheduler <SpecRtemsTaskReqCreateHomeScheduler>`
+      - Yes
+      - /rtems/task/val/smp
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/delete <SpecRtemsTaskReqDelete>`
+      - Yes
+      - /rtems/task/req/delete
+    * - :ref:`spec:/rtems/task/req/exit <SpecRtemsTaskReqExit>`
+      - Yes
+      - /rtems/task/req/exit
+    * - :ref:`spec:/rtems/task/req/get-affinity <SpecRtemsTaskReqGetAffinity>`
+      - Yes
+      - /rtems/task/req/get-affinity
+    * - :ref:`spec:/rtems/task/req/get-priority <SpecRtemsTaskReqGetPriority>`
+      - Yes
+      - /rtems/task/req/get-priority
+    * - :ref:`spec:/rtems/task/req/get-scheduler <SpecRtemsTaskReqGetScheduler>`
+      - Yes
+      - /rtems/task/req/get-scheduler
+    * - :ref:`spec:/rtems/task/req/group <SpecRtemsTaskReqGroup>`
+      - Yes
+      - /rtems/task/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/task/if/maximum-priority-impl
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-exit
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-get-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-mode
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-set-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-sus-res
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-wake-after
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/mem-wake-when
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-runtime
+    * - :ref:`spec:/rtems/task/req/ident <SpecRtemsTaskReqIdent>`
+      - Yes
+      - /rtems/task/req/ident
+    * - :ref:`spec:/rtems/task/req/is-suspended <SpecRtemsTaskReqIsSuspended>`
+      - Yes
+      - /rtems/task/req/is-suspended
+    * - :ref:`spec:/rtems/task/req/iterate-done <SpecRtemsTaskReqIterateDone>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/iterate-start <SpecRtemsTaskReqIterateStart>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/iterate-stop <SpecRtemsTaskReqIterateStop>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/iterate-visit <SpecRtemsTaskReqIterateVisit>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/maximum-priority <SpecRtemsTaskReqMaximumPriority>`
+      - Yes
+      - /acfg/val/one-cpu
+    * - :ref:`spec:/rtems/task/req/mem-delete <SpecRtemsTaskReqMemDelete>`
+      - Yes
+      - /rtems/task/val/mem-delete
+    * - :ref:`spec:/rtems/task/req/mem-exit <SpecRtemsTaskReqMemExit>`
+      - Yes
+      - /rtems/task/val/mem-exit
+    * - :ref:`spec:/rtems/task/req/mem-get-affinity <SpecRtemsTaskReqMemGetAffinity>`
+      - Yes
+      - /rtems/task/val/mem-get-affinity
+    * - :ref:`spec:/rtems/task/req/mem-get-priority <SpecRtemsTaskReqMemGetPriority>`
+      - Yes
+      - /rtems/task/val/mem-get-priority
+    * - :ref:`spec:/rtems/task/req/mem-get-scheduler <SpecRtemsTaskReqMemGetScheduler>`
+      - Yes
+      - /rtems/task/val/mem-get-scheduler
+    * - :ref:`spec:/rtems/task/req/mem-mode <SpecRtemsTaskReqMemMode>`
+      - Yes
+      - /rtems/task/val/mem-mode
+    * - :ref:`spec:/rtems/task/req/mem-restart <SpecRtemsTaskReqMemRestart>`
+      - Yes
+      - /rtems/task/val/mem-restart
+    * - :ref:`spec:/rtems/task/req/mem-set-affinity <SpecRtemsTaskReqMemSetAffinity>`
+      - Yes
+      - /rtems/task/val/mem-set-affinity
+    * - :ref:`spec:/rtems/task/req/mem-set-priority <SpecRtemsTaskReqMemSetPriority>`
+      - Yes
+      - /rtems/task/val/mem-set-priority
+    * - :ref:`spec:/rtems/task/req/mem-set-scheduler <SpecRtemsTaskReqMemSetScheduler>`
+      - Yes
+      - /rtems/task/val/mem-set-scheduler
+    * - :ref:`spec:/rtems/task/req/mem-sus-res <SpecRtemsTaskReqMemSusRes>`
+      - Yes
+      - /rtems/task/val/mem-sus-res
+    * - :ref:`spec:/rtems/task/req/mem-wake-after <SpecRtemsTaskReqMemWakeAfter>`
+      - Yes
+      - /rtems/task/val/mem-wake-after
+    * - :ref:`spec:/rtems/task/req/mem-wake-when <SpecRtemsTaskReqMemWakeWhen>`
+      - Yes
+      - /rtems/task/val/mem-wake-when
+    * - :ref:`spec:/rtems/task/req/minimum-priority <SpecRtemsTaskReqMinimumPriority>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/minimum-stack-size <SpecRtemsTaskReqMinimumStackSize>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/mode <SpecRtemsTaskReqMode>`
+      - Yes
+      - /rtems/task/req/mode
+    * - :ref:`spec:/rtems/task/req/no-priority <SpecRtemsTaskReqNoPriority>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/perf-construct <SpecRtemsTaskReqPerfConstruct>`
+      - Yes
+      - /rtems/task/req/perf-construct
+    * - :ref:`spec:/rtems/task/req/perf-restart <SpecRtemsTaskReqPerfRestart>`
+      - Yes
+      - /rtems/task/req/perf-restart
+    * - :ref:`spec:/rtems/task/req/perf-restart-preempt <SpecRtemsTaskReqPerfRestartPreempt>`
+      - Yes
+      - /rtems/task/req/perf-restart-preempt
+    * - :ref:`spec:/rtems/task/req/perf-restart-self <SpecRtemsTaskReqPerfRestartSelf>`
+      - Yes
+      - /rtems/task/req/perf-restart-self
+    * - :ref:`spec:/rtems/task/req/perf-runtime <SpecRtemsTaskReqPerfRuntime>`
+      - Yes
+      - /rtems/task/req/perf-construct
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-self
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-move
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-nop
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-other
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/perf
+    * - :ref:`spec:/rtems/task/req/perf-set-scheduler-move <SpecRtemsTaskReqPerfSetSchedulerMove>`
+      - Yes
+      - /rtems/task/req/perf-set-scheduler-move
+    * - :ref:`spec:/rtems/task/req/perf-set-scheduler-nop <SpecRtemsTaskReqPerfSetSchedulerNop>`
+      - Yes
+      - /rtems/task/req/perf-set-scheduler-nop
+    * - :ref:`spec:/rtems/task/req/perf-set-scheduler-other <SpecRtemsTaskReqPerfSetSchedulerOther>`
+      - Yes
+      - /rtems/task/req/perf-set-scheduler-other
+    * - :ref:`spec:/rtems/task/req/perf-set-scheduler-preempt <SpecRtemsTaskReqPerfSetSchedulerPreempt>`
+      - Yes
+      - /rtems/task/req/perf-set-scheduler-preempt
+    * - :ref:`spec:/rtems/task/req/perf-start <SpecRtemsTaskReqPerfStart>`
+      - Yes
+      - /rtems/task/req/perf-start
+    * - :ref:`spec:/rtems/task/req/perf-start-preempt <SpecRtemsTaskReqPerfStartPreempt>`
+      - Yes
+      - /rtems/task/req/perf-start-preempt
+    * - :ref:`spec:/rtems/task/req/restart <SpecRtemsTaskReqRestart>`
+      - Yes
+      - /rtems/task/req/restart
+    * - :ref:`spec:/rtems/task/req/resume <SpecRtemsTaskReqResume>`
+      - Yes
+      - /rtems/task/req/resume
+    * - :ref:`spec:/rtems/task/req/self <SpecRtemsTaskReqSelf>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/self-define <SpecRtemsTaskReqSelfDefine>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/set-affinity <SpecRtemsTaskReqSetAffinity>`
+      - Yes
+      - /rtems/task/req/set-affinity
+    * - :ref:`spec:/rtems/task/req/set-priority <SpecRtemsTaskReqSetPriority>`
+      - Yes
+      - /rtems/task/req/set-priority
+    * - :ref:`spec:/rtems/task/req/set-scheduler <SpecRtemsTaskReqSetScheduler>`
+      - Yes
+      - /rtems/task/req/set-scheduler
+    * - :ref:`spec:/rtems/task/req/start <SpecRtemsTaskReqStart>`
+      - Yes
+      - /rtems/task/req/start
+    * - :ref:`spec:/rtems/task/req/storage-alignment <SpecRtemsTaskReqStorageAlignment>`
+      - Yes
+      - /rtems/task/val/task
+    * - :ref:`spec:/rtems/task/req/storage-size <SpecRtemsTaskReqStorageSize>`
+      - Yes
+      - /rtems/task/req/storage-size
+    * - :ref:`spec:/rtems/task/req/suspend <SpecRtemsTaskReqSuspend>`
+      - Yes
+      - /rtems/task/req/suspend
+    * - :ref:`spec:/rtems/task/req/wake-after <SpecRtemsTaskReqWakeAfter>`
+      - Yes
+      - /rtems/task/req/wake-after
+    * - :ref:`spec:/rtems/task/req/wake-when <SpecRtemsTaskReqWakeWhen>`
+      - Yes
+      - /rtems/task/req/wake-when
+    * - :ref:`spec:/rtems/timer/req/cancel <SpecRtemsTimerReqCancel>`
+      - Yes
+      - /rtems/timer/req/cancel
+    * - :ref:`spec:/rtems/timer/req/create <SpecRtemsTimerReqCreate>`
+      - Yes
+      - /rtems/timer/req/create
+    * - :ref:`spec:/rtems/timer/req/delete <SpecRtemsTimerReqDelete>`
+      - Yes
+      - /rtems/timer/req/delete
+    * - :ref:`spec:/rtems/timer/req/fire-after <SpecRtemsTimerReqFireAfter>`
+      - Yes
+      - /rtems/timer/req/fire-after
+    * - :ref:`spec:/rtems/timer/req/fire-order <SpecRtemsTimerReqFireOrder>`
+      - Yes
+      - /rtems/timer/val/timer
+    * - :ref:`spec:/rtems/timer/req/fire-when <SpecRtemsTimerReqFireWhen>`
+      - Yes
+      - /rtems/timer/req/fire-when
+    * - :ref:`spec:/rtems/timer/req/group <SpecRtemsTimerReqGroup>`
+      - Yes
+      - /rtems/timer/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-cancel
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-reset
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-init
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-srv-when
+    * - ``-``
+      - ``-``
+      - /rtems/timer/req/mem-when
+    * - :ref:`spec:/rtems/timer/req/ident <SpecRtemsTimerReqIdent>`
+      - Yes
+      - /rtems/timer/val/ident
+    * - :ref:`spec:/rtems/timer/req/initiate-server <SpecRtemsTimerReqInitiateServer>`
+      - Yes
+      - /rtems/timer/req/initiate-server
+    * - :ref:`spec:/rtems/timer/req/mem-after <SpecRtemsTimerReqMemAfter>`
+      - Yes
+      - /rtems/timer/val/mem-after
+    * - :ref:`spec:/rtems/timer/req/mem-cancel <SpecRtemsTimerReqMemCancel>`
+      - Yes
+      - /rtems/timer/val/mem-cancel
+    * - :ref:`spec:/rtems/timer/req/mem-delete <SpecRtemsTimerReqMemDelete>`
+      - Yes
+      - /rtems/timer/val/mem-delete
+    * - :ref:`spec:/rtems/timer/req/mem-reset <SpecRtemsTimerReqMemReset>`
+      - Yes
+      - /rtems/timer/val/mem-reset
+    * - :ref:`spec:/rtems/timer/req/mem-srv-after <SpecRtemsTimerReqMemSrvAfter>`
+      - Yes
+      - /rtems/timer/val/mem-srv-after
+    * - :ref:`spec:/rtems/timer/req/mem-srv-init <SpecRtemsTimerReqMemSrvInit>`
+      - Yes
+      - /rtems/timer/val/mem-srv-init
+    * - :ref:`spec:/rtems/timer/req/mem-srv-when <SpecRtemsTimerReqMemSrvWhen>`
+      - Yes
+      - /rtems/timer/val/mem-srv-when
+    * - :ref:`spec:/rtems/timer/req/mem-when <SpecRtemsTimerReqMemWhen>`
+      - Yes
+      - /rtems/timer/val/mem-when
+    * - :ref:`spec:/rtems/timer/req/reset <SpecRtemsTimerReqReset>`
+      - Yes
+      - /rtems/timer/req/reset
+    * - :ref:`spec:/rtems/timer/req/server-fire-after <SpecRtemsTimerReqServerFireAfter>`
+      - Yes
+      - /rtems/timer/req/server-fire-after
+    * - :ref:`spec:/rtems/timer/req/server-fire-when <SpecRtemsTimerReqServerFireWhen>`
+      - Yes
+      - /rtems/timer/req/server-fire-when
+    * - :ref:`spec:/rtems/type/req/id-none <SpecRtemsTypeReqIdNone>`
+      - Yes
+      - /rtems/type/val/type
+    * - :ref:`spec:/rtems/type/req/no-timeout <SpecRtemsTypeReqNoTimeout>`
+      - Yes
+      - /rtems/type/val/type
+    * - :ref:`spec:/rtems/userext/req/create <SpecRtemsUserextReqCreate>`
+      - Yes
+      - /rtems/userext/req/create
+    * - :ref:`spec:/rtems/userext/req/delete <SpecRtemsUserextReqDelete>`
+      - Yes
+      - /rtems/userext/req/delete
+    * - :ref:`spec:/rtems/userext/req/fatal-iterate-remove <SpecRtemsUserextReqFatalIterateRemove>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/rtems/userext/req/fatal-order <SpecRtemsUserextReqFatalOrder>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/rtems/userext/req/group <SpecRtemsUserextReqGroup>`
+      - Yes
+      - /rtems/userext/if/header
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/mem-create
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/mem-delete
+    * - :ref:`spec:/rtems/userext/req/ident <SpecRtemsUserextReqIdent>`
+      - Yes
+      - /rtems/userext/val/ident
+    * - :ref:`spec:/rtems/userext/req/mem-create <SpecRtemsUserextReqMemCreate>`
+      - Yes
+      - /rtems/userext/val/mem-create
+    * - :ref:`spec:/rtems/userext/req/mem-delete <SpecRtemsUserextReqMemDelete>`
+      - Yes
+      - /rtems/userext/val/mem-delete
+    * - :ref:`spec:/rtems/userext/req/thread-begin-iterate-remove <SpecRtemsUserextReqThreadBeginIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-begin-order <SpecRtemsUserextReqThreadBeginOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-create-allocator-owner <SpecRtemsUserextReqThreadCreateAllocatorOwner>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-create-iterate-remove <SpecRtemsUserextReqThreadCreateIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-create-order <SpecRtemsUserextReqThreadCreateOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-delete-allocator-owner <SpecRtemsUserextReqThreadDeleteAllocatorOwner>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-delete-iterate-remove <SpecRtemsUserextReqThreadDeleteIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-delete-order <SpecRtemsUserextReqThreadDeleteOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-exitted <SpecRtemsUserextReqThreadExitted>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-exitted-iterate-remove <SpecRtemsUserextReqThreadExittedIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-exitted-order <SpecRtemsUserextReqThreadExittedOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-restart-iterate-remove <SpecRtemsUserextReqThreadRestartIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-restart-order <SpecRtemsUserextReqThreadRestartOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-start-iterate-remove <SpecRtemsUserextReqThreadStartIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-start-order <SpecRtemsUserextReqThreadStartOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-switch-order <SpecRtemsUserextReqThreadSwitchOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-terminate-iterate-remove <SpecRtemsUserextReqThreadTerminateIterateRemove>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/rtems/userext/req/thread-terminate-order <SpecRtemsUserextReqThreadTerminateOrder>`
+      - Yes
+      - /rtems/userext/val/userext
+    * - :ref:`spec:/score/atomic/if/group <SpecScoreAtomicIfGroup>`
+      - Yes
+      - /score/atomic/if/header
+    * - ``-``
+      - ``-``
+      - /score/atomic/if/uint
+    * - :ref:`spec:/score/basedefs/req/dequalify-types-not-compatible <SpecScoreBasedefsReqDequalifyTypesNotCompatible>`
+      - Yes
+      - /score/basedefs/val/dequalify-types-not-compatible
+    * - :ref:`spec:/score/chain/if/group <SpecScoreChainIfGroup>`
+      - Yes
+      - /score/chain/if/control
+    * - ``-``
+      - ``-``
+      - /score/chain/if/header
+    * - ``-``
+      - ``-``
+      - /score/chain/if/node
+    * - :ref:`spec:/score/context/if/group <SpecScoreContextIfGroup>`
+      - Yes
+      - /score/context/if/fp-size
+    * - ``-``
+      - ``-``
+      - /score/context/if/header
+    * - :ref:`spec:/score/cpu/if/group <SpecScoreCpuIfGroup>`
+      - Yes
+      - /score/cpu/if/all-tasks-are-fp
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/exception-frame
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/exception-frame-print
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/fatal-halt
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/hardware-fp
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/header
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/header-impl
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/heap-alignment
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/interrupt-frame
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/interrupt-stack-alignment
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/isr-passes-frame-pointer
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/maximum-processors
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/modes-interrupt-mask
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/simple-vectored-interrupts
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/sizeof-pointer
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/stack-alignment
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/stack-minimum-size
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/uint32ptr
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/fatal-halt
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-runtime
+    * - :ref:`spec:/score/cpu/req/fatal-halt <SpecScoreCpuReqFatalHalt>`
+      - Yes
+      - /score/cpu/req/fatal-halt-sparc
+    * - :ref:`spec:/score/cpu/req/fatal-halt-sparc <SpecScoreCpuReqFatalHaltSparc>`
+      - Yes
+      - /score/cpu/val/fatal-halt-sparc
+    * - :ref:`spec:/score/cpu/req/perf-empty <SpecScoreCpuReqPerfEmpty>`
+      - Yes
+      - /score/cpu/req/perf-empty
+    * - :ref:`spec:/score/cpu/req/perf-nops <SpecScoreCpuReqPerfNops>`
+      - Yes
+      - /score/cpu/req/perf-nops
+    * - :ref:`spec:/score/cpu/req/perf-runtime <SpecScoreCpuReqPerfRuntime>`
+      - Yes
+      - /score/cpu/req/perf-empty
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-nops
+    * - :ref:`spec:/score/heap/if/group <SpecScoreHeapIfGroup>`
+      - Yes
+      - /score/heap/if/header
+    * - ``-``
+      - ``-``
+      - /score/heap/if/information-block
+    * - :ref:`spec:/score/if/group <SpecScoreIfGroup>`
+      - Yes
+      - /newlib/req/futex
+    * - ``-``
+      - ``-``
+      - /newlib/req/sys-lock
+    * - ``-``
+      - ``-``
+      - /rtems/basedefs/if/header
+    * - ``-``
+      - ``-``
+      - /score/atomic/if/group
+    * - ``-``
+      - ``-``
+      - /score/basedefs/if/dequalify-types-not-compatible
+    * - ``-``
+      - ``-``
+      - /score/basedefs/req/dequalify-types-not-compatible
+    * - ``-``
+      - ``-``
+      - /score/chain/if/group
+    * - ``-``
+      - ``-``
+      - /score/context/if/group
+    * - ``-``
+      - ``-``
+      - /score/cpu/if/group
+    * - ``-``
+      - ``-``
+      - /score/heap/if/group
+    * - ``-``
+      - ``-``
+      - /score/interr/if/group
+    * - ``-``
+      - ``-``
+      - /score/isr/if/group
+    * - ``-``
+      - ``-``
+      - /score/memory/if/group
+    * - ``-``
+      - ``-``
+      - /score/msgq/if/group
+    * - ``-``
+      - ``-``
+      - /score/mtx/if/group
+    * - ``-``
+      - ``-``
+      - /score/object/if/group
+    * - ``-``
+      - ``-``
+      - /score/sched/req/group
+    * - ``-``
+      - ``-``
+      - /score/sem/if/group
+    * - ``-``
+      - ``-``
+      - /score/smp/if/group
+    * - ``-``
+      - ``-``
+      - /score/stack/if/group
+    * - ``-``
+      - ``-``
+      - /score/status/if/group
+    * - ``-``
+      - ``-``
+      - /score/thread/if/group
+    * - ``-``
+      - ``-``
+      - /score/timecounter/if/group
+    * - ``-``
+      - ``-``
+      - /score/tq/if/group
+    * - ``-``
+      - ``-``
+      - /score/userext/if/group
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/group
+    * - ``-``
+      - ``-``
+      - /score/wkspace/if/group
+    * - :ref:`spec:/score/interr/if/group <SpecScoreInterrIfGroup>`
+      - Yes
+      - /score/interr/if/bad-thread-dispatch-disable-level
+    * - ``-``
+      - ``-``
+      - /score/interr/if/bad-thread-dispatch-environment
+    * - ``-``
+      - ``-``
+      - /score/interr/if/code
+    * - ``-``
+      - ``-``
+      - /score/interr/if/header
+    * - ``-``
+      - ``-``
+      - /score/interr/if/idle-thread-create-failed
+    * - ``-``
+      - ``-``
+      - /score/interr/if/idle-thread-stack-too-small
+    * - ``-``
+      - ``-``
+      - /score/interr/if/init-task-construct-failed
+    * - ``-``
+      - ``-``
+      - /score/interr/if/internal-error-core
+    * - ``-``
+      - ``-``
+      - /score/interr/if/internal-error-rtems-api
+    * - ``-``
+      - ``-``
+      - /score/interr/if/no-memory-for-idle-task-stack
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source-bsp
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source-exit
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source-panic
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source-smp
+    * - ``-``
+      - ``-``
+      - /score/interr/if/source-spurious-interrupt
+    * - ``-``
+      - ``-``
+      - /score/interr/if/terminate
+    * - ``-``
+      - ``-``
+      - /score/interr/if/thread-exitted
+    * - ``-``
+      - ``-``
+      - /score/interr/if/thread-queue-deadlock
+    * - ``-``
+      - ``-``
+      - /score/interr/if/thread-queue-enqueue-sticky-from-bad-state
+    * - ``-``
+      - ``-``
+      - /score/interr/if/too-large-tls-size
+    * - :ref:`spec:/score/interr/req/terminate <SpecScoreInterrReqTerminate>`
+      - Yes
+      - /score/interr/req/terminate-shutdown
+    * - ``-``
+      - ``-``
+      - /score/interr/req/terminate-shutdown-halt
+    * - ``-``
+      - ``-``
+      - /score/interr/req/terminate-state
+    * - ``-``
+      - ``-``
+      - /score/interr/req/terminate-userext
+    * - ``-``
+      - ``-``
+      - /score/interr/val/terminate
+    * - :ref:`spec:/score/interr/req/terminate-shutdown <SpecScoreInterrReqTerminateShutdown>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/score/interr/req/terminate-shutdown-halt <SpecScoreInterrReqTerminateShutdownHalt>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/score/interr/req/terminate-state <SpecScoreInterrReqTerminateState>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/score/interr/req/terminate-userext <SpecScoreInterrReqTerminateUserext>`
+      - Yes
+      - /score/interr/val/terminate
+    * - :ref:`spec:/score/isr/if/group <SpecScoreIsrIfGroup>`
+      - Yes
+      - /score/isr/if/handler
+    * - ``-``
+      - ``-``
+      - /score/isr/if/handler-entry
+    * - ``-``
+      - ``-``
+      - /score/isr/if/header
+    * - ``-``
+      - ``-``
+      - /score/isr/if/header-2
+    * - ``-``
+      - ``-``
+      - /score/isr/if/header-3
+    * - ``-``
+      - ``-``
+      - /score/isr/if/is-in-progress
+    * - ``-``
+      - ``-``
+      - /score/isr/if/level
+    * - ``-``
+      - ``-``
+      - /score/isr/if/local-disable
+    * - ``-``
+      - ``-``
+      - /score/isr/if/local-enable
+    * - ``-``
+      - ``-``
+      - /score/isr/if/local-flash
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-context
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-control
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-declare
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-define
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-destroy
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-initialize
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-initializer
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-isr-disable
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-isr-disable-acquire
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-member
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-reference
+    * - ``-``
+      - ``-``
+      - /score/isr/if/lock-release-isr-enable
+    * - ``-``
+      - ``-``
+      - /score/isr/if/stack-size-object
+    * - ``-``
+      - ``-``
+      - /score/isr/if/vector-number
+    * - ``-``
+      - ``-``
+      - /score/isr/req/stack-at-start-multitasking-per-cpu
+    * - :ref:`spec:/score/isr/req/stack-at-start-multitasking-per-cpu <SpecScoreIsrReqStackAtStartMultitaskingPerCpu>`
+      - Yes
+      - /score/isr/val/isr
+    * - :ref:`spec:/score/memory/if/group <SpecScoreMemoryIfGroup>`
+      - Yes
+      - /score/memory/if/header
+    * - ``-``
+      - ``-``
+      - /score/memory/if/zero-before-use
+    * - :ref:`spec:/score/msgq/if/group <SpecScoreMsgqIfGroup>`
+      - Yes
+      - /score/msgq/if/buffer
+    * - ``-``
+      - ``-``
+      - /score/msgq/if/header
+    * - ``-``
+      - ``-``
+      - /score/msgq/if/header-2
+    * - :ref:`spec:/score/mtx/if/group <SpecScoreMtxIfGroup>`
+      - Yes
+      - /score/mtx/req/seize-try
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/seize-wait
+    * - ``-``
+      - ``-``
+      - /score/mtx/req/surrender
+    * - :ref:`spec:/score/mtx/req/seize-try <SpecScoreMtxReqSeizeTry>`
+      - Yes
+      - /score/mtx/req/seize-try
+    * - :ref:`spec:/score/mtx/req/seize-wait <SpecScoreMtxReqSeizeWait>`
+      - Yes
+      - /score/mtx/req/seize-wait
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-ceiling
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-deadlock
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority-inherit
+    * - :ref:`spec:/score/mtx/req/surrender <SpecScoreMtxReqSurrender>`
+      - Yes
+      - /score/mtx/req/surrender
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender-priority-inherit
+    * - :ref:`spec:/score/object/if/group <SpecScoreObjectIfGroup>`
+      - Yes
+      - /score/object/if/apis-last
+    * - ``-``
+      - ``-``
+      - /score/object/if/build-id
+    * - ``-``
+      - ``-``
+      - /score/object/if/build-name
+    * - ``-``
+      - ``-``
+      - /score/object/if/get-api
+    * - ``-``
+      - ``-``
+      - /score/object/if/get-class
+    * - ``-``
+      - ``-``
+      - /score/object/if/get-index
+    * - ``-``
+      - ``-``
+      - /score/object/if/get-node
+    * - ``-``
+      - ``-``
+      - /score/object/if/header
+    * - ``-``
+      - ``-``
+      - /score/object/if/id
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-final
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-final-index
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-initial
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-initial-index
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-none
+    * - ``-``
+      - ``-``
+      - /score/object/if/id-of-self
+    * - ``-``
+      - ``-``
+      - /score/object/if/internal-api
+    * - ``-``
+      - ``-``
+      - /score/object/if/is-unlimited
+    * - ``-``
+      - ``-``
+      - /score/object/if/local-node-default
+    * - ``-``
+      - ``-``
+      - /score/object/if/maximum-per-allocation
+    * - ``-``
+      - ``-``
+      - /score/object/if/search-all-nodes
+    * - ``-``
+      - ``-``
+      - /score/object/if/search-local-nodes
+    * - ``-``
+      - ``-``
+      - /score/object/if/search-other-nodes
+    * - ``-``
+      - ``-``
+      - /score/object/if/unlimited-objects
+    * - ``-``
+      - ``-``
+      - /score/object/if/who-am-i
+    * - ``-``
+      - ``-``
+      - /score/object/req/allocator-mutex
+    * - :ref:`spec:/score/object/req/allocator-mutex <SpecScoreObjectReqAllocatorMutex>`
+      - Yes
+      - /rtems/userext/req/thread-create-allocator-owner
+    * - ``-``
+      - ``-``
+      - /rtems/userext/req/thread-delete-allocator-owner
+    * - ``-``
+      - ``-``
+      - /score/object/req/fatal-allocator-mutex-deadlock
+    * - :ref:`spec:/score/object/req/fatal-allocator-mutex-deadlock <SpecScoreObjectReqFatalAllocatorMutexDeadlock>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/score/sched/req/group <SpecScoreSchedReqGroup>`
+      - Yes
+      - /score/sched/req/yield
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/group
+    * - :ref:`spec:/score/sched/req/yield <SpecScoreSchedReqYield>`
+      - Yes
+      - /score/sched/req/yield
+    * - :ref:`spec:/score/sched/smp/edf/req/group <SpecScoreSchedSmpEdfReqGroup>`
+      - Yes
+      - /score/sched/smp/edf/req/set-affinity
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/edf/req/set-affinity-unsupported-subset
+    * - :ref:`spec:/score/sched/smp/edf/req/set-affinity <SpecScoreSchedSmpEdfReqSetAffinity>`
+      - Yes
+      - /score/sched/smp/edf/req/set-affinity
+    * - :ref:`spec:/score/sched/smp/edf/req/set-affinity-unsupported-subset <SpecScoreSchedSmpEdfReqSetAffinityUnsupportedSubset>`
+      - Yes
+      - /score/sched/smp/edf/val/edf
+    * - :ref:`spec:/score/sched/smp/req/ask-for-help-helping <SpecScoreSchedSmpReqAskForHelpHelping>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/ask-for-help-home <SpecScoreSchedSmpReqAskForHelpHome>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/ask-for-help-request <SpecScoreSchedSmpReqAskForHelpRequest>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/block-reuse-idle <SpecScoreSchedSmpReqBlockReuseIdle>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/group <SpecScoreSchedSmpReqGroup>`
+      - Yes
+      - /score/sched/smp/edf/req/group
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/ask-for-help-helping
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/ask-for-help-home
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/ask-for-help-request
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/block-reuse-idle
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/idle-to-scheduled
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/preempt-blocked
+    * - ``-``
+      - ``-``
+      - /score/sched/smp/req/reconsider-help-keep-ready
+    * - :ref:`spec:/score/sched/smp/req/idle-to-scheduled <SpecScoreSchedSmpReqIdleToScheduled>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/preempt-blocked <SpecScoreSchedSmpReqPreemptBlocked>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sched/smp/req/reconsider-help-keep-ready <SpecScoreSchedSmpReqReconsiderHelpKeepReady>`
+      - Yes
+      - /score/sched/smp/val/smp
+    * - :ref:`spec:/score/sem/if/group <SpecScoreSemIfGroup>`
+      - Yes
+      - /score/sem/req/seize-try
+    * - ``-``
+      - ``-``
+      - /score/sem/req/seize-wait
+    * - ``-``
+      - ``-``
+      - /score/sem/req/surrender
+    * - :ref:`spec:/score/sem/req/seize-try <SpecScoreSemReqSeizeTry>`
+      - Yes
+      - /score/sem/req/seize-try
+    * - :ref:`spec:/score/sem/req/seize-wait <SpecScoreSemReqSeizeWait>`
+      - Yes
+      - /score/sem/req/seize-wait
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority
+    * - :ref:`spec:/score/sem/req/surrender <SpecScoreSemReqSurrender>`
+      - Yes
+      - /score/sem/req/surrender
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender
+    * - :ref:`spec:/score/smp/if/group <SpecScoreSmpIfGroup>`
+      - Yes
+      - /score/smp/if/fatal-boot-processor-not-assigned-to-scheduler
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-mandatory-processor-not-present
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-multitasking-start-on-invalid-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-multitasking-start-on-unassigned-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-scheduler-requires-exactly-one-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-shutdown-response
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-start-of-mandatory-processor-failed
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-start-on-not-online-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/if/fatal-wrong-cpu-state-to-perform-jobs
+    * - ``-``
+      - ``-``
+      - /score/smp/if/get-current-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/if/get-processor-maximum
+    * - ``-``
+      - ``-``
+      - /score/smp/if/header
+    * - ``-``
+      - ``-``
+      - /score/smp/if/header-2
+    * - ``-``
+      - ``-``
+      - /score/smp/if/header-impl
+    * - ``-``
+      - ``-``
+      - /score/smp/if/lock-acquire
+    * - ``-``
+      - ``-``
+      - /score/smp/if/lock-release-default
+    * - ``-``
+      - ``-``
+      - /score/smp/if/processor-configured-maximum
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-boot-processor-not-assigned-to-scheduler
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-mandatory-processor-not-present
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-multitasking-start-on-invalid-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-multitasking-start-on-unassigned-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-scheduler-requires-exactly-one-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-shutdown-response
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-start-of-mandatory-processor-failed
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-start-on-not-online-processor
+    * - ``-``
+      - ``-``
+      - /score/smp/req/fatal-wrong-cpu-state-to-perform-jobs
+    * - ``-``
+      - ``-``
+      - /score/smp/req/per-cpu-jobs-order
+    * - ``-``
+      - ``-``
+      - /score/smp/req/processor-online
+    * - ``-``
+      - ``-``
+      - /score/smp/req/start-of-optional-processor-failed-continue
+    * - ``-``
+      - ``-``
+      - /score/smp/req/start-of-processor-failed-not-online
+    * - :ref:`spec:/score/smp/req/fatal-boot-processor-not-assigned-to-scheduler <SpecScoreSmpReqFatalBootProcessorNotAssignedToScheduler>`
+      - Yes
+      - /score/smp/val/fatal-boot-processor-not-assigned-to-scheduler
+    * - :ref:`spec:/score/smp/req/fatal-mandatory-processor-not-present <SpecScoreSmpReqFatalMandatoryProcessorNotPresent>`
+      - Yes
+      - /score/smp/val/fatal-mandatory-processor-not-present
+    * - :ref:`spec:/score/smp/req/fatal-multitasking-start-on-invalid-processor <SpecScoreSmpReqFatalMultitaskingStartOnInvalidProcessor>`
+      - Yes
+      - /score/smp/val/fatal
+    * - :ref:`spec:/score/smp/req/fatal-multitasking-start-on-unassigned-processor <SpecScoreSmpReqFatalMultitaskingStartOnUnassignedProcessor>`
+      - Yes
+      - /score/smp/val/fatal
+    * - :ref:`spec:/score/smp/req/fatal-scheduler-requires-exactly-one-processor <SpecScoreSmpReqFatalSchedulerRequiresExactlyOneProcessor>`
+      - Yes
+      - /score/smp/val/fatal-scheduler-requires-exactly-one-processor
+    * - :ref:`spec:/score/smp/req/fatal-shutdown-response <SpecScoreSmpReqFatalShutdownResponse>`
+      - Yes
+      - /score/smp/val/fatal
+    * - :ref:`spec:/score/smp/req/fatal-start-of-mandatory-processor-failed <SpecScoreSmpReqFatalStartOfMandatoryProcessorFailed>`
+      - Yes
+      - /score/smp/val/fatal-start-of-mandatory-processor-failed
+    * - :ref:`spec:/score/smp/req/fatal-start-on-not-online-processor <SpecScoreSmpReqFatalStartOnNotOnlineProcessor>`
+      - Yes
+      - /score/smp/val/fatal-start-on-not-online-processor
+    * - :ref:`spec:/score/smp/req/fatal-wrong-cpu-state-to-perform-jobs <SpecScoreSmpReqFatalWrongCpuStateToPerformJobs>`
+      - Yes
+      - /score/smp/val/fatal
+    * - :ref:`spec:/score/smp/req/per-cpu-jobs-order <SpecScoreSmpReqPerCpuJobsOrder>`
+      - Yes
+      - /score/smp/val/per-cpu-jobs
+    * - :ref:`spec:/score/smp/req/processor-online <SpecScoreSmpReqProcessorOnline>`
+      - Yes
+      - /score/smp/val/start-of-optional-processor-failed
+    * - :ref:`spec:/score/smp/req/start-of-optional-processor-failed-continue <SpecScoreSmpReqStartOfOptionalProcessorFailedContinue>`
+      - Yes
+      - /score/smp/val/start-of-optional-processor-failed
+    * - :ref:`spec:/score/smp/req/start-of-processor-failed-not-online <SpecScoreSmpReqStartOfProcessorFailedNotOnline>`
+      - Yes
+      - /score/smp/val/start-of-optional-processor-failed
+    * - :ref:`spec:/score/stack/if/group <SpecScoreStackIfGroup>`
+      - Yes
+      - /score/stack/if/allocator-allocate
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-allocate-for-idle
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-allocate-type
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-avoids-workspace
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-free
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-free-type
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-initialize
+    * - ``-``
+      - ``-``
+      - /score/stack/if/allocator-initialize-type
+    * - ``-``
+      - ``-``
+      - /score/stack/if/header
+    * - ``-``
+      - ``-``
+      - /score/stack/if/minimum-size
+    * - :ref:`spec:/score/status/if/group <SpecScoreStatusIfGroup>`
+      - Yes
+      - /score/status/if/deadlock
+    * - ``-``
+      - ``-``
+      - /score/status/if/header
+    * - ``-``
+      - ``-``
+      - /score/status/if/invalid-number
+    * - ``-``
+      - ``-``
+      - /score/status/if/maximum-count-exceeded
+    * - ``-``
+      - ``-``
+      - /score/status/if/mutex-ceiling-violated
+    * - ``-``
+      - ``-``
+      - /score/status/if/not-owner
+    * - ``-``
+      - ``-``
+      - /score/status/if/successful
+    * - ``-``
+      - ``-``
+      - /score/status/if/timeout
+    * - ``-``
+      - ``-``
+      - /score/status/if/unavailable
+    * - ``-``
+      - ``-``
+      - /score/status/if/unsatisfied
+    * - :ref:`spec:/score/thread/if/group <SpecScoreThreadIfGroup>`
+      - Yes
+      - /score/thread/if/header
+    * - ``-``
+      - ``-``
+      - /score/thread/if/idle-body
+    * - ``-``
+      - ``-``
+      - /score/thread/if/idle-stack-size
+    * - ``-``
+      - ``-``
+      - /score/thread/req/cancel-killer
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-bad-thread-dispatch-disable-level
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-bad-thread-dispatch-environment-ipi
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-idle-thread-create-failed
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-idle-thread-stack-too-small
+    * - ``-``
+      - ``-``
+      - /score/thread/req/fatal-thread-exitted
+    * - ``-``
+      - ``-``
+      - /score/thread/req/free-fpu-owner
+    * - ``-``
+      - ``-``
+      - /score/thread/req/global-construction
+    * - ``-``
+      - ``-``
+      - /score/thread/req/idle-body-no-return
+    * - ``-``
+      - ``-``
+      - /score/thread/req/pinning
+    * - ``-``
+      - ``-``
+      - /score/thread/req/suspended-helping
+    * - ``-``
+      - ``-``
+      - /score/thread/req/thread-dispatch-isr-disabled
+    * - ``-``
+      - ``-``
+      - /score/thread/req/thread-dispatch-no-recursion
+    * - ``-``
+      - ``-``
+      - /score/thread/req/tls-big-alignment
+    * - ``-``
+      - ``-``
+      - /score/thread/req/tls-initialized-data
+    * - ``-``
+      - ``-``
+      - /score/thread/req/tls-max-zero
+    * - ``-``
+      - ``-``
+      - /score/thread/req/tls-zero-initialized-data
+    * - :ref:`spec:/score/thread/req/cancel-killer <SpecScoreThreadReqCancelKiller>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/fatal-bad-thread-dispatch-disable-level <SpecScoreThreadReqFatalBadThreadDispatchDisableLevel>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/score/thread/req/fatal-bad-thread-dispatch-environment-ipi <SpecScoreThreadReqFatalBadThreadDispatchEnvironmentIpi>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/score/thread/req/fatal-idle-thread-create-failed <SpecScoreThreadReqFatalIdleThreadCreateFailed>`
+      - Yes
+      - /score/thread/val/fatal-idle-thread-create-failed
+    * - :ref:`spec:/score/thread/req/fatal-idle-thread-stack-too-small <SpecScoreThreadReqFatalIdleThreadStackTooSmall>`
+      - Yes
+      - /score/thread/val/fatal-idle-thread-stack-too-small
+    * - :ref:`spec:/score/thread/req/fatal-thread-exitted <SpecScoreThreadReqFatalThreadExitted>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/score/thread/req/free-fpu-owner <SpecScoreThreadReqFreeFpuOwner>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/global-construction <SpecScoreThreadReqGlobalConstruction>`
+      - Yes
+      - /score/thread/req/global-construction-classic
+    * - ``-``
+      - ``-``
+      - /score/thread/req/global-construction-classic-before-entry
+    * - ``-``
+      - ``-``
+      - /score/thread/req/global-construction-constructors
+    * - :ref:`spec:/score/thread/req/global-construction-classic <SpecScoreThreadReqGlobalConstructionClassic>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/global-construction-classic-before-entry <SpecScoreThreadReqGlobalConstructionClassicBeforeEntry>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/global-construction-constructors <SpecScoreThreadReqGlobalConstructionConstructors>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/idle-body-no-return <SpecScoreThreadReqIdleBodyNoReturn>`
+      - Yes
+      - /score/thread/val/idle-body-no-return
+    * - :ref:`spec:/score/thread/req/pinning <SpecScoreThreadReqPinning>`
+      - Yes
+      - /score/thread/req/pinning-helping
+    * - ``-``
+      - ``-``
+      - /score/thread/req/pinning-nested
+    * - ``-``
+      - ``-``
+      - /score/thread/req/pinning-preemptible
+    * - ``-``
+      - ``-``
+      - /score/thread/req/pinning-unpin-suspended
+    * - :ref:`spec:/score/thread/req/pinning-helping <SpecScoreThreadReqPinningHelping>`
+      - Yes
+      - /score/thread/val/smp
+    * - :ref:`spec:/score/thread/req/pinning-nested <SpecScoreThreadReqPinningNested>`
+      - Yes
+      - /score/thread/val/smp
+    * - :ref:`spec:/score/thread/req/pinning-preemptible <SpecScoreThreadReqPinningPreemptible>`
+      - Yes
+      - /score/thread/val/smp
+    * - ``-``
+      - ``-``
+      - /score/thread/val/smp-one-cpu
+    * - :ref:`spec:/score/thread/req/pinning-unpin-suspended <SpecScoreThreadReqPinningUnpinSuspended>`
+      - Yes
+      - /score/thread/val/smp
+    * - :ref:`spec:/score/thread/req/suspended-helping <SpecScoreThreadReqSuspendedHelping>`
+      - Yes
+      - /score/thread/val/smp
+    * - :ref:`spec:/score/thread/req/thread-dispatch-isr-disabled <SpecScoreThreadReqThreadDispatchIsrDisabled>`
+      - Yes
+      - /score/val/fatal
+    * - :ref:`spec:/score/thread/req/thread-dispatch-no-recursion <SpecScoreThreadReqThreadDispatchNoRecursion>`
+      - Yes
+      - /score/thread/val/thread
+    * - :ref:`spec:/score/thread/req/tls-big-alignment <SpecScoreThreadReqTlsBigAlignment>`
+      - Yes
+      - /score/thread/val/tls
+    * - :ref:`spec:/score/thread/req/tls-initialized-data <SpecScoreThreadReqTlsInitializedData>`
+      - Yes
+      - /score/thread/val/tls
+    * - :ref:`spec:/score/thread/req/tls-max-zero <SpecScoreThreadReqTlsMaxZero>`
+      - Yes
+      - /score/thread/val/tls-max-zero
+    * - :ref:`spec:/score/thread/req/tls-zero-initialized-data <SpecScoreThreadReqTlsZeroInitializedData>`
+      - Yes
+      - /score/thread/val/tls
+    * - :ref:`spec:/score/timecounter/if/group <SpecScoreTimecounterIfGroup>`
+      - Yes
+      - /score/timecounter/req/clock-monotonic
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/clock-realtime
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/get-coarse
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/install
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/ntp
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/tick-large-delta
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/tick-simple
+    * - :ref:`spec:/score/timecounter/req/clock-monotonic <SpecScoreTimecounterReqClockMonotonic>`
+      - Yes
+      - /score/timecounter/req/clock-monotonic-initial
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/clock-monotonic-initial-frozen
+    * - :ref:`spec:/score/timecounter/req/clock-monotonic-initial <SpecScoreTimecounterReqClockMonotonicInitial>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/clock-monotonic-initial-frozen <SpecScoreTimecounterReqClockMonotonicInitialFrozen>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/clock-realtime <SpecScoreTimecounterReqClockRealtime>`
+      - Yes
+      - /score/timecounter/req/clock-realtime-initial
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/clock-realtime-initial-frozen
+    * - :ref:`spec:/score/timecounter/req/clock-realtime-initial <SpecScoreTimecounterReqClockRealtimeInitial>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/clock-realtime-initial-frozen <SpecScoreTimecounterReqClockRealtimeInitialFrozen>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/get <SpecScoreTimecounterReqGet>`
+      - Yes
+      - /score/timecounter/req/get-device
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/get-large-delta
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/get-non-blocking
+    * - :ref:`spec:/score/timecounter/req/get-coarse <SpecScoreTimecounterReqGetCoarse>`
+      - Yes
+      - /score/timecounter/req/get-coarse-no-device
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/get-non-blocking
+    * - :ref:`spec:/score/timecounter/req/get-coarse-no-device <SpecScoreTimecounterReqGetCoarseNoDevice>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/get-device <SpecScoreTimecounterReqGetDevice>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/get-large-delta <SpecScoreTimecounterReqGetLargeDelta>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/get-non-blocking <SpecScoreTimecounterReqGetNonBlocking>`
+      - Yes
+      - /score/timecounter/val/get
+    * - ``-``
+      - ``-``
+      - /score/timecounter/val/get-smp
+    * - :ref:`spec:/score/timecounter/req/install <SpecScoreTimecounterReqInstall>`
+      - Yes
+      - /score/timecounter/req/install-frequency
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/install-quality
+    * - :ref:`spec:/score/timecounter/req/install-frequency <SpecScoreTimecounterReqInstallFrequency>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/install-quality <SpecScoreTimecounterReqInstallQuality>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/ntp <SpecScoreTimecounterReqNtp>`
+      - Yes
+      - /score/timecounter/req/ntp-adjustment
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/ntp-seconds
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/ntp-step
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/ntp-step-large
+    * - :ref:`spec:/score/timecounter/req/ntp-adjustment <SpecScoreTimecounterReqNtpAdjustment>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/ntp-seconds <SpecScoreTimecounterReqNtpSeconds>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/ntp-step <SpecScoreTimecounterReqNtpStep>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/ntp-step-large <SpecScoreTimecounterReqNtpStepLarge>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/tick-large-delta <SpecScoreTimecounterReqTickLargeDelta>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/tick-simple <SpecScoreTimecounterReqTickSimple>`
+      - Yes
+      - /score/timecounter/req/tick-simple-delta
+    * - ``-``
+      - ``-``
+      - /score/timecounter/req/tick-simple-offset
+    * - :ref:`spec:/score/timecounter/req/tick-simple-delta <SpecScoreTimecounterReqTickSimpleDelta>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/timecounter/req/tick-simple-offset <SpecScoreTimecounterReqTickSimpleOffset>`
+      - Yes
+      - /score/timecounter/val/install
+    * - :ref:`spec:/score/tq/if/group <SpecScoreTqIfGroup>`
+      - Yes
+      - /score/tq/req/deadlock
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-ceiling
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-priority-inherit
+    * - ``-``
+      - ``-``
+      - /score/tq/req/fatal-enqueue-sticky-from-bad-state
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-filter
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority-inherit
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-remove-timer
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-unblock
+    * - ``-``
+      - ``-``
+      - /score/tq/req/lock
+    * - ``-``
+      - ``-``
+      - /score/tq/req/priority-change
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/surrender-priority-inherit
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout-mrsp
+    * - ``-``
+      - ``-``
+      - /score/tq/req/timeout-priority-inherit
+    * - :ref:`spec:/score/tq/req/deadlock <SpecScoreTqReqDeadlock>`
+      - Yes
+      - /score/tq/req/deadlock-concurrent
+    * - ``-``
+      - ``-``
+      - /score/tq/req/deadlock-no-owner
+    * - ``-``
+      - ``-``
+      - /score/tq/req/enqueue-deadlock
+    * - :ref:`spec:/score/tq/req/deadlock-concurrent <SpecScoreTqReqDeadlockConcurrent>`
+      - Yes
+      - /score/tq/val/smp
+    * - :ref:`spec:/score/tq/req/deadlock-no-owner <SpecScoreTqReqDeadlockNoOwner>`
+      - Yes
+      - /score/tq/val/tq
+    * - :ref:`spec:/score/tq/req/enqueue-ceiling <SpecScoreTqReqEnqueueCeiling>`
+      - Yes
+      - /score/tq/req/enqueue-ceiling
+    * - :ref:`spec:/score/tq/req/enqueue-deadlock <SpecScoreTqReqEnqueueDeadlock>`
+      - Yes
+      - /score/tq/req/enqueue-deadlock
+    * - :ref:`spec:/score/tq/req/enqueue-fifo <SpecScoreTqReqEnqueueFifo>`
+      - Yes
+      - /score/tq/req/enqueue-fifo
+    * - :ref:`spec:/score/tq/req/enqueue-mrsp <SpecScoreTqReqEnqueueMrsp>`
+      - Yes
+      - /score/tq/req/enqueue-mrsp
+    * - :ref:`spec:/score/tq/req/enqueue-priority <SpecScoreTqReqEnqueuePriority>`
+      - Yes
+      - /score/tq/req/enqueue-priority
+    * - :ref:`spec:/score/tq/req/enqueue-priority-inherit <SpecScoreTqReqEnqueuePriorityInherit>`
+      - Yes
+      - /score/tq/req/enqueue-priority-inherit
+    * - :ref:`spec:/score/tq/req/fatal-enqueue-sticky-from-bad-state <SpecScoreTqReqFatalEnqueueStickyFromBadState>`
+      - Yes
+      - /rtems/sem/val/smp
+    * - :ref:`spec:/score/tq/req/flush-fifo <SpecScoreTqReqFlushFifo>`
+      - Yes
+      - /score/tq/req/flush-fifo
+    * - :ref:`spec:/score/tq/req/flush-filter <SpecScoreTqReqFlushFilter>`
+      - Yes
+      - /score/tq/req/flush-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority-inherit
+    * - :ref:`spec:/score/tq/req/flush-priority <SpecScoreTqReqFlushPriority>`
+      - Yes
+      - /score/tq/req/flush-priority
+    * - :ref:`spec:/score/tq/req/flush-priority-inherit <SpecScoreTqReqFlushPriorityInherit>`
+      - Yes
+      - /score/tq/req/flush-priority-inherit
+    * - :ref:`spec:/score/tq/req/flush-remove-timer <SpecScoreTqReqFlushRemoveTimer>`
+      - Yes
+      - /score/tq/req/flush-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority-inherit
+    * - :ref:`spec:/score/tq/req/flush-unblock <SpecScoreTqReqFlushUnblock>`
+      - Yes
+      - /score/tq/req/flush-fifo
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority
+    * - ``-``
+      - ``-``
+      - /score/tq/req/flush-priority-inherit
+    * - :ref:`spec:/score/tq/req/lock <SpecScoreTqReqLock>`
+      - Yes
+      - /score/tq/val/smp
+    * - :ref:`spec:/score/tq/req/priority-change <SpecScoreTqReqPriorityChange>`
+      - Yes
+      - /score/tq/val/smp
+    * - :ref:`spec:/score/tq/req/surrender <SpecScoreTqReqSurrender>`
+      - Yes
+      - /score/tq/req/surrender
+    * - :ref:`spec:/score/tq/req/surrender-mrsp <SpecScoreTqReqSurrenderMrsp>`
+      - Yes
+      - /score/tq/req/surrender-mrsp
+    * - :ref:`spec:/score/tq/req/surrender-priority-inherit <SpecScoreTqReqSurrenderPriorityInherit>`
+      - Yes
+      - /score/tq/req/surrender-priority-inherit
+    * - :ref:`spec:/score/tq/req/timeout <SpecScoreTqReqTimeout>`
+      - Yes
+      - /score/tq/req/timeout
+    * - :ref:`spec:/score/tq/req/timeout-mrsp <SpecScoreTqReqTimeoutMrsp>`
+      - Yes
+      - /score/tq/req/timeout-mrsp
+    * - :ref:`spec:/score/tq/req/timeout-priority-inherit <SpecScoreTqReqTimeoutPriorityInherit>`
+      - Yes
+      - /score/tq/req/timeout-priority-inherit
+    * - :ref:`spec:/score/userext/if/group <SpecScoreUserextIfGroup>`
+      - Yes
+      - /score/userext/if/fatal
+    * - ``-``
+      - ``-``
+      - /score/userext/if/header
+    * - ``-``
+      - ``-``
+      - /score/userext/if/initial-count
+    * - ``-``
+      - ``-``
+      - /score/userext/if/initial-extensions
+    * - ``-``
+      - ``-``
+      - /score/userext/if/table
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-begin
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-create
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-delete
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-exitted
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-restart
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-start
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-switch
+    * - ``-``
+      - ``-``
+      - /score/userext/if/thread-terminate
+    * - :ref:`spec:/score/watchdog/if/group <SpecScoreWatchdogIfGroup>`
+      - Yes
+      - /score/watchdog/if/header
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/interval
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/microseconds-per-tick
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/nanoseconds-per-tick
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/no-timeout
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/ticks-per-second
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/ticks-per-timeslice
+    * - ``-``
+      - ``-``
+      - /score/watchdog/if/ticks-since-boot
+    * - :ref:`spec:/score/wkspace/if/group <SpecScoreWkspaceIfGroup>`
+      - Yes
+      - /score/wkspace/if/header
+    * - ``-``
+      - ``-``
+      - /score/wkspace/if/is-unified
+    * - ``-``
+      - ``-``
+      - /score/wkspace/if/size
+    * - :ref:`spec:/target/sparc/gr740 <SpecTargetSparcGr740>`
+      - Yes
+      - /target/sparc/gr740/dev-board
+    * - ``-``
+      - ``-``
+      - /target/sparc/gr740/sis
+    * - :ref:`spec:/target/sparc/gr740/dev-board <SpecTargetSparcGr740DevBoard>`
+      - Yes
+      - /target/sparc/gr740/dev-board/perf-smp
+    * - :ref:`spec:/target/sparc/gr740/dev-board/perf-smp <SpecTargetSparcGr740DevBoardPerfSmp>`
+      - Yes
+      - /rtems/barrier/req/perf-release-auto
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-auto-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-isr-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-not-satisfied
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-try
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-get-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-get-no-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-return-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-obtain
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-one
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-try
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-construct
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-self
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-move
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-nop
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-other
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start-preempt
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-empty
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-nops
+    * - :ref:`spec:/target/sparc/gr740/sis <SpecTargetSparcGr740Sis>`
+      - Yes
+      - /target/sparc/gr740/sis/perf-smp
+    * - :ref:`spec:/target/sparc/gr740/sis/perf-smp <SpecTargetSparcGr740SisPerfSmp>`
+      - Yes
+      - /rtems/barrier/req/perf-release-auto
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-auto-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/req/perf-release-manual-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-isr-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-not-satisfied
+    * - ``-``
+      - ``-``
+      - /rtems/event/req/perf-other-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-try
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-receive-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/message/req/perf-send-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-get-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-get-no-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/part/req/perf-return-buffer
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-obtain
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-one
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-other-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-release-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-try
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-forever
+    * - ``-``
+      - ``-``
+      - /rtems/sem/req/perf-mtx-pi-wait-timed
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-construct
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-restart-self
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-move
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-nop
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-other
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-set-scheduler-preempt
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start
+    * - ``-``
+      - ``-``
+      - /rtems/task/req/perf-start-preempt
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-empty
+    * - ``-``
+      - ``-``
+      - /score/cpu/req/perf-nops
+    * - :ref:`spec:/testsuites/membench <SpecTestsuitesMembench>`
+      - Yes
+      - /bsp/val/mem-clock
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/val/mem-wait-rel
+    * - ``-``
+      - ``-``
+      - /rtems/barrier/val/mem-wait-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/clock/val/mem-get-uptime
+    * - ``-``
+      - ``-``
+      - /rtems/clock/val/mem-set
+    * - ``-``
+      - ``-``
+      - /rtems/clock/val/mem-set-get-tod
+    * - ``-``
+      - ``-``
+      - /rtems/event/val/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/fatal/val/mem-fatal
+    * - ``-``
+      - ``-``
+      - /rtems/message/val/mem-bcst-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/val/mem-snd-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/message/val/mem-snd-rcv-del
+    * - ``-``
+      - ``-``
+      - /rtems/message/val/mem-ugt-rcv
+    * - ``-``
+      - ``-``
+      - /rtems/part/val/mem-get-ret
+    * - ``-``
+      - ``-``
+      - /rtems/part/val/mem-get-ret-del
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/val/mem-period
+    * - ``-``
+      - ``-``
+      - /rtems/ratemon/val/mem-period-del
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/val/mem-add-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/scheduler/val/mem-rm-cpu
+    * - ``-``
+      - ``-``
+      - /rtems/sem/val/mem-obt-rel
+    * - ``-``
+      - ``-``
+      - /rtems/sem/val/mem-obt-rel-del
+    * - ``-``
+      - ``-``
+      - /rtems/signal/val/mem-catch-snd
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-exit
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-get-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-get-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-get-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-mode
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-restart
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-set-affinity
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-set-priority
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-set-scheduler
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-sus-res
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-wake-after
+    * - ``-``
+      - ``-``
+      - /rtems/task/val/mem-wake-when
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-cancel
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-reset
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-srv-after
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-srv-init
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-srv-when
+    * - ``-``
+      - ``-``
+      - /rtems/timer/val/mem-when
+    * - ``-``
+      - ``-``
+      - /rtems/userext/val/mem-create
+    * - ``-``
+      - ``-``
+      - /rtems/userext/val/mem-delete
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-basic
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-1
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-global-2
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-global-4
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-part-2
+    * - ``-``
+      - ``-``
+      - /rtems/val/mem-smp-part-4
+    * - :ref:`spec:/testsuites/unit <SpecTestsuitesUnit>`
+      - Yes
+      - /testsuites/unit-no-clock-0
+    * - :ref:`spec:/testsuites/validation <SpecTestsuitesValidation>`
+      - Yes
+      - /testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-boot
+    * - ``-``
+      - ``-``
+      - /testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-secondary
+    * - ``-``
+      - ``-``
+      - /testsuites/bsps/fatal-sparc-leon3-clock-initialization
+    * - ``-``
+      - ``-``
+      - /testsuites/bsps/fatal-sparc-leon3-shutdown
+    * - ``-``
+      - ``-``
+      - /testsuites/bsps/validation-bsp-0
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-boot-processor-not-assigned-to-scheduler
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-idle-thread-create-failed
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-idle-thread-stack-too-small
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-init-task-construct-failed
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-mandatory-processor-not-present
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-scheduler-requires-exactly-one-processor
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-smp
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-start-of-mandatory-processor-failed
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-start-on-not-online-processor
+    * - ``-``
+      - ``-``
+      - /testsuites/fatal-too-large-tls-size
+    * - ``-``
+      - ``-``
+      - /testsuites/model-0
+    * - ``-``
+      - ``-``
+      - /testsuites/performance-no-clock-0
+    * - ``-``
+      - ``-``
+      - /testsuites/terminate
+    * - ``-``
+      - ``-``
+      - /testsuites/userext
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-1
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-acfg-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-acfg-1
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-cache
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-intr
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-io-kernel
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-no-clock-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-one-cpu-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-one-cpu-1
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-smp-one-cpu-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-smp-only-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-smp-only-2
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-timecounter-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-timecounter-1
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-timecounter-smp-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-tls-0
+    * - ``-``
+      - ``-``
+      - /testsuites/validation-tls-1
+    * - :ref:`spec:/user/if/group <SpecUserIfGroup>`
+      - Yes
+      - /user/if/asm
+    * - ``-``
+      - ``-``
+      - /user/if/false
+    * - ``-``
+      - ``-``
+      - /user/if/true

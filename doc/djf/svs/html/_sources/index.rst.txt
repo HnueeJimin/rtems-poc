@@ -1,0 +1,77 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]
+**********************************************************************************************
+
+.. topic:: Identification, Copyrights and License
+
+    | © 2020, 2021 EDISOFT
+    | © 2019, 2023 embedded brains GmbH & Co. KG
+
+    .. include:: ../include/license.rst
+
+.. table::
+    :class: longtable
+    :widths: 16 26 30 28
+
+    +-------------+--------------------+-------------------------------+-----------+
+    | Action      | Name               | Organization                  | Signature |
+    +=============+====================+===============================+===========+
+    | Written by  | Sebastian Huber    | embedded brains GmbH & Co. KG |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | ISVV Team          | Critical Software             |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Verified by | Frank Kühndel      | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Approved by | Dr. Matthias Göbel | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+
+.. topic:: Release: 4, Date: 2023-12-01, Status: Approved
+
+    Final release issued for project *RTEMS SMP SINGLE-CORE* with ESA Contract
+    No.  4000140680/23/NL/AS.  The following changes were implemented:
+
+    * Tests were added to reach the 100% code and branch coverage goal for the
+      uniprocessor configuration.
+
+    * Tests were added for new functional requirements.
+
+    * Logos were alphabetically sorted by company names.
+
+.. topic:: Release: 3, Date: 2023-06-20, Status: Replaced
+
+    This is a release issued as a result of the ISVV activity.
+
+    The following ISVV findings and changes were implemented:
+
+    * RTEMS-SMP-REQ-VER-041 - Units for data representing a physical quantity.
+
+    * Logos and layout were updated.
+
+.. topic:: Release: 2, Date: 2021-12-10, Status: Replaced
+
+    Final release issued for project *Qualification of RTEMS Symmetric
+    Multiprocessing (SMP)* with ESA Contract No. 4000125572/18/NL/GLC/as.
+
+.. topic:: Release: 1, Date: 2021-10-01, Status: Replaced
+
+    Release issued for the :term:`QR`/2.
+
+.. toctree::
+    :maxdepth: 4
+    :numbered:
+
+    introduction
+    appl-ref-docs
+    glossary
+    overview
+    task_identification
+    test-design
+    test_case_specification
+    test_procedures
+    validation_analysis
+    platform_requirements
+    additional_information
+    zreferences

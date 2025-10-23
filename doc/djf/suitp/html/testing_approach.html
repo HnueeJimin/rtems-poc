@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Software unit testing and integration testing approach &mdash; RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="8. Software unit test / integration test design" href="test-design.html" />
+    <link rel="prev" title="6. Control procedures for software unit testing / integration testing" href="control_procedures.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unit_integration_testing.html">5. Software unit testing and software integration testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control_procedures.html">6. Control procedures for software unit testing / integration testing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Software unit testing and integration testing approach</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#unit-integration-testing-strategy">7.1. Unit/integration testing strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tasks-and-items-under-test">7.2. Tasks and items under test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#features-to-be-tested">7.3. Features to be tested</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#features-not-to-be-tested">7.4. Features not to be tested</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-pass-fail-criteria">7.5. Test pass - fail criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#manually-and-automatically-generated-code">7.6. Manually and automatically generated code</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">8. Software unit test / integration test design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">9. Software unit and integration test case specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">10. Software unit and integration test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software test plan additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>Software unit testing and integration testing approach</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/testing_approach.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-unit-testing-and-integration-testing-approach">
+<span id="testingapproach"></span><h1><span class="section-number">7. </span>Software unit testing and integration testing approach<a class="headerlink" href="#software-unit-testing-and-integration-testing-approach" title="Permalink to this heading"></a></h1>
+<section id="unit-integration-testing-strategy">
+<h2><span class="section-number">7.1. </span>Unit/integration testing strategy<a class="headerlink" href="#unit-integration-testing-strategy" title="Permalink to this heading"></a></h2>
+<p>As already stated in section 5.1, the strategy performed was to
+identify tests at TS level, that due to the modularity of the software could be
+used to cover some unit testing <a class="footnote-reference brackets" href="#id2" id="id1">1</a>. Unit and integration testing will be done
+only if code coverage cannot be achieved through validation tests. In some rare
+cases it is practically infeasible to tailor individual RTEMS source files so
+that they only contain code for the pre-qualified feature set. In this case
+unit and integration tests will be added to achieve the code coverage goal.</p>
+<dl class="footnote brackets">
+<dt class="label" id="id2"><span class="brackets"><a class="fn-backref" href="#id1">1</a></span></dt>
+<dd><p>It is worth to clarify that as  stated in ECSS, structural coverage can
+be achieved through different levels of testing, but not necessarily unit
+testing. Units must be tested, interfaces between units must be tested and
+requirements must be covered. All at each level. Coverage can be measured at
+all levels, and if there is anything missing, an ad hoc test needs to be defined,
+but this does not exempt from the fact that there must be a strategy at each level.</p>
+</dd>
+</dl>
+</section>
+<section id="tasks-and-items-under-test">
+<h2><span class="section-number">7.2. </span>Tasks and items under test<a class="headerlink" href="#tasks-and-items-under-test" title="Permalink to this heading"></a></h2>
+<p>The task is to test <a class="reference internal" href="glossary.html#term-software-unit"><span class="xref std std-term">software units</span></a> and integrations of
+software units.  The tests are specified and implemented in specification items
+such as
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/items.html#spectypetestcaseitemtype">Test Case Item Type</a>.</p>
+</section>
+<section id="features-to-be-tested">
+<h2><span class="section-number">7.3. </span>Features to be tested<a class="headerlink" href="#features-to-be-tested" title="Permalink to this heading"></a></h2>
+<p>The following features are tested through unit and integration tests:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="glossary.html#term-POSIX"><span class="xref std std-term">POSIX</span></a>-specific functionality of the Message Queue Handler</p></li>
+<li><p>Functions to get the <code class="docutils literal notranslate"><span class="pre">CLOCK_REALTIME</span></code> and <code class="docutils literal notranslate"><span class="pre">CLOCK_MONOTONIC</span></code> in various
+time formats</p></li>
+</ul>
+</section>
+<section id="features-not-to-be-tested">
+<h2><span class="section-number">7.4. </span>Features not to be tested<a class="headerlink" href="#features-not-to-be-tested" title="Permalink to this heading"></a></h2>
+<p>In general, features are not tested through unit or integration tests.</p>
+</section>
+<section id="test-pass-fail-criteria">
+<span id="testpassfailcriteria"></span><h2><span class="section-number">7.5. </span>Test pass - fail criteria<a class="headerlink" href="#test-pass-fail-criteria" title="Permalink to this heading"></a></h2>
+<p>In general, the unit and validation tests use the
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/test-framework.html#the-rtems-test-framework">RTEMS Test Framework</a>.</p>
+<p>A test suite is a collection of test cases.  A test case consists of individual
+test actions and checks.  A test check determines if the outcome of a test
+action meets its expectation.  A test action is a program sequence with an
+observable outcome, for example a function invocation with a return status.  If
+a test action produces the expected outcome as determined by the corresponding
+test check, then this test check passes, otherwise this test check fails.  The
+test check failures of a test case are summed up.  A test case passes, if the
+failure count of this test case is zero, otherwise the test case fails.  The
+test suite passes if all test cases pass, otherwise it fails.</p>
+</section>
+<section id="manually-and-automatically-generated-code">
+<h2><span class="section-number">7.6. </span>Manually and automatically generated code<a class="headerlink" href="#manually-and-automatically-generated-code" title="Permalink to this heading"></a></h2>
+<p>The header files containing specified interface, source files for test suites,
+and source files for test cases are generated from specification items by a
+tool.  Strictly speaking, we have automatically generated code.  However, the
+code is not generated during the software build process.  Instead, it is
+generated through the development process and the generated code is treated as
+it were hand written code.  It is put under configuration control.  Generated
+code integrated in the main RTEMS repositories is subject to the
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/user/support/contrib.html#patch-review-process">Patch Review Process</a>.</p>
+<p>The generated files contain a header comment which makes it clear that they are
+generated by a tool.  For each generated fragment a reference to the
+corresponding specification item is made, for example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Generated from spec:/rtems/task/if/argument */</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * @ingroup RTEMSAPIClassicTasks</span>
+<span class="cm"> *</span>
+<span class="cm"> * @brief This integer type represents task argument values.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @par Notes</span>
+<span class="cm"> * The type is an architecture-specific unsigned integer type which is large</span>
+<span class="cm"> * enough to represent pointer values and 32-bit unsigned integers.</span>
+<span class="cm"> */</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">CPU_Uint32ptr</span><span class="w"> </span><span class="n">rtems_task_argument</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>These comments may help RTEMS contributors which would like to make changes in
+the generated files and guide them to the right place and tools.</p>
+<p>As a conclusion, we do not have automatically generated code in this project
+from the perspective of the unit and integration testing.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="control_procedures.html" class="btn btn-neutral float-left" title="6. Control procedures for software unit testing / integration testing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="test-design.html" class="btn btn-neutral float-right" title="8. Software unit test / integration test design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Introduction &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Applicable and Reference Documents" href="appl-ref-docs.html" />
+    <link rel="prev" title="Software Development Plan" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rtems-pre-qualification">1.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qualification-toolchain">1.2. Qualification toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">1. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/introduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<span id="section-introduction"></span><h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline"></a></h1>
+<p>The aim of the RTEMS SMP project is to pre-qualify RTEMS of the community (rtems.org) and to decrease the manual work required for future pre-qualifications.
+For this purpose the project is split into two main tasks:</p>
+<ul class="simple">
+<li><p>RTEMS pre-qualification</p></li>
+<li><p>Qualification Toolchain</p></li>
+</ul>
+<p>Where the Qualification Toolchain consists of a new tool (produced in the scope of this project) that will automate some work required for the RTEMS pre-qualification.
+The following sub-sections describe these two tasks.</p>
+<section id="rtems-pre-qualification">
+<h2><span class="section-number">1.1. </span>RTEMS pre-qualification<a class="headerlink" href="#rtems-pre-qualification" title="Permalink to this headline"></a></h2>
+<p>The RTEMS pre-qualification involves the creation of the set of deliverables required for the ECSS <a class="reference internal" href="glossary.html#term-SCC"><span class="xref std std-term">SCC</span></a> B (tailored to the SOC described in annex).
+RTEMS is an open-source RTOS created in the 1980s by the USA Defense Department that has since been made public. Today it is maintained by OAR.
+Hence, modifications to it (along with the new deliverables produced in this project) require authorization by OAR in order to be merged into the RTEMS mainline.</p>
+</section>
+<section id="qualification-toolchain">
+<span id="section-qualification-toolchain"></span><h2><span class="section-number">1.2. </span>Qualification toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline"></a></h2>
+<p>The aim of the Qualification toolchain is to generate outputs automatically (e.g. documentation) derived from a set of inputs of the QDP, <a class="footnote-reference brackets" href="#f1" id="id1">1</a>.</p>
+<p>To be able to generate these deliverables, the toolchain requires some inputs.
+<a class="reference internal" href="#fig-iqt"><span class="std std-numref">Fig. 1.1</span></a> describes the architecture of the Qualification Toolchain.</p>
+<p>The Qualification Manager component receives as input the configuration files, RTEMS specifications (both written in YAML format), the hand written reST (Sphinx) files, the RTEMS repositories (rtems, rsb, rtems-tools and rtems-docs repositories) and Issues database. The configuration provides information such as the BSP to build (ex: gr712rc), QDP deployment directory and build steps to be executed and respective order (Qualification Toolchain pipeline). The specification are all the specifications for RTEMS and they constitute the requirements, interfaces, test-cases and other specifications to support the project. The Issues Database constitute the problem reports, bug reports, tickets of the RTEMS software. The configuration, specification and reST files are prepared by the user.
+The Qualification Manager uses the Test Manager as an interface for the platforms at which the
+RTEMS is to be qualified. The Test Manager is responsible by running the the tests either locally
+(if the target platforms are available to the user) or remotely in the ESA infrastructure. The Test
+Manager will receive the test output logs, process and generate the reports which are used by
+the Qualification Manager.</p>
+<p>Since the source code that tests RTEMS is to be developed in <a class="reference internal" href="glossary.html#term-SCC"><span class="xref std std-term">SCC</span></a> C, the qualification toolchain is split into two different executables, each with its own source code and requirement set:</p>
+<ul class="simple">
+<li><p>TestsuiteManager - developed in <a class="reference internal" href="glossary.html#term-SCC"><span class="xref std std-term">SCC</span></a> C and with the purpose of executing the test suite, obtaining the test logs and generating the test reports.</p></li>
+<li><p>QualificationManager - developed in <a class="reference internal" href="glossary.html#term-SCC"><span class="xref std std-term">SCC</span></a> D and with the purpose of building RTEMS, creating the deliverables from the set of inputs and to invoke the TestsuiteManager when appropriate.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<span id="fig-iqt"></span><a class="reference internal image-reference" href="_images/static_architecture.png"><img alt="_images/static_architecture.png" src="_images/static_architecture.png" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 1.1 </span><span class="caption-text">Qualification toolchain architecture</span><a class="headerlink" href="#id2" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Footnotes</p>
+<dl class="footnote brackets">
+<dt class="label" id="f1"><span class="brackets"><a class="fn-backref" href="#id1">1</a></span></dt>
+<dd><p>Only the set of deliverables related to the direct RTEMS deliverables are considered. That is, the deliverables of the remaining Tasks of the RTEMS-SMP project are not projected to be handled by the Qualification toolchain.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Software Development Plan" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appl-ref-docs.html" class="btn btn-neutral float-right" title="2. Applicable and Reference Documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

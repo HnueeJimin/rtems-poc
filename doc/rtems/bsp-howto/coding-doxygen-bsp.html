@@ -1,0 +1,1068 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>21. Doxygen Recommendations for BSPs &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="20. Command and Variable Index" href="command.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="target_dependant_files.html">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linker_script.html">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="miscellanous_support.html">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">21. </span>Doxygen Recommendations for BSPs</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="doxygen-recommendations-for-bsps">
+<h1><span class="section-number">21. </span>Doxygen Recommendations for BSPs<a class="headerlink" href="#doxygen-recommendations-for-bsps" title="Permalink to this heading">¶</a></h1>
+<p>RTEMS contains well over a hundred <a class="reference external" href="wiki:TBR/Website/Board_Support_Packages">Board Support Packages (BSPs)</a>. , across over 20 different
+<a class="reference external" href="wiki:TBR/UserManual/SupportedCPUs">CPU Architectures</a>. . What this
+means is that there is a lot of hardware dependent code that gets
+written, and that adding Doxygen to properly document it all can be a
+very complicated task.</p>
+<p>The goal of this document is to attempt to simplify this process a bit,
+and to get you started on adding Doxygen to the bsps/ directory in a way
+that is logical and has structure. Before we move on to detailing the
+process of actually adding Doxygen to BSPs, you will be greatly served by
+having at least a basic understanding of the purpose of a Board Support
+Package (it always helps to know a bit about what you’re documenting),
+as well as of the existing structure of the bsps/ directory.</p>
+<p>Feel free to skip around and skim parts of this.</p>
+<section id="bsp-basics">
+<h2><span class="section-number">21.1. </span>BSP Basics<a class="headerlink" href="#bsp-basics" title="Permalink to this heading">¶</a></h2>
+<p>Embedded development is hard. Different CPUs have different instructions
+for doing the same thing, and different boards will have all sorts of
+different hardware that require unique drivers and interfaces. RTEMS
+handles this by having discrete packages, BSPs, to encapsulate
+code to accommodate for unique hardware. BSPs seek to implement the
+Hardware-Software interface. This, in a nutshell, is one of the <a class="reference external" href="wiki:Mission_Statement">core
+purposes</a>. of RTEMS: To abstract (as much as
+is possible) away from the physical hardware and provide a standards
+compliant real-time environment for the embedded developer. If you think
+about it, the operating system on your normal computer serves a very
+similar purpose.</p>
+</section>
+<section id="common-features-found-in-bsps">
+<h2><span class="section-number">21.2. </span>Common Features Found In BSPs<a class="headerlink" href="#common-features-found-in-bsps" title="Permalink to this heading">¶</a></h2>
+<p>Although the actual implementation code will differ between BSPs, all
+BSPs will share some degree of common functionality. This is because
+that no matter what exact hardware you have, you need some basic features
+implemented in order to have a real time system you can develop on. Some
+of the most common shared features across most boards include:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>console</strong>: is technically the serial driver for the BSP rather than</p></li>
+</ul>
+<p>just a console driver, it deals with the board UART (i.e. serial devices)
+*  <strong>clock</strong>: support for the clock tick - a regular time basis for the kernel
+*  <strong>timer</strong>: support of timer devices, used for timing tests
+*  <strong>rtc</strong> or <strong>tod</strong>: support for the hardware real time clock
+*  <strong>network</strong>: the Ethernet driver
+*  <strong>shmsupp</strong>: support of shared memory driver MPCI layer in a
+multiprocessor system
+*  <strong>gnatsupp</strong>: BSP specific support for the GNU Ada run-time
+*  <strong>irq</strong>: support for how the processor handles interrupts (probably
+the most common module shared by all boards)
+*  <strong>tm27</strong>: specific routines for the tm27 timing test
+*  <strong>start</strong> and <strong>startup</strong>: C and assembly used to initialize the
+board during startups/resets/reboots</p>
+</div></blockquote>
+<p>These are just some of the things you should be looking for when adding
+Doxygen to a BSP.</p>
+<p>Note that there is no guarantee a particular BSP will implement all of
+these features, or even some of them. These are just the most common
+ones to look for. RTEMS follows a standardized naming convention for
+the BSP sub directories, so you should be able to tell in most cases
+what has been implemented on the BSP level and what has not.</p>
+</section>
+<section id="shared-features">
+<h2><span class="section-number">21.3. </span>Shared Features<a class="headerlink" href="#shared-features" title="Permalink to this heading">¶</a></h2>
+<p>Some of the RTEMS executive is hardware independent and can be abstracted
+so that the same piece of code can be shared across multiple CPU
+architectures, or across multiple boards on the same architecture. This
+is done so that chunks of software can be reused, as well as aiding
+in reducing the development and debugging time for implementing new
+BSPs. This greatly aids the developer, but as someone seeking to document
+this code, this can make your life a little bit harder. It is hard to
+tell by looking at the directory of a BSP which features have simply been
+left out and which features are being implemented by using shared code
+from either from the architecture (../shared) or the base bsps/ shared
+directory (../../shared). You may be looking at the BSP headers and notice
+that you have an irq.h, but no irq.c implementing it, or you might even be
+missing both. You know that the processor has interrupt support somehow,
+but where is it? The easiest way to figure this out is by looking at
+the Makefile.am for a BSP. We’ll detail this process more in a bit.</p>
+</section>
+<section id="rationale">
+<h2><span class="section-number">21.4. </span>Rationale<a class="headerlink" href="#rationale" title="Permalink to this heading">¶</a></h2>
+<p>As someone adding documentation and not doing actual development
+work, you might think it is not necessary to know some of the in and
+outs of BSPs. In actuality, this information will prove to be very
+useful. Doxygen documentation works by grouping things and their
+components (i.e. functions and other definitions), and by having
+brief descriptions of what each group does. You can’t know what to
+look for or know how to group it or know how to describe it without
+some basic knowledge of what a BSP is. For more information on any
+of the above or BSPs in general, check out the <a class="reference external" href="http://rtems.org/onlinedocs/doc-current/share/rtems/html/bsp_howto/index.html">BSP Development Guide</a>.
+.</p>
+</section>
+<section id="the-structure-of-the-bsps-directory">
+<h2><span class="section-number">21.5. </span>The Structure of the bsps/ directory<a class="headerlink" href="#the-structure-of-the-bsps-directory" title="Permalink to this heading">¶</a></h2>
+<p>All BSPs are found within the bsps/ directory, which is itself very
+well ordered. At the first level, we find a directory for each CPU
+architecture RTEMS supports, as well as a directory for code shared by
+all implementations.</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bsps
+$<span class="w"> </span>ls
+arm<span class="w">   </span>bsp.am<span class="w">  </span>lm32<span class="w">  </span>m68k<span class="w">             </span>mips<span class="w">   </span>no_cpu<span class="w">         </span>README<span class="w">  </span>sparc
+avr<span class="w">   </span>h8300<span class="w">   </span>m32c<span class="w">  </span>Makefile.am<span class="w">      </span>moxie<span class="w">  </span>powerpc<span class="w">        </span>sh<span class="w">      </span>sparc64
+bfin<span class="w">  </span>i386<span class="w">    </span>m32r<span class="w">  </span>MERGE.PROCEDURE<span class="w">  </span>nios2<span class="w">  </span>preinstall.am<span class="w">  </span>shared<span class="w">  </span>v850
+</pre></div>
+</div>
+</div></blockquote>
+<p>If we cd into a specific architecture, we see that a similar structure is
+employed. bsps/arm/ contains directories for each Board Support Package
+for boards with an ARM cpu, along with a folder for files and .h’s shared
+by all BSPs of that architecture.</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>arm
+$<span class="w"> </span>ls
+acinclude.m4<span class="w">  </span>edb7312<span class="w">    </span>gumstix<span class="w">   </span>Makefile.am<span class="w">    </span>realview-pbx-a9<span class="w">  </span>stm32f4
+configure.ac<span class="w">  </span>gba<span class="w">        </span>lm3s69xx<span class="w">  </span>nds<span class="w">            </span>rtl22xx<span class="w">          </span>xilinx-zynq
+csb336<span class="w">        </span>lpc24xx<span class="w">   </span>preinstall.am<span class="w">  </span>shared<span class="w">     </span>csb337<span class="w">           </span>gp32
+lpc32xx<span class="w">   </span>raspberrypi<span class="w">    </span>smdk2410
+</pre></div>
+</div>
+</div></blockquote>
+<p>Finally, if we cd into a specific BSP, we see the files and .h’s that
+compose the package for that particular board. You may recognize the
+directory names as some of the [common features] we outlined above,
+like ‘’’irq’’’, ‘’’clock’’’, ‘’’console’’’, and ‘’’startup’’’. These
+directories contain implementations of these features.</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>raspberrypi
+$<span class="w"> </span>ls
+include<span class="w">       </span>misc<span class="w">        </span>README<span class="w">   </span>clock<span class="w">          </span>console<span class="w">          </span>irq
+start
+</pre></div>
+</div>
+</div></blockquote>
+<p>Another way to get an idea of the structure of bsps/ is to navigate
+to a directory and execute the “tree -f” command. This outputs a nice
+graphic that conveys some of the hierarchical properties of a particular
+directory.</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">pwd</span>
+~/rtems/bsps/arm/raspberrypi
+$<span class="w"> </span>tree<span class="w"> </span>-f
+.
+<span class="p">|</span>--<span class="w"> </span>./clock
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./clock/clockdrv.c
+<span class="p">|</span>--<span class="w"> </span>./configure.ac
+<span class="p">|</span>--<span class="w"> </span>./console
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>./console/console-config.c
+<span class="w">        </span><span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./console/usart.c
+<span class="p">|</span>--<span class="w"> </span>./include
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>./include/bsp.h
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>./include/irq.h
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>./include/mmu.h
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>./include/raspberrypi.h
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./include/usart.h
+<span class="p">|</span>--<span class="w"> </span>./irq
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./irq/irq.c
+<span class="p">|</span>--<span class="w"> </span>./make
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./make/custom
+<span class="p">|</span><span class="w">       </span><span class="sb">`</span>--<span class="w"> </span>./make/custom/raspberrypi.cfg
+<span class="p">|</span>--<span class="w"> </span>./Makefile.am
+<span class="p">|</span>--<span class="w"> </span>./misc
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>./misc/timer.c
+<span class="p">|</span>--<span class="w"> </span>./preinstall.am
+<span class="p">|</span>--<span class="w"> </span>./README
+<span class="sb">`</span>--<span class="w"> </span>./startup
+<span class="w">    </span><span class="p">|</span>--<span class="w"> </span>./startup/bspreset.c
+<span class="w">    </span><span class="p">|</span>--<span class="w"> </span>./startup/bspstart.c
+<span class="w">    </span><span class="p">|</span>--<span class="w"> </span>./startup/bspstarthooks.c
+<span class="w">    </span><span class="p">|</span>--<span class="w"> </span>./startup/linkcmds
+<span class="w">    </span><span class="sb">`</span>--<span class="w"> </span>./startup/mm_config_table.c
+</pre></div>
+</div>
+</div></blockquote>
+<p>In short, BSPs will use the following directories:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>bsps/<strong>shared</strong>                        &lt;- code used that is shared by all BSPs</p></li>
+<li><p>bsps/<strong>CPU</strong>/<strong>shared</strong>          &lt;- code used shared by all BSPs of a particular CPU architecture</p></li>
+<li><p>bsps/<strong>CPU</strong>/<strong>BSP</strong>             &lt;- code unique to this BSP</p></li>
+</ul>
+</div></blockquote>
+<p>As you can see, the bsps/ directory has a very logical and easy to
+understand structure to it. The documentation generated by Doxygen
+should attempt to match this structure as closely as possible. We want
+an overarching parent group to serve the same purpose as the bsps/
+directory. In it, we want groups for each CPU architecture and a group
+for the shared files. We then want groups for each BSP. Breaking our
+documentation up into discrete groups like this will greatly simplify
+the process and make the documentation much easier to go through. By
+learning about the existing structure of the bsps/ directory, we get an
+idea of how we should structure the Doxygen groups we create. More on
+this in the next section.</p>
+</section>
+<section id="doxygen">
+<h2><span class="section-number">21.6. </span>Doxygen<a class="headerlink" href="#doxygen" title="Permalink to this heading">¶</a></h2>
+<p>Now that we have covered some of the preliminaries, we can move on to
+what you are actually reading this wiki page for: adding Doxygen to the
+bsps/ directory. Let’s start with some Doxygen basics. Skip this if you
+are already comfortable with Doxygen.</p>
+<p>In addition to this, check out the page on <a href="#id5"><span class="problematic" id="id6">`Doxygen Recommendations
+&lt;wiki:Developer/Coding/Doxygen &gt;`_</span></a>. , which also contains a fair amount
+of information that will not be covered here.</p>
+</section>
+<section id="doxygen-basics">
+<h2><span class="section-number">21.7. </span>Doxygen Basics<a class="headerlink" href="#doxygen-basics" title="Permalink to this heading">¶</a></h2>
+<p>Doxygen is a documentation generator. It allows for documentation to be
+written right by the source code, greatly easing the pains of keeping
+documentation relevant and up to date. Doxygen has many commands,
+used for things like annotating functions with descriptions, parameter
+information, or return value information. You can reference other files
+or even other documentation.</p>
+<p>The core component of Doxygen (that we care about right now at least) is
+what’s called a <strong>group</strong>, or <strong>module</strong>. These are used to add structure
+and associate groups of files that serve a similar purpose or implement
+the same thing.</p>
+</section>
+<section id="doxygen-headers">
+<h2><span class="section-number">21.8. </span>Doxygen Headers<a class="headerlink" href="#doxygen-headers" title="Permalink to this heading">¶</a></h2>
+<p>Doxygen is always found in a special Doxygen comment block, known as a
+<strong>Doxygen header</strong>. In RTEMS, this block comes in the form of a multiline
+comment with some included Doxygen commands, which are preceded by the ‘&#64;’
+tag. Take a look at this Doxygen header that declares the arm_raspberrypi
+module, which houses the documentation in the BSP for the Raspberry Pi.</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">bsps</span><span class="o">/</span><span class="n">arm</span><span class="o">/</span><span class="n">raspberrypi</span><span class="o">/</span><span class="n">include</span><span class="o">/</span><span class="n">bsp</span><span class="p">.</span><span class="n">h</span><span class="o">:</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * @defgroup arm_raspberrypi Raspberry Pi Support</span>
+<span class="cm"> *</span>
+<span class="cm"> * @ingroup bsp_arm</span>
+<span class="cm"> *</span>
+<span class="cm"> * @brief Raspberry Pi support package</span>
+<span class="cm"> *</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>You see a few commands here that we’ll cover in the following
+sections. Briefly, the &#64;defgroup command declares a new group, the
+&#64;ingroup command nests this group as a submodule of some other group (in
+this case bsp_arm), and the &#64;brief command provides a brief description
+of what this group is.</p>
+</section>
+<section id="the-defgroup-command">
+<h2><span class="section-number">21.9. </span>The &#64;defgroup Command<a class="headerlink" href="#the-defgroup-command" title="Permalink to this heading">¶</a></h2>
+<p>The &#64;defgroup command is used to declare new groups or modules. Think
+“define group”. The syntax of this command is as follows:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span>@defgroup &lt;group name&gt; &lt;group description&gt;
+</pre></div>
+</div>
+</div></blockquote>
+<p>The group name is the name used by Doxygen elsewhere to reference this
+group. The group description is what is displayed when the end user
+navigates to this module in the resulting documentation. The group
+description is a couple words formatted as how it would be in a table
+of contents. This part is what actually shows up in the documentation,
+when the user navigates to this group’s module, this description will
+be the modules name.</p>
+<p>Groups should only be declared (&#64;defgroup) in .h files. This is
+because Doxygen is used primarily to document interfaces, which are
+only found in .h files. Placing &#64;defgroups in .h files is the only real
+restriction. Which .h file you place the group declaration in surprisingly
+doesn’t matter. There is no information in the resulting documentation
+that indicates where the group was declared. You will see that we do
+have some rules for where you should place these declarations, but we
+also use this fact that it doesn’t matter to our advantage, in order to
+standardize things.</p>
+<p>The &#64;defgroup command is used only to define ‘’structure’’. No actual
+documentation is generated as a result of its use. We must &#64;ingroup things
+to the group we declare in order to create documentation. Even though it
+does not generate visible documentation, the &#64;defgroup command is still
+very important. We use it in a way that seeks to emulate the structure
+of the bsps/ directory itself. We do this by creating a hierarchy of
+groups for each CPU architecture and each BSP.</p>
+</section>
+<section id="the-ingroup-command">
+<h2><span class="section-number">21.10. </span>The &#64;ingroup Command<a class="headerlink" href="#the-ingroup-command" title="Permalink to this heading">¶</a></h2>
+<p>The &#64;ingroup command is used to add ‘things’ to already declared
+groups or modules. These ‘things’ can either be other groups, or files
+themselves. The syntax of the &#64;ingroup command is as follows:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>@ingroup<span class="w"> </span>&lt;group<span class="w"> </span>name&gt;
+</pre></div>
+</div>
+</div></blockquote>
+<p>The group name is the actual name, not description, of the group you
+want to add yourself to. Remember that group name was the second argument
+passed to the &#64;defgroup command.</p>
+<p>Using the &#64;ingroup command is how we add ‘’meaning’’ to the ‘’structure’’
+created by using &#64;defgroup. &#64;ingroup associates the file it is found in
+and all other Doxygen found within (function annotations, prototypes, etc)
+with the group we declared with the &#64;defgroup command. We add related
+files and headers to the same groups to create a logical and cohesive
+body of documentation. If the end user wanted to read documentation
+about how the raspberry pi handles interrupts, all they would have to
+do would be to navigate to the raspberry pi’s interrupt support module
+(which we created with a &#64;defgroup command), and read the documentation
+contained within (which we added with &#64;ingroup commands).</p>
+<p>&#64;ingroup is found within all Doxygen headers, along with an &#64;brief
+statement. There are two types of Doxygen headers, which we will go over
+after we see a description of the &#64;brief command.</p>
+</section>
+<section id="the-brief-command">
+<h2><span class="section-number">21.11. </span>The &#64;brief Command<a class="headerlink" href="#the-brief-command" title="Permalink to this heading">¶</a></h2>
+<p>The &#64;brief command is used to give either a)  a brief description
+in the form of an entry as you would see it in a table of contents
+(i.e. Capitalized, only a couple of words) or b) a brief topic sentence
+giving a basic idea of what the group does. The reason you have two uses
+for the brief command is that it is used differently in the two types of
+Doxygen headers, as we will see shortly. The syntax of the brief command
+is self evident, but included for the sake of completion:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>@brief<span class="w"> </span>&lt;Table<span class="w"> </span>of<span class="w"> </span>Contents<span class="w"> </span>entry<span class="w"> </span><span class="s1">&#39;&#39;&#39;or&#39;&#39;&#39;</span><span class="w"> </span>Topic<span class="w"> </span>Sentence&gt;
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="the-two-types-of-doxygen-headers">
+<h2><span class="section-number">21.12. </span>The Two Types of Doxygen Headers<a class="headerlink" href="#the-two-types-of-doxygen-headers" title="Permalink to this heading">¶</a></h2>
+<p>There are two types of Doxygen Headers. The first type is found at the
+beginning of a file, and contains an &#64;file command. This type of header
+is used when &#64;ingroup-ing the file into another doxygen group. The form
+of the &#64;brief command in this case is a topic sentence, often very close
+to the file name or one of it’s major functions. An example of this type
+of header, found in bsps/arm/raspberrypi/include/bsp.h is as follows:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Header</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="mi">1</span><span class="o">:</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">groups</span><span class="p">,</span><span class="w"> </span><span class="n">always</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">beginning</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">file</span>
+<span class="cm">/**</span>
+<span class="cm"> * @file</span>
+<span class="cm"> *</span>
+<span class="cm"> * @ingroup raspberrypi</span>
+<span class="cm"> *</span>
+<span class="cm"> * @brief Global BSP definitions.</span>
+<span class="cm"> */</span>
+
+<span class="cm">/*</span>
+<span class="cm"> *  Copyright (c) YYYY NAME</span>
+<span class="cm"> *</span>
+<span class="cm"> *   &lt;LICENSE TERMS&gt;</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>Notice the form and placement of this type of header. It is always found
+at the beginning of a file, and is in its own multiline comment block,
+separated by one line white space from the copyright. If you look at the
+header itself, you see a &#64;file, &#64;ingroup, and &#64;brief command. Consider
+the &#64;file and the &#64;ingroup together, what this says is that we are
+adding this file to the raspberrypi group. There is actually a single
+argument to the &#64;file command, but Doxygen can infer it, so we leave
+it out. Any other Doxygen, function annotations, function prototypes,
+#defines, and other code included in the file will now be visible and
+documented when the end user navigates to the group you added it to in
+the resulting documentation.</p>
+<p>Now let’s consider the second type of header. This type is syntactically
+very similar, but is used not to add files to groups, but to add groups
+to other groups. We use this type of header to define new groups
+and nest them within old groups. This is how we create hierarchy
+and structure within Doxygen. The following is found, again, in
+bsps/arm/raspberrypi/include/bsp.h:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Header</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="n">Used</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">nest</span><span class="w"> </span><span class="n">groups</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="n">anywhere</span><span class="w"> </span><span class="n">within</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">file</span>
+<span class="cm">/**</span>
+<span class="cm"> * @defgroup arm_raspberrypi Raspberry Pi Support</span>
+<span class="cm"> *</span>
+<span class="cm"> * @ingroup bsp_arm</span>
+<span class="cm"> *</span>
+<span class="cm"> * @brief Raspberry Pi Support Package</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>It looks very similar to the first type of header, but notice that the
+&#64;file command is replaced with the &#64;defgroup command. You can think
+about it in the same way though. Here we are creating a new group, the
+arm_raspberry pi group, and nesting it within the bsp_arm group. The
+&#64;brief in this case should be in the form of how you would see it in a
+table of contents. Words should be capitalized and there should be no
+period. This type of header can be found anywhere in a file, but it is
+typically found either in the middle before the file’s main function,
+or at the tail end of a file. Recall that as we are using the &#64;defgroup
+command and creating a new group in this header, the actual .h we place
+this in does not matter.</p>
+<p>The second type of header is the <strong>structure</strong> header, it’s how we
+create new groups and implement hierarchy. The first type of header
+was the <strong>meaning</strong> header, it’s how we added information to the groups
+we created.</p>
+<p>For more examples of Doxygen structure and syntax, refer to BSPs found
+within the arm architecture, the lpc32xx and raspberrypi BSPs are
+particularly well documented. A good way to quickly learn more is by
+tweaking some Doxygen in a file, then regenerating the html, and seeing
+what has changed.</p>
+</section>
+<section id="generating-documentation">
+<h2><span class="section-number">21.13. </span>Generating Documentation<a class="headerlink" href="#generating-documentation" title="Permalink to this heading">¶</a></h2>
+<p>Doxygen is a documentation generator, and as such, we must
+generate the actual html documentation to see the results
+of our work. This is a very good way to check your work, and
+see if the resulting structure and organization was what you had
+intended. The best way to do this is to simply run the <a class="reference external" href="https://github.com/joelsherrill/gci_tasks/blob/master/2015/doxygen_c_header_tasks/validate/do_doxygen">do_doxygen script</a>.  To use the script:</p>
+<p>Make sure Doxygen is installed. Also, the environment needs to have the
+root directory of RTEMS set in the variable <cite>r</cite> so that <cite>$r</cite> prints the
+path to RTEMS, and the script takes as argument a relative directory
+from there to generate the doxygen, for example to generate the doxygen
+for all of bsps/ you would do:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">r</span><span class="o">=</span>~/rtems
+./do_doxygen<span class="w"> </span>bsps
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="doxygen-in-bsps">
+<h2><span class="section-number">21.14. </span>Doxygen in bsps/<a class="headerlink" href="#doxygen-in-bsps" title="Permalink to this heading">¶</a></h2>
+<p>Now that we’ve covered the basics of Doxygen, the basics of BSPs and the
+structure of the bsps/ directory, actually adding new Doxygen to bsps/
+will be much easier than it was before. We will cover a set of rules and
+conventions that you should follow when adding Doxygen to this directory,
+and include some tips and tricks.</p>
+</section>
+<section id="group-naming-conventions">
+<h2><span class="section-number">21.15. </span>Group Naming Conventions<a class="headerlink" href="#group-naming-conventions" title="Permalink to this heading">¶</a></h2>
+<p>This is an easy one. These are in place in order for you to quickly
+identify some of the structure of the Doxygen groups and nested groups,
+without actually generating and looking at the documentation. The basic
+idea is this: when defining a new group (&#64;defgroup), the form of the name
+should be the super group, or the name of the group you are nesting this
+group within, followed by an underscore, followed by the intended name
+of this new group. In command form:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span>  &lt;----- This is your group name -------&gt; &lt;--usual description --&gt;
+@defgroup &lt;super-group name&gt;_&lt;name of this group&gt; &lt;group description&gt;
+</pre></div>
+</div>
+</div></blockquote>
+<p>Some examples of this:</p>
+<ul class="simple">
+<li><p><strong>bsp_arm</strong>: This is the group for the arm architecture. It is a</p></li>
+</ul>
+<p>member of the all inclusive bsp-kit group (more on this in structure
+conventions), so we prefix it with the “<strong>bsp</strong>” super group name. This
+is the group for the arm architecture, so the rest is just “’’’arm’’’”</p>
+<ul class="simple">
+<li><p><strong>arm_raspberrypi</strong>: This is the group for the Raspberry Pi BSP. It</p></li>
+</ul>
+<p>is is an arm board, and as such, is nested within the bsp_arm group. We
+prefix the group name with an “<strong>arm</strong>” (notice we drop the bsp prefix
+of the arm group - we only care about the immediate super group),
+and the rest is a simple “’’’raspberrypi’’’”, indicating this is the
+raspberrypi group, which is nested within the bsp_arm group.</p>
+<ul class="simple">
+<li><p><strong>raspberrypi_interrupt</strong> This is the group for code handling</p></li>
+</ul>
+<p>interrupts on the Raspberry Pi platform. Because this code and the group
+that envelops it is Raspberry Pi dependent, we prefix our name with a
+“<strong>raspberrypi</strong>”, indicating this group is nested within the raspberrypi
+group.= Structure Conventions =</p>
+<p>This covers where, when, and why you should place the second type of
+Doxygen header. Remember that our goal is to have the structure of
+the documentation to match the organization of the bsps/ directory as
+closely as possible. We accomplish this by creating groups for each
+cpu architecture, each BSP, and each shared directory. These groups are
+nested as appropriate in order to achieve a hierarchy similar to that
+of bsps/. The arm_raspberrypi group would be nested within the bsp_arm
+group, for example.</p>
+</section>
+<section id="where-to-place-defgroup">
+<h2><span class="section-number">21.16. </span>Where to place &#64;defgroup<a class="headerlink" href="#where-to-place-defgroup" title="Permalink to this heading">¶</a></h2>
+<p>Remember how I said it really doesn’t matter where you place the
+&#64;defgroup? Well, it does and it doesn’t. It would be chaotic to place
+these anywhere, and almost impossible to tell when you have a &#64;defgroup
+and when you don’t, so we do have some rules in place to guide where
+you should place these.</p>
+</section>
+<section id="defgroups-for-cpu-architectures-and-shared-directories">
+<h2><span class="section-number">21.17. </span>&#64;defgroups for CPU Architectures and Shared Directories<a class="headerlink" href="#defgroups-for-cpu-architectures-and-shared-directories" title="Permalink to this heading">¶</a></h2>
+<p>The standardized place for these is within a special doxygen.h file
+placed within the particular architectures shared directory. This
+doxygen.h file exists solely for this purpose, to provide a standard
+place to house the group definitions for CPU architectures and the
+shared directory for that architecture. This is done because there is
+no single file that all architectures share, so it would be impossible
+to declare a standardized location for architecture declarations without
+the creation of a new file. This also allows others to quickly determine
+if the group for a particular architecture has already been defined or
+not. Lets look at the doxygen.h for the arm architecture as an example,
+found at arm/shared/doxygen.h:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> *  @defgroup bsp_arm ARM</span>
+<span class="cm"> *</span>
+<span class="cm"> *  @ingroup bsp_kit</span>
+<span class="cm"> *</span>
+<span class="cm"> *  @brief ARM Board Support Packages</span>
+<span class="cm"> */</span>
+
+<span class="cm">/**</span>
+<span class="cm"> *  @defgroup arm_shared ARM Shared Modules</span>
+<span class="cm"> *</span>
+<span class="cm"> *  @ingroup bsp_arm</span>
+<span class="cm"> *</span>
+<span class="cm"> *  @brief ARM Shared Modules</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>The doxygen.h contains only 2 Doxygen headers, both of which are of
+the second type. One header is used to create the groups for the arm
+architecture <strong>bsp_arm</strong>, nesting it as part of the bsp_kit group,
+and the other creates an <strong>arm_shared</strong> group to house the code that is
+shared across all BSPs of this architecture. Because these are the second
+type of Doxygen header, where we place them does not matter. This allows
+us to place them in a standard doxygen.h file, and the end user is non
+the wiser. Note that this .h file should never be included by a .c file,
+and that the only group declarations that should be placed here are the
+declarations for the CPU Architecture group and the shared group.</p>
+<p>There is also a doxygen.h file that exists at the root bsps/shared
+directory, to &#64;defgroup the the parent <strong>bsp_kit</strong> group (the only
+group to not be nested within any other groups) and to &#64;defgroup
+the <strong>bsp_shared</strong> group, to serve as the holder for the bsps/shared
+directory.</p>
+<p>If the architecture in which the BSP you are tasked with does not have
+one of these files already, you will need to copy the format of the file
+here, replacing the <strong>arm</strong> with whatever the CPU Architecture you are
+working with is. Name this file doxygen.h, and place it in the shared
+directory for that architecture.</p>
+<p>The only groups you should ever add to this CPU group would be groups
+for specific BSPs and a group for the shared directory.</p>
+</section>
+<section id="defgroups-for-bsps">
+<h2><span class="section-number">21.18. </span>&#64;defgroups for BSPs<a class="headerlink" href="#defgroups-for-bsps" title="Permalink to this heading">¶</a></h2>
+<p>These are much easier than placing &#64;defgroups for CPU Architectures. The
+overwhelming majority of the time, the &#64;defgroup for a BSP is found within
+the bsp.h file found at ‘’’’’bsp’’’’’/include/bsp.h. It is usually placed
+midway through or towards the end of the file. In the event that your
+board lacks a bsp.h file, include this group declaration within the most
+standard or commonly included header for that BSP.</p>
+<p>The group for a BSP should <strong>always</strong> be nested within the group for
+the CPU architecture it uses. This means that the Doxygen header for
+defining a BSP group should always look something like this:</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm">  *  @defgroup *architecture*_*BSP* *name*</span>
+<span class="cm">  *</span>
+<span class="cm">  *  @ingroup bsp_*architecture*</span>
+<span class="cm">  *</span>
+<span class="cm">  *  @brief *BSP* Support Package</span>
+<span class="cm">  */</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="defgroups-for-everything-else">
+<h2><span class="section-number">21.19. </span>&#64;defgroups for Everything Else<a class="headerlink" href="#defgroups-for-everything-else" title="Permalink to this heading">¶</a></h2>
+<p>Never be afraid to add more structure! Once the basic CPU and BSP group
+hierarchy is established, what we’re left with is all the sub directories
+and implementation code. Whether working within a shared directory for
+a CPU architecture, or within a BSP directory, you should always be
+looking for associations you can make to group files together by. Your
+goal should be to avoid &#64;ingroup-ing files directly to the cpu_shared
+group and the cpu_bsp group as much as possible, you want to find more
+groups you can nest within these groups, and then &#64;ingroup files to
+those groups. Here are some things to look for:</p>
+</section>
+<section id="look-common-features-implemented">
+<h2><span class="section-number">21.20. </span>Look Common Features Implemented<a class="headerlink" href="#look-common-features-implemented" title="Permalink to this heading">¶</a></h2>
+<p>Remember that list of common features outlined in the BSP Basics
+section? Find the .h’s that are responsible for providing the interface
+for these features, and &#64;defgroup a group to &#64;ingroup the files
+responsible for implementing this feature.</p>
+<p>RTEMS has a naming convention for its BSP sub directories, so it should
+be a really quick and easy process to determine what features are there
+and what is missing.</p>
+<p>Examples of this are found within the <strong>arm_raspberrypi</strong> group, which
+contains nested subgroups like <strong>raspberry_interrupt</strong> to group files
+responsible for handling interrupts, <strong>raspberrypi_usart</strong> to group files
+responsible for implementing USART support, and many other subgroups.</p>
+</section>
+<section id="check-out-the-makefile">
+<h2><span class="section-number">21.21. </span>Check out the Makefile<a class="headerlink" href="#check-out-the-makefile" title="Permalink to this heading">¶</a></h2>
+<p>When working within a BSP, take a look at the Makefile.am. Often times,
+you will find that the original developer of the code has outlined the
+groups nicely for you already, with comments and titles before including
+source files to be built. Also, this is often the only way to tell which
+features a BSP simply does not implement, and which features a BSP borrows
+from either the architecture’s shared group, or the bsps/ shared group.</p>
+</section>
+<section id="start-with-a-h-and-look-for-files-that-include-it">
+<h2><span class="section-number">21.22. </span>Start with a .h, and look for files that include it<a class="headerlink" href="#start-with-a-h-and-look-for-files-that-include-it" title="Permalink to this heading">¶</a></h2>
+<p>You should end up with a &#64;defgroup for ‘’most’’ .h files. Some .h files
+are related and will not have independent groups, but most provide
+interfaces for different features and should have their own group
+defined. Declare a group for the header, then use cscope to find the files
+that include this header, and try to determine where the implementation
+code for prototypes are found. These are the files you should &#64;ingroup.</p>
+</section>
+<section id="files-with-similar-names">
+<h2><span class="section-number">21.23. </span>Files with similar names<a class="headerlink" href="#files-with-similar-names" title="Permalink to this heading">¶</a></h2>
+<p>If you see that a few files have similar names, like they are all prefixed
+with the same characters, then these files should most likely be part
+of the same group.</p>
+<p>Remember, your goal is to &#64;defgroup as much as you can. The only files
+you should be &#64;ingroup-ing directly to the BSP group or the shared group
+are files that don’t cleanly fit into any other group.</p>
+</section>
+<section id="where-to-place-ingroup">
+<h2><span class="section-number">21.24. </span>Where to place &#64;ingroup<a class="headerlink" href="#where-to-place-ingroup" title="Permalink to this heading">¶</a></h2>
+<p>The &#64;ingroups you add should make sense.</p>
+<ul class="simple">
+<li><p>If you are working within an architecture’s shared directory, &#64;ingroup should be adding things either to the <a href="#id1"><span class="problematic" id="id2">*</span></a>architecture*_shared group, or some sub group of it.</p></li>
+<li><p>If you are working within a BSP directory, &#64;ingroup should be adding things to either the <em>architecture_*bsp</em> group, or some sub group of it.</p></li>
+</ul>
+</section>
+<section id="ingroup-in-the-first-type-of-doxygen-header">
+<h2><span class="section-number">21.25. </span>&#64;ingroup in the first type of Doxygen Header<a class="headerlink" href="#ingroup-in-the-first-type-of-doxygen-header" title="Permalink to this heading">¶</a></h2>
+<p>Remember that in the first type of Doxygen header, we are adding files
+to groups. This type of header should always be at the top of the
+file. You should be adding files that are associated in some way to
+the same groups. That is to say, if three different .h files provide an
+interface allowing interrupt support, they should be a part of the same
+group. Some good ways to associate files were outlined above.</p>
+</section>
+<section id="ingroup-in-the-second-type-of-doxygen-header">
+<h2><span class="section-number">21.26. </span>&#64;ingroup in the second type of Doxygen Header<a class="headerlink" href="#ingroup-in-the-second-type-of-doxygen-header" title="Permalink to this heading">¶</a></h2>
+<p>Here we are using the &#64;ingroup command to add groups to other groups,
+creating a hierarchy. The goal for bsps/ is to have one single group that
+holds all other groups. This root group is the <strong>bsp_kit</strong> group. All
+groups should be added either directly to this group (if you are creating
+an architecture group) or added to one of its sub groups.</p>
+<p>When nesting groups, try to match the structure of bsps/ as closely as
+possible. For example, if a group is defined to associate all files that
+provide for a real time clock for the raspberrypi, nest it within the
+arm_raspberrypi group.</p>
+</section>
+<section id="ingroup-for-shared-code">
+<h2><span class="section-number">21.27. </span>&#64;ingroup for shared code<a class="headerlink" href="#ingroup-for-shared-code" title="Permalink to this heading">¶</a></h2>
+<p>This is tricky. You may end up in a situation where your BSP uses code
+found in either the architecture shared directory, or the bsps/shared
+directory. Even though this code is logically associated with the BSP,
+as stated above: all files in the shared directory should be added to
+either the <a href="#id3"><span class="problematic" id="id4">*</span></a>architecture*_shared group, or some subgroup of it ‘’not’’
+the BSP group. You could make a note under the &#64;brief line in the header
+(which shows up in the resulting documentation) that a particular BSP
+uses this code.</p>
+<p>When working with shared code, you should be careful and add notes to
+&#64;brief to indicate that it is a shared code or interface. Prefixing things
+with “Generic” is a good idea here. You will still be able to form groups
+and associate things when working on the shared level, but sometimes you
+will find that you have the interface (.h) to &#64;defgroup, but not many
+files to add to the group as it may be hardware dependent. This is okay.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+      
+        <a href="command.html" class="btn btn-neutral float-left" title="20. Command and Variable Index" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

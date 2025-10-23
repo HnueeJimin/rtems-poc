@@ -1,0 +1,124 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Annex A - SVaIP
+***************
+
+This annex contains the SVaIP (Software Validation Plan) content.
+
+
+.. comment-closed
+.. (Andrew Butterfield) what is "SVaIP" ?
+.. (Manuel Coutinho) Acronym added
+
+
+Software validation process planning
+====================================
+
+.. _section_General:
+
+General
+-------
+
+The approach to validate RTEMS is to define and execute the validation tests on the target platforms (described earlier) and for each platform and under each possible configuration (e.g. one core, two cores, etc).
+
+The validation tests shall include:
+
+- functional tests that verify the behaviour matches the corresponding requirement(s)
+- robustness tests that verify the behaviour when injecting out of range parameters
+- stress tests that verify the behaviour when the CPU is stressed with multiple threads and objects simultaneously
+- performance tests that verify the maximum time and size properties of the corresponding requirement(s)
+
+Besides validation tests, the validation process also includes inspections/analysis/reviews to verify that the requirements (that cannot be verified by test) are correctly implemented.
+
+No independence is envisaged for the definition or verification that the validation tests are appropriate and consistent with the TS requirements.
+
+Organization
+------------
+
+The validation process shall be conducted by the V&V Team and reported on the SVR deliverable.
+
+Schedule
+--------
+
+The master schedule is included in section :numref:`%s <section_Master_schedule>`.
+Validation activities (definition of validation tests and the corresponding implementation and test) shall start as early as the PDR.
+
+Resource summary
+----------------
+
+The test environment defined in section :numref:`%s <section_Software_development_and_software_testing_environment>` will be used for the validation process.
+
+Responsibilities
+----------------
+
+The execution of the RTEMS validation tests is performed by the qualification toolchain.
+The tester shall use the qualification toolchain in order to run the RTEMS tests.
+The RTEMS tester belongs to embedded brains.
+
+Tools, techniques and methods
+-----------------------------
+
+The test environment defined in section :numref:`%s <section_Software_development_and_software_testing_environment>` will be used for the validation process.
+
+Personnel requirements
+----------------------
+
+No level of independence is required to define the validation tests, implement them or execute them. No specific training is envisaged.
+
+Risks
+-----
+
+Risks are created and followed in the Progress Report. The progress report has the full list of project risks.
+
+Software validation tasks identification
+========================================
+
+A task is required for validation of RTEMS and another task is required for validation of the Qualification Toolchain.
+The criteria for validation testing are described in section :numref:`%s <section_General>`.
+
+To validate process requires as input the requirements (to define the validation tests).
+To execute the validation tests the process requires the software under tests.
+The output of the validation tests is a test report that contains the information of whether the test passed or failed.
+
+Software validation approach
+============================
+
+RTEMS pre-qualification
+-----------------------
+
+Specific validation tests shall be created according to the functional RTEMS requirement(s) that are aimed to be verified.
+Robustness validation tests shall also be created to verify out of bounds inputs for each interface defined.
+Stress tests shall be created to test all objects (tasks, semaphores, message queues, etc) simultaneously and at least one stress test with the maximum number of defined objects (the maximum number that will be tested, not necessarily the maximum number supported by RTEMS).
+Performance tests shall be created to trace every performance requirement.
+
+Additionally, integration tests shall complement the validation tests in order to increase code coverage.
+If integration tests together with validation tests cannot reach the coverage goals, unit tests shall be added.
+
+The non-regression strategy for RTEMS is to re-execute the tests, inspections, reviews, analysis if the source code or test suite has changed in any way.
+
+Qualification Toolchain
+-----------------------
+
+The qualification toolchain validation is planned to include only validation tests.
+These tests are expected to reach the structural coverage objectives.
+
+Validation tests shall focus on functionality testing and performance if performance requirements are defined.
+
+The non-regression strategy for the qualification toolchain is to re-execute the tests, inspections, reviews, analysis if the source code or test suite has changed in any way.
+
+Software validation testing facilities
+======================================
+
+Section :numref:`%s <section_Software_development_and_software_testing_environment>` describes the test environment.
+
+Control procedures for software validation process
+==================================================
+
+The SCMP document contains the applicable procedure for problem reporting and resolution; deviation and waiver policy; configuration control and management.
+
+Complement of validation at system level
+========================================
+
+System level has not been defined (RTEMS and qualification toolchain are generic libraries/applications that can be used by a set of systems).

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Introduction &mdash; RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Applicable and Reference Documents" href="appl-ref-docs.html" />
+    <link rel="prev" title="RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="task_identification.html">5. Software validation specification task identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">6. Software validation testing specification design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">7. Software validation test case specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">8. Software validation test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_analysis.html">9. Software validation analysis, inspection, review of design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform_requirements.html">10. Validation test platform requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software validation specification additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/introduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<span id="id1"></span><h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h1>
+<p>The Software Validation Specification (with respect to the Technical
+Specification) is a part of the Design Justification File (DJF) as required by
+ECSS-E-ST-40C <span id="id2">[<a class="reference internal" href="zreferences.html#id112" title="ECSS. ECSS-E-ST-40C - Software general requirements. European Cooperation for Space Standardization, 2009. URL: https://ecss.nl/standard/ecss-e-st-40c-software-general-requirements/.">ECS09</a>]</span> and ECSS-Q-ST-80C Rev.1
+<span id="id3">[<a class="reference internal" href="zreferences.html#id130" title="ECSS. ECSS-Q-ST-80C Rev.1 - Software product assurance. European Cooperation for Space Standardization, 2017. URL: https://ecss.nl/standard/ecss-q-st-80c-rev-1-software-product-assurance-15-february-2017/.">ECS17</a>]</span>.  The document is intended to be used by reviewers and
+qualification authorities.  For users of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> and
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> it is recommended to get started by reading the
+Software Configuration File <span id="id4">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  For using RTEMS in general,
+please refer to the RTEMS User Manual <span id="id5">[<a class="reference internal" href="zreferences.html#id232" title="The RTEMS Project contributors. RTEMS User Manual, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/user/user.pdf.">con21d</a>]</span> and the RTEMS
+Classic API Guide <span id="id6">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>.</p>
+<p>The specification of RTEMS is done using so called specification items.  For an
+overview of the specification approach see the
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/index.html">Software Requirements Engineering</a>
+chapter in RTEMS Software Engineering manual <span id="id7">[<a class="reference internal" href="zreferences.html#id231" title="The RTEMS Project contributors. RTEMS Software Engineering, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng.pdf.">con21c</a>]</span>.  The test suites and test cases
+presented in this document are specified using specification items.  The items
+contain source code fragments which are used to generate source files for test
+suites and test cases.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appl-ref-docs.html" class="btn btn-neutral float-right" title="2. Applicable and Reference Documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

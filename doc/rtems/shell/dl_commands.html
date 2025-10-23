@@ -1,0 +1,979 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>7. Dynamic Loader &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="8. Network Commands" href="network_commands.html" />
+    <link rel="prev" title="6. RTEMS Specific Commands" href="rtems_specific_commands.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">7. </span>Dynamic Loader</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="dynamic-loader">
+<h1><span class="section-number">7. </span>Dynamic Loader<a class="headerlink" href="#dynamic-loader" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">7.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS shell has the following dynamic loader commands:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#rtl">rtl</a> - Manage the Run-Time Loader (RTL)</p></li>
+</ul>
+</section>
+<section id="commands">
+<h2><span class="section-number">7.2. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section details the Dynamic Loader Commands available. A subsection is
+dedicated to each of the commands and describes the behavior and configuration
+of that command as well as providing an example usage.</p>
+<section id="rtl-manager-the-rtl">
+<span id="rtl"></span><h3><span class="section-number">7.2.1. </span>rtl - Manager the RTL<a class="headerlink" href="#rtl-manager-the-rtl" title="Permalink to this heading">¶</a></h3>
+<dl id="index-0">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl [-l] -[h] command [...]
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command manages the Run-time Loader (RTL) using a series of
+sub-commands. The sub-command selected determines what is displayed or the
+action taken. Sub-commands can have options that modified the behaviour of
+the specific command.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-l</span></code> option lists the available commands and <code class="docutils literal notranslate"><span class="pre">-h</span></code> displays
+a simple help message.</p>
+<p>The commands are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="#rtl-list">list</a> : Listings</p></li>
+<li><p><a class="reference internal" href="#rtl-sym">sym</a> : Symbols</p></li>
+<li><p><a class="reference internal" href="#rtl-obj">obj</a> : Object files</p></li>
+<li><p><a class="reference internal" href="#rtl-ar">ar</a> : Archive files</p></li>
+<li><p><a class="reference internal" href="#rtl-call">call</a> : Call symbols</p></li>
+<li><p><a class="reference internal" href="#rtl-trace">trace</a> : Link-editor trace debugging</p></li>
+</ul>
+</div></blockquote>
+<span id="index-1"></span><dl id="rtl-list">
+<dt><code class="docutils literal notranslate"><span class="pre">list</span></code>:</dt><dd><p>List the loaded object files. The executable object file’s full path is
+displayed. If the executable object file is loaded from an archive the
+archive is include in the path. If no options are provided only a list of
+the object file names is displayed.</p>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl list [-nlmsdb] [name]
+</pre></div>
+</div>
+<p>The options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-n</span></code></dt><dd><p>Display all the name fields.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-l</span></code></dt><dd><p>Long display the RTL’s fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unresolved</span></code> - number of unresolved symbols</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">users</span></code> - number of users, ie times loaded</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">references</span></code> - number of referencs to symbols</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">symbols</span></code> - number of symbols</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">symbol</span> <span class="pre">memory</span></code> - amount of symbol memory</p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-m</span></code></dt><dd><p>Display the memory map. The sections listed are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec</span></code> - total memory allocated</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">text</span></code> - size of the executable code resident</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">const</span></code> - size of the constants or read-only memory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> - size of the initialised data memory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bss</span></code> - size of the uninitialised data memory</p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-s</span></code></dt><dd><p>Display the local symbols present in the listed object file’s symbol
+table. List the symbol’s value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-d</span></code></dt><dd><p>Display the loaded object files that depend on symbols provided by this
+object file. The object file cannot be unloaded while there are
+references.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-b</span></code></dt><dd><p>Include the base kernel image in the list of object modules. It is not
+included by default. If this option is included the base kernel module
+name of <code class="docutils literal notranslate"><span class="pre">rtems-kernel</span></code> can be used as a <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code></dt><dd><p>The optional <code class="docutils literal notranslate"><span class="pre">name</span></code> argument is a regular expression filter for the
+object files to list. The match is partial. If no name argument is
+provided all object modules are listed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="index-2"></span><dl id="rtl-sym">
+<dt><code class="docutils literal notranslate"><span class="pre">sym</span></code>:</dt><dd><p>List symbols in the symbol table with their value. Symbols are grouped by
+the object file they reside in.</p>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl sym [-bu] [-o name] [symbol]
+</pre></div>
+</div>
+<p>The options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-u</span></code></dt><dd><p>List the system wide unresolved externals. Symbols are not displayed
+when displaying unresolved externals.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">name</span></code></dt><dd><p>Display the symbols for the matching object files. The name is a
+regular expression and it is a partial match.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-b</span></code></dt><dd><p>Include the base kernel image in the list of object modules. It is not
+included by default. If this option is included the base kernel module
+name of <code class="docutils literal notranslate"><span class="pre">rtems-kernel</span></code> can be used as a <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">symbol</span></code></dt><dd><p>The optional <code class="docutils literal notranslate"><span class="pre">symbol</span></code> argument is a regular expression filter for the
+symbols. The match is partial. If no symbol argument is provided all
+symbols and their values are displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="index-3"></span><dl id="rtl-obj">
+<dt><code class="docutils literal notranslate"><span class="pre">obj</span></code>:</dt><dd><p>Manage object files. The sub-commands control the operation this command
+performs.</p>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl obj [command] [...]
+</pre></div>
+</div>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">&lt;file&gt;</span></code></dt><dd><p>Load the executable object file specificed by the <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code>
+argument. The <code class="docutils literal notranslate"><span class="pre">file</span></code> argument can be a file or it can be resided in
+archive file. The format is <code class="docutils literal notranslate"><span class="pre">archive:file</span></code>. The <code class="docutils literal notranslate"><span class="pre">archive</span></code> is file
+name of the archive and <code class="docutils literal notranslate"><span class="pre">file</span></code> is the file in the archive.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code> references symbols in known archive dependent object
+files in the available archives they are loaded.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unload</span> <span class="pre">&lt;file&gt;</span></code></dt><dd><p>Unload the executable object file specificed by the <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code>
+argument. The <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code> argument can be the object files’ name or it
+can be a complete name including the archive.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="index-4"></span><dl id="rtl-ar">
+<dt><code class="docutils literal notranslate"><span class="pre">ar</span></code>:</dt><dd><p>Display details about archives known to the link editor.</p>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl ar [-lsd] [name]
+</pre></div>
+</div>
+<p>The options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-l</span></code></dt><dd><p>Long display the RTL’s archive fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> - size of the archive in the file system</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">symbols</span></code> - number of symbols in the archive’s symbol search table</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">refs</span></code> - number of referencs to object files in the archive</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flags</span></code> - RTL specific flags</p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-s</span></code></dt><dd><p>Display the symbols in the archive symbol tables</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-d</span></code></dt><dd><p>Display any duplicate symbols in any archives with the archive the
+instance of the symbol.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code></dt><dd><p>The optional <code class="docutils literal notranslate"><span class="pre">name</span></code> argument is a regular expression filter for the
+archive files to list. The match is partial. If no name argument is
+provided all archives known to the link editor  are listed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="index-5"></span><dl id="rtl-call">
+<dt><code class="docutils literal notranslate"><span class="pre">call</span></code>:</dt><dd><p>Call a symbol that resides in a code (<code class="docutils literal notranslate"><span class="pre">text</span></code>) section of an object
+file. Arguments can be passed and there is no return value support.</p>
+<p>There are no checks made on the signature of a symbol being called. The
+argument signature used needs to match the symbol being called or
+unpredictable behaviour may result.</p>
+<p>The reference count of the object file containing the symbol is
+increased while the call is active. The <code class="docutils literal notranslate"><span class="pre">-l</span></code> option locks the object
+by not lowering the reference count once the call completes. This is
+useful if the call starts a thread in the object file. The reference
+count cannot be lowered by the shell and the object file remains locked
+in memory.</p>
+<p>The call occurs on the stack of the shell so it is important to make
+sure there is sufficient space available to meet the needs of the call
+when configuring your shell.</p>
+<p>The call blocks the shell while it is active. There is no ability to
+background the call.</p>
+<p>If no arguments are provided the call signature is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void call (void);
+</pre></div>
+</div>
+<p>If no options to specify a format are provided and there are arguments
+the call signature is the standard <code class="docutils literal notranslate"><span class="pre">argc/argv</span></code> call signature:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void call (int argc, const char* argv[]);
+</pre></div>
+</div>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl call [-lsui] name [args]
+</pre></div>
+</div>
+<p>The options are:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">-l</span></code></dt><dd><p>Leave the object file the symbol resides in locked after the call
+returns.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-s</span></code></dt><dd><p>Concatenate the <code class="docutils literal notranslate"><span class="pre">[args]</span></code> into a single string and pass as a single
+<code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char*</span></code> argument. Quoted arguments are stripped or quotes and
+merged into the single string. The call signature is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void call (const char* str);
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-u</span></code></dt><dd><p>Pass up to four unsigned integer <code class="docutils literal notranslate"><span class="pre">[args]</span></code> arguments. The symbol’s
+call signature can have fewer than four arguments, the unreferenced
+arguments are ignored. The call signature is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void call (unsigned int u1,
+           unsigned int u2,
+           unsigned int u3,
+           unsigned int u4);
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-i</span></code></dt><dd><p>Pass up to four integer <code class="docutils literal notranslate"><span class="pre">[args]</span></code> arguments. The symbol’s call
+signature can have fewer than four arguments, the unreferenced
+arguments are ignored. The call signature is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void call (int i1, int i2, int i3, int i4);
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">name</span></code> argument is symbol name to find and call.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="index-6"></span><dl id="rtl-trace">
+<dt><code class="docutils literal notranslate"><span class="pre">trace</span></code>:</dt><dd><p>Clear or set trace flags. The trace flags provide details trace
+information from the link editor and can aid debugging. Note, some
+options can produce a large volume or output.</p>
+<p>The command is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtl trace [-l] [-h] [set/clear] flags...
+</pre></div>
+</div>
+<p>The options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-l</span></code></dt><dd><p>List the available flags that can be cleared or set.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-?</span></code></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">trace</span></code> command specific help</p>
+</dd>
+</dl>
+<p>The flags are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">detail</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warning</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unload</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">section</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reloc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global-sym</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load-sect</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allocator</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unresolved</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archives</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archive-syms</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dependency</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bit-alloc</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 to indicate success else it returns 1.</p>
+</dd>
+<dt>NOTES:</dt><dd><ul class="simple">
+<li><p>Using this command may initialise the RTL manager if has not been used
+and initialised before now.</p></li>
+<li><p>A base kernel image symbol file has to be present for base kernel symbols
+to be viewed and searched.</p></li>
+</ul>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following examples can be used with the testsuite’s <code class="docutils literal notranslate"><span class="pre">dl10</span></code> test.</p>
+<p>Attempt to load an object file that not exist then load an object file that
+exists:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl obj load /foo.o
+error: load: /foo.o: file not found
+SHLL [/] $ rtl obj load /dl10-o1.o
+</pre></div>
+</div>
+<p>List the object files:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl list
+ /dl10-o1.o
+ /libdl10_1.a:dl10-o2.o
+ /libdl10_2.a:dl10-o5.o
+ /libdl10_2.a:dl10-o3.o
+ /libdl10_1.a:dl10-o4.o
+</pre></div>
+</div>
+<p>The list shows the referenced archive object files that have been
+loaded. Show the details for the library object file <code class="docutils literal notranslate"><span class="pre">dl10-o2.o</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl list -l dl10-o4.o
+ /libdl10_1.a:dl10-o4.o
+  unresolved    : 0
+  users         : 0
+  references    : 1
+  symbols       : 7
+  symbol memory : 250
+</pre></div>
+</div>
+<p>The object file has one reference, 7 symbols and uses 250 bytes of
+memory. List the symbols:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl list -s dl10-o4.o
+ /libdl10_1.a:dl10-o4.o
+   rtems_main_o4   = 0x20de818
+   dl04_unresolv_1 = 0x20dead0
+   dl04_unresolv_2 = 0x20dead4
+   dl04_unresolv_3 = 0x20dead8
+   dl04_unresolv_4 = 0x20deadc
+   dl04_unresolv_5 = 0x20deaa0
+   dl04_unresolv_6 = 0x20deac0
+</pre></div>
+</div>
+<p>The dependents of a group of object files can be listed using a regular
+expression:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl list -d dl10-o[234].o
+ /libdl10_1.a:dl10-o2.o
+  dependencies  : dl10-o3.o
+ /libdl10_2.a:dl10-o3.o
+  dependencies  : dl10-o4.o
+                : dl10-o5.o
+ /libdl10_1.a:dl10-o4.o
+  dependencies  : dl10-o5.o
+</pre></div>
+</div>
+<p>A number of flags can be selected at once:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl list -lmsd dl10-o1.o
+ /dl10-o1.o
+  exec size     : 1086
+  text base     : 0x20dbec0 (352)
+  const base    : 0x20dc028 (452)
+  data base     : 0x20dc208 (12)
+  bss base      : 0x20dc220 (266)
+  unresolved    : 0
+  users         : 1
+  references    : 0
+  symbols       : 9
+  symbol memory : 281
+    dl01_func1    = 0x20dbec0
+    rtems_main_o1 = 0x20dbec8
+    dl01_bss1     = 0x20dc220
+    dl01_bss2     = 0x20dc224
+    dl01_bss3     = 0x20dc2a0
+    dl01_data1    = 0x20dc20c
+    dl01_data2    = 0x20dc208
+    dl01_const1   = 0x20dc1e8
+    dl01_const2   = 0x20dc1e4
+  dependencies  : dl10-o2.o
+</pre></div>
+</div>
+<p>List all symbols that contain <code class="docutils literal notranslate"><span class="pre">main</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl sym main
+ /dl10-o1.o
+    rtems_main_o1 = 0x20dbec8
+ /libdl10_1.a:dl10-o2.o
+    rtems_main_o2 = 0x20dd1a0
+ /libdl10_2.a:dl10-o5.o
+    rtems_main_o5 = 0x20df280
+ /libdl10_2.a:dl10-o3.o
+    rtems_main_o3 = 0x20ddc40
+ /libdl10_1.a:dl10-o4.o
+    rtems_main_o4 = 0x20de818
+</pre></div>
+</div>
+<p>Include the base kernel image in the search:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl sym -b main
+ rtems-kernel
+    rtems_shell_main_cp      = 0x2015e9c
+    rtems_shell_main_loop    = 0x201c2bc
+    rtems_shell_main_monitor = 0x203f070
+    rtems_shell_main_mv      = 0x201a11c
+    rtems_shell_main_rm      = 0x201ad38
+ /dl10-o1.o
+    rtems_main_o1 = 0x20dbec8
+ /libdl10_1.a:dl10-o2.o
+    rtems_main_o2 = 0x20dd1a0
+ /libdl10_2.a:dl10-o5.o
+    rtems_main_o5 = 0x20df280
+ /libdl10_2.a:dl10-o3.o
+    rtems_main_o3 = 0x20ddc40
+ /libdl10_1.a:dl10-o4.o
+    rtems_main_o4 = 0x20de818
+</pre></div>
+</div>
+<p>The filter is a regular expression:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl sym -b ^rtems_task
+ rtems-kernel
+    rtems_task_create       = 0x2008934
+    rtems_task_delete       = 0x20386b8
+    rtems_task_exit         = 0x2008a98
+    rtems_task_ident        = 0x2038738
+    rtems_task_iterate      = 0x2038798
+    rtems_task_self         = 0x20387b8
+    rtems_task_set_priority = 0x20387c4
+    rtems_task_start        = 0x2008b7c
+    rtems_task_wake_after   = 0x2008bd0
+</pre></div>
+</div>
+<p>The search can be limited to a selection of object files:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl sym -o dl10-o[12].o dl01_b
+ /dl10-o1.o
+    dl01_bss1 = 0x20dc220
+    dl01_bss2 = 0x20dc224
+    dl01_bss3 = 0x20dc2a0
+SHLL [/] # rtl sym -o dl10-o[12].o dl0[12]_b
+ /dl10-o1.o
+    dl01_bss1 = 0x20dc220
+    dl01_bss2 = 0x20dc224
+    dl01_bss3 = 0x20dc2a0
+ /libdl10_1.a:dl10-o2.o
+    dl02_bss1 = 0x20dd400
+    dl02_bss2 = 0x20dd404
+    dl02_bss3 = 0x20dd420
+</pre></div>
+</div>
+<p>List the archives known to the link editor:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl ar
+/libdl10_1.a
+/libdl10_2.a
+</pre></div>
+</div>
+<p>A long listing of the archives provides the link editor details:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl ar -l
+/libdl10_1.a:
+  size    : 37132
+  symbols : 13
+  refs    : 0
+  flags   : 0
+/libdl10_2.a:
+  size    : 53050
+  symbols : 8
+  refs    : 0
+  flags   : 0
+</pre></div>
+</div>
+<p id="index-7">List the symbols an archive provides using the <code class="docutils literal notranslate"><span class="pre">-s</span></code> option:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl ar -s libdl10_1.a
+/libdl10_1.a:
+  symbols : dl02_bss1
+       dl02_bss2
+       dl02_bss3
+       dl02_data1
+       dl02_data2
+       dl04_unresolv_1
+       dl04_unresolv_2
+       dl04_unresolv_3
+       dl04_unresolv_4
+       dl04_unresolv_5
+       dl04_unresolv_6
+       rtems_main_o2
+       rtems_main_o4
+</pre></div>
+</div>
+<p id="index-8">List the duplicate symbols in the archives using the <code class="docutils literal notranslate"><span class="pre">-d</span></code> option:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl ar -d
+/libdl10_1.a:
+  dups    :
+/libdl10_2.a:
+  dups    : rtems_main_o5 (/libdl10_2.a)
+</pre></div>
+</div>
+<p>The link editor will list the first archive if finds that has the duplicate
+symbol.</p>
+<p>Call the symbol <code class="docutils literal notranslate"><span class="pre">rtems_main_o4</span></code> with no options:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl call rtems_main_o4
+dlo4: module: testsuites/libtests/dl10/dl-o4.c
+dlo4:   dl04_unresolv_1:    4: 0x20dee68: 0
+dlo4:   dl04_unresolv_2:    4: 0x20dee6c: %f
+dlo4:   dl04_unresolv_3:    1: 0x20dee70: 00
+dlo4:   dl04_unresolv_4:    4: 0x20dee74: 0
+dlo4:   dl04_unresolv_5:    4: 0x20dee38: 4
+dlo4:   dl04_unresolv_6:    4: 0x20dee58: dl-O4
+dlo5: module: testsuites/libtests/dl10/dl-o5.c
+dlo5:   dl05_unresolv_1:    8: 0x20df860: 0
+dlo5:   dl05_unresolv_2:    2: 0x20df868: 0
+dlo5:   dl05_unresolv_3:    4: 0x20df86c: 0
+dlo5:   dl05_unresolv_4:    1: 0x20df870: 0
+dlo5:   dl05_unresolv_5:    8: 0x20df878: 0
+</pre></div>
+</div>
+<p>Call a symbol in a data section of an object file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl call dl04_unresolv_3
+error: symbol not in obj text: dl04_unresolv_3
+</pre></div>
+</div>
+<p>Call the symbol <code class="docutils literal notranslate"><span class="pre">rtems_main_o5</span></code> with a single string:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl call -s rtems_main_o5 arg1 arg2 &quot;arg3 and still arg3&quot; arg4
+dlo5: module: testsuites/libtests/dl10/dl-o5.c
+dlo5:   dl05_unresolv_1:    8: 0x20df860: 0
+dlo5:   dl05_unresolv_2:    2: 0x20df868: 0
+dlo5:   dl05_unresolv_3:    4: 0x20df86c: 0
+dlo5:   dl05_unresolv_4:    1: 0x20df870: 0
+dlo5:   dl05_unresolv_5:    8: 0x20df878: 0
+</pre></div>
+</div>
+<p>Note, the call does not have any argument and the strin passed is
+ignored.</p>
+<p>Call the symbol <code class="docutils literal notranslate"><span class="pre">rtems_main_o5</span></code> with three integer arguments:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>SHLL [/] # rtl call -i rtems_main_o5 1 22 333
+dlo5: module: testsuites/libtests/dl10/dl-o5.c
+dlo5:   dl05_unresolv_1:    8: 0x20df860: 0
+dlo5:   dl05_unresolv_2:    2: 0x20df868: 0
+dlo5:   dl05_unresolv_3:    4: 0x20df86c: 0
+dlo5:   dl05_unresolv_4:    1: 0x20df870: 0
+dlo5:   dl05_unresolv_5:    8: 0x20df878: 0
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl id="index-9">
+<dt>CONFIGURATION:</dt><dd><p>This command is not included in the default shell command set. The command
+needs to be added with the shell’s <code class="docutils literal notranslate"><span class="pre">rtems_shell_add_cmd</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-shell.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shell.h&gt;</span>
+
+<span class="n">rtems_shell_init_environment</span><span class="w"> </span><span class="p">();</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rtems_shell_add_cmd</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;rtl&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="s">&quot;rtl&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="s">&quot;rtl -?&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">rtems_rtl_shell_command</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;error: command add failed</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">rtl</span></code> commanf is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_command</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The sub-command parts of the <code class="docutils literal notranslate"><span class="pre">rtl</span></code> command can be called directly. These
+calls all use the RTEMS Printer interface and as a result can be redirected
+and captured.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">list</span></code></dt><dd><p>The RTL list command.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-shell.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_list</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="o">*</span><span class="w"> </span><span class="n">printer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                  </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">                </span><span class="n">argv</span><span class="p">[]</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">sym</span></code></dt><dd><p>The RTL symbol command.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-shell.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_sym</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="o">*</span><span class="w"> </span><span class="n">printer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                  </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">                </span><span class="n">argv</span><span class="p">[]</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">sym</span></code></dt><dd><p>The RTL object command.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-shell.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_object</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="o">*</span><span class="w"> </span><span class="n">printer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                  </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">                </span><span class="n">argv</span><span class="p">[]</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">ar</span></code></dt><dd><p>The RTL object command.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-archive.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_archive</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="o">*</span><span class="w"> </span><span class="n">printer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                  </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">                </span><span class="n">argv</span><span class="p">[]</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">call</span></code></dt><dd><p>The RTL object command.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtl/rtl-archive.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">rtems_rtl_shell_call</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="o">*</span><span class="w"> </span><span class="n">printer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                  </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">                </span><span class="n">argv</span><span class="p">[]</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="network_commands.html" class="btn btn-neutral float-right" title="8. Network Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="rtems_specific_commands.html" class="btn btn-neutral float-left" title="6. RTEMS Specific Commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

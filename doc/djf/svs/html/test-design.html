@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Software validation testing specification design &mdash; RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Software validation test case specification" href="test_case_specification.html" />
+    <link rel="prev" title="5. Software validation specification task identification" href="task_identification.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="task_identification.html">5. Software validation specification task identification</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Software validation testing specification design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-boot">6.1. spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#features-to-be-tested">6.1.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#approach-refinements">6.1.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#associated-test-cases">6.1.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#associated-test-scripts">6.1.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-secondary">6.2. spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-secondary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">6.2.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">6.2.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">6.2.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">6.2.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-bsps-fatal-sparc-leon3-clock-initialization">6.3. spec:/testsuites/bsps/fatal-sparc-leon3-clock-initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">6.3.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">6.3.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">6.3.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">6.3.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-bsps-fatal-sparc-leon3-shutdown">6.4. spec:/testsuites/bsps/fatal-sparc-leon3-shutdown</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">6.4.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">6.4.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">6.4.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">6.4.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-bsps-validation-bsp-0">6.5. spec:/testsuites/bsps/validation-bsp-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">6.5.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">6.5.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">6.5.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">6.5.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-boot-processor-not-assigned-to-scheduler">6.6. spec:/testsuites/fatal-boot-processor-not-assigned-to-scheduler</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id17">6.6.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">6.6.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">6.6.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">6.6.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-idle-thread-create-failed">6.7. spec:/testsuites/fatal-idle-thread-create-failed</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id21">6.7.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">6.7.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23">6.7.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">6.7.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-idle-thread-stack-too-small">6.8. spec:/testsuites/fatal-idle-thread-stack-too-small</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id25">6.8.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">6.8.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">6.8.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id28">6.8.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-init-task-construct-failed">6.9. spec:/testsuites/fatal-init-task-construct-failed</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id29">6.9.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id30">6.9.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id31">6.9.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id32">6.9.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-mandatory-processor-not-present">6.10. spec:/testsuites/fatal-mandatory-processor-not-present</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id33">6.10.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id34">6.10.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id35">6.10.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id36">6.10.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-scheduler-requires-exactly-one-processor">6.11. spec:/testsuites/fatal-scheduler-requires-exactly-one-processor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id37">6.11.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id38">6.11.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id39">6.11.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id40">6.11.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-smp">6.12. spec:/testsuites/fatal-smp</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id41">6.12.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id42">6.12.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id43">6.12.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id44">6.12.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-start-of-mandatory-processor-failed">6.13. spec:/testsuites/fatal-start-of-mandatory-processor-failed</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id45">6.13.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id46">6.13.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id47">6.13.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id48">6.13.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-start-on-not-online-processor">6.14. spec:/testsuites/fatal-start-on-not-online-processor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id49">6.14.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id50">6.14.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id51">6.14.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id52">6.14.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-fatal-too-large-tls-size">6.15. spec:/testsuites/fatal-too-large-tls-size</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id53">6.15.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id54">6.15.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id55">6.15.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id56">6.15.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-model-0">6.16. spec:/testsuites/model-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id57">6.16.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id58">6.16.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id59">6.16.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id60">6.16.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-performance-no-clock-0">6.17. spec:/testsuites/performance-no-clock-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id61">6.17.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id62">6.17.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id63">6.17.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id64">6.17.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-terminate">6.18. spec:/testsuites/terminate</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id65">6.18.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id66">6.18.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id67">6.18.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id68">6.18.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-userext">6.19. spec:/testsuites/userext</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id69">6.19.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id70">6.19.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id71">6.19.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id72">6.19.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-0">6.20. spec:/testsuites/validation-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id73">6.20.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id74">6.20.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id75">6.20.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id76">6.20.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-1">6.21. spec:/testsuites/validation-1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id77">6.21.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id78">6.21.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id79">6.21.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id80">6.21.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-acfg-0">6.22. spec:/testsuites/validation-acfg-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id81">6.22.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id82">6.22.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id83">6.22.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id84">6.22.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-acfg-1">6.23. spec:/testsuites/validation-acfg-1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id85">6.23.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id86">6.23.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id87">6.23.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id88">6.23.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-cache">6.24. spec:/testsuites/validation-cache</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id89">6.24.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id90">6.24.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id91">6.24.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id92">6.24.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-intr">6.25. spec:/testsuites/validation-intr</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id93">6.25.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id94">6.25.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id95">6.25.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id96">6.25.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-io-kernel">6.26. spec:/testsuites/validation-io-kernel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id97">6.26.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id98">6.26.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id99">6.26.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id100">6.26.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-no-clock-0">6.27. spec:/testsuites/validation-no-clock-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id101">6.27.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id102">6.27.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id103">6.27.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id104">6.27.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-one-cpu-0">6.28. spec:/testsuites/validation-one-cpu-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id105">6.28.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id106">6.28.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id107">6.28.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id108">6.28.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-one-cpu-1">6.29. spec:/testsuites/validation-one-cpu-1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id109">6.29.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id110">6.29.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id111">6.29.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id112">6.29.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-smp-one-cpu-0">6.30. spec:/testsuites/validation-smp-one-cpu-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id113">6.30.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id114">6.30.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id115">6.30.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id116">6.30.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-smp-only-0">6.31. spec:/testsuites/validation-smp-only-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id117">6.31.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id118">6.31.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id119">6.31.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id120">6.31.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-smp-only-2">6.32. spec:/testsuites/validation-smp-only-2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id121">6.32.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id122">6.32.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id123">6.32.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id124">6.32.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-timecounter-0">6.33. spec:/testsuites/validation-timecounter-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id125">6.33.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id126">6.33.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id127">6.33.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id128">6.33.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-timecounter-1">6.34. spec:/testsuites/validation-timecounter-1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id129">6.34.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id130">6.34.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id131">6.34.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id132">6.34.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-timecounter-smp-0">6.35. spec:/testsuites/validation-timecounter-smp-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id133">6.35.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id134">6.35.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id135">6.35.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id136">6.35.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-tls-0">6.36. spec:/testsuites/validation-tls-0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id137">6.36.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id138">6.36.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id139">6.36.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id140">6.36.4. Associated test scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-testsuites-validation-tls-1">6.37. spec:/testsuites/validation-tls-1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id141">6.37.1. Features to be tested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id142">6.37.2. Approach refinements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id143">6.37.3. Associated test cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id144">6.37.4. Associated test scripts</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">7. Software validation test case specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">8. Software validation test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_analysis.html">9. Software validation analysis, inspection, review of design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform_requirements.html">10. Validation test platform requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software validation specification additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Software validation testing specification design</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/test-design.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-validation-testing-specification-design">
+<span id="softwarevalidationtestingspecificationdesign"></span><h1><span class="section-number">6. </span>Software validation testing specification design<a class="headerlink" href="#software-validation-testing-specification-design" title="Permalink to this heading"></a></h1>
+<section id="spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-boot">
+<span id="spectestsuitesbspsfatalsparcleon3cachesnoopingdisabledboot"></span><h2><span class="section-number">6.1. </span>spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-boot<a class="headerlink" href="#spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-boot" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="features-to-be-tested">
+<h3><span class="section-number">6.1.1. </span>Features to be tested<a class="headerlink" href="#features-to-be-tested" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="approach-refinements">
+<h3><span class="section-number">6.1.2. </span>Approach refinements<a class="headerlink" href="#approach-refinements" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-boot.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-sparc-leon3-cache-snooping-disabled-boot.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledBoot&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN BspSparcLeon3ValFatalCacheSnoopingDisabledBoot_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="associated-test-cases">
+<h3><span class="section-number">6.1.3. </span>Associated test cases<a class="headerlink" href="#associated-test-cases" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specbspsparcleon3valfatalcachesnoopingdisabledboot"><span class="std std-ref">spec:/bsp/sparc/leon3/val/fatal-cache-snooping-disabled-boot</span></a></p></li>
+</ul>
+</section>
+<section id="associated-test-scripts">
+<h3><span class="section-number">6.1.4. </span>Associated test scripts<a class="headerlink" href="#associated-test-scripts" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-secondary">
+<span id="spectestsuitesbspsfatalsparcleon3cachesnoopingdisabledsecondary"></span><h2><span class="section-number">6.2. </span>spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-secondary<a class="headerlink" href="#spec-testsuites-bsps-fatal-sparc-leon3-cache-snooping-disabled-secondary" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id1">
+<h3><span class="section-number">6.2.1. </span>Features to be tested<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id2">
+<h3><span class="section-number">6.2.2. </span>Approach refinements<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-sparc-leon3-cache-snooping-disabled-secondary.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledSecondary&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN \</span>
+<span class="cp">  BspSparcLeon3ValFatalCacheSnoopingDisabledSecondary_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h3><span class="section-number">6.2.3. </span>Associated test cases<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specbspsparcleon3valfatalcachesnoopingdisabledsecondary"><span class="std std-ref">spec:/bsp/sparc/leon3/val/fatal-cache-snooping-disabled-secondary</span></a></p></li>
+</ul>
+</section>
+<section id="id4">
+<h3><span class="section-number">6.2.4. </span>Associated test scripts<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-bsps-fatal-sparc-leon3-clock-initialization">
+<span id="spectestsuitesbspsfatalsparcleon3clockinitialization"></span><h2><span class="section-number">6.3. </span>spec:/testsuites/bsps/fatal-sparc-leon3-clock-initialization<a class="headerlink" href="#spec-testsuites-bsps-fatal-sparc-leon3-clock-initialization" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id5">
+<h3><span class="section-number">6.3.1. </span>Features to be tested<a class="headerlink" href="#id5" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">6.3.2. </span>Approach refinements<a class="headerlink" href="#id6" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-clock-initialization.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-sparc-leon3-clock-initialization.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesBspsFatalSparcLeon3ClockInitialization&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN BspSparcLeon3ValFatalClockInitialization_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id7">
+<h3><span class="section-number">6.3.3. </span>Associated test cases<a class="headerlink" href="#id7" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specbspsparcleon3valfatalclockinitialization"><span class="std std-ref">spec:/bsp/sparc/leon3/val/fatal-clock-initialization</span></a></p></li>
+</ul>
+</section>
+<section id="id8">
+<h3><span class="section-number">6.3.4. </span>Associated test scripts<a class="headerlink" href="#id8" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-clock-initialization.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-bsps-fatal-sparc-leon3-shutdown">
+<span id="spectestsuitesbspsfatalsparcleon3shutdown"></span><h2><span class="section-number">6.4. </span>spec:/testsuites/bsps/fatal-sparc-leon3-shutdown<a class="headerlink" href="#spec-testsuites-bsps-fatal-sparc-leon3-shutdown" title="Permalink to this heading"></a></h2>
+<p>This validation test suite provides an application configuration to perform a
+shutdown.</p>
+<section id="id9">
+<h3><span class="section-number">6.4.1. </span>Features to be tested<a class="headerlink" href="#id9" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">6.4.2. </span>Approach refinements<a class="headerlink" href="#id10" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>ts-config.h</p></li>
+<li><p>tx-support.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><ul class="simple">
+<li><p>rtems.h</p></li>
+<li><p>rtems/bspIo.h</p></li>
+<li><p>rtems/test.h</p></li>
+<li><p>rtems/test-info.h</p></li>
+<li><p>rtems/testopts.h</p></li>
+<li><p>rtems/score/smpimpl.h</p></li>
+</ul>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesBspsFatalSparcLeon3Shutdown&quot;</span><span class="p">;</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="p">];</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T_action</span><span class="w"> </span><span class="n">actions</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">T_report_hash_sha256</span>
+<span class="p">};</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T_config</span><span class="w"> </span><span class="n">test_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">buf_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="p">.</span><span class="n">putchar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_put_char</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTEMS_TEST_VERBOSITY</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_now_tick</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">allocate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_memory_allocate</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">deallocate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_memory_deallocate</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">action_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_ARRAY_SIZE</span><span class="p">(</span><span class="w"> </span><span class="n">actions</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="p">.</span><span class="n">actions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actions</span>
+<span class="p">};</span>
+
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">__real__CPU_Fatal_halt</span><span class="p">(</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">CPU_Uint32ptr</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">__wrap__CPU_Fatal_halt</span><span class="p">(</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">CPU_Uint32ptr</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">__wrap__CPU_Fatal_halt</span><span class="p">(</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">CPU_Uint32ptr</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">exit_code</span><span class="p">;</span>
+
+
+<span class="w">  </span><span class="n">T_register</span><span class="p">();</span>
+
+<span class="w">  </span><span class="n">exit_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_main</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">test_config</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">exit_code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_test_end</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="p">}</span>
+
+<span class="cp">#if defined(RTEMS_GCOV_COVERAGE)</span>
+<span class="w">  </span><span class="n">rtems_test_gcov_dump_info</span><span class="p">();</span>
+
+<span class="cp">#endif</span>
+<span class="w">  </span><span class="n">__real__CPU_Fatal_halt</span><span class="p">(</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#if defined(RTEMS_SMP)</span>
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )</span>
+<span class="cp">#endif </span><span class="cm">/* RTEMS_SMP */</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_FILE_DESCRIPTORS 0</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_USER_EXTENSIONS 1</span>
+
+<span class="cp">#define CONFIGURE_DISABLE_NEWLIB_REENTRANCY</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DISABLE_FILESYSTEM</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">ShutdownIdleBody</span><span class="p">(</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="cp">#if defined(RTEMS_SMP)</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">rtems_scheduler_get_processor</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_test_begin</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">,</span><span class="w"> </span><span class="n">TEST_STATE</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">rtems_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">RTEMS_FATAL_SOURCE_SMP</span><span class="p">,</span><span class="w"> </span><span class="n">SMP_FATAL_SHUTDOWN</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">_CPU_Thread_Idle_body</span><span class="p">(</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">);</span>
+
+<span class="cp">#else</span>
+<span class="w">  </span><span class="n">rtems_test_begin</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">,</span><span class="w"> </span><span class="n">TEST_STATE</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">rtems_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">RTEMS_FATAL_SOURCE_APPLICATION</span><span class="p">,</span><span class="w"> </span><span class="mi">123</span><span class="w"> </span><span class="p">);</span>
+
+<span class="cp">#endif</span>
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_BODY ShutdownIdleBody</span>
+
+<span class="cp">#define CONFIGURE_INITIAL_EXTENSIONS { .fatal = FatalInitialExtension }</span>
+
+<span class="cp">#define CONFIGURE_INIT</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/confdefs.h&gt;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id11">
+<h3><span class="section-number">6.4.3. </span>Associated test cases<a class="headerlink" href="#id11" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specbspsparcleon3valfatalshutdownhalt"><span class="std std-ref">spec:/bsp/sparc/leon3/val/fatal-shutdown-halt</span></a></p></li>
+</ul>
+</section>
+<section id="id12">
+<h3><span class="section-number">6.4.4. </span>Associated test scripts<a class="headerlink" href="#id12" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-bsps-validation-bsp-0">
+<span id="spectestsuitesbspsvalidationbsp0"></span><h2><span class="section-number">6.5. </span>spec:/testsuites/bsps/validation-bsp-0<a class="headerlink" href="#spec-testsuites-bsps-validation-bsp-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+target-specific tests.</p>
+<section id="id13">
+<h3><span class="section-number">6.5.1. </span>Features to be tested<a class="headerlink" href="#id13" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">6.5.2. </span>Approach refinements<a class="headerlink" href="#id14" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/bsps/ts-validation-bsp-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesBspsValidationBsp0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id15">
+<h3><span class="section-number">6.5.3. </span>Associated test cases<a class="headerlink" href="#id15" title="Permalink to this heading"></a></h3>
+<p>No associated test cases.</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">6.5.4. </span>Associated test scripts<a class="headerlink" href="#id16" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/bsps/ts-validation-bsp-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-boot-processor-not-assigned-to-scheduler">
+<span id="spectestsuitesfatalbootprocessornotassignedtoscheduler"></span><h2><span class="section-number">6.6. </span>spec:/testsuites/fatal-boot-processor-not-assigned-to-scheduler<a class="headerlink" href="#spec-testsuites-fatal-boot-processor-not-assigned-to-scheduler" title="Permalink to this heading"></a></h2>
+<p>This validation test suite uses an application configuration which triggers a
+fatal error during system initialization.</p>
+<section id="id17">
+<h3><span class="section-number">6.6.1. </span>Features to be tested<a class="headerlink" href="#id17" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">6.6.2. </span>Approach refinements<a class="headerlink" href="#id18" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-boot-processor-not-assigned-to-scheduler.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalBootProcessorNotAssignedToScheduler&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN \</span>
+<span class="cp">  ScoreSmpValFatalBootProcessorNotAssignedToScheduler_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN_NO_SCHEDULER, \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id19">
+<h3><span class="section-number">6.6.3. </span>Associated test cases<a class="headerlink" href="#id19" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatalbootprocessornotassignedtoscheduler"><span class="std std-ref">spec:/score/smp/val/fatal-boot-processor-not-assigned-to-scheduler</span></a></p></li>
+</ul>
+</section>
+<section id="id20">
+<h3><span class="section-number">6.6.4. </span>Associated test scripts<a class="headerlink" href="#id20" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-idle-thread-create-failed">
+<span id="spectestsuitesfatalidlethreadcreatefailed"></span><h2><span class="section-number">6.7. </span>spec:/testsuites/fatal-idle-thread-create-failed<a class="headerlink" href="#spec-testsuites-fatal-idle-thread-create-failed" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which is triggered by a fatal
+error during system initialization.</p>
+<section id="id21">
+<h3><span class="section-number">6.7.1. </span>Features to be tested<a class="headerlink" href="#id21" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id22">
+<h3><span class="section-number">6.7.2. </span>Approach refinements<a class="headerlink" href="#id22" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-idle-thread-create-failed.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-idle-thread-create-failed.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalIdleThreadCreateFailed&quot;</span><span class="p">;</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">CreateTask</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_tcb</span><span class="w"> </span><span class="o">*</span><span class="n">executing</span><span class="p">,</span><span class="w"> </span><span class="n">rtems_tcb</span><span class="w"> </span><span class="o">*</span><span class="n">created</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">executing</span><span class="p">;</span>
+
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">created</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreThreadValFatalIdleThreadCreateFailed_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION</span>
+
+<span class="cp">#define FATAL_SYSINIT_INITIAL_EXTENSION { .thread_create = CreateTask }</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id23">
+<h3><span class="section-number">6.7.3. </span>Associated test cases<a class="headerlink" href="#id23" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalfatalidlethreadcreatefailed"><span class="std std-ref">spec:/score/thread/val/fatal-idle-thread-create-failed</span></a></p></li>
+</ul>
+</section>
+<section id="id24">
+<h3><span class="section-number">6.7.4. </span>Associated test scripts<a class="headerlink" href="#id24" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-idle-thread-create-failed.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-idle-thread-stack-too-small">
+<span id="spectestsuitesfatalidlethreadstacktoosmall"></span><h2><span class="section-number">6.8. </span>spec:/testsuites/fatal-idle-thread-stack-too-small<a class="headerlink" href="#spec-testsuites-fatal-idle-thread-stack-too-small" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id25">
+<h3><span class="section-number">6.8.1. </span>Features to be tested<a class="headerlink" href="#id25" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id26">
+<h3><span class="section-number">6.8.2. </span>Approach refinements<a class="headerlink" href="#id26" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-idle-thread-stack-too-small.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-idle-thread-stack-too-small.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalIdleThreadStackTooSmall&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreThreadValFatalIdleThreadStackTooSmall_Run</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">_Thread_local</span><span class="w"> </span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">zero</span><span class="p">[</span><span class="w"> </span><span class="n">RTEMS_MINIMUM_STACK_SIZE</span><span class="w"> </span><span class="p">];</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_task_argument</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">rtems_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">RTEMS_FATAL_SOURCE_EXIT</span><span class="p">,</span><span class="w"> </span><span class="n">zero</span><span class="p">[</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_TASKS 1</span>
+
+<span class="cp">#define CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE 1</span>
+
+<span class="cp">#define CONFIGURE_INIT_TASK_PRIORITY 0</span>
+
+<span class="cp">#define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_RTEMS_INIT_TASKS_TABLE</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id27">
+<h3><span class="section-number">6.8.3. </span>Associated test cases<a class="headerlink" href="#id27" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalfatalidlethreadstacktoosmall"><span class="std std-ref">spec:/score/thread/val/fatal-idle-thread-stack-too-small</span></a></p></li>
+</ul>
+</section>
+<section id="id28">
+<h3><span class="section-number">6.8.4. </span>Associated test scripts<a class="headerlink" href="#id28" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-idle-thread-stack-too-small.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-init-task-construct-failed">
+<span id="spectestsuitesfatalinittaskconstructfailed"></span><h2><span class="section-number">6.9. </span>spec:/testsuites/fatal-init-task-construct-failed<a class="headerlink" href="#spec-testsuites-fatal-init-task-construct-failed" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id29">
+<h3><span class="section-number">6.9.1. </span>Features to be tested<a class="headerlink" href="#id29" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id30">
+<h3><span class="section-number">6.9.2. </span>Approach refinements<a class="headerlink" href="#id30" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-init-task-construct-failed.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-init-task-construct-failed.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalInitTaskConstructFailed&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN AcfgValFatalInitTaskConstructFailed_Run</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_task_argument</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">rtems_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">RTEMS_FATAL_SOURCE_EXIT</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_TASKS 1</span>
+
+<span class="cp">#define CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE 1</span>
+
+<span class="cp">#define CONFIGURE_INIT_TASK_PRIORITY 0</span>
+
+<span class="cp">#define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_RTEMS_INIT_TASKS_TABLE</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id31">
+<h3><span class="section-number">6.9.3. </span>Associated test cases<a class="headerlink" href="#id31" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalfatalinittaskconstructfailed"><span class="std std-ref">spec:/acfg/val/fatal-init-task-construct-failed</span></a></p></li>
+</ul>
+</section>
+<section id="id32">
+<h3><span class="section-number">6.9.4. </span>Associated test scripts<a class="headerlink" href="#id32" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-init-task-construct-failed.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-mandatory-processor-not-present">
+<span id="spectestsuitesfatalmandatoryprocessornotpresent"></span><h2><span class="section-number">6.10. </span>spec:/testsuites/fatal-mandatory-processor-not-present<a class="headerlink" href="#spec-testsuites-fatal-mandatory-processor-not-present" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id33">
+<h3><span class="section-number">6.10.1. </span>Features to be tested<a class="headerlink" href="#id33" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id34">
+<h3><span class="section-number">6.10.2. </span>Approach refinements<a class="headerlink" href="#id34" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-mandatory-processor-not-present.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-mandatory-processor-not-present.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalMandatoryProcessorNotPresent&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreSmpValFatalMandatoryProcessorNotPresent_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 32</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id35">
+<h3><span class="section-number">6.10.3. </span>Associated test cases<a class="headerlink" href="#id35" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatalmandatoryprocessornotpresent"><span class="std std-ref">spec:/score/smp/val/fatal-mandatory-processor-not-present</span></a></p></li>
+</ul>
+</section>
+<section id="id36">
+<h3><span class="section-number">6.10.4. </span>Associated test scripts<a class="headerlink" href="#id36" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-mandatory-processor-not-present.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-scheduler-requires-exactly-one-processor">
+<span id="spectestsuitesfatalschedulerrequiresexactlyoneprocessor"></span><h2><span class="section-number">6.11. </span>spec:/testsuites/fatal-scheduler-requires-exactly-one-processor<a class="headerlink" href="#spec-testsuites-fatal-scheduler-requires-exactly-one-processor" title="Permalink to this heading"></a></h2>
+<p>This validation test suite uses an application configuration which triggers a
+fatal error during system initialization.</p>
+<section id="id37">
+<h3><span class="section-number">6.11.1. </span>Features to be tested<a class="headerlink" href="#id37" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id38">
+<h3><span class="section-number">6.11.2. </span>Approach refinements<a class="headerlink" href="#id38" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-scheduler-requires-exactly-one-processor.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-scheduler-requires-exactly-one-processor.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalSchedulerRequiresExactlyOneProcessor&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN \</span>
+<span class="cp">  ScoreSmpValFatalSchedulerRequiresExactlyOneProcessor_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/schedulerpriority.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_PRIORITY</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_PRIORITY</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_PRIORITY( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id39">
+<h3><span class="section-number">6.11.3. </span>Associated test cases<a class="headerlink" href="#id39" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatalschedulerrequiresexactlyoneprocessor"><span class="std std-ref">spec:/score/smp/val/fatal-scheduler-requires-exactly-one-processor</span></a></p></li>
+</ul>
+</section>
+<section id="id40">
+<h3><span class="section-number">6.11.4. </span>Associated test scripts<a class="headerlink" href="#id40" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-scheduler-requires-exactly-one-processor.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-smp">
+<span id="spectestsuitesfatalsmp"></span><h2><span class="section-number">6.12. </span>spec:/testsuites/fatal-smp<a class="headerlink" href="#spec-testsuites-fatal-smp" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers
+SMP-specific fatal errors.</p>
+<section id="id41">
+<h3><span class="section-number">6.12.1. </span>Features to be tested<a class="headerlink" href="#id41" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id42">
+<h3><span class="section-number">6.12.2. </span>Approach refinements<a class="headerlink" href="#id42" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-smp.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-smp.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalSmp&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreSmpValFatal_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 3</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN_NO_SCHEDULER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id43">
+<h3><span class="section-number">6.12.3. </span>Associated test cases<a class="headerlink" href="#id43" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatal"><span class="std std-ref">spec:/score/smp/val/fatal</span></a></p></li>
+</ul>
+</section>
+<section id="id44">
+<h3><span class="section-number">6.12.4. </span>Associated test scripts<a class="headerlink" href="#id44" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-smp.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-start-of-mandatory-processor-failed">
+<span id="spectestsuitesfatalstartofmandatoryprocessorfailed"></span><h2><span class="section-number">6.13. </span>spec:/testsuites/fatal-start-of-mandatory-processor-failed<a class="headerlink" href="#spec-testsuites-fatal-start-of-mandatory-processor-failed" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id45">
+<h3><span class="section-number">6.13.1. </span>Features to be tested<a class="headerlink" href="#id45" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id46">
+<h3><span class="section-number">6.13.2. </span>Approach refinements<a class="headerlink" href="#id46" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-start-of-mandatory-processor-failed.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-start-of-mandatory-processor-failed.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalStartOfMandatoryProcessorFailed&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreSmpValFatalStartOfMandatoryProcessorFailed_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id47">
+<h3><span class="section-number">6.13.3. </span>Associated test cases<a class="headerlink" href="#id47" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatalstartofmandatoryprocessorfailed"><span class="std std-ref">spec:/score/smp/val/fatal-start-of-mandatory-processor-failed</span></a></p></li>
+</ul>
+</section>
+<section id="id48">
+<h3><span class="section-number">6.13.4. </span>Associated test scripts<a class="headerlink" href="#id48" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-start-of-mandatory-processor-failed.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-start-on-not-online-processor">
+<span id="spectestsuitesfatalstartonnotonlineprocessor"></span><h2><span class="section-number">6.14. </span>spec:/testsuites/fatal-start-on-not-online-processor<a class="headerlink" href="#spec-testsuites-fatal-start-on-not-online-processor" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id49">
+<h3><span class="section-number">6.14.1. </span>Features to be tested<a class="headerlink" href="#id49" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id50">
+<h3><span class="section-number">6.14.2. </span>Approach refinements<a class="headerlink" href="#id50" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-start-on-not-online-processor.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-start-on-not-online-processor.h</p></li>
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalStartOnNotOnlineProcessor&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN ScoreSmpValFatalStartOnNotOnlineProcessor_Run</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_BODY _CPU_Thread_Idle_body</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id51">
+<h3><span class="section-number">6.14.3. </span>Associated test cases<a class="headerlink" href="#id51" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalfatalstartonnotonlineprocessor"><span class="std std-ref">spec:/score/smp/val/fatal-start-on-not-online-processor</span></a></p></li>
+</ul>
+</section>
+<section id="id52">
+<h3><span class="section-number">6.14.4. </span>Associated test scripts<a class="headerlink" href="#id52" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-start-on-not-online-processor.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-fatal-too-large-tls-size">
+<span id="spectestsuitesfataltoolargetlssize"></span><h2><span class="section-number">6.15. </span>spec:/testsuites/fatal-too-large-tls-size<a class="headerlink" href="#spec-testsuites-fatal-too-large-tls-size" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case which triggers a fatal error
+during system initialization.</p>
+<section id="id53">
+<h3><span class="section-number">6.15.1. </span>Features to be tested<a class="headerlink" href="#id53" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id54">
+<h3><span class="section-number">6.15.2. </span>Approach refinements<a class="headerlink" href="#id54" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-fatal-too-large-tls-size.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-fatal-too-large-tls-size.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesFatalTooLargeTlsSize&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define FATAL_SYSINIT_RUN AcfgValFatalTooLargeTlsSize_Run</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_THREAD_LOCAL_STORAGE_SIZE \</span>
+<span class="cp">  RTEMS_TASK_STORAGE_ALIGNMENT</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-fatal-sysinit.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id55">
+<h3><span class="section-number">6.15.3. </span>Associated test cases<a class="headerlink" href="#id55" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalfataltoolargetlssize"><span class="std std-ref">spec:/acfg/val/fatal-too-large-tls-size</span></a></p></li>
+</ul>
+</section>
+<section id="id56">
+<h3><span class="section-number">6.15.4. </span>Associated test scripts<a class="headerlink" href="#id56" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-fatal-too-large-tls-size.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-model-0">
+<span id="spectestsuitesmodel0"></span><h2><span class="section-number">6.16. </span>spec:/testsuites/model-0<a class="headerlink" href="#spec-testsuites-model-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose test suite provides enough resources to run basic tests
+for all specified managers and functions.  It is intended for model based
+testing.</p>
+<section id="id57">
+<h3><span class="section-number">6.16.1. </span>Features to be tested<a class="headerlink" href="#id57" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id58">
+<h3><span class="section-number">6.16.2. </span>Approach refinements<a class="headerlink" href="#id58" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-model-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesModel0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 4</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id59">
+<h3><span class="section-number">6.16.3. </span>Associated test cases<a class="headerlink" href="#id59" title="Permalink to this heading"></a></h3>
+<p>No associated test cases.</p>
+</section>
+<section id="id60">
+<h3><span class="section-number">6.16.4. </span>Associated test scripts<a class="headerlink" href="#id60" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-model-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-performance-no-clock-0">
+<span id="spectestsuitesperformancenoclock0"></span><h2><span class="section-number">6.17. </span>spec:/testsuites/performance-no-clock-0<a class="headerlink" href="#spec-testsuites-performance-no-clock-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose performance test suite provides enough resources to run
+basic performance tests for all specified managers and functions.</p>
+<section id="id61">
+<h3><span class="section-number">6.17.1. </span>Features to be tested<a class="headerlink" href="#id61" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id62">
+<h3><span class="section-number">6.17.2. </span>Approach refinements<a class="headerlink" href="#id62" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-performance-no-clock-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><ul class="simple">
+<li><p>rtems/test-info.h</p></li>
+</ul>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesPerformanceNoClock0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 4</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id63">
+<h3><span class="section-number">6.17.3. </span>Associated test cases<a class="headerlink" href="#id63" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarriervalperf"><span class="std std-ref">spec:/rtems/barrier/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventvalperf"><span class="std std-ref">spec:/rtems/event/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagevalperf"><span class="std std-ref">spec:/rtems/message/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartvalperf"><span class="std std-ref">spec:/rtems/part/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemvalperf"><span class="std std-ref">spec:/rtems/sem/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskvalperf"><span class="std std-ref">spec:/rtems/task/val/perf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorecpuvalperf"><span class="std std-ref">spec:/score/cpu/val/perf</span></a></p></li>
+</ul>
+</section>
+<section id="id64">
+<h3><span class="section-number">6.17.4. </span>Associated test scripts<a class="headerlink" href="#id64" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-performance-no-clock-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-terminate">
+<span id="spectestsuitesterminate"></span><h2><span class="section-number">6.18. </span>spec:/testsuites/terminate<a class="headerlink" href="#spec-testsuites-terminate" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test case for the system termination
+procedure.</p>
+<section id="id65">
+<h3><span class="section-number">6.18.1. </span>Features to be tested<a class="headerlink" href="#id65" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id66">
+<h3><span class="section-number">6.18.2. </span>Approach refinements<a class="headerlink" href="#id66" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-terminate.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tc-userext.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesTerminate&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#define CONFIGURE_INITIAL_EXTENSIONS \</span>
+<span class="cp">  { .fatal = FatalExtension0 }, \</span>
+<span class="cp">  { .fatal = FatalExtension1 }</span>
+
+<span class="cp">#define CONFIGURE_DISABLE_BSP_SETTINGS</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id67">
+<h3><span class="section-number">6.18.3. </span>Associated test cases<a class="headerlink" href="#id67" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreinterrvalterminate"><span class="std std-ref">spec:/score/interr/val/terminate</span></a></p></li>
+</ul>
+</section>
+<section id="id68">
+<h3><span class="section-number">6.18.4. </span>Associated test scripts<a class="headerlink" href="#id68" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-terminate.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-userext">
+<span id="spectestsuitesuserext"></span><h2><span class="section-number">6.19. </span>spec:/testsuites/userext<a class="headerlink" href="#spec-testsuites-userext" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains a test cases related to the invocation of
+user extensions.</p>
+<section id="id69">
+<h3><span class="section-number">6.19.1. </span>Features to be tested<a class="headerlink" href="#id69" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id70">
+<h3><span class="section-number">6.19.2. </span>Approach refinements<a class="headerlink" href="#id70" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-userext.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tc-userext.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesUserext&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#define CONFIGURE_INITIAL_EXTENSIONS \</span>
+<span class="cp">  { \</span>
+<span class="cp">    .thread_begin = ThreadBeginExtension0, \</span>
+<span class="cp">    .thread_create = ThreadCreateExtension0, \</span>
+<span class="cp">    .thread_delete = ThreadDeleteExtension0, \</span>
+<span class="cp">    .thread_exitted = ThreadExittedExtension0, \</span>
+<span class="cp">    .thread_restart = ThreadRestartExtension0, \</span>
+<span class="cp">    .thread_start = ThreadStartExtension0, \</span>
+<span class="cp">    .thread_switch = ThreadSwitchExtension0, \</span>
+<span class="cp">    .thread_terminate = ThreadTerminateExtension0 \</span>
+<span class="cp">  }, { \</span>
+<span class="cp">    .thread_begin = ThreadBeginExtension1, \</span>
+<span class="cp">    .thread_create = ThreadCreateExtension1, \</span>
+<span class="cp">    .thread_delete = ThreadDeleteExtension1, \</span>
+<span class="cp">    .thread_exitted = ThreadExittedExtension1, \</span>
+<span class="cp">    .thread_restart = ThreadRestartExtension1, \</span>
+<span class="cp">    .thread_start = ThreadStartExtension1, \</span>
+<span class="cp">    .thread_switch = ThreadSwitchExtension1, \</span>
+<span class="cp">    .thread_terminate = ThreadTerminateExtension1 \</span>
+<span class="cp">  }</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_BODY IdleBody</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id71">
+<h3><span class="section-number">6.19.3. </span>Associated test cases<a class="headerlink" href="#id71" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsuserextvaluserext"><span class="std std-ref">spec:/rtems/userext/val/userext</span></a></p></li>
+</ul>
+</section>
+<section id="id72">
+<h3><span class="section-number">6.19.4. </span>Associated test scripts<a class="headerlink" href="#id72" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-userext.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-0">
+<span id="spectestsuitesvalidation0"></span><h2><span class="section-number">6.20. </span>spec:/testsuites/validation-0<a class="headerlink" href="#spec-testsuites-validation-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions.</p>
+<section id="id73">
+<h3><span class="section-number">6.20.1. </span>Features to be tested<a class="headerlink" href="#id73" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id74">
+<h3><span class="section-number">6.20.2. </span>Approach refinements<a class="headerlink" href="#id74" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidation0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 5</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id75">
+<h3><span class="section-number">6.20.3. </span>Associated test cases<a class="headerlink" href="#id75" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalapplneedsclockdriver"><span class="std std-ref">spec:/acfg/val/appl-needs-clock-driver</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventvalsendreceive"><span class="std std-ref">spec:/rtems/event/val/send-receive</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventvalsystemsendreceive"><span class="std std-ref">spec:/rtems/event/val/system-send-receive</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalidlebodynoreturn"><span class="std std-ref">spec:/score/thread/val/idle-body-no-return</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#speccreqposixmemalign"><span class="std std-ref">spec:/c/req/posix-memalign</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventreqsendreceive"><span class="std std-ref">spec:/rtems/event/req/send-receive</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmallocreqcalloc"><span class="std std-ref">spec:/rtems/malloc/req/calloc</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmallocreqmalloc"><span class="std std-ref">spec:/rtems/malloc/req/malloc</span></a></p></li>
+</ul>
+</section>
+<section id="id76">
+<h3><span class="section-number">6.20.4. </span>Associated test scripts<a class="headerlink" href="#id76" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-1">
+<span id="spectestsuitesvalidation1"></span><h2><span class="section-number">6.21. </span>spec:/testsuites/validation-1<a class="headerlink" href="#spec-testsuites-validation-1" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions.</p>
+<section id="id77">
+<h3><span class="section-number">6.21.1. </span>Features to be tested<a class="headerlink" href="#id77" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id78">
+<h3><span class="section-number">6.21.2. </span>Approach refinements<a class="headerlink" href="#id78" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-1.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidation1&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 5</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id79">
+<h3><span class="section-number">6.21.3. </span>Associated test cases<a class="headerlink" href="#id79" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqconstruct"><span class="std std-ref">spec:/rtems/task/req/construct</span></a></p></li>
+</ul>
+</section>
+<section id="id80">
+<h3><span class="section-number">6.21.4. </span>Associated test scripts<a class="headerlink" href="#id80" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-1.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-acfg-0">
+<span id="spectestsuitesvalidationacfg0"></span><h2><span class="section-number">6.22. </span>spec:/testsuites/validation-acfg-0<a class="headerlink" href="#spec-testsuites-validation-acfg-0" title="Permalink to this heading"></a></h2>
+<p>This validation test suite is used to validate the default value of
+application configuration options taking the optional BSP provided settings
+into account.</p>
+<section id="id81">
+<h3><span class="section-number">6.22.1. </span>Features to be tested<a class="headerlink" href="#id81" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id82">
+<h3><span class="section-number">6.22.2. </span>Approach refinements<a class="headerlink" href="#id82" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-acfg-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>ts-acfg.h</p></li>
+<li><p>tx-support.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationAcfg0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">IdleBody</span><span class="p">(</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">ignored</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">ignored</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">RunTestSuite</span><span class="p">();</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_BODY IdleBody</span>
+
+<span class="cp">#define CONFIGURE_INIT</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/confdefs.h&gt;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id83">
+<h3><span class="section-number">6.22.3. </span>Associated test cases<a class="headerlink" href="#id83" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalappldoesnotneedclockdriver"><span class="std std-ref">spec:/acfg/val/appl-does-not-need-clock-driver</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvaldefault"><span class="std std-ref">spec:/acfg/val/default</span></a></p></li>
+</ul>
+</section>
+<section id="id84">
+<h3><span class="section-number">6.22.4. </span>Associated test scripts<a class="headerlink" href="#id84" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-acfg-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-acfg-1">
+<span id="spectestsuitesvalidationacfg1"></span><h2><span class="section-number">6.23. </span>spec:/testsuites/validation-acfg-1<a class="headerlink" href="#spec-testsuites-validation-acfg-1" title="Permalink to this heading"></a></h2>
+<p>This validation test suite is used to validate the default value of
+application configuration options where all optional BSP provided settings
+are disabled.</p>
+<section id="id85">
+<h3><span class="section-number">6.23.1. </span>Features to be tested<a class="headerlink" href="#id85" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id86">
+<h3><span class="section-number">6.23.2. </span>Approach refinements<a class="headerlink" href="#id86" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-acfg-1.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>ts-acfg.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><ul class="simple">
+<li><p>bsp.h</p></li>
+</ul>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationAcfg1&quot;</span><span class="p">;</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">FatalExtension</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_fatal_source</span><span class="w"> </span><span class="n">source</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w">               </span><span class="n">always_set_to_false</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_fatal_code</span><span class="w">   </span><span class="n">code</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rtems_extensions_table</span><span class="w"> </span><span class="n">bsp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_INITIAL_EXTENSION</span><span class="p">;</span>
+
+
+<span class="w">  </span><span class="p">(</span><span class="w"> </span><span class="o">*</span><span class="n">bsp</span><span class="p">.</span><span class="n">fatal</span><span class="w"> </span><span class="p">)(</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">always_set_to_false</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_task_argument</span><span class="w"> </span><span class="n">arg</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">RunTestSuite</span><span class="p">();</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_INITIAL_EXTENSIONS { .fatal = FatalExtension }</span>
+
+<span class="cp">#define CONFIGURE_DISABLE_BSP_SETTINGS</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_TASKS 1</span>
+
+<span class="cp">#define CONFIGURE_RTEMS_INIT_TASKS_TABLE</span>
+
+<span class="cp">#define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE \</span>
+<span class="cp">  RTEMS_TASK_STORAGE_SIZE( \</span>
+<span class="cp">    RTEMS_MINIMUM_STACK_SIZE, \</span>
+<span class="cp">    RTEMS_DEFAULT_ATTRIBUTES \</span>
+<span class="cp">  )</span>
+
+<span class="cp">#define CONFIGURE_INIT</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/confdefs.h&gt;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id87">
+<h3><span class="section-number">6.23.3. </span>Associated test cases<a class="headerlink" href="#id87" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvaldisabledbspsettings"><span class="std std-ref">spec:/acfg/val/disabled-bsp-settings</span></a></p></li>
+</ul>
+</section>
+<section id="id88">
+<h3><span class="section-number">6.23.4. </span>Associated test scripts<a class="headerlink" href="#id88" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-acfg-1.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-cache">
+<span id="spectestsuitesvalidationcache"></span><h2><span class="section-number">6.24. </span>spec:/testsuites/validation-cache<a class="headerlink" href="#spec-testsuites-validation-cache" title="Permalink to this heading"></a></h2>
+<p>This validation test suite provides enough resources to run tests for the
+directives of the &#64;ref RTEMSAPIClassicCache.</p>
+<section id="id89">
+<h3><span class="section-number">6.24.1. </span>Features to be tested<a class="headerlink" href="#id89" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id90">
+<h3><span class="section-number">6.24.2. </span>Approach refinements<a class="headerlink" href="#id90" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-cache.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationCache&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 4</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id91">
+<h3><span class="section-number">6.24.3. </span>Associated test cases<a class="headerlink" href="#id91" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemscachevalcache"><span class="std std-ref">spec:/rtems/cache/val/cache</span></a></p></li>
+</ul>
+</section>
+<section id="id92">
+<h3><span class="section-number">6.24.4. </span>Associated test scripts<a class="headerlink" href="#id92" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-cache.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-intr">
+<span id="spectestsuitesvalidationintr"></span><h2><span class="section-number">6.25. </span>spec:/testsuites/validation-intr<a class="headerlink" href="#spec-testsuites-validation-intr" title="Permalink to this heading"></a></h2>
+<p>This validation test suite provides enough resources to run tests for the
+interrupt controller related directives of the &#64;ref RTEMSAPIClassicIntr.</p>
+<section id="id93">
+<h3><span class="section-number">6.25.1. </span>Features to be tested<a class="headerlink" href="#id93" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id94">
+<h3><span class="section-number">6.25.2. </span>Approach refinements<a class="headerlink" href="#id94" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-intr.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationIntr&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 5</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id95">
+<h3><span class="section-number">6.25.3. </span>Associated test cases<a class="headerlink" href="#id95" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreisrvalisr"><span class="std std-ref">spec:/score/isr/val/isr</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specbspreqinterrupthandlerdispatchunchecked"><span class="std std-ref">spec:/bsp/req/interrupt-handler-dispatch-unchecked</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqclear"><span class="std std-ref">spec:/rtems/intr/req/clear</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqentryinstall"><span class="std std-ref">spec:/rtems/intr/req/entry-install</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqentryremove"><span class="std std-ref">spec:/rtems/intr/req/entry-remove</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqgetaffinity"><span class="std std-ref">spec:/rtems/intr/req/get-affinity</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqgetattributes"><span class="std std-ref">spec:/rtems/intr/req/get-attributes</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqhandleriterate"><span class="std std-ref">spec:/rtems/intr/req/handler-iterate</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqispending"><span class="std std-ref">spec:/rtems/intr/req/is-pending</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqraise"><span class="std std-ref">spec:/rtems/intr/req/raise</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqraiseon"><span class="std std-ref">spec:/rtems/intr/req/raise-on</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqsetaffinity"><span class="std std-ref">spec:/rtems/intr/req/set-affinity</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqvectordisable"><span class="std std-ref">spec:/rtems/intr/req/vector-disable</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqvectorenable"><span class="std std-ref">spec:/rtems/intr/req/vector-enable</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrreqvectorisenabled"><span class="std std-ref">spec:/rtems/intr/req/vector-is-enabled</span></a></p></li>
+</ul>
+</section>
+<section id="id96">
+<h3><span class="section-number">6.25.4. </span>Associated test scripts<a class="headerlink" href="#id96" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-intr.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-io-kernel">
+<span id="spectestsuitesvalidationiokernel"></span><h2><span class="section-number">6.26. </span>spec:/testsuites/validation-io-kernel<a class="headerlink" href="#spec-testsuites-validation-io-kernel" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains test cases which test the kernel
+character input/output device provided by the BSP before
+the system initialization is performed.</p>
+<section id="id97">
+<h3><span class="section-number">6.26.1. </span>Features to be tested<a class="headerlink" href="#id97" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id98">
+<h3><span class="section-number">6.26.2. </span>Approach refinements<a class="headerlink" href="#id98" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-io-kernel.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>tr-io-kernel.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><ul class="simple">
+<li><p>bsp/bootcard.h</p></li>
+<li><p>rtems/test.h</p></li>
+<li><p>rtems/test-info.h</p></li>
+<li><p>rtems/testopts.h</p></li>
+</ul>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationIoKernel&quot;</span><span class="p">;</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="p">];</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T_action</span><span class="w"> </span><span class="n">actions</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">T_report_hash_sha256</span>
+<span class="p">};</span>
+
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T_config</span><span class="w"> </span><span class="n">test_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">buf_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="p">.</span><span class="n">putchar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_put_char</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTEMS_TEST_VERBOSITY</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_now_tick</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">action_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T_ARRAY_SIZE</span><span class="p">(</span><span class="w"> </span><span class="n">actions</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="p">.</span><span class="n">actions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actions</span>
+<span class="p">};</span>
+
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">boot_card</span><span class="p">(</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cmdline</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">exit_code</span><span class="p">;</span>
+
+
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">cmdline</span><span class="p">;</span>
+
+
+<span class="w">  </span><span class="n">rtems_test_begin</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">,</span><span class="w"> </span><span class="n">TEST_STATE</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">T_run_initialize</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">test_config</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">RtemsIoValKernel_Run</span><span class="p">();</span>
+
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">T_run_finalize</span><span class="p">()</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_test_end</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">exit_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">exit_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">rtems_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">RTEMS_FATAL_SOURCE_EXIT</span><span class="p">,</span><span class="w"> </span><span class="n">exit_code</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">IdleBody</span><span class="p">(</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">ignored</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">ignored</span><span class="p">;</span>
+
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Do nothing */</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_FILE_DESCRIPTORS 0</span>
+
+<span class="cp">#define CONFIGURE_DISABLE_NEWLIB_REENTRANCY</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DISABLE_FILESYSTEM</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_USER</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES { }</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION</span>
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_BODY IdleBody</span>
+
+<span class="cp">#define CONFIGURE_INIT</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/confdefs.h&gt;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id99">
+<h3><span class="section-number">6.26.3. </span>Associated test cases<a class="headerlink" href="#id99" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsiovalkernel"><span class="std std-ref">spec:/rtems/io/val/kernel</span></a></p></li>
+</ul>
+</section>
+<section id="id100">
+<h3><span class="section-number">6.26.4. </span>Associated test scripts<a class="headerlink" href="#id100" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-io-kernel.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-no-clock-0">
+<span id="spectestsuitesvalidationnoclock0"></span><h2><span class="section-number">6.27. </span>spec:/testsuites/validation-no-clock-0<a class="headerlink" href="#spec-testsuites-validation-no-clock-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests without a Clock Driver for all specified
+managers and functions.</p>
+<section id="id101">
+<h3><span class="section-number">6.27.1. </span>Features to be tested<a class="headerlink" href="#id101" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id102">
+<h3><span class="section-number">6.27.2. </span>Approach refinements<a class="headerlink" href="#id102" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-no-clock-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>In SMP configurations, up to three scheduler instances using the SMP EDF
+scheduler are provided using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationNoClock0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 5</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id103">
+<h3><span class="section-number">6.27.3. </span>Associated test cases<a class="headerlink" href="#id103" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalacfg"><span class="std std-ref">spec:/acfg/val/acfg</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#speccvalc"><span class="std std-ref">spec:/c/val/c</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specnewlibvalsyslock"><span class="std std-ref">spec:/newlib/val/sys-lock</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsattrvalattr"><span class="std std-ref">spec:/rtems/attr/val/attr</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarriervalident"><span class="std std-ref">spec:/rtems/barrier/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbasedefsvalbasedefs"><span class="std std-ref">spec:/rtems/basedefs/val/basedefs</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsclockvalclock"><span class="std std-ref">spec:/rtems/clock/val/clock</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemscpuusevalcpuuse"><span class="std std-ref">spec:/rtems/cpuuse/val/cpuuse</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventvaleventconstant"><span class="std std-ref">spec:/rtems/event/val/event-constant</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemseventvalevents"><span class="std std-ref">spec:/rtems/event/val/events</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrvalintr"><span class="std std-ref">spec:/rtems/intr/val/intr</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagevalident"><span class="std std-ref">spec:/rtems/message/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagevalmessagemacros"><span class="std std-ref">spec:/rtems/message/val/message-macros</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmodevalmodes"><span class="std std-ref">spec:/rtems/mode/val/modes</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsobjectvalobject"><span class="std std-ref">spec:/rtems/object/val/object</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsoptionvaloptions"><span class="std std-ref">spec:/rtems/option/val/options</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartvalident"><span class="std std-ref">spec:/rtems/part/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartvalpart"><span class="std std-ref">spec:/rtems/part/val/part</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonvalident"><span class="std std-ref">spec:/rtems/ratemon/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulervalscheduler"><span class="std std-ref">spec:/rtems/scheduler/val/scheduler</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemvalident"><span class="std std-ref">spec:/rtems/sem/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalvalsignalconstant"><span class="std std-ref">spec:/rtems/signal/val/signal-constant</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalvalsignals"><span class="std std-ref">spec:/rtems/signal/val/signals</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsstatusvalstatus"><span class="std std-ref">spec:/rtems/status/val/status</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssupportvalsupport"><span class="std std-ref">spec:/rtems/support/val/support</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskvaltask"><span class="std std-ref">spec:/rtems/task/val/task</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimervalident"><span class="std std-ref">spec:/rtems/timer/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimervaltimer"><span class="std std-ref">spec:/rtems/timer/val/timer</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstypevaltype"><span class="std std-ref">spec:/rtems/type/val/type</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsuserextvalident"><span class="std std-ref">spec:/rtems/userext/val/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalthread"><span class="std std-ref">spec:/score/thread/val/thread</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqvaltq"><span class="std std-ref">spec:/score/tq/val/tq</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorevalfatal"><span class="std std-ref">spec:/score/val/fatal</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#speccreqclocknanosleep"><span class="std std-ref">spec:/c/req/clock-nanosleep</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#speccreqflsl"><span class="std std-ref">spec:/c/req/flsl</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specnewlibreqfutexwait"><span class="std std-ref">spec:/newlib/req/futex-wait</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specnewlibreqfutexwake"><span class="std std-ref">spec:/newlib/req/futex-wake</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarrierreqcreate"><span class="std std-ref">spec:/rtems/barrier/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarrierreqdelete"><span class="std std-ref">spec:/rtems/barrier/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarrierreqrelease"><span class="std std-ref">spec:/rtems/barrier/req/release</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsbarrierreqwait"><span class="std std-ref">spec:/rtems/barrier/req/wait</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsclockreqgettod"><span class="std std-ref">spec:/rtems/clock/req/get-tod</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsclockreqgetuptime"><span class="std std-ref">spec:/rtems/clock/req/get-uptime</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsclockreqset"><span class="std std-ref">spec:/rtems/clock/req/set</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsioreqgetchark"><span class="std std-ref">spec:/rtems/io/req/getchark</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsioreqputchar"><span class="std std-ref">spec:/rtems/io/req/put-char</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsioreqputc"><span class="std std-ref">spec:/rtems/io/req/putc</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagereqbroadcast"><span class="std std-ref">spec:/rtems/message/req/broadcast</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagereqconstruct"><span class="std std-ref">spec:/rtems/message/req/construct</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagereqdelete"><span class="std std-ref">spec:/rtems/message/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagereqflushpending"><span class="std std-ref">spec:/rtems/message/req/flush-pending</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagereqreceive"><span class="std std-ref">spec:/rtems/message/req/receive</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsmessagerequrgentsend"><span class="std std-ref">spec:/rtems/message/req/urgent-send</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartreqcreate"><span class="std std-ref">spec:/rtems/part/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartreqdelete"><span class="std std-ref">spec:/rtems/part/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartreqgetbuffer"><span class="std std-ref">spec:/rtems/part/req/get-buffer</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemspartreqreturnbuffer"><span class="std std-ref">spec:/rtems/part/req/return-buffer</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqcancel"><span class="std std-ref">spec:/rtems/ratemon/req/cancel</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqcreate"><span class="std std-ref">spec:/rtems/ratemon/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqdelete"><span class="std std-ref">spec:/rtems/ratemon/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqgetstatus"><span class="std std-ref">spec:/rtems/ratemon/req/get-status</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqperiod"><span class="std std-ref">spec:/rtems/ratemon/req/period</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqtimeout"><span class="std std-ref">spec:/rtems/ratemon/req/timeout</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsreqident"><span class="std std-ref">spec:/rtems/req/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsreqidentlocal"><span class="std std-ref">spec:/rtems/req/ident-local</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqaddprocessor"><span class="std std-ref">spec:/rtems/scheduler/req/add-processor</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqgetmaximumpriority"><span class="std std-ref">spec:/rtems/scheduler/req/get-maximum-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqgetprocessorset"><span class="std std-ref">spec:/rtems/scheduler/req/get-processor-set</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqident"><span class="std std-ref">spec:/rtems/scheduler/req/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqidentbyprocessor"><span class="std std-ref">spec:/rtems/scheduler/req/ident-by-processor</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqidentbyprocessorset"><span class="std std-ref">spec:/rtems/scheduler/req/ident-by-processor-set</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulerreqremoveprocessor"><span class="std std-ref">spec:/rtems/scheduler/req/remove-processor</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqcreate"><span class="std std-ref">spec:/rtems/sem/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqflush"><span class="std std-ref">spec:/rtems/sem/req/flush</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqobtain"><span class="std std-ref">spec:/rtems/sem/req/obtain</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqrelease"><span class="std std-ref">spec:/rtems/sem/req/release</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqsetpriority"><span class="std std-ref">spec:/rtems/sem/req/set-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqtimeout"><span class="std std-ref">spec:/rtems/sem/req/timeout</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalreqcatch"><span class="std std-ref">spec:/rtems/signal/req/catch</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalreqsend"><span class="std std-ref">spec:/rtems/signal/req/send</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsstatusreqisequal"><span class="std std-ref">spec:/rtems/status/req/is-equal</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsstatusreqissuccessful"><span class="std std-ref">spec:/rtems/status/req/is-successful</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsstatusreqtext"><span class="std std-ref">spec:/rtems/status/req/text</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssupportreqisnamevalid"><span class="std std-ref">spec:/rtems/support/req/is-name-valid</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqcreateerrors"><span class="std std-ref">spec:/rtems/task/req/create-errors</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqdelete"><span class="std std-ref">spec:/rtems/task/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqexit"><span class="std std-ref">spec:/rtems/task/req/exit</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqgetaffinity"><span class="std std-ref">spec:/rtems/task/req/get-affinity</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqgetpriority"><span class="std std-ref">spec:/rtems/task/req/get-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqgetscheduler"><span class="std std-ref">spec:/rtems/task/req/get-scheduler</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqident"><span class="std std-ref">spec:/rtems/task/req/ident</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqissuspended"><span class="std std-ref">spec:/rtems/task/req/is-suspended</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqmode"><span class="std std-ref">spec:/rtems/task/req/mode</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqrestart"><span class="std std-ref">spec:/rtems/task/req/restart</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqresume"><span class="std std-ref">spec:/rtems/task/req/resume</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsetaffinity"><span class="std std-ref">spec:/rtems/task/req/set-affinity</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsetpriority"><span class="std std-ref">spec:/rtems/task/req/set-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsetscheduler"><span class="std std-ref">spec:/rtems/task/req/set-scheduler</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqstart"><span class="std std-ref">spec:/rtems/task/req/start</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqstoragesize"><span class="std std-ref">spec:/rtems/task/req/storage-size</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsuspend"><span class="std std-ref">spec:/rtems/task/req/suspend</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqwakeafter"><span class="std std-ref">spec:/rtems/task/req/wake-after</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqwakewhen"><span class="std std-ref">spec:/rtems/task/req/wake-when</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqcancel"><span class="std std-ref">spec:/rtems/timer/req/cancel</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqcreate"><span class="std std-ref">spec:/rtems/timer/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqdelete"><span class="std std-ref">spec:/rtems/timer/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqfireafter"><span class="std std-ref">spec:/rtems/timer/req/fire-after</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqfirewhen"><span class="std std-ref">spec:/rtems/timer/req/fire-when</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqinitiateserver"><span class="std std-ref">spec:/rtems/timer/req/initiate-server</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqreset"><span class="std std-ref">spec:/rtems/timer/req/reset</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqserverfireafter"><span class="std std-ref">spec:/rtems/timer/req/server-fire-after</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstimerreqserverfirewhen"><span class="std std-ref">spec:/rtems/timer/req/server-fire-when</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsuserextreqcreate"><span class="std std-ref">spec:/rtems/userext/req/create</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsuserextreqdelete"><span class="std std-ref">spec:/rtems/userext/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoremtxreqseizetry"><span class="std std-ref">spec:/score/mtx/req/seize-try</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoremtxreqseizewait"><span class="std std-ref">spec:/score/mtx/req/seize-wait</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoremtxreqsurrender"><span class="std std-ref">spec:/score/mtx/req/surrender</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreschedreqyield"><span class="std std-ref">spec:/score/sched/req/yield</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresemreqseizetry"><span class="std std-ref">spec:/score/sem/req/seize-try</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresemreqseizewait"><span class="std std-ref">spec:/score/sem/req/seize-wait</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresemreqsurrender"><span class="std std-ref">spec:/score/sem/req/surrender</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqenqueueceiling"><span class="std std-ref">spec:/score/tq/req/enqueue-ceiling</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqenqueuedeadlock"><span class="std std-ref">spec:/score/tq/req/enqueue-deadlock</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqenqueuefifo"><span class="std std-ref">spec:/score/tq/req/enqueue-fifo</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqenqueuepriority"><span class="std std-ref">spec:/score/tq/req/enqueue-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqenqueuepriorityinherit"><span class="std std-ref">spec:/score/tq/req/enqueue-priority-inherit</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqflushfifo"><span class="std std-ref">spec:/score/tq/req/flush-fifo</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqflushpriority"><span class="std std-ref">spec:/score/tq/req/flush-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqflushpriorityinherit"><span class="std std-ref">spec:/score/tq/req/flush-priority-inherit</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqsurrender"><span class="std std-ref">spec:/score/tq/req/surrender</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqsurrenderpriorityinherit"><span class="std std-ref">spec:/score/tq/req/surrender-priority-inherit</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqtimeout"><span class="std std-ref">spec:/score/tq/req/timeout</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqreqtimeoutpriorityinherit"><span class="std std-ref">spec:/score/tq/req/timeout-priority-inherit</span></a></p></li>
+</ul>
+</section>
+<section id="id104">
+<h3><span class="section-number">6.27.4. </span>Associated test scripts<a class="headerlink" href="#id104" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-no-clock-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-one-cpu-0">
+<span id="spectestsuitesvalidationonecpu0"></span><h2><span class="section-number">6.28. </span>spec:/testsuites/validation-one-cpu-0<a class="headerlink" href="#spec-testsuites-validation-one-cpu-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests with exactly one processor and without a
+Clock Driver.</p>
+<section id="id105">
+<h3><span class="section-number">6.28.1. </span>Features to be tested<a class="headerlink" href="#id105" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id106">
+<h3><span class="section-number">6.28.2. </span>Approach refinements<a class="headerlink" href="#id106" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-one-cpu-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>Two test suites of this configuration are provided to limit test run
+duration.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationOneCpu0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 1</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id107">
+<h3><span class="section-number">6.28.3. </span>Associated test cases<a class="headerlink" href="#id107" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalonecpu"><span class="std std-ref">spec:/acfg/val/one-cpu</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemvaluni"><span class="std std-ref">spec:/rtems/sem/val/uni</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorevalfatal"><span class="std std-ref">spec:/score/val/fatal</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqcancel"><span class="std std-ref">spec:/rtems/ratemon/req/cancel</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqgetstatus"><span class="std std-ref">spec:/rtems/ratemon/req/get-status</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqperiod"><span class="std std-ref">spec:/rtems/ratemon/req/period</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsratemonreqtimeout"><span class="std std-ref">spec:/rtems/ratemon/req/timeout</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqdelete"><span class="std std-ref">spec:/rtems/sem/req/delete</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalreqcatch"><span class="std std-ref">spec:/rtems/signal/req/catch</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssignalreqsend"><span class="std std-ref">spec:/rtems/signal/req/send</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqcreateerrors"><span class="std std-ref">spec:/rtems/task/req/create-errors</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqmode"><span class="std std-ref">spec:/rtems/task/req/mode</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsetaffinity"><span class="std std-ref">spec:/rtems/task/req/set-affinity</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqsetpriority"><span class="std std-ref">spec:/rtems/task/req/set-priority</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqwakeafter"><span class="std std-ref">spec:/rtems/task/req/wake-after</span></a></p></li>
+</ul>
+</section>
+<section id="id108">
+<h3><span class="section-number">6.28.4. </span>Associated test scripts<a class="headerlink" href="#id108" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-one-cpu-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-one-cpu-1">
+<span id="spectestsuitesvalidationonecpu1"></span><h2><span class="section-number">6.29. </span>spec:/testsuites/validation-one-cpu-1<a class="headerlink" href="#spec-testsuites-validation-one-cpu-1" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests with exactly one processor and without a
+Clock Driver.</p>
+<section id="id109">
+<h3><span class="section-number">6.29.1. </span>Features to be tested<a class="headerlink" href="#id109" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id110">
+<h3><span class="section-number">6.29.2. </span>Approach refinements<a class="headerlink" href="#id110" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-one-cpu-1.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>Two test suites of this configuration are provided to limit test run
+duration.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationOneCpu1&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 1</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_PRIORITY( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id111">
+<h3><span class="section-number">6.29.3. </span>Associated test cases<a class="headerlink" href="#id111" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalschedulertableentriesonecpu"><span class="std std-ref">spec:/acfg/val/scheduler-table-entries-one-cpu</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskreqconstruct"><span class="std std-ref">spec:/rtems/task/req/construct</span></a></p></li>
+</ul>
+</section>
+<section id="id112">
+<h3><span class="section-number">6.29.4. </span>Associated test scripts<a class="headerlink" href="#id112" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-one-cpu-1.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-smp-one-cpu-0">
+<span id="spectestsuitesvalidationsmponecpu0"></span><h2><span class="section-number">6.30. </span>spec:/testsuites/validation-smp-one-cpu-0<a class="headerlink" href="#spec-testsuites-validation-smp-one-cpu-0" title="Permalink to this heading"></a></h2>
+<p>This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions in a configuration with
+exactly one processor and an uniprocessor scheduler.</p>
+<section id="id113">
+<h3><span class="section-number">6.30.1. </span>Features to be tested<a class="headerlink" href="#id113" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id114">
+<h3><span class="section-number">6.30.2. </span>Approach refinements<a class="headerlink" href="#id114" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-smp-one-cpu-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationSmpOneCpu0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 1</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id115">
+<h3><span class="section-number">6.30.3. </span>Associated test cases<a class="headerlink" href="#id115" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalsmponecpu"><span class="std std-ref">spec:/score/thread/val/smp-one-cpu</span></a></p></li>
+</ul>
+</section>
+<section id="id116">
+<h3><span class="section-number">6.30.4. </span>Associated test scripts<a class="headerlink" href="#id116" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-smp-one-cpu-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-smp-only-0">
+<span id="spectestsuitesvalidationsmponly0"></span><h2><span class="section-number">6.31. </span>spec:/testsuites/validation-smp-only-0<a class="headerlink" href="#spec-testsuites-validation-smp-only-0" title="Permalink to this heading"></a></h2>
+<p>This test suite for SMP-only test cases provides enough resources to run
+basic tests for all specified managers and functions.</p>
+<section id="id117">
+<h3><span class="section-number">6.31.1. </span>Features to be tested<a class="headerlink" href="#id117" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id118">
+<h3><span class="section-number">6.31.2. </span>Approach refinements<a class="headerlink" href="#id118" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-smp-only-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>Up to three scheduler instances using the SMP EDF scheduler are provided
+using up to four processors.</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationSmpOnly0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 5</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id119">
+<h3><span class="section-number">6.31.3. </span>Associated test cases<a class="headerlink" href="#id119" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specacfgvalscheduleredfsmp"><span class="std std-ref">spec:/acfg/val/scheduler-edf-smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsintrvalintrsmponly"><span class="std std-ref">spec:/rtems/intr/val/intr-smp-only</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemsschedulervalsmponly"><span class="std std-ref">spec:/rtems/scheduler/val/smp-only</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemvalsmp"><span class="std std-ref">spec:/rtems/sem/val/smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemstaskvalsmp"><span class="std std-ref">spec:/rtems/task/val/smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreschedsmpedfvaledf"><span class="std std-ref">spec:/score/sched/smp/edf/val/edf</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreschedsmpvalsmp"><span class="std std-ref">spec:/score/sched/smp/val/smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalpercpujobs"><span class="std std-ref">spec:/score/smp/val/per-cpu-jobs</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvalsmp"><span class="std std-ref">spec:/score/thread/val/smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretqvalsmp"><span class="std std-ref">spec:/score/tq/val/smp</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specrtemssemreqmrspobtain"><span class="std std-ref">spec:/rtems/sem/req/mrsp-obtain</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscoreschedsmpedfreqsetaffinity"><span class="std std-ref">spec:/score/sched/smp/edf/req/set-affinity</span></a></p></li>
+</ul>
+</section>
+<section id="id120">
+<h3><span class="section-number">6.31.4. </span>Associated test scripts<a class="headerlink" href="#id120" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-smp-only-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-smp-only-2">
+<span id="spectestsuitesvalidationsmponly2"></span><h2><span class="section-number">6.32. </span>spec:/testsuites/validation-smp-only-2<a class="headerlink" href="#spec-testsuites-validation-smp-only-2" title="Permalink to this heading"></a></h2>
+<p>This SMP-only test suite validates the clustered scheduler configuration
+through an application configuration with a processor maximum of two.  The
+second processor has a optional scheduler assigned and fails to start.</p>
+<section id="id121">
+<h3><span class="section-number">6.32.1. </span>Features to be tested<a class="headerlink" href="#id121" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id122">
+<h3><span class="section-number">6.32.2. </span>Approach refinements<a class="headerlink" href="#id122" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-smp-only-2.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><ul class="simple">
+<li><p>ts-config.h</p></li>
+</ul>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationSmpOnly2&quot;</span><span class="p">;</span>
+
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">__wrap__CPU_SMP_Start_processor</span><span class="p">(</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cpu_index</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">__wrap__CPU_SMP_Start_processor</span><span class="p">(</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cpu_index</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">cpu_index</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 2</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/score/scheduleredfsmp.h&gt;</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_EDF_SMP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/scheduler.h&gt;</span>
+
+<span class="n">RTEMS_SCHEDULER_EDF_SMP</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#define CONFIGURE_SCHEDULER_TABLE_ENTRIES \</span>
+<span class="cp">  RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )</span>
+
+<span class="cp">#define CONFIGURE_SCHEDULER_ASSIGNMENTS \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \</span>
+<span class="cp">  RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id123">
+<h3><span class="section-number">6.32.3. </span>Associated test cases<a class="headerlink" href="#id123" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoresmpvalstartofoptionalprocessorfailed"><span class="std std-ref">spec:/score/smp/val/start-of-optional-processor-failed</span></a></p></li>
+</ul>
+</section>
+<section id="id124">
+<h3><span class="section-number">6.32.4. </span>Associated test scripts<a class="headerlink" href="#id124" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-smp-only-2.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-timecounter-0">
+<span id="spectestsuitesvalidationtimecounter0"></span><h2><span class="section-number">6.33. </span>spec:/testsuites/validation-timecounter-0<a class="headerlink" href="#spec-testsuites-validation-timecounter-0" title="Permalink to this heading"></a></h2>
+<p>This validation test suite is intended test cases related to the installation
+of timecouters.  The Clock Driver is disabled.</p>
+<section id="id125">
+<h3><span class="section-number">6.33.1. </span>Features to be tested<a class="headerlink" href="#id125" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id126">
+<h3><span class="section-number">6.33.2. </span>Approach refinements<a class="headerlink" href="#id126" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-timecounter-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationTimecounter0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 1</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id127">
+<h3><span class="section-number">6.33.3. </span>Associated test cases<a class="headerlink" href="#id127" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretimecountervalinstall"><span class="std std-ref">spec:/score/timecounter/val/install</span></a></p></li>
+</ul>
+</section>
+<section id="id128">
+<h3><span class="section-number">6.33.4. </span>Associated test scripts<a class="headerlink" href="#id128" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-timecounter-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-timecounter-1">
+<span id="spectestsuitesvalidationtimecounter1"></span><h2><span class="section-number">6.34. </span>spec:/testsuites/validation-timecounter-1<a class="headerlink" href="#spec-testsuites-validation-timecounter-1" title="Permalink to this heading"></a></h2>
+<p>This validation test suite is intended test cases related to the use of
+timecouters.  The Clock Driver is enabled.</p>
+<section id="id129">
+<h3><span class="section-number">6.34.1. </span>Features to be tested<a class="headerlink" href="#id129" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id130">
+<h3><span class="section-number">6.34.2. </span>Approach refinements<a class="headerlink" href="#id130" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-timecounter-1.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationTimecounter1&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 4</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id131">
+<h3><span class="section-number">6.34.3. </span>Associated test cases<a class="headerlink" href="#id131" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretimecountervalget"><span class="std std-ref">spec:/score/timecounter/val/get</span></a></p></li>
+</ul>
+</section>
+<section id="id132">
+<h3><span class="section-number">6.34.4. </span>Associated test scripts<a class="headerlink" href="#id132" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-timecounter-1.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-timecounter-smp-0">
+<span id="spectestsuitesvalidationtimecountersmp0"></span><h2><span class="section-number">6.35. </span>spec:/testsuites/validation-timecounter-smp-0<a class="headerlink" href="#spec-testsuites-validation-timecounter-smp-0" title="Permalink to this heading"></a></h2>
+<p>This validation test suite is intended test cases related to the use of
+timecouters.  The Clock Driver is disabled.</p>
+<section id="id133">
+<h3><span class="section-number">6.35.1. </span>Features to be tested<a class="headerlink" href="#id133" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id134">
+<h3><span class="section-number">6.35.2. </span>Approach refinements<a class="headerlink" href="#id134" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-timecounter-smp-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationTimecounterSmp0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_MAXIMUM_PROCESSORS 4</span>
+
+<span class="cp">#define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id135">
+<h3><span class="section-number">6.35.3. </span>Associated test cases<a class="headerlink" href="#id135" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscoretimecountervalgetsmp"><span class="std std-ref">spec:/score/timecounter/val/get-smp</span></a></p></li>
+</ul>
+</section>
+<section id="id136">
+<h3><span class="section-number">6.35.4. </span>Associated test scripts<a class="headerlink" href="#id136" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-timecounter-smp-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-tls-0">
+<span id="spectestsuitesvalidationtls0"></span><h2><span class="section-number">6.36. </span>spec:/testsuites/validation-tls-0<a class="headerlink" href="#spec-testsuites-validation-tls-0" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains test cases related to the thread-local
+storage support.</p>
+<section id="id137">
+<h3><span class="section-number">6.36.1. </span>Features to be tested<a class="headerlink" href="#id137" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id138">
+<h3><span class="section-number">6.36.2. </span>Approach refinements<a class="headerlink" href="#id138" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-tls-0.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationTls0&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define MAX_TLS_SIZE 1024</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-default.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id139">
+<h3><span class="section-number">6.36.3. </span>Associated test cases<a class="headerlink" href="#id139" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvaltls"><span class="std std-ref">spec:/score/thread/val/tls</span></a></p></li>
+</ul>
+</section>
+<section id="id140">
+<h3><span class="section-number">6.36.4. </span>Associated test scripts<a class="headerlink" href="#id140" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-tls-0.exe</p></li>
+</ul>
+</section>
+</section>
+<section id="spec-testsuites-validation-tls-1">
+<span id="spectestsuitesvalidationtls1"></span><h2><span class="section-number">6.37. </span>spec:/testsuites/validation-tls-1<a class="headerlink" href="#spec-testsuites-validation-tls-1" title="Permalink to this heading"></a></h2>
+<p>This validation test suite contains test cases related to the thread-local
+storage support.</p>
+<section id="id141">
+<h3><span class="section-number">6.37.1. </span>Features to be tested<a class="headerlink" href="#id141" title="Permalink to this heading"></a></h3>
+<p>See associated test cases.</p>
+</section>
+<section id="id142">
+<h3><span class="section-number">6.37.2. </span>Approach refinements<a class="headerlink" href="#id142" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>test-target:</dt><dd><p>testsuites/validation/ts-validation-tls-1.c</p>
+</dd>
+<dt>test-description:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-local-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-includes:</dt><dd><p>N/A</p>
+</dd>
+<dt>test-code:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">rtems_test_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TestsuitesValidationTls1&quot;</span><span class="p">;</span>
+
+
+<span class="cp">#define CONFIGURE_IDLE_TASK_STORAGE_SIZE \</span>
+<span class="cp">  ( RTEMS_MINIMUM_STACK_SIZE + 4096 )</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ts-idle.h&quot;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id143">
+<h3><span class="section-number">6.37.3. </span>Associated test cases<a class="headerlink" href="#id143" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvaltls"><span class="std std-ref">spec:/score/thread/val/tls</span></a></p></li>
+<li><p><a class="reference internal" href="test_case_specification.html#specscorethreadvaltlsmaxzero"><span class="std std-ref">spec:/score/thread/val/tls-max-zero</span></a></p></li>
+</ul>
+</section>
+<section id="id144">
+<h3><span class="section-number">6.37.4. </span>Associated test scripts<a class="headerlink" href="#id144" title="Permalink to this heading"></a></h3>
+<p>The test design was executed by the following test script:</p>
+<ul class="simple">
+<li><p>testsuites/validation/ts-validation-tls-1.exe</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="task_identification.html" class="btn btn-neutral float-left" title="5. Software validation specification task identification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="test_case_specification.html" class="btn btn-neutral float-right" title="7. Software validation test case specification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

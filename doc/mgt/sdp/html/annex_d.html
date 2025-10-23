@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Annex D - Technical Note Agile Conclusions &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="10. Annex E - Software verification plan (SVerP)" href="annex_e.html" />
+    <link rel="prev" title="8. Annex C - Sphinx Documentation Standard" href="annex_c.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. Annex D - Technical Note Agile Conclusions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#principles">9.1. Principles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#stick-to-the-vision-strive-for-autonomy">9.1.1. Stick to the Vision, Strive for Autonomy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#learn-first-then-decide-with-confidence">9.1.2. Learn First Then Decide with Confidence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pull-the-flow-focusing-on-value-up-to-delivery">9.1.3. Pull the flow, focusing on Value up to delivery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronize-regularly-respecting-different-tempos">9.1.4. Synchronize Regularly, respecting different Tempos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quality-in">9.1.5. Quality in</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-the-work-visible">9.1.6. Make the work Visible</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#continuously-improve-at-regular-intervals">9.1.7. Continuously Improve at Regular intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#agile-development-strategy">9.2. Agile Development Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#life-cycle-in-qualification-rtems-smp">9.2.1. Life Cycle in Qualification RTEMS SMP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#task-1-qualification-toolchain">9.2.1.1. Task 1 - Qualification Toolchain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#task-2-rtems-smp-qualification-datapackage">9.2.1.2. Task 2 - RTEMS SMP Qualification Datapackage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#qualification-rtems-smp-development-releases">9.2.2. Qualification RTEMS SMP Development Releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#agile-method-selection">9.2.3. Agile Method Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#releases-cadence">9.2.4. Releases Cadence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#release-contents">9.2.5. Release Contents</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">9.2.5.1. Task 1 - Qualification Toolchain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">9.2.5.2. Task 2 - RTEMS SMP Qualification Datapackage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">9. </span>Annex D - Technical Note Agile Conclusions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex_d.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annex-d-technical-note-agile-conclusions">
+<h1><span class="section-number">9. </span>Annex D - Technical Note Agile Conclusions<a class="headerlink" href="#annex-d-technical-note-agile-conclusions" title="Permalink to this headline"></a></h1>
+<section id="principles">
+<h2><span class="section-number">9.1. </span>Principles<a class="headerlink" href="#principles" title="Permalink to this headline"></a></h2>
+<section id="stick-to-the-vision-strive-for-autonomy">
+<h3><span class="section-number">9.1.1. </span>Stick to the Vision, Strive for Autonomy<a class="headerlink" href="#stick-to-the-vision-strive-for-autonomy" title="Permalink to this headline"></a></h3>
+<p>Vision: Qualification RTEMS SMP project wants a space pre-qualified version of RTEMS in the community, CAT-C+/B-, easy to modify, release and maintain. To do such, we will define and pre-qualify a subset of RTEMS source code, we will develop a Qualification Toolchain to easy the pre-qualification version modifications and maintenance, we will formally verify the most complicated algorithms in RTEMS and we will use the User Experience on-board.</p>
+<p>Autonomy: Autonomy to redefine the Qualification RTEMS SMP reviews objectives for DDR and CDR, if we intend to use Agile.</p>
+</section>
+<section id="learn-first-then-decide-with-confidence">
+<h3><span class="section-number">9.1.2. </span>Learn First Then Decide with Confidence<a class="headerlink" href="#learn-first-then-decide-with-confidence" title="Permalink to this headline"></a></h3>
+<p>What we do NOT KNOW and should learn:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>How much of the pre-qualification can we achieve within the project due to our limited resources?</p></li>
+<li><p>How much automatically engines are we able to implement to help in the maintenance of the RTEMS?</p></li>
+<li><p>What will be the reaction of the RTEMS community and space users to the deliverable of the project?</p></li>
+</ul>
+</div></blockquote>
+<p>Don’t make expensive-to-change decisions before their time – and don’t make them after their time!</p>
+</section>
+<section id="pull-the-flow-focusing-on-value-up-to-delivery">
+<h3><span class="section-number">9.1.3. </span>Pull the flow, focusing on Value up to delivery<a class="headerlink" href="#pull-the-flow-focusing-on-value-up-to-delivery" title="Permalink to this headline"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>We should focus on delivering value and not waste time on unnecessary tasks.</p></li>
+<li><p>We should have team and workload stability.</p></li>
+<li><p>We should accelerate the flow and improve cooperation with just-in-time.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="synchronize-regularly-respecting-different-tempos">
+<h3><span class="section-number">9.1.4. </span>Synchronize Regularly, respecting different Tempos<a class="headerlink" href="#synchronize-regularly-respecting-different-tempos" title="Permalink to this headline"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>All aligned with the vision</p></li>
+<li><p>“Solution gives the beat” and value should be delivered</p></li>
+<li><p>Regular synchronization with regular feedback.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="quality-in">
+<h3><span class="section-number">9.1.5. </span>Quality in<a class="headerlink" href="#quality-in" title="Permalink to this headline"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>Tests to establish confidence</p></li>
+<li><p>Integrate early and often</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="make-the-work-visible">
+<h3><span class="section-number">9.1.6. </span>Make the work Visible<a class="headerlink" href="#make-the-work-visible" title="Permalink to this headline"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>All work should should be published in GitLab and accessible to all the participants</p></li>
+<li><p>Focus on what matters</p></li>
+<li><p>Share knowledge and opportunities between participants</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="continuously-improve-at-regular-intervals">
+<h3><span class="section-number">9.1.7. </span>Continuously Improve at Regular intervals<a class="headerlink" href="#continuously-improve-at-regular-intervals" title="Permalink to this headline"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>No process/method is perfect, we are continuously improving</p></li>
+<li><p>Put forward your ideas</p></li>
+<li><p>Work to the best of your abilities</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="agile-development-strategy">
+<h2><span class="section-number">9.2. </span>Agile Development Strategy<a class="headerlink" href="#agile-development-strategy" title="Permalink to this headline"></a></h2>
+<p>The following sections presents the conclusions for the qualification RTEMS SMP project based on the suggestions provided in the previous section.</p>
+<section id="life-cycle-in-qualification-rtems-smp">
+<h3><span class="section-number">9.2.1. </span>Life Cycle in Qualification RTEMS SMP<a class="headerlink" href="#life-cycle-in-qualification-rtems-smp" title="Permalink to this headline"></a></h3>
+<section id="task-1-qualification-toolchain">
+<h4><span class="section-number">9.2.1.1. </span>Task 1 - Qualification Toolchain<a class="headerlink" href="#task-1-qualification-toolchain" title="Permalink to this headline"></a></h4>
+<p>The life cycle used for this task will be incremental, with a single specification and architecture followed by agile life cycle in releases for the design, implementation, integration and validation. The knowledge of the qualification artifacts by the EDI team justifies the specification in a single step followed by an Agile development cycle in parallel with the Task 2 development (EB).</p>
+<figure class="align-center" id="id4">
+<span id="fig-task1cycle"></span><a class="reference internal image-reference" href="_images/Task1LifeCycle.png"><img alt="_images/Task1LifeCycle.png" src="_images/Task1LifeCycle.png" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 9.1 </span><span class="caption-text">Task 1 Development Life Cycle</span><a class="headerlink" href="#id4" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="task-2-rtems-smp-qualification-datapackage">
+<h4><span class="section-number">9.2.1.2. </span>Task 2 - RTEMS SMP Qualification Datapackage<a class="headerlink" href="#task-2-rtems-smp-qualification-datapackage" title="Permalink to this headline"></a></h4>
+<p>The life cycle used for this task will be agile life cycle with specification, design, implementation, integration and validation.</p>
+<figure class="align-center" id="id5">
+<span id="fig-task2cycle"></span><a class="reference internal image-reference" href="_images/Task2LifeCycle.png"><img alt="_images/Task2LifeCycle.png" src="_images/Task2LifeCycle.png" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 9.2 </span><span class="caption-text">Task 2 Development Life Cycle</span><a class="headerlink" href="#id5" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="qualification-rtems-smp-development-releases">
+<h3><span class="section-number">9.2.2. </span>Qualification RTEMS SMP Development Releases<a class="headerlink" href="#qualification-rtems-smp-development-releases" title="Permalink to this headline"></a></h3>
+<p>As suggested in the previous section, the Qualification Toolchain  and the RTEMS SMP Qualification Datapackage will be split in development releases to guarantee that the right product is being produced and to receive the feedback by ESA and RTEMS community.</p>
+</section>
+<section id="agile-method-selection">
+<h3><span class="section-number">9.2.3. </span>Agile Method Selection<a class="headerlink" href="#agile-method-selection" title="Permalink to this headline"></a></h3>
+<p><em>OVERVIEW &amp; EXPECTED BENEFITS</em>
+According to the 1st Thales State of Agile Report Scrum and, to a lesser extent, Kanban are widely used among the agile practitioners. Scrum and Kanban provide a different set of advantages that are optimized for different applications. Therefore selecting the appropriate agile method mainly consists in choosing between Scrum or Kanban depending on the operational context.</p>
+<p><em>PRACTICE DESCRIPTION</em>
+Scrum in a nutshell:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Split your organisation into small, cross-functional, self-organizing teams,</p></li>
+<li><p>Split your work into a list of small, concrete deliverables. Sort the list by priority and estimate the relative effort of each item.</p></li>
+<li><p>Split time into short fixed-length iterations (usually 1 – 4 weeks), with potentially shippable code demonstrated after each iteration.</p></li>
+<li><p>Optimize the release plan and update priorities in collaboration with the customer, based on insights gained by inspecting the release after each iteration.</p></li>
+<li><p>Optimize the process by having a retrospective after each iteration.</p></li>
+</ul>
+</div></blockquote>
+<p>So instead of a large group spending a long time building a big thing, we have a small team spending a short time building a small thing. But integrating regularly to see the whole.</p>
+<p>Kanban in a nutshell;</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Visualize the workflow</p></li>
+<li><p>Split the work into pieces, write each item on a card and put on the wall</p></li>
+<li><p>Use named columns to illustrate where each item is in the workflow.</p></li>
+<li><p>Limit WIP (work in progress) – assign explicit limits to how many items may be in progress at each workflow state.</p></li>
+<li><p>Explicit the rules to move an item from one column to the next one.</p></li>
+<li><p>Measure the lead time (average time to complete one item, sometimes called “cycle time”), optimize the process to make lead time as small and predictable as possible.</p></li>
+</ul>
+</div></blockquote>
+<p>The main criteria to consider selecting the agile method between Scrum and Kanban.</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 50%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Criteria</p></th>
+<th class="head"><p>Scrum</p></th>
+<th class="head"><p>Kanban</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kind of activity</p></td>
+<td><p>From scratch software development</p></td>
+<td><p>Flow of items (ex: support or maintenance)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Organisation change culture</p></td>
+<td><p>Ready for paradigm change</p></td>
+<td><p>Willing a smooth transformation</p></td>
+</tr>
+<tr class="row-even"><td><p>Agile maturity</p></td>
+<td><p>Scrum offers precise guides and practices that can reassure agile newbies during adoption phase.</p></td>
+<td><p>Kanban is less prescriptive and therefore more anxiety provoking and complex to master for agile newbies.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Teams</p></td>
+<td><p>Willing / ability for the organisation to build small (3-9) cross-functional, co-located, autonomous team.</p></td>
+<td><p>Kanban allows keeping existing teams sizes and roles.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Based in the above criteria and considering a software development, the teams are ready for a paradigm change and the lack of Agile experience, the SCRUM method will be used.</p>
+</section>
+<section id="releases-cadence">
+<h3><span class="section-number">9.2.4. </span>Releases Cadence<a class="headerlink" href="#releases-cadence" title="Permalink to this headline"></a></h3>
+<p>The suggested release cadence for software product are between 2 and 3 weeks. The release cadence for a complete solution is 3 months. Considering a complete RTOS, we believe the correct cadence for the Task 1 and 2, both being produced in parallel, would be <strong>4 weeks</strong>.</p>
+<p>Concerning the question to deliver a scope at the end of a Release or to respect a date, for the Qualification RTEMS SMP we will consider the date is the priority, in the event of a delay an operational deliverable may be deployed with partial functions. The repercussions may be less significant.</p>
+<p>At the beginning of each sprint, the whole team commits on a set of backlog items it will develop. The aim of tracking the iteration progress is for the team to be able to answer every day to the question: “how confident are we, to reach our commitment at the end of the sprint?” and to decide what to do in case of deviation. The main tool used by the team to do so is graph relating the quantity of work remaining and the working days of the sprint which is called Sprint Burndown Chart.</p>
+<p>In V Cycle an estimation of the workload in days or month is built at the beginning. According to this estimation, we compute the delivery date (for a given team size) or the ideal size of team (for a given due date). The progress is then tracked in terms of percentage of activities completed. In Agile, working software is the primary measure of progress: that means that we measure the progress as the sum of effort of  the features fully developed and tested compared to the total sum of effort of all the features to be developed for the scope considered. The chart used to track this progress is called a product (or release) burnup chart.</p>
+</section>
+<section id="release-contents">
+<h3><span class="section-number">9.2.5. </span>Release Contents<a class="headerlink" href="#release-contents" title="Permalink to this headline"></a></h3>
+<p>A product backlog is a prioritized list of work for the development team that is derived from the product vision and the associated product roadmap. The most important items are shown at the top of the product backlog so the team knows what to deliver first.</p>
+<p>The backlog is composed by the list of features, technical tasks or bugs that, at a given moment, are known to be necessary and sufficient to complete a project or a release:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>if an item on the backlog does not contribute to the project’s goal, it should be removed;</p></li>
+<li><p>on the other hand, if at any time a task or feature becomes known that is considered necessary to the project, it should be added to the backlog.</p></li>
+</ul>
+</div></blockquote>
+<p>Product Owners should review the backlog before each sprint planning meeting to ensure prioritization is correct and feedback from the last iteration has been incorporated. Regular review of the backlog is often called “backlog grooming” in agile circles.</p>
+<p>The backlog serves as the connection between the product owner and the development team. The product owner is free to re-prioritize work in the backlog at any time due to customer feedback, refining estimates, specific tasks brought by the team or new requirements. Nevertheless, for a given iteration, once work is in progress, the product owner keeps changes to a minimum as they disrupt the development team and affect focus, flow, and morale.</p>
+<p>The following subsections presents a first view of the product backlog for the Task 1 and 2 of the project.</p>
+<section id="id1">
+<h4><span class="section-number">9.2.5.1. </span>Task 1 - Qualification Toolchain<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h4>
+<p>The current sequence for the releases and sprints in terms of priorities are:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>SRS Manager</p></li>
+<li><p>Test Manager</p></li>
+<li><p>SVS Manager</p></li>
+<li><p>SCF Manager</p></li>
+<li><p>SPAMR Manager</p></li>
+<li><p>ICD Manager</p></li>
+<li><p>SDD Manager</p></li>
+<li><p>SFW Manager</p></li>
+<li><p>SITP Manager</p></li>
+<li><p>SUTP Manager</p></li>
+<li><p>SUM Manager</p></li>
+<li><p>SDP Manager</p></li>
+<li><p>SCMP Manager</p></li>
+<li><p>SPAP Manager</p></li>
+<li><p>SRelD Manager</p></li>
+<li><p>SRF Manager</p></li>
+<li><p>SRevP Manager</p></li>
+<li><p>SValP Manager</p></li>
+<li><p>SVR Manager</p></li>
+</ol>
+</div></blockquote>
+<p>This list was built with a discussion between technical teams and product owner. The list is a mix of what is technically feasible and the value added to the final product.</p>
+</section>
+<section id="id2">
+<h4><span class="section-number">9.2.5.2. </span>Task 2 - RTEMS SMP Qualification Datapackage<a class="headerlink" href="#id2" title="Permalink to this headline"></a></h4>
+<p>The current sequence for the releases and sprints in terms of priorities are:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Build System</p></li>
+<li><p>Application Configuration</p></li>
+<li><p>Object Support</p></li>
+<li><p>Partition Manager</p></li>
+<li><p>Barrier Manager</p></li>
+<li><p>Event Manager</p></li>
+<li><p>Timer Manager</p></li>
+<li><p>Board Support Package</p></li>
+<li><p>SPARC Support</p></li>
+<li><p>UART Driver</p></li>
+<li><p>GPIO Driver</p></li>
+<li><p>Message Queue Manager</p></li>
+<li><p>Extension Manager</p></li>
+<li><p>Semaphore Manager</p></li>
+<li><p>Task Manager</p></li>
+<li><p>Scheduler Manager</p></li>
+<li><p>Clock Manager</p></li>
+<li><p>Rate Monotonic Manager</p></li>
+<li><p>C Standard Support</p></li>
+<li><p>System Initialization</p></li>
+<li><p>System Termination</p></li>
+<li><p>SpaceWire Driver</p></li>
+<li><p>MIL-STD-1553 Driver</p></li>
+</ol>
+</div></blockquote>
+<p>This list is in accordance with Technical Note: RTEMS SMP Qualification Target <a class="bibtex reference internal" href="zreferences.html#rqt" id="id3">[eb19b]</a>.
+This list was built with a discussion between technical teams and product owner. The list is a mix of what is technically feasible and the value added to the final product.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="annex_c.html" class="btn btn-neutral float-left" title="8. Annex C - Sphinx Documentation Standard" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="annex_e.html" class="btn btn-neutral float-right" title="10. Annex E - Software verification plan (SVerP)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

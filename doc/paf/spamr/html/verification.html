@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Verification Activities Performed &mdash; RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6] 8 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Methods and tools" href="methods.html" />
+    <link rel="prev" title="4. Terms, definitions and abbreviated terms" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="summary.html">1. Executive Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">2. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">3. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">4. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Verification Activities Performed</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#verification-activities-performed-by-the-product-assurance-function">5.1. Verification Activities Performed by the Product Assurance Function</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reviews">5.1.1. Reviews</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inspections">5.1.2. Inspections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#walkthroughs">5.1.3. Walkthroughs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#review-of-traceability-matrices">5.1.4. Review of Traceability Matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#documents-reviewed">5.1.5. Documents Reviewed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#verification-of-the-measures-applied-for-the-handling-of-critical-software">5.2. Verification of the Measures Applied for the Handling of Critical Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#independent-verifications">5.3. Independent Verifications</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">6. Methods and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">7. Adherence to Design and Coding Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">8. Product and Process Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">9. Testing and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprs.html">10. SPRs and SW NCRs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="progress.html">11. References to Progress Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>Verification Activities Performed</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/verification.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="verification-activities-performed">
+<span id="id1"></span><h1><span class="section-number">5. </span>Verification Activities Performed<a class="headerlink" href="#verification-activities-performed" title="Permalink to this heading"></a></h1>
+<section id="verification-activities-performed-by-the-product-assurance-function">
+<h2><span class="section-number">5.1. </span>Verification Activities Performed by the Product Assurance Function<a class="headerlink" href="#verification-activities-performed-by-the-product-assurance-function" title="Permalink to this heading"></a></h2>
+<section id="reviews">
+<h3><span class="section-number">5.1.1. </span>Reviews<a class="headerlink" href="#reviews" title="Permalink to this heading"></a></h3>
+<p>The review processes followed the planed procedures detailed in the Software
+Verification Plan (part of SDP-000 <span id="id2">[<a class="reference internal" href="zreferences.html#id146" title="EDISOFT. Software Development Plan, Release 2. 2019.">EDI19c</a>]</span>) and in the Software
+Product Assurance Plan (SPAP-002 <span id="id3">[<a class="reference internal" href="zreferences.html#id158" title="Andre Ribeiro; Rute Mateus. SPAP-002 Software Product Assurance Plan, Release 4. EDISOFT, Rua Calvet Magalhães 245, 2770-153 Paço de Arcos, Portugal, Jun 2020.">Mat20</a>]</span>). The reports for
+these reviews were produced according with the deliverables proposals,
+Software Configuration File (SCF), Software Product Assurance Milestone Report (SPAMR) and Software Verification Report (SVR), as described in the equally
+named sections in the QT-109 <span id="id4">[<a class="reference internal" href="zreferences.html#id204" title="embedded brains. QT-109 Technical Note RTEMS SMP Qualification Target, Release 4. embedded brains GmbH &amp; Co. KG, 2020.">eb20a</a>]</span>.</p>
+</section>
+<section id="inspections">
+<h3><span class="section-number">5.1.2. </span>Inspections<a class="headerlink" href="#inspections" title="Permalink to this heading"></a></h3>
+<p>The following inspections have been performed as verification activity:</p>
+<ul>
+<li><p>Inspection of the content of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> <code class="docutils literal notranslate"><span class="pre">sparc-gr712rc-smp.tar.xz</span></code>
+from <a class="reference internal" href="glossary.html#term-CDR"><span class="xref std std-term">CDR</span></a> <span id="id5">[<a class="reference internal" href="zreferences.html#id177" title="sparc-gr712rc-smp.tar.xz (CDR). Jan 2021. sha512sum: 6ee1abcab68fab1...">QDP21b</a>]</span>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>see <a class="reference internal" href="#inspectqdp0"><span class="std std-ref">Verification of the measures applied for the
+handling of critical software 6.2.3.4a 2.</span></a></p></li>
+<li><p>see <a class="reference internal" href="#inspectqdp1"><span class="std std-ref">Documents Reviewed; SCF</span></a></p></li>
+<li><p>see Software Verification Report (SVR) <span id="id6">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section
+<em>Verification of Software Documentation</em></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Inspection of the content of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>
+<code class="docutils literal notranslate"><span class="pre">rtems-6-sparc-gr712rc-smp-2.tar.xz</span></code>
+pre-<a class="reference internal" href="glossary.html#term-QR"><span class="xref std std-term">QR</span></a> 1 draft build from revision
+<code class="docutils literal notranslate"><span class="pre">3723ffe79eb5cfaef247f059f4a350786406b80a</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>see <a class="reference internal" href="#inspectqdp1"><span class="std std-ref">Documents Reviewed; SCF</span></a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Inspection of compiler options for
+<a class="reference internal" href="#inspectcompileroptionsunit"><span class="std std-ref">unit tests</span></a> and for
+<a class="reference internal" href="#inspectcompileroptionsvalidation"><span class="std std-ref">validation test</span></a>.</p></li>
+<li><p>Inspection of mailing list message for
+<a class="reference internal" href="methods.html#inspectcorrecttoolusage"><span class="std std-ref">proficiency of tool usage</span></a>.</p></li>
+<li><p>Inspection of source code files for
+<a class="reference internal" href="methods.html#inspectcorrecttoolusage"><span class="std std-ref">proficiency of tool usage</span></a>.</p></li>
+<li><p>Inspection of analyser results listed in section
+<a class="reference internal" href="standards.html#adherence-to-design-and-coding-standards"><span class="std std-ref">Adherence to Design and Coding Standards</span></a>.</p></li>
+<li><p>Inspection of some source code files reported in static analyser results
+in sections
+<a class="reference internal" href="standards.html#inspectcoverityresult"><span class="std std-ref">Coverity</span></a>,
+<a class="reference internal" href="standards.html#inspectlangresult"><span class="std std-ref">CLANG</span></a> and
+<a class="reference internal" href="standards.html#inspectcppcheckresult"><span class="std std-ref">CppCheck</span></a>.</p></li>
+<li><p>Inspection of static analyser configuration and command line options
+in sections
+<a class="reference internal" href="standards.html#inspectcoverityresult"><span class="std std-ref">Coverity</span></a>,
+<a class="reference internal" href="standards.html#inspectlangresult"><span class="std std-ref">CLANG</span></a> and
+<a class="reference internal" href="standards.html#inspectcppcheckresult"><span class="std std-ref">CppCheck</span></a>.</p></li>
+<li><p>Inspection of source code files for
+<a class="reference internal" href="validation.html#inspecttesttools"><span class="std std-ref">repeatability of tests</span></a>.</p></li>
+<li><p>Inspection of source code files of specification items and
+validation of partition and semaphore manager;
+see Software Verification Report (SVR) <span id="id7">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> and <span id="id8">[<a class="reference internal" href="zreferences.html#id188" title="embedded brains GmbH &amp; Co. KG. RTEMS Qualification Software Verification Report, Release 2. May 2021.">ebGCoK21b</a>]</span>
+section <em>Software Code Verification</em> point 5.</p></li>
+</ul>
+</section>
+<section id="walkthroughs">
+<h3><span class="section-number">5.1.3. </span>Walkthroughs<a class="headerlink" href="#walkthroughs" title="Permalink to this heading"></a></h3>
+<p>Walk-throughs were neither planed nor conducted.</p>
+</section>
+<section id="review-of-traceability-matrices">
+<h3><span class="section-number">5.1.4. </span>Review of Traceability Matrices<a class="headerlink" href="#review-of-traceability-matrices" title="Permalink to this heading"></a></h3>
+<p>The verification of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> traceability matrices is done automatically by
+the Qualification Toolchain, see <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SVR"><span class="xref std std-term">SVR</span></a> <span id="id9">[<a class="reference internal" href="zreferences.html#id167" title="EDISOFT. Qualification Toolchain Software Verification Report, Release 1. 2019.">EDI19b</a>]</span>.</p>
+</section>
+<section id="documents-reviewed">
+<span id="id10"></span><h3><span class="section-number">5.1.5. </span>Documents Reviewed<a class="headerlink" href="#documents-reviewed" title="Permalink to this heading"></a></h3>
+<p>The following documents have been reviewed as part of verification activities:</p>
+<dl class="simple">
+<dt>Interface Control Document (ICD) <span id="id11">[<a class="reference internal" href="zreferences.html#id217" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Interface Control Document [sparc/gr740/smp/6], Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/icd/icd.pdf.">HK+23a</a>]</span>;</dt><dd><p>see <a class="reference internal" href="metrics.html#docreviewreqirementclarity"><span class="std std-ref">Requirement Clarity</span></a>
+and Software Verification Report (SVR) <span id="id12">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section <em>Software Requirements Verification</em>.</p>
+</dd>
+</dl>
+<dl id="inspectqdp1">
+<dt>Software Configuration File (SCF) <span id="id13">[<a class="reference internal" href="zreferences.html#id179" title="EDISOFT; embedded brains. RTEMS Qualification Data Package Software Configuration File [sparc/gr712rc/smp], Release 1. 2021.">eb21c</a>]</span></dt><dd><p>see section <a class="reference internal" href="metrics.html#userdocumentationclarity"><span class="std std-ref">User Documentation Clarity</span></a> and the review below:</p>
+<p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p>
+<p><strong>Review Date:</strong> 2021-11-18, 2021-10-22, 2021-09-30</p>
+<p>Note, a preceding review on 2021-01-29 closed <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/634">Issue #634</a>; a follow-up
+review 2021-05-19 – 21 opened <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/701">Issue #701</a>.
+Reason for the 2021-05-19 – 21 review: The Software Configuration File (SCF) replaces the old Software User Manual (SUM)
+and the content of the old Software User Manual (SUM) was migrated into the new Software Configuration File (SCF).</p>
+<p><strong>Input Items:</strong></p>
+<blockquote>
+<div><ul>
+<li><p>Software Configuration File (SCF)</p>
+<ul>
+<li><p>for <em>gr712rc</em> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> <span id="id14">[<a class="reference internal" href="zreferences.html#id181" title="EDISOFT; embedded brains. RTEMS Qualification Data Package Software Configuration File [sparc/gr712rc/smp], Release 2. Oct 2021.">eb21d</a>]</span> from</p>
+<p>commit <code class="docutils literal notranslate"><span class="pre">9f6bee80d4b1f0729bc290c3d69e411f489b9386</span></code></p>
+<p>(2021-11-18: commit <code class="docutils literal notranslate"><span class="pre">dd6e686138ff83ac604d84f999c498412540ffb7</span></code>)</p>
+</li>
+<li><p>for <em>gr740</em> uniprocessor <span id="id15">[<a class="reference internal" href="zreferences.html#id184" title="EDISOFT; embedded brains. RTEMS Qualification Data Package Software Configuration File [sparc/gr740/smp], Release 2. Oct 2021.">eb21e</a>]</span> from</p>
+<p>commit <code class="docutils literal notranslate"><span class="pre">5acc2801138f39203dc2146675ab42ec7f76892b</span></code></p>
+</li>
+</ul>
+</li>
+<li><p>ECSS‐M‐ST‐40C <span id="id16">[<a class="reference internal" href="zreferences.html#id117" title="ECSS. ECSS-M-ST-40C Rev.1 - Configuration and information management. European Cooperation for Space Standardization, 2009. URL: https://ecss.nl/standard/ecss-m-st-40c-rev-1-configuration-and-information-management/.">ECS09</a>]</span> annex
+<em>E Software configuration file (SCF) - DRD</em></p></li>
+<li><p><a class="reference internal" href="glossary.html#term-QT-109"><span class="xref std std-term">QT-109</span></a> <span id="id17">[<a class="reference internal" href="zreferences.html#id206" title="Sebastian Huber, José Valdez, Cláudio Maia, Ting Peng, Joel Pinto, and others. QT-109 Technical Note: RTEMS SMP Qualification Target, Release 6. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jun 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/technical-notes/tn-qt/QT-109.pdf.">HVM+21</a>]</span> section
+<em>4.3.2 Software Configuration File (SCF)</em></p></li>
+<li><p>Qualification Data Package (QDP) for gr712rc-smp build from repository:
+<code class="docutils literal notranslate"><span class="pre">rtems-smp-qualification-qual</span></code>,</p>
+<p>commit: <code class="docutils literal notranslate"><span class="pre">9f6bee80d4b1f0729bc290c3d69e411f489b9386</span></code></p>
+</li>
+</ul>
+</div></blockquote>
+<p><strong>Compliant:</strong> Yes</p>
+<p><strong>Verification:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Review of Software Configuration File (SCF)</p></li>
+<li><p>Compare both <a class="reference internal" href="glossary.html#term-SCF"><span class="xref std std-term">SCF</span></a> variants <em>gr712rc</em> and <em>gr740</em> for difference;
+especially ensure that compiler options, file names etc.
+are specific to the variant (no copy-paste errors)</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-SCF"><span class="xref std std-term">SCF</span></a> contents agrees with ECSS‐M‐ST‐40C and <a class="reference internal" href="glossary.html#term-QT-109"><span class="xref std std-term">QT-109</span></a></p></li>
+<li><p>Build the container and execute the examples from <a class="reference internal" href="glossary.html#term-SCF"><span class="xref std std-term">SCF</span></a> chapter
+<em>9 Installation Instructions</em></p></li>
+<li><p>Inspect the content of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>, ensure that the documents and
+files listed in the <a class="reference internal" href="glossary.html#term-SCF"><span class="xref std std-term">SCF</span></a> exist under the stated paths.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Comments:</strong></p>
+<blockquote>
+<div><ul>
+<li><p>All findings of <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/701">Issue #701</a> were resolved 2021-11-18:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Formal Verification Report (FVR) has been added to section
+<em>4.1 ECSS Software Documentation Overview</em>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">make[2]:</span> <span class="pre">[...]</span></code> lines appear because of the preceding
+call <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run</span></code>.</p></li>
+<li><p>The requests for waivers are planed to be added to the Software Configuration File (SCF)
+as soon as they are approved.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>The text is good and detailed. Yet, for a new user it is at places
+unclear what the intended use of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> is and what he/she
+is expected to do. Recommendations:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Extend the introduction to address concerns of readers not
+familiar with the project. How to build a qualified application?
+What is a permitted/intended use of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> when
+one wants to benefit from the pre-qualification.</p></li>
+<li><p>Why is there a not qualified library and what to do with it?
+What is the relation of qualified and not qualified code in
+the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>? And what does this mean for sections 4.7.4/6/7?</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</dd>
+</dl>
+<dl>
+<dt>RTEMS Classic API Guide <span id="id18">[<a class="reference internal" href="zreferences.html#id93" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21a</a>]</span>;</dt><dd><p>see <a class="reference internal" href="metrics.html#docreviewusermanualsuitability"><span class="std std-ref">User Manual Adequacy/Suitability</span></a>
+and Software Verification Report (SVR) <span id="id19">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section
+<em>Software Code Verification</em></p>
+</dd>
+<dt>Software Requirement Specification (SRS) <span id="id20">[<a class="reference internal" href="zreferences.html#id219" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Software Requirement Specification [sparc/gr740/smp/6], Release 5. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/srs/srs.pdf.">HK+23b</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id21">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> sections</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>Software Requirements Verification</em>.</p></li>
+<li><p><em>Verification of the Software Architectural and Interface Design</em></p></li>
+<li><p><em>Software Detailed Design Verification</em></p></li>
+<li><p><em>Software Code Verification</em></p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt>Interface Control Document (ICD) <span id="id22">[<a class="reference internal" href="zreferences.html#id217" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Interface Control Document [sparc/gr740/smp/6], Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/icd/icd.pdf.">HK+23a</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id23">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> sections</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>Software Requirements Verification</em></p></li>
+<li><p><em>Verification of the Software Architectural and Interface Design</em></p></li>
+<li><p><em>Software Detailed Design Verification</em></p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt>QT-109 Technical Note: RTEMS SMP Qualification Target <span id="id24">[<a class="reference internal" href="zreferences.html#id205" title="embedded brains. QT-109 Technical Note RTEMS SMP Qualification Target, Release 5. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jan 2021.">eb21a</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id25">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section
+<em>Verification of Software Documentation</em></p>
+</dd>
+<dt>Software Configuration Management Plan (SCMP) <span id="id26">[<a class="reference internal" href="zreferences.html#id141" title="Helder Silva. SCMP-001 RTEMS Software Configuration Management Plan, Release 5. EDISOFT, Rua Calvet Magalhães 245, 2770-153 Paço de Arcos, Portugal, Jan 2021.">Sil21a</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id27">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section
+<em>Verification of Software Documentation</em></p>
+</dd>
+<dt>Software Design Document (SDD) <span id="id28">[<a class="reference internal" href="zreferences.html#id218" title="The RTEMS Project contributors. RTEMS Qualification, Software Design Document [sparc/gr740/smp/6], Git Commit 4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/html/index.html.">con23</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id29">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> sections</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>Verification of the Software Architectural and Interface Design</em></p></li>
+<li><p><em>Software Detailed Design Verification</em></p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt>Software Development Plan (SDP) <span id="id30">[<a class="reference internal" href="zreferences.html#id149" title="Helder Silva. SDP-000 RTEMS Software Development Plan, Release 6. EDISOFT, Rua Calvet Magalhães 245, 2770-153 Paço de Arcos, Portugal, Jan 2021.">Sil21b</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id31">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> section
+<em>Verification of Software Documentation</em></p>
+</dd>
+<dt>Space Profile <span id="id32">[<a class="reference internal" href="zreferences.html#id208" title="Marcel Verhoef Sebastian Huber, José Valdez. Technical Note: Space Profile, Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jan 2021.">SH21</a>]</span>;</dt><dd><p>see Software Verification Report (SVR) <span id="id33">[<a class="reference internal" href="zreferences.html#id187" title="embedded brains. RTEMS Qualification Software Verification Report, Release 1. Feb 2021.">eb21b</a>]</span> sections</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>Verification of the Software Architectural and Interface Design</em></p></li>
+<li><p><em>Software Detailed Design Verification</em></p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt>Software Release Document (SRelD) <span id="id34">[<a class="reference internal" href="zreferences.html#id185" title="embedded brains GmbH &amp; Co. KG. RTEMS Qualification Software Release Document, Release 1. 2021.">ebGCoK21a</a>]</span>;</dt><dd><ul>
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2021-10-21, 2021-09-15</p></li>
+<li><p><strong>Input Items:</strong></p>
+<p>From QDP build from commit <code class="docutils literal notranslate"><span class="pre">0d8de2516d9030ee8cceb2414ef9b7382d721fe2</span></code>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="glossary.html#term-SCF"><span class="xref std std-term">SCF</span></a> <span id="id35">[<a class="reference internal" href="zreferences.html#id183" title="EDISOFT; embedded brains. RTEMS Qualification Data Package Software Configuration File [sparc/gr740/smp], Release 2. May 2021.">eb21f</a>]</span>; chapter
+<em>12 Possible Problems and Known Errors</em></p></li>
+<li><p><a class="reference internal" href="glossary.html#term-SRelD"><span class="xref std std-term">SRelD</span></a> <span id="id36">[<a class="reference internal" href="zreferences.html#id185" title="embedded brains GmbH &amp; Co. KG. RTEMS Qualification Software Release Document, Release 1. 2021.">ebGCoK21a</a>]</span> section
+<em>5.2 Known problems or limitations</em></p></li>
+<li><p><a class="reference internal" href="glossary.html#term-SVR"><span class="xref std std-term">SVR</span></a> <span id="id37">[<a class="reference internal" href="zreferences.html#id189" title="embedded brains GmbH &amp; Co. KG. RTEMS Qualification Software Verification Report, Release 3. Oct 2021.">ebGCoK21c</a>]</span> chapter
+<em>10 SPRs and SW NCRs</em></p></li>
+</ul>
+</li>
+<li><p><strong>Compliant:</strong> Yes</p></li>
+<li><p><strong>Verifications:</strong></p>
+<ul class="simple">
+<li><p>Check that the lists of open <a class="reference internal" href="glossary.html#term-RID"><span class="xref std std-term">RID</span></a>s,
+<a class="reference internal" href="glossary.html#term-SPR"><span class="xref std std-term">SPR</span></a>s and software <a class="reference internal" href="glossary.html#term-NCR"><span class="xref std std-term">NCR</span></a>s match the one labeled
+<code class="docutils literal notranslate"><span class="pre">RTEMS</span></code> in the <a class="reference internal" href="glossary.html#term-ESTEC"><span class="xref std std-term">ESTEC</span></a> <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues?scope=all&amp;state=opened&amp;label_name[]=RTEMS">ESA Gitlab</a> and the one
+tagged <code class="docutils literal notranslate"><span class="pre">qualification</span></code> in the <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference external" href="https://devel.rtems.org/tags/qualification?ticket=on">ticket tracker</a>.</p></li>
+<li><p>Check that the document is complete and contains no unfinished
+parts.</p></li>
+</ul>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+<section id="verification-of-the-measures-applied-for-the-handling-of-critical-software">
+<h2><span class="section-number">5.2. </span>Verification of the Measures Applied for the Handling of Critical Software<a class="headerlink" href="#verification-of-the-measures-applied-for-the-handling-of-critical-software" title="Permalink to this heading"></a></h2>
+<p>Verification bases on the cited clauses of ECSS-Q-ST-80C Rev.1 <span id="id38">[<a class="reference internal" href="zreferences.html#id130" title="ECSS. ECSS-Q-ST-80C Rev.1 - Software product assurance. European Cooperation for Space Standardization, 2017. URL: https://ecss.nl/standard/ecss-q-st-80c-rev-1-software-product-assurance-15-february-2017/.">ECS17</a>]</span>.</p>
+<p>6.2.3.4a <em>Critical software shall be subject to regression testing after:</em></p>
+<blockquote>
+<div><ol class="arabic">
+<li><p><em>any change of functionality of the underlying platform hardware;</em></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-15</p></li>
+<li><p><strong>Compliant:</strong> Not applicable</p></li>
+<li><p><strong>Comment:</strong> The two underlying hardware platforms are defined and
+will not change during this project. Yet, test suites exist and
+can be executed whenever such a platform change should occur.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+</div></blockquote>
+<blockquote id="inspectqdp0">
+<div><ol class="arabic" start="2">
+<li><p><em>any change of the tools that affect directly or indirectly the
+generation of the executable code.</em></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2021-01-19</p></li>
+<li><p><strong>Input Item:</strong> The official <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>
+<code class="docutils literal notranslate"><span class="pre">sparc-gr712rc-smp.tar.xz</span></code> from <a class="reference internal" href="glossary.html#term-CDR"><span class="xref std std-term">CDR</span></a> <span id="id39">[<a class="reference internal" href="zreferences.html#id177" title="sparc-gr712rc-smp.tar.xz (CDR). Jan 2021. sha512sum: 6ee1abcab68fab1...">QDP21b</a>]</span></p></li>
+<li><p><strong>Compliant:</strong> Yes</p></li>
+<li><p><strong>Comment:</strong> The two QDPs contain the binary <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> code
+as well as all tools and tests in executable form necessary to build
+the software. During the build of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>, the test suites are
+executed on the target hardware.</p></li>
+<li><p><strong>Verification:</strong> Inspection of <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> content.
+A random sample check for the presence of test suites,
+compiler and linker in the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+</div></blockquote>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtems/6/sparc/gr712rc/smp/sparc-rtems6/gr712rc-qual-only/tests/ts-validation-0.exe
+rtems/6/sparc/gr712rc/smp/sparc-rtems6/gr712rc-qual-only/tests/ts-space-profile.exe
+rtems/6/sparc/gr712rc/smp/bin/sparc-rtems6-gcc-10.2.1
+rtems/6/sparc/gr712rc/smp/sparc-rtems6/bin/ld
+</pre></div>
+</div>
+<p>6.2.3.5a <em>The need for additional verification and validation of critical</em>
+<em>software shall be analysed after:</em></p>
+<blockquote>
+<div><p>1. <em>any change of functionality or performance of the underlying
+platform hardware;</em></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-15</p></li>
+<li><p><strong>Compliant:</strong> Not applicable</p></li>
+<li><p><strong>Comment:</strong> The two underlying hardware platforms are defined and
+will not change during this project.</p></li>
+</ul>
+</div></blockquote>
+<p>2. <em>any change in the environment in which the software or the
+platform hardware operate.</em></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-15</p></li>
+<li><p><strong>Compliant:</strong> Not applicable</p></li>
+<li><p><strong>Comment:</strong> The environment in which the two underlying hardware
+platforms operate will not change during this project.</p></li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+<p>6.2.3.6a <em>Identified unreachable code shall be removed and the need for
+re-verification and re-validation shall be analysed.</em></p>
+<ul>
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-18</p></li>
+<li><dl class="simple">
+<dt><strong>Input Item:</strong></dt><dd><p>Interview of Sebastian Huber at 2020-12-18 via Zoom.</p>
+</dd>
+</dl>
+</li>
+<li><p><strong>Compliant:</strong> Yes</p></li>
+<li><p><strong>Verification:</strong> Interview on how unreachable code is handled:</p>
+<blockquote>
+<div><ol class="arabic">
+<li><p>Possible unreachable code is either reported via issue tracking tool
+or on the mailing list.</p></li>
+<li><p>An attempt is made to build a unit test case which executes the
+unreachable code. If this fails …</p></li>
+<li><p>The unreachable code is removed; possibly replaced by the compiler
+attribute <code class="docutils literal notranslate"><span class="pre">__unreachable__</span></code>.</p></li>
+<li><p>Automated tests are re-executed.</p></li>
+<li><p>As re-validation the following possible measures are considered:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Extend or adapt requirements</p></li>
+<li><p>Change <a class="reference internal" href="glossary.html#term-ABI"><span class="xref std std-term">ABI</span></a> and documentation</p></li>
+<li><p>Change specification</p></li>
+<li><p>Extend or adapt validation tests.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+</div></blockquote>
+</li>
+<li><p><strong>Comment:</strong> Recommendation: The process to handle unreachable code should be
+documented.</p></li>
+</ul>
+<p id="inspectcompileroptionsunit">6.2.3.7a <em>Unit and integration testing shall be (re-)executed on
+non-instrumented code.</em></p>
+<ul class="simple">
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-15</p></li>
+<li><p><strong>Input Item:</strong>
+Repository: <code class="docutils literal notranslate"><span class="pre">rtems</span></code>, commit: 0deeb02527f2a31c3c11657a1962373e07ec69e3</p></li>
+<li><p><strong>Compliant:</strong> Yes</p></li>
+<li><p><strong>Verification:</strong> Build and execution of RTEMS unit tests on a laptop.
+The compiler options have been inspected.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>15:35:08 runner [&#39;/opt/rtems/6/bin/arm-rtems6-gcc&#39;, &#39;-MMD&#39;, &#39;-Wall&#39;,
+&#39;-Wmissing-prototypes&#39;, &#39;-Wimplicit-function-declaration&#39;,
+&#39;-Wstrict-prototypes&#39;, &#39;-Wnested-externs&#39;, &#39;-O0&#39;, &#39;-g&#39;, &#39;-fdata-sections&#39;,
+&#39;-ffunction-sections&#39;, &#39;-march=armv7-a&#39;, &#39;-mthumb&#39;, &#39;-mfpu=neon&#39;,
+&#39;-mfloat-abi=hard&#39;, &#39;-mtune=cortex-a9&#39;, &#39;-Icpukit/include&#39;,
+&#39;-I../../../cpukit/include&#39;, &#39;-Icpukit/score/cpu/arm/include&#39;,
+&#39;-I../../../cpukit/score/cpu/arm/include&#39;, &#39;-Ibsps/include&#39;,
+&#39;-I../../../bsps/include&#39;, &#39;-Ibsps/arm/include&#39;,
+&#39;-I../../../bsps/arm/include&#39;, &#39;-Ibsps/arm/realview-pbx-a9/include&#39;,
+&#39;-I../../../bsps/arm/realview-pbx-a9/include&#39;,
+&#39;-Itestsuites/support/include&#39;, &#39;-I../../../testsuites/support/include&#39;,
+&#39;../../../testsuites/libtests/malloc02/init.c&#39;, &#39;-c&#39;,
+&#39;-o/home/EB/frank_k/src/rtems/build/arm/realview_pbx_a9_qemu/testsuites/libtests/malloc02/init.c.325.o&#39;,
+&#39;-DHAVE_CONFIG_H=1&#39;]
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Comment:</strong> Unit tests are not instrumented. Instrumentation happens only
+for coverage analysis which is executed separately.</p></li>
+</ul>
+<p id="inspectcompileroptionsvalidation">6.2.3.8a <em>Validation testing shall be (re-)executed on non-instrumented code.</em></p>
+<ul>
+<li><p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p></li>
+<li><p><strong>Review Date:</strong> 2020-12-15</p></li>
+<li><p><strong>Input Item:</strong></p>
+<p>Repository: <code class="docutils literal notranslate"><span class="pre">rtems-central</span></code>, commit: 0500b9aeb53a7b72f12419de62fd5d893ab7494d</p>
+</li>
+<li><p><strong>Compliant:</strong> Yes</p></li>
+<li><p><strong>Validation:</strong> Build and execution of verification tests on a laptop
+by executing
+<code class="docutils literal notranslate"><span class="pre">modules/rtems/build/arm/realview_pbx_a9_qemu/testsuites/validation/ts-validation-0.exe</span></code>.
+The compiler options have been inspected.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>15:17:54 runner [&#39;/opt/rtems/6/bin/arm-rtems6-gcc&#39;, &#39;-MMD&#39;, &#39;-Wall&#39;, &#39;-Wmissing-prototypes&#39;, &#39;-Wimplicit-function-declaration&#39;, &#39;-Wstrict-prototypes&#39;, &#39;-Wnested-externs&#39;, &#39;-O0&#39;, &#39;-g&#39;, &#39;-fdata-sections&#39;, &#39;-ffunction-sections&#39;, &#39;-march=armv7-a&#39;, &#39;-mthumb&#39;, &#39;-mfpu=neon&#39;, &#39;-mfloat-abi=hard&#39;, &#39;-mtune=cortex-a9&#39;, &#39;-Icpukit/include&#39;, &#39;-I../../../cpukit/include&#39;, &#39;-Icpukit/score/cpu/arm/include&#39;, &#39;-I../../../cpukit/score/cpu/arm/include&#39;, &#39;-Ibsps/include&#39;, &#39;-I../../../bsps/include&#39;, &#39;-Ibsps/arm/include&#39;, &#39;-I../../../bsps/arm/include&#39;, &#39;-Ibsps/arm/realview-pbx-a9/include&#39;, &#39;-I../../../bsps/arm/realview-pbx-a9/include&#39;, &#39;../../../testsuites/validation/tr-event-send-receive.c&#39;, &#39;-c&#39;, &#39;-o/home/EB/frank_k/src/rtems-central/modules/rtems/build/arm/realview_pbx_a9_qemu/testsuites/validation/tr-event-send-receive.c.1579.o&#39;, &#39;-DHAVE_CONFIG_H=1&#39;]
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Comment:</strong> Validation tests are not instrumented. Instrumentation happens only
+for coverage analysis which is executed separately.</p></li>
+</ul>
+</section>
+<section id="independent-verifications">
+<h2><span class="section-number">5.3. </span>Independent Verifications<a class="headerlink" href="#independent-verifications" title="Permalink to this heading"></a></h2>
+<p>As part of the Independent Software Verification and Validation (ISVV) activities several additional verifications have been
+preformed. The specific activities, verified items, methodologies, tools,
+baselines and outcomes are fully detailed within the Independent Verification Report (IVER) <span id="id40">[<a class="reference internal" href="zreferences.html#id249" title="Xavier Ferreira and others. RTEMS SMP Independent Verification Report. Critical Software, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/isvv/iver/CSW-RTEMSISVV-2021-RPT-04960_7-rtems-smp-isvv-ive-report.pdf.">F+23</a>]</span>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="4. Terms, definitions and abbreviated terms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="methods.html" class="btn btn-neutral float-right" title="6. Methods and tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

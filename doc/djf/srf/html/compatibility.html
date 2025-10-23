@@ -1,0 +1,297 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>5. Compatibility of existing software with project requirements &mdash; Software Reuse File 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Software reuse analysis conclusion" href="conclusion.html" />
+    <link rel="prev" title="4. Presentation of the software intended to be reused" href="presentation.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Software Reuse File
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applicable.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="terms.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="presentation.html">4. Presentation of the software intended to be reused</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Compatibility of existing software with project requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#qualification-toolchain">5.1. Qualification Toolchain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rtems">5.2. RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="conclusion.html">6. Software reuse analysis conclusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Detailed results of evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrective.html">8. Corrective actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">9. Configuration status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">10. Bibliography</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Software Reuse File</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">5. </span>Compatibility of existing software with project requirements</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/compatibility.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="compatibility-of-existing-software-with-project-requirements">
+<span id="section-compatibility-of-existing-software-with-project-requirements"></span><h1><span class="section-number">5. </span>Compatibility of existing software with project requirements<a class="headerlink" href="#compatibility-of-existing-software-with-project-requirements" title="Permalink to this headline">¶</a></h1>
+<section id="qualification-toolchain">
+<h2><span class="section-number">5.1. </span>Qualification Toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline">¶</a></h2>
+<p>The following SOW/RB requirements (they are available in Qualification Toolchain SRS document, <a class="bibtex reference internal" href="zreferences.html#qtsrs" id="id1">[EDI19a]</a>) are fully or partially implemented through software reuse.
+In the list below it also indicates the main reused components (not exhaustively) responsible to perform the requirement functionality.</p>
+<ul>
+<li><p>spec:/tc-7 - The processing of the set of the requirements files, write in YAML will be performed using the PyYAML package, which allows to read the fields in the YAML files.</p></li>
+<li><p>spec:/tc-8 - See spec:/tc-7.</p></li>
+<li><p>spec:/tc-9 - See spec:/tc-7.</p></li>
+<li><p>spec:/tc-10 - See spec:/tc-7.</p></li>
+<li><p>spec:/tc-13 - See spec:/tc-7.</p></li>
+<li><p>spec:/tc-15 - The documentation will be generated using Sphinx packages (see *sphinx* packages in section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>) and, for PDF documents, also latex and auxiliary PDF packages (see latexmk, texinfo, pdftk and *tex* packages in section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>).</p></li>
+<li><p>spec:/tc-16 - See spec:/tc-15.</p></li>
+<li><p>spec:/tc-17 - See spec:/tc-15.</p></li>
+<li><p>spec:/tc-18 - The set of tools used to analyze the quality of the source code, will be external tools invoked by the Qualification Toolchain (metrixpp, cppcheck and clang-tools).</p></li>
+<li><p>spec:/tc-19 - The qualification environment will be managed by the RTEMS Tester or the ESA Platform, which will need to be accessed through the git (git and git-lfs).</p>
+<p><strong>Note:</strong> A context description of the ESA Platform and RTEMS Tester in the Qualification Toolchain is provided in section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>.</p>
+</li>
+<li><p>spec:/tc-20 - This functionality is implemented in RTEMS Tester.</p></li>
+<li><p>spec:/tc-21 - This functionality is implemented using git.</p></li>
+<li><p>spec:/tc-22 - See spec:/tc-21.</p></li>
+<li><p>spec:/tc-23 - Each qualification configuration and each qualification test environment is represented through YAML files. Hence, see spec:/tc-7.</p></li>
+<li><p>spec:/tc-24 - RTEMS Tester and ESA Platform provide this capability. Hence, see spec:/tc-19.</p></li>
+<li><p>spec:/tc-25 - This requirement only applies to ESA Platform, see spec:/tc-19.</p></li>
+<li><p>spec:/tc-26 - RTEMS Tester provides this capability.</p></li>
+<li><p>spec:/tc-27 - See spec:/tc-26.</p></li>
+<li><p>spec:/tc-29 - See spec:/tc-18.</p></li>
+<li><p>spec:/tc-30 - See spec:/tc-18, in addition the reports will be provided as referred in spec:/tc-15.</p></li>
+<li><p>spec:/tc-38 - See spec:/tc-19.</p></li>
+<li><p>spec:/tc-39 - See spec:/tc-19.</p></li>
+<li><p>spec:/tc-40 - The coverage is processed, using gcovr.</p></li>
+<li><p>spec:/tc-41 - See spec:/tc-40.</p></li>
+<li><p>spec:/tc-42 - The management of performance metrics will be done through YAML files (PyYAML pacage), in addition graphics will be generated using graphic packages (matplotlib).</p></li>
+<li><p>spec:/tc-44 - See spec:/tc-40 and spec:/tc-42.</p></li>
+<li><p>spec:/tc-47 - See spec:/tc-19.</p></li>
+<li><p>spec:/tc-48 - Use of git package.</p></li>
+<li><p>spec:/tc-49 - The beautifulsoup4 will be used to parse the RTEMS Ticket systems html issues, which are stored in the documents (see spec:/tc-15) and YAML reports (use of PyYAML).</p></li>
+<li><p>spec:/tc-50 - See spec:/tc-49.</p></li>
+<li><p>spec:/tc-51 - This requires the packages pylint and flake8.</p></li>
+<li><p>spec:/tc-52 - See spec:/tc-15.</p></li>
+</ul>
+<p>The documentation/information concerning the software life-cycle for each of the Debian 10 and python packages can be found in the links provided in the previous subsection.
+Typically these packages do not provide full software life-cycle documentation, except the User Manual, which may be a standalone document or written in the package’s web page itself. Also, some packages may have a battery of validation/unit tests possibly with coverage information (this is true specially with python packages, which uses pytest with coverage).
+For all of this software, although the documentation quality level is good enough to understand the tool functionality, it is still away from what is required from ECSS for a software project.</p>
+<p>As already referred in section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>, concerning RTEMS Tester the documentation available is:</p>
+<ul class="simple">
+<li><p>sections 10 and 13.5 in RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id2">[RTE]</a>.</p></li>
+<li><p>rtems-tools/README</p></li>
+<li><p>rtems-tools/doc/rtems-tester.txt.</p></li>
+</ul>
+<p>This information is essentially User Manual, although some design information can be also found (ex: diagrams in RTEMS User Manual, section 10.4).
+Also, in the RTEMS mailing list may also be found information about RTEMS Tester in form of Q&amp;A by the RTEMS community.</p>
+<p>The presented documentation found was correct, but not tangible to audience out of RTEMS project.
+Hence, in the scope of this project, improvements were made to complete the documentation and make it more clear for start users:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23907.html">[PATCH 0/5] Proposes fixes for RTEMS Tester documentation page</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23904.html">[PATCH 1/5] user/tools/tester.rst: Cleans up text</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23906.html">[PATCH 2/5] user/tools/tester.rst: Removes wrong reference to GDB</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23903.html">[PATCH 3/5] user/tools/tester.rst: Clarifies the need of –rtems-tools in rtems-test command line</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23908.html">[PATCH 4/5] user/tools/tester.rst: Removes example using ‘sparc-rtems5-run’</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg23905.html">[PATCH 5/5] user/tools/tester.rst: Removes text references to ‘erc32-run’ and replaces the example with ‘erc32-sis’</a></p></li>
+</ul>
+<p>In addition to the referred documentation, RTEMS community maintains a <a class="reference external" href="https://devel.rtems.org/query">ticket system</a>, where software problems for RTEMS Tester can be reported.</p>
+<p>As a conclusion, for RTEMS Tester, as for the Debian and python packages, once again, full software life-cycle documentation is not existent.</p>
+</section>
+<section id="rtems">
+<h2><span class="section-number">5.2. </span>RTEMS<a class="headerlink" href="#rtems" title="Permalink to this headline">¶</a></h2>
+<p>Not applicable, see section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="conclusion.html" class="btn btn-neutral float-right" title="6. Software reuse analysis conclusion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="presentation.html" class="btn btn-neutral float-left" title="4. Presentation of the software intended to be reused" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, EDISOFT.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

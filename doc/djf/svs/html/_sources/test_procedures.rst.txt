@@ -1,0 +1,112 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2022 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _TestProcedures:
+
+Software validation test procedures
+***********************************
+
+.. _QdpStepsTestExtraBoard:
+
+spec:/qdp/steps/test-extra-board
+================================
+
+Purpose
+-------
+
+Run the tests for the extra BSP configuration on the board.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).
+
+.. _QdpStepsTestExtraSimulator:
+
+spec:/qdp/steps/test-extra-simulator
+====================================
+
+Purpose
+-------
+
+Run the tests for the extra BSP configuration on the simulator.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).
+
+.. _QdpStepsTestQualOnlyBoard:
+
+spec:/qdp/steps/test-qual-only-board
+====================================
+
+Purpose
+-------
+
+Run the tests for the qual-only BSP configuration on the board.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).
+
+.. _QdpStepsTestQualOnlyCoverageBoard:
+
+spec:/qdp/steps/test-qual-only-coverage-board
+=============================================
+
+Purpose
+-------
+
+Run the tests for the qual-only/coverage BSP configuration on the board.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).
+
+.. _QdpStepsTestQualOnlyCoverageSimulator:
+
+spec:/qdp/steps/test-qual-only-coverage-simulator
+=================================================
+
+Purpose
+-------
+
+Run the tests for the qual-only/coverage BSP configuration on the simulator.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).
+
+.. _QdpStepsTestQualOnlySimulator:
+
+spec:/qdp/steps/test-qual-only-simulator
+========================================
+
+Purpose
+-------
+
+Run the tests for the qual-only BSP configuration on the simulator.
+
+This test procedure is used by the test cases which trace to it.
+
+Procedure steps
+---------------
+
+The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).

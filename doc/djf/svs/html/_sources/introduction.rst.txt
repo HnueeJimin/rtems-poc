@@ -1,0 +1,28 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Introduction:
+
+Introduction
+************
+
+The Software Validation Specification (with respect to the Technical
+Specification) is a part of the Design Justification File (DJF) as required by
+ECSS-E-ST-40C :cite:`ECSS_E_ST_40C` and ECSS-Q-ST-80C Rev.1
+:cite:`ECSS_Q_ST_80C_R1`.  The document is intended to be used by reviewers and
+qualification authorities.  For users of the :term:`QDP` and
+:term:`RTEMS` it is recommended to get started by reading the
+Software Configuration File :cite:`QDP:SCF`.  For using RTEMS in general,
+please refer to the RTEMS User Manual :cite:`QDP:RTEMS:UM` and the RTEMS
+Classic API Guide :cite:`QDP:RTEMS:Classic`.
+
+The specification of RTEMS is done using so called specification items.  For an
+overview of the specification approach see the
+`Software Requirements Engineering </opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/index.html>`_
+chapter in |RSE| manual :cite:`QDP:RTEMS:Eng`.  The test suites and test cases
+presented in this document are specified using specification items.  The items
+contain source code fragments which are used to generate source files for test
+suites and test cases.

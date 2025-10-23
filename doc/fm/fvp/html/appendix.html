@@ -1,0 +1,481 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>7. APPENDIX &mdash; RTEMS-SMP Task 3 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="zreferences.html" />
+    <link rel="prev" title="6. PLANNING" href="planning.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS-SMP Task 3
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">2. OVERVIEW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">3. METHODS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">4. ALGORITHMS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">5. INTEGRATION</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planning.html">6. PLANNING</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. APPENDIX</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#conference-call-with-cea">7.1. Conference Call with CEA</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#attendance">7.1.1. Attendance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary">7.1.2. Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#follow-up">7.1.3. Follow-Up</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#context-switch-assembler">7.2. Context-Switch Assembler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sources-using-atomics">7.3. Sources Using Atomics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#code-annotations">7.4. Code Annotations</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS-SMP Task 3</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">7. </span>APPENDIX</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/appendix.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="appendix">
+<span id="section-appendix"></span><h1><span class="section-number">7. </span>APPENDIX<a class="headerlink" href="#appendix" title="Permalink to this headline">¶</a></h1>
+<section id="conference-call-with-cea">
+<span id="subsection-ceatelecon"></span><h2><span class="section-number">7.1. </span>Conference Call with CEA<a class="headerlink" href="#conference-call-with-cea" title="Permalink to this headline">¶</a></h2>
+<p>A conference call was held with Frama-C project members,
+working for CEA-LIST (<a class="reference external" href="http://www-list.cea.fr">http://www-list.cea.fr</a>),
+on Wed 18th September 2019, 3pm IST,
+regarding prospects for its use with RTEMS-SMP.
+Here are some notes covering the key points.</p>
+<section id="attendance">
+<h3><span class="section-number">7.1.1. </span>Attendance<a class="headerlink" href="#attendance" title="Permalink to this headline">¶</a></h3>
+<p>Andrew  Butterfield, <a class="reference external" href="mailto:Lero&#37;&#52;&#48;TCD">Lero<span>&#64;</span>TCD</a>, Leading Formal Verification task of RTEMS-SMP</p>
+<p>Florent Kirchner, CEA-LIST Head of Lab developing Frama-C.
+(software verification &amp; analysis, abstract interpretation, cyber-security).</p>
+<p>Loic Correnson, CEA-LIST, Proof team (focus on the WP plugin).</p>
+</section>
+<section id="summary">
+<h3><span class="section-number">7.1.2. </span>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">¶</a></h3>
+<p>The Frama-C team has about 10 people on projects,
+most of them funded by contracts.</p>
+<p>After some introductions and sharing of biographies,
+I gave a short overview of the RTEMS-SMP project,
+and how we hoped to deploy formal techniques.
+The Frama-C team expressed a lot of interest in the project,
+and agreed that its unusual mix of
+traditional safety critical software development with both agile techniques
+and open-source community would produce some interesting challenges.
+They recommended that we keep in touch with them as we explored the use
+of Frama-C, as they could advise us regarding practical uses when trying to
+use their tools.</p>
+<p>A number of discussions ensured regarding various aspects of how Frama-C
+might be used.
+The focus was on the WP plugin of Frama-C,
+which is the plugin that uses the ACSL annotations,
+and which connects to a range of theorem provers.
+In no particular order:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>They said that they had applied WP to a range of code types,
+including the kernel of an operating system called ConTiki.</p></li>
+<li><p>They have ongoing work looking at how best to integrate Frama-C
+into CI systems.</p></li>
+<li><p>Airbus re-run the WP tool to check code proofs on a nightly basis
+over their code.</p></li>
+<li><p>Regarding keeping ACSL annotations separate from the code (like TAG),
+they said that this could be managed by a Frama-C plugin
+(which would have to be written in OCaml).</p></li>
+<li><p>When asked why their “pathcrawler” plugin
+to do automatic test generation was not easily available,
+they explained that it was because DO178C forbids the use
+of a high-level design artifact to generate tests
+for a low-level one.
+They require that all tests be developed independently.
+Given that restriction they decided not to put too much effort
+into it.
+An online demo version is available
+(<a class="reference external" href="http://pathcrawler-online.com:8080">http://pathcrawler-online.com:8080</a>).</p></li>
+<li><p>There was an M.Sc. thesis that applied Frama-C/WP to RTEMS
+back in 2009
+<a class="bibtex reference internal" href="zreferences.html#silvacarloto-2010-fvos" id="id1">[daSCarloto10]</a>,
+but they said that there had been many
+improvements to the tool since.</p></li>
+</ol>
+<p>7. Regarding C11 support in general, and C11 Atomics in particular,
+they didn’t see any issue</p>
+</div></blockquote>
+<p>While they are keen to work with us in some capacity as this activity
+moves on, they did point out that they have limited resources
+to devote to addressing issues we raise.</p>
+</section>
+<section id="follow-up">
+<h3><span class="section-number">7.1.3. </span>Follow-Up<a class="headerlink" href="#follow-up" title="Permalink to this headline">¶</a></h3>
+<p>An email has been sent on October 14th to the Frama-C people
+to enquire about WP usage at Airbus,
+as suggested by RID PDR-TT-02.</p>
+<p>We got a reply indicating that a paper on this topic
+was published at ERTS2 2018 <a class="bibtex reference internal" href="zreferences.html#brahmi-2018-fm" id="id2">[BDE+18]</a>,
+which can be found  at</p>
+<p><a class="reference external" href="https://www.erts2018.org/authors_detail_inverted_Brahmi%20Abderrahmane.html">https://www.erts2018.org/authors_detail_inverted_Brahmi%20Abderrahmane.html</a></p>
+<p>and which contains contact details for all the authors,
+including three from Airbus.
+These are</p>
+<blockquote>
+<div><p>Abderrahmane Brahmi, David Delmas, Mohamed Habib Essoussi</p>
+</div></blockquote>
+<p>accessible using email addresses of the form <a class="reference external" href="mailto:First&#46;Last&#37;&#52;&#48;airbus&#46;com">First<span>&#46;</span>Last<span>&#64;</span>airbus<span>&#46;</span>com</a></p>
+</section>
+</section>
+<section id="context-switch-assembler">
+<span id="subsection-csasm"></span><h2><span class="section-number">7.2. </span>Context-Switch Assembler<a class="headerlink" href="#context-switch-assembler" title="Permalink to this headline">¶</a></h2>
+<p>The following assembly files have been suggested for consideration:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/sparc/shared/start/start.S">https://git.rtems.org/rtems/tree/bsps/sparc/shared/start/start.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/cpu_asm.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/cpu_asm.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/syscall.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/syscall.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/window.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/window.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-access.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-access.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-volatile-clobber.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-volatile-clobber.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-counter-asm.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-counter-asm.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-validate.S">https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-validate.S</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/sparc/leon3/start/bspidle.S">https://git.rtems.org/rtems/tree/bsps/sparc/leon3/start/bspidle.S</a></p>
+</section>
+<section id="sources-using-atomics">
+<span id="subsection-atomicuse"></span><h2><span class="section-number">7.3. </span>Sources Using Atomics<a class="headerlink" href="#sources-using-atomics" title="Permalink to this headline">¶</a></h2>
+<p>The source files that use Atomics are:</p>
+<blockquote>
+<div><p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/libtrace/record/record.c">https://git.rtems.org/rtems/tree/cpukit/libtrace/record/record.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c">https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c">https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/open.c">https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/open.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/close.c">https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/close.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/record.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/record.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/test.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/test.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpimpl.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threaddispatch.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threaddispatch.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpbarrier.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpbarrier.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadqimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadqimpl.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockmcs.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockmcs.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockticket.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockticket.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadimpl.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockseq.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockseq.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio_.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio_.h</a>.</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/libatomic.c">https://git.rtems.org/rtems/tree/cpukit/score/src/libatomic.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/once.c">https://git.rtems.org/rtems/tree/cpukit/score/src/once.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/smpmulticastaction.c">https://git.rtems.org/rtems/tree/cpukit/score/src/smpmulticastaction.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/smpbarrierwait.c">https://git.rtems.org/rtems/tree/cpukit/score/src/smpbarrierwait.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/smp.c">https://git.rtems.org/rtems/tree/cpukit/score/src/smp.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/kern_tc.c">https://git.rtems.org/rtems/tree/cpukit/score/src/kern_tc.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/libtest/testparallel.c">https://git.rtems.org/rtems/tree/cpukit/libtest/testparallel.c</a></p>
+</div></blockquote>
+</section>
+<section id="code-annotations">
+<span id="subsection-codeannoteapp"></span><h2><span class="section-number">7.4. </span>Code Annotations<a class="headerlink" href="#code-annotations" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Dear RTEMS developers,
+
+as some of you may be aware, I am leading a task as part of the RTEMS
+Qualification activity that explores the use of formal methods to assist with
+code verifications.
+
+Some of these techniques work best if annotations are added to source code, but
+these annotations are *not* lightweight.
+
+I am fairly sure that having these annotations in code is not going to be
+viable, and neither is maintaining two code versions, one with annotations, and
+one without.
+
+PROPOSAL (part 1):
+
+Lightweight annotation - that just identifies the relevant code point, with a
+separate file that provides the full annotation. We add an annotation
+pre-processor step that merges the two before handing off to the relevant tool.
+(part 2 shows how this might work in an example below: `max_seq`)
+
+We would all be very interested in your feedback.
+
+The rest of this email shows some concrete examples to give you some idea of
+what is involved (based on a tool called Frama-C that has been used by Airbus,
+among others).
+
+A header file with pre-/post condition annotations:
+ swap.h:
+       /*@ requires \valid(a) &amp;&amp; \valid(b);
+       @ ensures A: *a == \old(*b) ;
+       @ ensures B: *b == \old(*a) ;
+       @ assigns *a,*b ;
+       @*/
+     void swap(int *a,int *b) ;
+
+The implementation, *in this case*,  needs no further annotations
+
+ swap.c:
+     #include &quot;swap.h&quot;
+
+     void swap(int *a,int *b)
+     {
+       int tmp = *a ;
+       *a = *b ;
+       *b = tmp ;
+       return ;
+     }
+
+It illustrates that annotations associated with a C function (pre- and
+post-conditions) can be put in the header file, which is where you currently use
+Doxygen to document the function call. This is probably fairly low impact from
+your perspective.
+
+However, if the implementation code contains loops, then we need annotations in
+the code at those loops. The following, from the Frama-C ACSL Tutorial
+(https://frama-c.com/acsl_tutorial_index.html) shows the annotations required to
+verify the correctness of a function that finds the maximum of a sequence of
+integers.
+
+ maxseq.c:
+       int max_seq(int* p, int n) {
+         int res = *p;
+         //@ ghost int e = 0;
+         /*@ loop invariant \forall integer j;
+                  0 &lt;= j &lt; i ==&gt; res &gt;= \at(p[j],Pre);
+             loop invariant
+                  \valid(\at(p,Pre)+e) &amp;&amp; \at(p,Pre)[e] == res;
+             loop invariant 0&lt;=i&lt;=n;
+             loop invariant p==\at(p,Pre)+i;
+             loop invariant 0&lt;=e&lt;n;
+         */
+         for(int i = 0; i &lt; n; i++) {
+           if (res &lt; *p) {
+             res = *p;
+             //@ ghost e = i;
+           }
+           p++;
+         }
+         return res;
+       }
+
+20 lines of code, of which 10 are annotations.
+
+PROPOSAL (part 2):
+
+We have maxseq.a:
+   maxseq.loop
+   //@ ghost int e = 0;
+   /*@ loop invariant \forall integer j;
+           0 &lt;= j &lt; i ==&gt; res &gt;= \at(p[j],Pre);
+      loop invariant
+           \valid(\at(p,Pre)+e) &amp;&amp; \at(p,Pre)[e] == res;
+      loop invariant 0&lt;=i&lt;=n;
+      loop invariant p==\at(p,Pre)+i;
+      loop invariant 0&lt;=e&lt;n;
+   */
+   maxseq.body
+     //@ ghost e = i;
+
+and maxseq.c looks like:
+       int max_seq(int* p, int n) {
+         int res = *p;
+         //@ maxseq.loop
+         for(int i = 0; i &lt; n; i++) {
+           if (res &lt; *p) {
+             res = *p;
+             //@ maxseq.body
+           }
+           p++;
+         }
+         return res;
+       }
+
+Again, feedback would be much appreciated!
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="zreferences.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="planning.html" class="btn btn-neutral float-left" title="6. PLANNING" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, Trinity College Dublin.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

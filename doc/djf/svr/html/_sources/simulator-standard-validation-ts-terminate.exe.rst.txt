@@ -1,0 +1,87 @@
+
+.. _simulatorstandardTestsuitesTerminate:
+
+Test Suite - TestsuitesTerminate
+================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-terminate.exe
+
+executable-sha512
+    ghERu7eEO4YIYg9BbSdsRAVEq7c58pCI7r1J5UikkrjZ-hVzy2Kaf_4DVSt72o8p
+    kCQu9wn9UifWOpbi_oPMmQ==
+
+execution-start
+    2023-12-05T18:51:30.901466
+
+execution-duration
+    0.019798820023424923
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-terminate.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorstandardTestsuitesTerminateScoreInterrValTerminate:
+
+Test Case - ScoreInterrValTerminate
+-----------------------------------
+
+In this test case 40 test steps were executed.
+All steps passed.
+The test case execution time was 0.000409s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreInterrValTerminate
+    E:ScoreInterrValTerminate:N:40:F:0:D:0.000409
+.. _simulatorstandardTestsuitesTerminateReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``iGNGPm7r2s2S4LrS9jjz1nik610vS1Af2REAAJXgKPc=``

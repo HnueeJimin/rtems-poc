@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7.1.1.37. Test Suite - TestsuitesValidationTls1 &mdash; RTEMS Qualification Software Verification Report [sparc/gr740/smp/6] 8 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="simulator-standard-unit-barrier_manager_undefined_behaviour.exe.html" />
+    <link rel="prev" title="7.1.1.36. Test Suite - TestsuitesValidationTls0" href="simulator-standard-validation-ts-validation-tls-0.exe.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Verification Report [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification_activities.html">4. Verification Activities Reporting and Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="margin.html">5. Margin and Technical Budget Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical.html">6. Numerical Accuracy Analysis</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="annex-a.html">7. Annex A - Test Reports</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="annex-a.html#simulator-execution-test-report-standard">7.1. Simulator Execution Test Report Standard</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="annex-a.html#software-validation-report-with-respect-to-ts">7.1.1. Software Validation Report with Respect to TS</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-boot-processor-not-assigned-to-scheduler.exe.html">7.1.1.1. Test Suite - TestsuitesFatalBootProcessorNotAssignedToScheduler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-idle-thread-create-failed.exe.html">7.1.1.2. Test Suite - TestsuitesFatalIdleThreadCreateFailed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-idle-thread-stack-too-small.exe.html">7.1.1.3. Test Suite - TestsuitesFatalIdleThreadStackTooSmall</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-init-task-construct-failed.exe.html">7.1.1.4. Test Suite - TestsuitesFatalInitTaskConstructFailed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-mandatory-processor-not-present.exe.html">7.1.1.5. Test Suite - TestsuitesFatalMandatoryProcessorNotPresent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-scheduler-requires-exactly-one-processor.exe.html">7.1.1.6. Test Suite - TestsuitesFatalSchedulerRequiresExactlyOneProcessor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-smp.exe.html">7.1.1.7. Test Suite - TestsuitesFatalSmp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe.html">7.1.1.8. Test Suite - TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledBoot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe.html">7.1.1.9. Test Suite - TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledSecondary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-sparc-leon3-clock-initialization.exe.html">7.1.1.10. Test Suite - TestsuitesBspsFatalSparcLeon3ClockInitialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-sparc-leon3-shutdown.exe.html">7.1.1.11. Test Suite - TestsuitesBspsFatalSparcLeon3Shutdown</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-start-of-mandatory-processor-failed.exe.html">7.1.1.12. Test Suite - TestsuitesFatalStartOfMandatoryProcessorFailed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-start-on-not-online-processor.exe.html">7.1.1.13. Test Suite - TestsuitesFatalStartOnNotOnlineProcessor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-fatal-too-large-tls-size.exe.html">7.1.1.14. Test Suite - TestsuitesFatalTooLargeTlsSize</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-model-0.exe.html">7.1.1.15. Test Suite - TestsuitesModel0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-performance-no-clock-0.exe.html">7.1.1.16. Test Suite - TestsuitesPerformanceNoClock0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-terminate.exe.html">7.1.1.17. Test Suite - TestsuitesTerminate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-userext.exe.html">7.1.1.18. Test Suite - TestsuitesUserext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-0.exe.html">7.1.1.19. Test Suite - TestsuitesValidation0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-1.exe.html">7.1.1.20. Test Suite - TestsuitesValidation1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-acfg-0.exe.html">7.1.1.21. Test Suite - TestsuitesValidationAcfg0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-acfg-1.exe.html">7.1.1.22. Test Suite - TestsuitesValidationAcfg1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-bsp-0.exe.html">7.1.1.23. Test Suite - TestsuitesBspsValidationBsp0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-cache.exe.html">7.1.1.24. Test Suite - TestsuitesValidationCache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-intr.exe.html">7.1.1.25. Test Suite - TestsuitesValidationIntr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-io-kernel.exe.html">7.1.1.26. Test Suite - TestsuitesValidationIoKernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-no-clock-0.exe.html">7.1.1.27. Test Suite - TestsuitesValidationNoClock0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-one-cpu-0.exe.html">7.1.1.28. Test Suite - TestsuitesValidationOneCpu0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-one-cpu-1.exe.html">7.1.1.29. Test Suite - TestsuitesValidationOneCpu1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-smp-one-cpu-0.exe.html">7.1.1.30. Test Suite - TestsuitesValidationSmpOneCpu0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-smp-only-0.exe.html">7.1.1.31. Test Suite - TestsuitesValidationSmpOnly0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-smp-only-2.exe.html">7.1.1.32. Test Suite - TestsuitesValidationSmpOnly2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-timecounter-0.exe.html">7.1.1.33. Test Suite - TestsuitesValidationTimecounter0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-timecounter-1.exe.html">7.1.1.34. Test Suite - TestsuitesValidationTimecounter1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-timecounter-smp-0.exe.html">7.1.1.35. Test Suite - TestsuitesValidationTimecounterSmp0</a></li>
+<li class="toctree-l4"><a class="reference internal" href="simulator-standard-validation-ts-validation-tls-0.exe.html">7.1.1.36. Test Suite - TestsuitesValidationTls0</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">7.1.1.37. Test Suite - TestsuitesValidationTls1</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="annex-a.html#software-unit-and-integration-test-report">7.1.2. Software Unit and Integration Test Report</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="annex-a.html#simulator-execution-test-report-coverage">7.2. Simulator Execution Test Report Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-a.html#simulator-execution-structural-coverage">7.3. Simulator Execution Structural Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-a.html#hardware-execution-test-report-standard">7.4. Hardware Execution Test Report Standard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-a.html#hardware-execution-test-report-coverage">7.5. Hardware Execution Test Report Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-a.html#hardware-execution-structural-coverage">7.6. Hardware Execution Structural Coverage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex-b.html">8. Annex B - Source Code Changes to Previous Package Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-c.html">9. Annex C - Specification Changes to Previous Package Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">10. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Verification Report [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="annex-a.html"><span class="section-number">7. </span>Annex A - Test Reports</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7.1.1.37. </span>Test Suite - TestsuitesValidationTls1</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/simulator-standard-validation-ts-validation-tls-1.exe.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="test-suite-testsuitesvalidationtls1">
+<span id="simulatorstandardtestsuitesvalidationtls1"></span><h1><span class="section-number">7.1.1.37. </span>Test Suite - TestsuitesValidationTls1<a class="headerlink" href="#test-suite-testsuitesvalidationtls1" title="Permalink to this heading"></a></h1>
+<dl class="simple">
+<dt>executable</dt><dd><p>/opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-tls-1.exe</p>
+</dd>
+<dt>executable-sha512</dt><dd><p>cFOJB_nbb_e_9X2MiD-308KjMAF-Fy0xQoZWkSq_q8GgZ9_rrx8N7ou_MP4DmMTn
+eXqp3lSbP3EUBlC5HDUUOA==</p>
+</dd>
+<dt>execution-start</dt><dd><p>2023-12-05T18:52:17.277334</p>
+</dd>
+<dt>execution-duration</dt><dd><p>0.02389935898827389</p>
+</dd>
+<dt>execution-result</dt><dd><p>passed</p>
+</dd>
+<dt>command-line</dt><dd><p>/opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+-gr740
+-extirq
+10
+-dumbio
+-r
+-m
+4
+/opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-tls-1.exe</p>
+</dd>
+<dt>Platform</dt><dd><p><code class="docutils literal notranslate"><span class="pre">RTEMS</span></code></p>
+</dd>
+<dt>Compiler</dt><dd><p><code class="docutils literal notranslate"><span class="pre">13.2.0</span></code></p>
+</dd>
+<dt>Version</dt><dd><p><code class="docutils literal notranslate"><span class="pre">6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a</span></code></p>
+</dd>
+<dt>BSP</dt><dd><p><code class="docutils literal notranslate"><span class="pre">gr740</span></code></p>
+</dd>
+<dt>BuildLabel</dt><dd><p><code class="docutils literal notranslate"><span class="pre">6/sparc/gr740/smp/6/qual-only</span></code></p>
+</dd>
+<dt>TargetHash:SHA256</dt><dd><p><code class="docutils literal notranslate"><span class="pre">_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=</span></code></p>
+</dd>
+<dt>RTEMS_DEBUG</dt><dd><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt>RTEMS_MULTIPROCESSING</dt><dd><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt>RTEMS_POSIX_API</dt><dd><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt>RTEMS_PROFILING</dt><dd><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt>RTEMS_SMP</dt><dd><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p>
+</dd>
+</dl>
+<section id="test-case-scorethreadvaltlsmaxzero">
+<span id="simulatorstandardtestsuitesvalidationtls1scorethreadvaltlsmaxzero"></span><h2><span class="section-number">7.1.1.37.1. </span>Test Case - ScoreThreadValTlsMaxZero<a class="headerlink" href="#test-case-scorethreadvaltlsmaxzero" title="Permalink to this heading"></a></h2>
+<p>In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.000012s.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Test Log</span><a class="headerlink" href="#id1" title="Permalink to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>B:ScoreThreadValTlsMaxZero
+E:ScoreThreadValTlsMaxZero:N:2:F:0:D:0.000012
+</pre></div>
+</div>
+</div>
+</section>
+<section id="test-case-scorethreadvaltls">
+<span id="simulatorstandardtestsuitesvalidationtls1scorethreadvaltls"></span><h2><span class="section-number">7.1.1.37.2. </span>Test Case - ScoreThreadValTls<a class="headerlink" href="#test-case-scorethreadvaltls" title="Permalink to this heading"></a></h2>
+<p>In this test case 4 test steps were executed.
+All steps passed.
+The test case execution time was 0.000016s.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Test Log</span><a class="headerlink" href="#id2" title="Permalink to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>B:ScoreThreadValTls
+E:ScoreThreadValTls:N:4:F:0:D:0.000016
+</pre></div>
+</div>
+</div>
+</section>
+<section id="report-hash">
+<span id="simulatorstandardtestsuitesvalidationtls1reporthash"></span><h2><span class="section-number">7.1.1.37.3. </span>Report Hash<a class="headerlink" href="#report-hash" title="Permalink to this heading"></a></h2>
+<dl class="simple">
+<dt>ReportHash:SHA256</dt><dd><p><code class="docutils literal notranslate"><span class="pre">fs69WbGohHqq3YMjg941VHEcPXFESdaN5j7XlxtgRyo=</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="simulator-standard-validation-ts-validation-tls-0.exe.html" class="btn btn-neutral float-left" title="7.1.1.36. Test Suite - TestsuitesValidationTls0" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="simulator-standard-unit-barrier_manager_undefined_behaviour.exe.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

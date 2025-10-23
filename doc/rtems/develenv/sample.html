@@ -1,0 +1,583 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>3. Sample Applications &mdash; RTEMS Development Environment Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. RTEMS Specific Utilities" href="utilities.html" />
+    <link rel="prev" title="2. Directory Structure" href="directory.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Development Environment Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory.html">2. Directory Structure</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="directory.html#bsps-directory">2.1. BSPs Directory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="directory.html#cpu-kit-directory">2.1.1. CPU Kit Directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="directory.html#testsuites-test-suites">2.1.2. testsuites/ Test Suites</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Sample Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hello-world">3.2. Hello World</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clock-tick">3.3. Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#base-single-processor-application">3.4. Base Single Processor Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#base-multiple-processor-application">3.5. Base Multiple Processor Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#constructor-destructor-c-application">3.6. Constructor/Destructor C++ Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#minimum-size-test">3.7. Minimum Size Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nanosecond-granularity-application">3.8. Nanosecond Granularity Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#paranoia-floating-point-application">3.9. Paranoia Floating Point Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#network-loopback-test">3.10. Network Loopback Test</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">4. RTEMS Specific Utilities</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="utilities.html#packhex-compress-hexadecimal-file">4.1. packhex - Compress Hexadecimal File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities.html#unhex-convert-hexadecimal-file-into-binary-equivalent">4.2. unhex - Convert Hexadecimal File into Binary Equivalent</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">5. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Development Environment Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">3. </span>Sample Applications</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="sample-applications">
+<h1><span class="section-number">3. </span>Sample Applications<a class="headerlink" href="#sample-applications" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS source distribution includes a set of sample applications that are
+located in the <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/</span></code> directory.  These
+applications are intended to illustrate the basic format of RTEMS single and
+multiple processor applications and the use of some features.  In addition,
+these relatively simple applications can be used to test locally developed
+board support packages and device drivers as they exercise a critical subset of
+RTEMS functionality that is often broken in new BSPs.</p>
+<p>Some of the following sample applications will be covered in more detail in
+subsequent sections:</p>
+<dl class="simple">
+<dt><em>Hello World</em></dt><dd><p>The RTEMS Hello World test is provided in the subdirectory
+<code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/hello/</span></code>.  This test is helpful when
+testing new RTEMS development environment.</p>
+</dd>
+<dt><em>Clock Tick</em></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/ticker/</span></code> subdirectory provides a
+test for verification of clock chip device drivers of BSPs.</p>
+</dd>
+<dt><em>Base Single Processor</em></dt><dd><p>A simple single processor test similar to those in the single processor
+test suite is provided in <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/base_sp/</span></code>.</p>
+</dd>
+<dt><em>Base Multiple Processor</em></dt><dd><p>A simple two node multiprocessor test capable of testing an newly developed
+MPCI layer is provided in <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/base_mp/</span></code>.</p>
+</dd>
+<dt><em>Capture</em></dt><dd><p>The RTEMS Capture test is provided in the subdirectory
+<code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/capture/</span></code>.  This is an interactive test
+which demonstrates the capabilities of the RTEMS Capture Engine.  It
+includes a few test threads which generate interesting execution patterns.
+Look at the file <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/capture/capture.scn</span></code>
+for a sample session.</p>
+</dd>
+<dt><em>Constructor/Destructor C++ Test</em></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/cdtest/</span></code> subdirectory provides a
+simple C++ application using constructors and destructors.  It is only
+built when C++ is enabled and its primary purpose is to demonstrate that
+global constructors and destructors work.  Since this requires that the
+linker script for your BSP be correct, this is an important test.</p>
+</dd>
+<dt><em>File IO</em></dt><dd><p>The RTEMS File IO test is provided in the subdirectory
+<code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/fileio/</span></code>.  This is an interactive test
+which allows the user to interact with an ATA/IDE device.  It will read the
+partition table and allow the user to dynamically mount one of the FAT32
+partitions it finds.  Commands are also provided to write and read files on
+the disk.</p>
+</dd>
+<dt><em>IO Stream</em></dt><dd><p>The RTEMS IO Stream test is provided in the subdirectory
+<code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/iostream/</span></code>.  This test is a simple C++
+application which demonstrates that C++ iostreams are functional. This
+requires that the RTEMS C++ run-time support is functioning properly.  This
+test is only build when C++ is enabled.</p>
+</dd>
+<dt><em>Network Loopback Test</em></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/loopback/</span></code> directory contains a
+sample test that demonstrates the use of sockets and the loopback network
+device.  It does not require the presence of network hardware in order to
+run.  It is only built if RTEMS was configured with networking enabled.</p>
+</dd>
+<dt><em>Minimum Size Test</em></dt><dd><p>The directory <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/minimum/</span></code> contains a
+simple RTEMS program that results in a non-functional executable.  It is
+intended to show the size of a minimum footprint application based upon the
+current RTEMS configuration.</p>
+</dd>
+<dt><em>Nanoseconds</em></dt><dd><p>The RTEMS Nanoseconds test is provided in the subdirectory
+<code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/nsecs/</span></code>.  This test demonstrates that
+the BSP has support for nanosecond timestamp granularity.  It prints the
+time of day and uptime multiple times as quickly as possible.  It should be
+possible from the output to determine if your BSP has nanosecond accurate
+clock support and it is functional.</p>
+</dd>
+<dt><em>Paranoia Floating Point Test</em></dt><dd><p>The directory <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/paranoia/</span></code> contains the
+public domain floating point and math library test.</p>
+</dd>
+<dt><em>Point-to-Point Protocol Daemon</em></dt><dd><p>The RTEMS Point-to-Point Protocol Daemon test is provided in the
+subdirectory <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/pppd/</span></code>.  This test
+primarily serves as the baseline for a user application using the PPP
+protocol.</p>
+</dd>
+<dt><em>Unlimited Object Allocation</em></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">${RTEMS_ROOT}/testsuites/samples/unlimited/</span></code> directory contains a
+sample test that demonstrates the use of the*unlimited* object allocation
+configuration option to RTEMS.</p>
+</dd>
+</dl>
+<p>The sample tests are written using the Classic API so the reader should be
+familiar with the terms used and material presented in the <em>RTEMS Applications
+Users Guide</em>.</p>
+</section>
+<section id="hello-world">
+<h2><span class="section-number">3.2. </span>Hello World<a class="headerlink" href="#hello-world" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/hello/
+</pre></div>
+</div>
+<p>It provides a rudimentary test of the BSP start up code and the console output
+routine.  The C version of this sample application uses the printf function
+from the RTEMS Standard C Library to output messages.  The Ada version of this
+sample uses the TEXT_IO package to output the hello messages.  The following
+messages are printed:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>HELLO<span class="w"> </span>WORLD<span class="w"> </span>TEST<span class="w"> </span>***
+Hello<span class="w"> </span>World
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>HELLO<span class="w"> </span>WORLD<span class="w"> </span>TEST<span class="w"> </span>***
+</pre></div>
+</div>
+<p>These messages are printed from the application’s single initialization task.
+If the above messages are not printed correctly, then either the BSP start up
+code or the console output routine is not operating properly.</p>
+</section>
+<section id="clock-tick">
+<h2><span class="section-number">3.3. </span>Clock Tick<a class="headerlink" href="#clock-tick" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/ticker/
+</pre></div>
+</div>
+<p>This application is designed as a simple test of the clock tick device driver.
+In addition, this application also tests the printf function from the RTEMS
+Standard C Library by using it to output the following messages:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>CLOCK<span class="w"> </span>TICK<span class="w"> </span>TEST<span class="w"> </span>***
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:00<span class="w">   </span><span class="m">12</span>/31/1988
+TA2<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:00<span class="w">   </span><span class="m">12</span>/31/1988
+TA3<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:00<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:05<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:10<span class="w">   </span><span class="m">12</span>/31/1988
+TA2<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:10<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:15<span class="w">   </span><span class="m">12</span>/31/1988
+TA3<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:15<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:20<span class="w">   </span><span class="m">12</span>/31/1988
+TA2<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:20<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:25<span class="w">   </span><span class="m">12</span>/31/1988
+TA1<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:30<span class="w">   </span><span class="m">12</span>/31/1988
+TA2<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:30<span class="w">   </span><span class="m">12</span>/31/1988
+TA3<span class="w"> </span>-<span class="w"> </span>tm_get<span class="w"> </span>-<span class="w"> </span><span class="m">09</span>:00:30<span class="w">   </span><span class="m">12</span>/31/1988
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>CLOCK<span class="w"> </span>TICK<span class="w"> </span>TEST<span class="w"> </span>***
+</pre></div>
+</div>
+<p>The clock tick sample application utilizes a single initialization task and
+three copies of the single application task.  The initialization task prints
+the test herald, sets the time and date, and creates and starts the three
+application tasks before deleting itself.  The three application tasks generate
+the rest of the output.  Every five seconds, one or more of the tasks will
+print the current time obtained via the tm_get directive.  The first task, TA1,
+executes every five seconds, the second task, TA2, every ten seconds, and the
+third task, TA3, every fifteen seconds. If the time printed does not match the
+above output, then the clock device driver is not operating properly.</p>
+</section>
+<section id="base-single-processor-application">
+<h2><span class="section-number">3.4. </span>Base Single Processor Application<a class="headerlink" href="#base-single-processor-application" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/base_sp/
+</pre></div>
+</div>
+<p>It provides a framework from which a single processor RTEMS application can be
+developed. The use of the task argument is illustrated.  This sample
+application uses the printf function from the RTEMS Standard C Library or
+TEXT_IO functions when using the Ada version to output the following messages:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>SAMPLE<span class="w"> </span>SINGLE<span class="w"> </span>PROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+Creating<span class="w"> </span>and<span class="w"> </span>starting<span class="w"> </span>an<span class="w"> </span>application<span class="w"> </span>task
+Application<span class="w"> </span>task<span class="w"> </span>was<span class="w"> </span>invoked<span class="w"> </span>with<span class="w"> </span>argument<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>and<span class="w"> </span>has<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>0x10002
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>SAMPLE<span class="w"> </span>SINGLE<span class="w"> </span>PROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+</pre></div>
+</div>
+<p>The first two messages are printed from the application’s single initialization
+task.  The final messages are printed from the single application task.</p>
+</section>
+<section id="base-multiple-processor-application">
+<h2><span class="section-number">3.5. </span>Base Multiple Processor Application<a class="headerlink" href="#base-multiple-processor-application" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/base_mp/
+</pre></div>
+</div>
+<p>It provides a framework from which a multiprocessor RTEMS application can be
+developed. This directory has a subdirectory for each node in the
+multiprocessor system.  The task argument is used to distinguish the node on
+which the application task is executed.  The first node will print the
+following messages:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>SAMPLE<span class="w"> </span>MULTIPROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+Creating<span class="w"> </span>and<span class="w"> </span>starting<span class="w"> </span>an<span class="w"> </span>application<span class="w"> </span>task
+This<span class="w"> </span>task<span class="w"> </span>was<span class="w"> </span>invoked<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>node<span class="w"> </span>argument<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="o">)</span>
+This<span class="w"> </span>task<span class="w"> </span>has<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>0x10002
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>SAMPLE<span class="w"> </span>MULTIPROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+</pre></div>
+</div>
+<p>The second node will print the following messages:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>SAMPLE<span class="w"> </span>MULTIPROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+Creating<span class="w"> </span>and<span class="w"> </span>starting<span class="w"> </span>an<span class="w"> </span>application<span class="w"> </span>task
+This<span class="w"> </span>task<span class="w"> </span>was<span class="w"> </span>invoked<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>node<span class="w"> </span>argument<span class="w"> </span><span class="o">(</span><span class="m">2</span><span class="o">)</span>
+This<span class="w"> </span>task<span class="w"> </span>has<span class="w"> </span>the<span class="w"> </span>id<span class="w"> </span>of<span class="w"> </span>0x20002
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>SAMPLE<span class="w"> </span>MULTIPROCESSOR<span class="w"> </span>APPLICATION<span class="w"> </span>***
+</pre></div>
+</div>
+<p>The herald is printed from the application’s single initialization task on each
+node.  The final messages are printed from the single application task on each
+node.</p>
+<p>In this sample application, all source code is shared between the nodes except
+for the node dependent configuration files.  These files contains the
+definition of the node number used in the initialization of the RTEMS
+Multiprocessor Configuration Table. This file is not shared because the node
+number field in the RTEMS Multiprocessor Configuration Table must be unique on
+each node.</p>
+</section>
+<section id="constructor-destructor-c-application">
+<h2><span class="section-number">3.6. </span>Constructor/Destructor C++ Application<a class="headerlink" href="#constructor-destructor-c-application" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/cdtest/
+</pre></div>
+</div>
+<p>This sample application demonstrates that RTEMS is compatible with C++
+applications.  It uses constructors, destructor, and I/O stream output in
+testing these various capabilities.  The board support package responsible for
+this application must support a C++ environment.</p>
+<p>This sample application uses the printf function from the RTEMS Standard C
+Library to output the following messages:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 1 for 0x400010cc.</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x400010d4.
+Hey<span class="w"> </span>I<span class="s1">&#39;M in derived class constructor number 3 for 0x400010d4.</span>
+<span class="s1">*** CONSTRUCTOR/DESTRUCTOR TEST ***</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x4009ee08.
+Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 5 for 0x4009ee10.</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x4009ee18.
+Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 7 for 0x4009ee20.</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>derived<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x4009ee20.
+Testing<span class="w"> </span>a<span class="w"> </span>C++<span class="w"> </span>I/O<span class="w"> </span>stream
+Hey<span class="w"> </span>I<span class="s1">&#39;M in derived class constructor number 8 for 0x4009ee20.</span>
+<span class="s1">Derived class - Instantiation order 8</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x4009ee20.
+Instantiation<span class="w"> </span>order<span class="w"> </span><span class="m">8</span>
+Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 6 for 0x4009ee18.</span>
+<span class="s1">Instantiation order 6</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x4009ee10.
+Instantiation<span class="w"> </span>order<span class="w"> </span><span class="m">5</span>
+Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 4 for 0x4009ee08.</span>
+<span class="s1">Instantiation order 5</span>
+<span class="s1">*** END OF CONSTRUCTOR/DESTRUCTOR TEST ***</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x400010d4.
+Hey<span class="w"> </span>I<span class="s1">&#39;M in base class constructor number 2 for 0x400010d4.</span>
+<span class="s1">Hey I&#39;</span>M<span class="w"> </span><span class="k">in</span><span class="w"> </span>base<span class="w"> </span>class<span class="w"> </span>constructor<span class="w"> </span>number<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>0x400010cc.
+</pre></div>
+</div>
+</section>
+<section id="minimum-size-test">
+<h2><span class="section-number">3.7. </span>Minimum Size Test<a class="headerlink" href="#minimum-size-test" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/minimum/
+</pre></div>
+</div>
+<p>This sample application is designed to produce the minimum code space required
+for any RTEMS application based upon the current RTEMS configuration and BSP.
+In many situations, the bulk of this executable consists of hardware and RTEMS
+initialization, basic infrastructure such as malloc(), and RTEMS and hardware
+shutdown support.</p>
+</section>
+<section id="nanosecond-granularity-application">
+<h2><span class="section-number">3.8. </span>Nanosecond Granularity Application<a class="headerlink" href="#nanosecond-granularity-application" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/nsecs/
+</pre></div>
+</div>
+<p>This sample application exercises the Clock Driver for this BSP and
+demonstrates its ability to generate accurate timestamps.  This application
+does this by exercising the time subsystem in three ways:</p>
+<ul class="simple">
+<li><p>Obtain Time of Day Twice Back to Back</p></li>
+<li><p>Obtain System Up Time Twice Back to Back</p></li>
+<li><p>Use System Up Time to Measure Loops</p></li>
+</ul>
+<p>The following is an example of what the output of this test may appear like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>***<span class="w"> </span>NANOSECOND<span class="w"> </span>CLOCK<span class="w"> </span>TEST<span class="w"> </span>***
+<span class="m">10</span><span class="w"> </span>iterations<span class="w"> </span>of<span class="w"> </span>getting<span class="w"> </span>TOD
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:540000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:549000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:3974000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:3983000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:7510000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:7519000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:11054000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:11063000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:14638000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:14647000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:18301000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:18310000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:21901000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:21910000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:25526000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:25535000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:29196000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:29206000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:10000
+Start:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:32826000
+Stop<span class="w"> </span>:<span class="w"> </span>Sat<span class="w"> </span>Mar<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">11</span>:15:00<span class="w"> </span><span class="m">2007</span>:32835000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">10</span><span class="w"> </span>iterations<span class="w"> </span>of<span class="w"> </span>getting<span class="w"> </span>Uptime
+<span class="m">0</span>:38977000<span class="w"> </span><span class="m">0</span>:38986000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:40324000<span class="w"> </span><span class="m">0</span>:40332000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:8000
+<span class="m">0</span>:41636000<span class="w"> </span><span class="m">0</span>:41645000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:42949000<span class="w"> </span><span class="m">0</span>:42958000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:44295000<span class="w"> </span><span class="m">0</span>:44304000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:45608000<span class="w"> </span><span class="m">0</span>:45617000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:46921000<span class="w"> </span><span class="m">0</span>:46930000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:48282000<span class="w"> </span><span class="m">0</span>:48291000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">0</span>:49595000<span class="w"> </span><span class="m">0</span>:49603000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:8000
+<span class="m">0</span>:50908000<span class="w"> </span><span class="m">0</span>:50917000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:9000
+<span class="m">10</span><span class="w"> </span>iterations<span class="w"> </span>of<span class="w"> </span>getting<span class="w"> </span>Uptime<span class="w"> </span>with<span class="w"> </span>different<span class="w"> </span>loop<span class="w"> </span>values
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="m">0</span>:119488000<span class="w"> </span><span class="m">0</span>:119704000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:216000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">20000</span><span class="w"> </span><span class="m">0</span>:124028000<span class="w"> </span><span class="m">0</span>:124463000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:435000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="m">0</span>:128567000<span class="w"> </span><span class="m">0</span>:129220000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:653000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">40000</span><span class="w"> </span><span class="m">0</span>:133097000<span class="w"> </span><span class="m">0</span>:133964000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:867000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">50000</span><span class="w"> </span><span class="m">0</span>:137643000<span class="w"> </span><span class="m">0</span>:138728000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:1085000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">60000</span><span class="w"> </span><span class="m">0</span>:142265000<span class="w"> </span><span class="m">0</span>:143572000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:1307000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">70000</span><span class="w"> </span><span class="m">0</span>:146894000<span class="w"> </span><span class="m">0</span>:148416000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:1522000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">80000</span><span class="w"> </span><span class="m">0</span>:151519000<span class="w"> </span><span class="m">0</span>:153260000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:1741000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">90000</span><span class="w"> </span><span class="m">0</span>:156145000<span class="w"> </span><span class="m">0</span>:158099000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:1954000
+loop<span class="w"> </span>of<span class="w"> </span><span class="m">100000</span><span class="w"> </span><span class="m">0</span>:160770000<span class="w"> </span><span class="m">0</span>:162942000<span class="w"> </span>--&gt;<span class="w"> </span><span class="m">0</span>:2172000
+***<span class="w"> </span>END<span class="w"> </span>OF<span class="w"> </span>NANOSECOND<span class="w"> </span>CLOCK<span class="w"> </span>TEST<span class="w"> </span>***
+</pre></div>
+</div>
+</section>
+<section id="paranoia-floating-point-application">
+<h2><span class="section-number">3.9. </span>Paranoia Floating Point Application<a class="headerlink" href="#paranoia-floating-point-application" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/paranoia/
+</pre></div>
+</div>
+<p>This sample application uses a public domain floating point and math library
+test to verify these capabilities of the RTEMS executive.  Deviations between
+actual and expected results are reported to the screen.  This is a very
+extensive test which tests all mathematical and number conversion functions.
+Paranoia is also very large and requires a long period of time to run.
+Problems which commonly prevent this test from executing to completion include
+stack overflow and FPU exception handlers not installed.</p>
+</section>
+<section id="network-loopback-test">
+<h2><span class="section-number">3.10. </span>Network Loopback Test<a class="headerlink" href="#network-loopback-test" title="Permalink to this heading">¶</a></h2>
+<p>This sample application is in the following directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">RTEMS_ROOT</span><span class="si">}</span>/testsuites/samples/loopback/
+</pre></div>
+</div>
+<p>This sample application uses the network loopback device to demonstrate the use
+of the RTEMS TCP/IP stack.  This sample test illustrates the basic
+configuration and initialization of the TCP/IP stack as well as simple socket
+usage.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="utilities.html" class="btn btn-neutral float-right" title="4. RTEMS Specific Utilities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="directory.html" class="btn btn-neutral float-left" title="2. Directory Structure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

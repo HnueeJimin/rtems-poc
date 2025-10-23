@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Annex A - SVaIP &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Annex B – Coding standard" href="annex_b.html" />
+    <link rel="prev" title="5. Software development approach" href="software_development_approach.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Annex A - SVaIP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#software-validation-process-planning">6.1. Software validation process planning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general">6.1.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#organization">6.1.2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#schedule">6.1.3. Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-summary">6.1.4. Resource summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#responsibilities">6.1.5. Responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tools-techniques-and-methods">6.1.6. Tools, techniques and methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#personnel-requirements">6.1.7. Personnel requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#risks">6.1.8. Risks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-validation-tasks-identification">6.2. Software validation tasks identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-validation-approach">6.3. Software validation approach</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-pre-qualification">6.3.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qualification-toolchain">6.3.2. Qualification Toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-validation-testing-facilities">6.4. Software validation testing facilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#control-procedures-for-software-validation-process">6.5. Control procedures for software validation process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#complement-of-validation-at-system-level">6.6. Complement of validation at system level</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">6. </span>Annex A - SVaIP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex_a.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annex-a-svaip">
+<h1><span class="section-number">6. </span>Annex A - SVaIP<a class="headerlink" href="#annex-a-svaip" title="Permalink to this headline"></a></h1>
+<p>This annex contains the SVaIP (Software Validation Plan) content.</p>
+<section id="software-validation-process-planning">
+<h2><span class="section-number">6.1. </span>Software validation process planning<a class="headerlink" href="#software-validation-process-planning" title="Permalink to this headline"></a></h2>
+<section id="general">
+<span id="section-general"></span><h3><span class="section-number">6.1.1. </span>General<a class="headerlink" href="#general" title="Permalink to this headline"></a></h3>
+<p>The approach to validate RTEMS is to define and execute the validation tests on the target platforms (described earlier) and for each platform and under each possible configuration (e.g. one core, two cores, etc).</p>
+<p>The validation tests shall include:</p>
+<ul class="simple">
+<li><p>functional tests that verify the behaviour matches the corresponding requirement(s)</p></li>
+<li><p>robustness tests that verify the behaviour when injecting out of range parameters</p></li>
+<li><p>stress tests that verify the behaviour when the CPU is stressed with multiple threads and objects simultaneously</p></li>
+<li><p>performance tests that verify the maximum time and size properties of the corresponding requirement(s)</p></li>
+</ul>
+<p>Besides validation tests, the validation process also includes inspections/analysis/reviews to verify that the requirements (that cannot be verified by test) are correctly implemented.</p>
+<p>No independence is envisaged for the definition or verification that the validation tests are appropriate and consistent with the TS requirements.</p>
+</section>
+<section id="organization">
+<h3><span class="section-number">6.1.2. </span>Organization<a class="headerlink" href="#organization" title="Permalink to this headline"></a></h3>
+<p>The validation process shall be conducted by the V&amp;V Team and reported on the SVR deliverable.</p>
+</section>
+<section id="schedule">
+<h3><span class="section-number">6.1.3. </span>Schedule<a class="headerlink" href="#schedule" title="Permalink to this headline"></a></h3>
+<p>The master schedule is included in section <a class="reference internal" href="software_management_approach.html#section-master-schedule"><span class="std std-numref">4.2</span></a>.
+Validation activities (definition of validation tests and the corresponding implementation and test) shall start as early as the PDR.</p>
+</section>
+<section id="resource-summary">
+<h3><span class="section-number">6.1.4. </span>Resource summary<a class="headerlink" href="#resource-summary" title="Permalink to this headline"></a></h3>
+<p>The test environment defined in section <a class="reference internal" href="software_development_approach.html#section-software-development-and-software-testing-environment"><span class="std std-numref">5.4</span></a> will be used for the validation process.</p>
+</section>
+<section id="responsibilities">
+<h3><span class="section-number">6.1.5. </span>Responsibilities<a class="headerlink" href="#responsibilities" title="Permalink to this headline"></a></h3>
+<p>The execution of the RTEMS validation tests is performed by the qualification toolchain.
+The tester shall use the qualification toolchain in order to run the RTEMS tests.
+The RTEMS tester belongs to embedded brains.</p>
+</section>
+<section id="tools-techniques-and-methods">
+<h3><span class="section-number">6.1.6. </span>Tools, techniques and methods<a class="headerlink" href="#tools-techniques-and-methods" title="Permalink to this headline"></a></h3>
+<p>The test environment defined in section <a class="reference internal" href="software_development_approach.html#section-software-development-and-software-testing-environment"><span class="std std-numref">5.4</span></a> will be used for the validation process.</p>
+</section>
+<section id="personnel-requirements">
+<h3><span class="section-number">6.1.7. </span>Personnel requirements<a class="headerlink" href="#personnel-requirements" title="Permalink to this headline"></a></h3>
+<p>No level of independence is required to define the validation tests, implement them or execute them. No specific training is envisaged.</p>
+</section>
+<section id="risks">
+<h3><span class="section-number">6.1.8. </span>Risks<a class="headerlink" href="#risks" title="Permalink to this headline"></a></h3>
+<p>Risks are created and followed in the Progress Report. The progress report has the full list of project risks.</p>
+</section>
+</section>
+<section id="software-validation-tasks-identification">
+<h2><span class="section-number">6.2. </span>Software validation tasks identification<a class="headerlink" href="#software-validation-tasks-identification" title="Permalink to this headline"></a></h2>
+<p>A task is required for validation of RTEMS and another task is required for validation of the Qualification Toolchain.
+The criteria for validation testing are described in section <a class="reference internal" href="#section-general"><span class="std std-numref">6.1.1</span></a>.</p>
+<p>To validate process requires as input the requirements (to define the validation tests).
+To execute the validation tests the process requires the software under tests.
+The output of the validation tests is a test report that contains the information of whether the test passed or failed.</p>
+</section>
+<section id="software-validation-approach">
+<h2><span class="section-number">6.3. </span>Software validation approach<a class="headerlink" href="#software-validation-approach" title="Permalink to this headline"></a></h2>
+<section id="rtems-pre-qualification">
+<h3><span class="section-number">6.3.1. </span>RTEMS pre-qualification<a class="headerlink" href="#rtems-pre-qualification" title="Permalink to this headline"></a></h3>
+<p>Specific validation tests shall be created according to the functional RTEMS requirement(s) that are aimed to be verified.
+Robustness validation tests shall also be created to verify out of bounds inputs for each interface defined.
+Stress tests shall be created to test all objects (tasks, semaphores, message queues, etc) simultaneously and at least one stress test with the maximum number of defined objects (the maximum number that will be tested, not necessarily the maximum number supported by RTEMS).
+Performance tests shall be created to trace every performance requirement.</p>
+<p>Additionally, integration tests shall complement the validation tests in order to increase code coverage.
+If integration tests together with validation tests cannot reach the coverage goals, unit tests shall be added.</p>
+<p>The non-regression strategy for RTEMS is to re-execute the tests, inspections, reviews, analysis if the source code or test suite has changed in any way.</p>
+</section>
+<section id="qualification-toolchain">
+<h3><span class="section-number">6.3.2. </span>Qualification Toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline"></a></h3>
+<p>The qualification toolchain validation is planned to include only validation tests.
+These tests are expected to reach the structural coverage objectives.</p>
+<p>Validation tests shall focus on functionality testing and performance if performance requirements are defined.</p>
+<p>The non-regression strategy for the qualification toolchain is to re-execute the tests, inspections, reviews, analysis if the source code or test suite has changed in any way.</p>
+</section>
+</section>
+<section id="software-validation-testing-facilities">
+<h2><span class="section-number">6.4. </span>Software validation testing facilities<a class="headerlink" href="#software-validation-testing-facilities" title="Permalink to this headline"></a></h2>
+<p>Section <a class="reference internal" href="software_development_approach.html#section-software-development-and-software-testing-environment"><span class="std std-numref">5.4</span></a> describes the test environment.</p>
+</section>
+<section id="control-procedures-for-software-validation-process">
+<h2><span class="section-number">6.5. </span>Control procedures for software validation process<a class="headerlink" href="#control-procedures-for-software-validation-process" title="Permalink to this headline"></a></h2>
+<p>The SCMP document contains the applicable procedure for problem reporting and resolution; deviation and waiver policy; configuration control and management.</p>
+</section>
+<section id="complement-of-validation-at-system-level">
+<h2><span class="section-number">6.6. </span>Complement of validation at system level<a class="headerlink" href="#complement-of-validation-at-system-level" title="Permalink to this headline"></a></h2>
+<p>System level has not been defined (RTEMS and qualification toolchain are generic libraries/applications that can be used by a set of systems).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="software_development_approach.html" class="btn btn-neutral float-left" title="5. Software development approach" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="annex_b.html" class="btn btn-neutral float-right" title="7. Annex B – Coding standard" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

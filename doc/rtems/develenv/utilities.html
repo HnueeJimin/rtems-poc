@@ -1,0 +1,362 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>4. RTEMS Specific Utilities &mdash; RTEMS Development Environment Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Command and Variable Index" href="command.html" />
+    <link rel="prev" title="3. Sample Applications" href="sample.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Development Environment Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory.html">2. Directory Structure</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="directory.html#bsps-directory">2.1. BSPs Directory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="directory.html#cpu-kit-directory">2.1.1. CPU Kit Directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="directory.html#testsuites-test-suites">2.1.2. testsuites/ Test Suites</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sample.html">3. Sample Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#hello-world">3.2. Hello World</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#clock-tick">3.3. Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#base-single-processor-application">3.4. Base Single Processor Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#base-multiple-processor-application">3.5. Base Multiple Processor Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#constructor-destructor-c-application">3.6. Constructor/Destructor C++ Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#minimum-size-test">3.7. Minimum Size Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#nanosecond-granularity-application">3.8. Nanosecond Granularity Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#paranoia-floating-point-application">3.9. Paranoia Floating Point Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sample.html#network-loopback-test">3.10. Network Loopback Test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. RTEMS Specific Utilities</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#packhex-compress-hexadecimal-file">4.1. packhex - Compress Hexadecimal File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#unhex-convert-hexadecimal-file-into-binary-equivalent">4.2. unhex - Convert Hexadecimal File into Binary Equivalent</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">5. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Development Environment Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">4. </span>RTEMS Specific Utilities</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="rtems-specific-utilities">
+<span id="id1"></span><h1><span class="section-number">4. </span>RTEMS Specific Utilities<a class="headerlink" href="#rtems-specific-utilities" title="Permalink to this heading">¶</a></h1>
+<p>This section describes the additional commands available within the <em>RTEMS
+Development Environment</em>.  Although some of these commands are of general use,
+most are included to provide some capability necessary to perform a required
+function in the development of the RTEMS executive, one of its support
+components, or an RTEMS based application.</p>
+<p>Some of the commands are implemented as C programs.  However, most commands are
+implemented as Bourne shell scripts.  Even if the current user has selected a
+different shell, the scripts will automatically invoke the Bourne shell during
+their execution lifetime.</p>
+<p>The commands are presented in UNIX manual page style for compatibility and
+convenience.  A standard set of paragraph headers were used for all of the
+command descriptions.  If a section contained no data, the paragraph header was
+omitted to conserve space.  Each of the permissible paragraph headers and their
+contents are described below:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">SYNOPSIS</span></code></dt><dd><p>describes the command syntax</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">DESCRIPTION</span></code></dt><dd><p>a full description of the command</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code></dt><dd><p>describes each of the permissible options for the command</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">NOTES</span></code></dt><dd><p>lists any special noteworthy comments about the command</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ENVIRONMENT</span></code></dt><dd><p>describes all environment variables utilized by the command</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EXAMPLES</span></code></dt><dd><p>illustrates the use of the command with specific examples</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">FILES</span></code></dt><dd><p>provides a list of major files that the command references</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SEE</span> <span class="pre">ALSO</span></code></dt><dd><p>lists any relevant commands which can be consulted</p>
+</dd>
+</dl>
+<p>Most environment variables referenced by the commands are defined for the RTEMS
+Development Environment during the login procedure.  During login, the user
+selects a default RTEMS environment through the use of the Modules package.
+This tool effectively sets the environment variables to provide a consistent
+development environment for a specific user.  Additional environment variables
+within the RTEMS environment were set by the system administrator during
+installation.  When specifying paths, a command description makes use of these
+environment variables.</p>
+<p>When referencing other commands in the SEE ALSO paragraph, the following
+notation is used: command(code).  Where command is the name of a related
+command, and code is a section number.  Valid section numbers are as follows:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">1</span></code></dt><dd><p>Section 1 of the standard UNIX documentation</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">1G</span></code></dt><dd><p>Section 1 of the GNU documentation</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">1R</span></code></dt><dd><p>a manual page from this document, the RTEMS Development Environment Guide</p>
+</dd>
+</dl>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">ls(1)</span></code> means see the standard ls command in section 1 of the
+UNIX documentation.  gcc020(1G) means see the description of gcc020 in section
+1 of the GNU documentation.</p>
+<section id="packhex-compress-hexadecimal-file">
+<h2><span class="section-number">4.1. </span>packhex - Compress Hexadecimal File<a class="headerlink" href="#packhex-compress-hexadecimal-file" title="Permalink to this heading">¶</a></h2>
+<p><strong>SYNOPSIS</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">packhex</span><span class="w"> </span><span class="o">&lt;</span><span class="n">source</span><span class="w"> </span><span class="o">&gt;</span><span class="n">destination</span>
+</pre></div>
+</div>
+<p><strong>DESCRIPTION</strong></p>
+<p>packhex accepts Intel Hexadecimal or Motorola Srecord on its standard input and
+attempts to pack as many contiguous bytes as possible into a single hexadecimal
+record.  Many programs output hexadecimal records which are less than 80 bytes
+long (for human viewing).  The overhead required by each unnecessary record is
+significant and packhex can often reduce the size of the download image by 20%.
+packhex attempts to output records which are as long as the hexadecimal format
+allows.</p>
+<p><strong>OPTIONS</strong></p>
+<p>This command has no options.</p>
+<p><strong>EXAMPLES</strong></p>
+<p>Assume the current directory contains the Motorola Srecord file
+download.sr. Then executing the command:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">packhex</span><span class="w"> </span><span class="o">&lt;</span><span class="n">download</span><span class="p">.</span><span class="n">sr</span><span class="w"> </span><span class="o">&gt;</span><span class="n">packed</span><span class="p">.</span><span class="n">sr</span>
+</pre></div>
+</div>
+<p>will generate the file packed.sr which is usually smaller than download.sr.</p>
+<p><strong>CREDITS</strong></p>
+<p>The source for packhex first appeared in the May 1993 issue of Embedded Systems
+magazine.  The code was downloaded from their BBS.  Unfortunately, the author’s
+name was not provided in the listing.</p>
+</section>
+<section id="unhex-convert-hexadecimal-file-into-binary-equivalent">
+<h2><span class="section-number">4.2. </span>unhex - Convert Hexadecimal File into Binary Equivalent<a class="headerlink" href="#unhex-convert-hexadecimal-file-into-binary-equivalent" title="Permalink to this heading">¶</a></h2>
+<p><strong>SYNOPSIS</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">unhex</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">valF</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">file</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="n">file</span><span class="w"> </span><span class="p">[</span><span class="n">file</span><span class="w"> </span><span class="p">...]</span><span class="w"> </span><span class="p">]</span>
+</pre></div>
+</div>
+<p><strong>DESCRIPTION</strong></p>
+<p>unhex accepts Intel Hexadecimal, Motorola Srecord, or TI ‘B’ records and
+converts them to their binary equivalent.  The output may sent to standout or
+may be placed in a specified file with the -o option.  The designated output
+file may not be an input file.  Multiple input files may be specified with
+their outputs logically concatenated into the output file.</p>
+<p><strong>OPTIONS</strong></p>
+<p>This command has the following options:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">v</span></code></dt><dd><p>Verbose</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">base</span></code></dt><dd><p>First byte of output corresponds with base address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">l</span></code></dt><dd><p>Linear Output</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">o</span> <span class="pre">file</span></code></dt><dd><p>Output File</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">k_bits</span></code></dt><dd><p>Fill holes in input with 0xFFs up to k_bits * 1024 bits</p>
+</dd>
+</dl>
+<p><strong>EXAMPLES</strong></p>
+<p>The following command will create a binary equivalent file for the two Motorola
+S record files in the specified output file binary.bin:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">unhex</span><span class="w"> </span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">binary</span><span class="p">.</span><span class="n">bin</span><span class="w"> </span><span class="n">downloadA</span><span class="p">.</span><span class="n">sr</span><span class="w"> </span><span class="n">downloadB</span><span class="p">.</span><span class="n">sr</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="command.html" class="btn btn-neutral float-right" title="5. Command and Variable Index" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="sample.html" class="btn btn-neutral float-left" title="3. Sample Applications" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

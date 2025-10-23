@@ -1,0 +1,2083 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>5.6. How-To &mdash; RTEMS Software Engineering 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Software Development Management" href="../management.html" />
+    <link rel="prev" title="5.5. Tooling" href="tooling.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="../index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Software Engineering
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mission.html">2. RTEMS Project Mission Statement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mission.html#free-software-project">2.1. Free Software Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mission.html#design-and-development-goals">2.2. Design and Development Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mission.html#open-development-environment">2.3. Open Development Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../stakeholders.html">3. RTEMS Stakeholders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prequalification.html">4. Introduction to Pre-Qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../prequalification.html#stakeholder-involvement">4.1. Stakeholder Involvement</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">5. Software Requirements Engineering</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="req-for-req.html">5.1. Requirements for Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#reqengident">5.1.1. Identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#level-of-requirements">5.1.2. Level of Requirements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req-for-req.html#absolute-requirements">5.1.2.1. Absolute Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req-for-req.html#absolute-prohibitions">5.1.2.2. Absolute Prohibitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req-for-req.html#recommendations">5.1.2.3. Recommendations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req-for-req.html#permissions">5.1.2.4. Permissions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req-for-req.html#possibilities-and-capabilities">5.1.2.5. Possibilities and Capabilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#syntax">5.1.3. Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#wording-restrictions">5.1.4. Wording Restrictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#separate-requirements">5.1.5. Separate Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#conflict-free-requirements">5.1.6. Conflict Free Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#use-of-project-specific-terms-and-abbreviations">5.1.7. Use of Project-Specific Terms and Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#justification-of-requirements">5.1.8. Justification of Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#requirement-validation">5.1.9. Requirement Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req-for-req.html#resources-and-performance">5.1.10. Resources and Performance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">5.2. Specification Items</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="items.html#specification-item-hierarchy">5.2.1. Specification Item Hierarchy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="items.html#specification-item-types">5.2.2. Specification Item Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="items.html#root-item-type">5.2.2.1. Root Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-item-type">5.2.2.2. Build Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-ada-test-program-item-type">5.2.2.3. Build Ada Test Program Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-bsp-item-type">5.2.2.4. Build BSP Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-configuration-file-item-type">5.2.2.5. Build Configuration File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-configuration-header-item-type">5.2.2.6. Build Configuration Header Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-group-item-type">5.2.2.7. Build Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-library-item-type">5.2.2.8. Build Library Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-objects-item-type">5.2.2.9. Build Objects Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-item-type">5.2.2.10. Build Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-script-item-type">5.2.2.11. Build Script Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-start-file-item-type">5.2.2.12. Build Start File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-test-program-item-type">5.2.2.13. Build Test Program Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#constraint-item-type">5.2.2.14. Constraint Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#glossary-item-type">5.2.2.15. Glossary Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#glossary-group-item-type">5.2.2.16. Glossary Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#glossary-term-item-type">5.2.2.17. Glossary Term Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-item-type">5.2.2.18. Interface Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-group-item-type">5.2.2.19. Application Configuration Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-option-item-type">5.2.2.20. Application Configuration Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-feature-enable-option-item-type">5.2.2.21. Application Configuration Feature Enable Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-feature-option-item-type">5.2.2.22. Application Configuration Feature Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-value-option-item-type">5.2.2.23. Application Configuration Value Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-item-type">5.2.2.24. Interface Compound Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-define-item-type">5.2.2.25. Interface Define Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-domain-item-type">5.2.2.26. Interface Domain Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-enum-item-type">5.2.2.27. Interface Enum Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-enumerator-item-type">5.2.2.28. Interface Enumerator Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-forward-declaration-item-type">5.2.2.29. Interface Forward Declaration Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-function-or-macro-item-type">5.2.2.30. Interface Function or Macro Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-group-item-type">5.2.2.31. Interface Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-header-file-item-type">5.2.2.32. Interface Header File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-typedef-item-type">5.2.2.33. Interface Typedef Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-unspecified-header-file-item-type">5.2.2.34. Interface Unspecified Header File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-unspecified-item-type">5.2.2.35. Interface Unspecified Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-variable-item-type">5.2.2.36. Interface Variable Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-block-item-type">5.2.2.37. Register Block Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#proxy-item-types">5.2.2.38. Proxy Item Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-item-type">5.2.2.39. Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#functional-requirement-item-type">5.2.2.40. Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-item-type">5.2.2.41. Action Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#generic-functional-requirement-item-type">5.2.2.42. Generic Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#non-functional-requirement-item-type">5.2.2.43. Non-Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#design-group-requirement-item-type">5.2.2.44. Design Group Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#design-target-item-type">5.2.2.45. Design Target Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#generic-non-functional-requirement-item-type">5.2.2.46. Generic Non-Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-environment-item-type">5.2.2.47. Runtime Measurement Environment Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-performance-requirement-item-type">5.2.2.48. Runtime Performance Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-validation-item-type">5.2.2.49. Requirement Validation Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-validation-method">5.2.2.50. Requirement Validation Method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-test-item-type">5.2.2.51. Runtime Measurement Test Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-item-type">5.2.2.52. Specification Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-case-item-type">5.2.2.53. Test Case Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-platform-item-type">5.2.2.54. Test Platform Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-procedure-item-type">5.2.2.55. Test Procedure Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-suite-item-type">5.2.2.56. Test Suite Item Type</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="items.html#specification-attribute-sets-and-value-types">5.2.3. Specification Attribute Sets and Value Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-boolean-expression">5.2.3.1. Action Requirement Boolean Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-condition">5.2.3.2. Action Requirement Condition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-expression">5.2.3.3. Action Requirement Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-expression-condition-set">5.2.3.4. Action Requirement Expression Condition Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-expression-state-name">5.2.3.5. Action Requirement Expression State Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-expression-state-set">5.2.3.6. Action Requirement Expression State Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-name">5.2.3.7. Action Requirement Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-skip-reasons">5.2.3.8. Action Requirement Skip Reasons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-state">5.2.3.9. Action Requirement State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-transition">5.2.3.10. Action Requirement Transition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-transition-post-condition-state">5.2.3.11. Action Requirement Transition Post-Condition State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-transition-post-conditions">5.2.3.12. Action Requirement Transition Post-Conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-transition-pre-condition-state-set">5.2.3.13. Action Requirement Transition Pre-Condition State Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#action-requirement-transition-pre-conditions">5.2.3.14. Action Requirement Transition Pre-Conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#application-configuration-option-name">5.2.3.15. Application Configuration Option Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#boolean-or-integer-or-string">5.2.3.16. Boolean or Integer or String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-assembler-option">5.2.3.17. Build Assembler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-c-compiler-option">5.2.3.18. Build C Compiler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-c-preprocessor-option">5.2.3.19. Build C Preprocessor Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#spectypebuildcxxcompileroption">5.2.3.20. Build C++ Compiler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-dependency-conditional-link-role">5.2.3.21. Build Dependency Conditional Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-dependency-link-role">5.2.3.22. Build Dependency Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-include-path">5.2.3.23. Build Include Path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-install-directive">5.2.3.24. Build Install Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-install-path">5.2.3.25. Build Install Path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-link-static-library-directive">5.2.3.26. Build Link Static Library Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-linker-option">5.2.3.27. Build Linker Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-action">5.2.3.28. Build Option Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-c-compiler-check-action">5.2.3.29. Build Option C Compiler Check Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#spectypebuildoptioncxxcompilercheckaction">5.2.3.30. Build Option C++ Compiler Check Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-default-value">5.2.3.31. Build Option Default Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-name">5.2.3.32. Build Option Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-set-test-state-action">5.2.3.33. Build Option Set Test State Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-option-value">5.2.3.34. Build Option Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-source">5.2.3.35. Build Source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-target">5.2.3.36. Build Target</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-test-state">5.2.3.37. Build Test State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-use-after-directive">5.2.3.38. Build Use After Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#build-use-before-directive">5.2.3.39. Build Use Before Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#constraint-link-role">5.2.3.40. Constraint Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#copyright">5.2.3.41. Copyright</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#enabled-by-expression">5.2.3.42. Enabled-By Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#external-document-reference">5.2.3.43. External Document Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#external-file-reference">5.2.3.44. External File Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#external-reference">5.2.3.45. External Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#function-implementation-link-role">5.2.3.46. Function Implementation Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#generic-external-reference">5.2.3.47. Generic External Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#glossary-membership-link-role">5.2.3.48. Glossary Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#integer-or-string">5.2.3.49. Integer or String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-brief-description">5.2.3.50. Interface Brief Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-definition-kind">5.2.3.51. Interface Compound Definition Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-member-compound">5.2.3.52. Interface Compound Member Compound</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-member-declaration">5.2.3.53. Interface Compound Member Declaration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-member-definition">5.2.3.54. Interface Compound Member Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-member-definition-directive">5.2.3.55. Interface Compound Member Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-compound-member-definition-variant">5.2.3.56. Interface Compound Member Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-definition">5.2.3.57. Interface Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-definition-directive">5.2.3.58. Interface Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-definition-variant">5.2.3.59. Interface Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-description">5.2.3.60. Interface Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-enabled-by-expression">5.2.3.61. Interface Enabled-By Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-enum-definition-kind">5.2.3.62. Interface Enum Definition Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-enumerator-link-role">5.2.3.63. Interface Enumerator Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-function-link-role">5.2.3.64. Interface Function Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-function-or-macro-definition">5.2.3.65. Interface Function or Macro Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-function-or-macro-definition-directive">5.2.3.66. Interface Function or Macro Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-function-or-macro-definition-variant">5.2.3.67. Interface Function or Macro Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-group-identifier">5.2.3.68. Interface Group Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-group-membership-link-role">5.2.3.69. Interface Group Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-hidden-group-membership-link-role">5.2.3.70. Interface Hidden Group Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-include-link-role">5.2.3.71. Interface Include Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-notes">5.2.3.72. Interface Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-parameter">5.2.3.73. Interface Parameter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-parameter-direction">5.2.3.74. Interface Parameter Direction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-placement-link-role">5.2.3.75. Interface Placement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-return-directive">5.2.3.76. Interface Return Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-return-value">5.2.3.77. Interface Return Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#interface-target-link-role">5.2.3.78. Interface Target Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#link">5.2.3.79. Link</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#name">5.2.3.80. Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#optional-floating-point-number">5.2.3.81. Optional Floating-Point Number</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#optional-integer">5.2.3.82. Optional Integer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#optional-string">5.2.3.83. Optional String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#performance-runtime-limits-link-role">5.2.3.84. Performance Runtime Limits Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#placement-order-link-role">5.2.3.85. Placement Order Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#proxy-member-link-role">5.2.3.86. Proxy Member Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-bits-definition">5.2.3.87. Register Bits Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-bits-definition-directive">5.2.3.88. Register Bits Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-bits-definition-variant">5.2.3.89. Register Bits Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-block-include-role">5.2.3.90. Register Block Include Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-block-member-definition">5.2.3.91. Register Block Member Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-block-member-definition-directive">5.2.3.92. Register Block Member Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-block-member-definition-variant">5.2.3.93. Register Block Member Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-definition">5.2.3.94. Register Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#register-name">5.2.3.95. Register Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-design-group-identifier">5.2.3.96. Requirement Design Group Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-refinement-link-role">5.2.3.97. Requirement Refinement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-text">5.2.3.98. Requirement Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#requirement-validation-link-role">5.2.3.99. Requirement Validation Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-environment-name">5.2.3.100. Runtime Measurement Environment Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-environment-table">5.2.3.101. Runtime Measurement Environment Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-parameter-set">5.2.3.102. Runtime Measurement Parameter Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-request-link-role">5.2.3.103. Runtime Measurement Request Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-value-kind">5.2.3.104. Runtime Measurement Value Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-measurement-value-table">5.2.3.105. Runtime Measurement Value Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#runtime-performance-parameter-set">5.2.3.106. Runtime Performance Parameter Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#sha256-hash-value">5.2.3.107. SHA256 Hash Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#spdx-license-identifier">5.2.3.108. SPDX License Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-attribute-set">5.2.3.109. Specification Attribute Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-attribute-value">5.2.3.110. Specification Attribute Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-boolean-value">5.2.3.111. Specification Boolean Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-explicit-attributes">5.2.3.112. Specification Explicit Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-floating-point-assert">5.2.3.113. Specification Floating-Point Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-floating-point-value">5.2.3.114. Specification Floating-Point Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-generic-attributes">5.2.3.115. Specification Generic Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-information">5.2.3.116. Specification Information</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-integer-assert">5.2.3.117. Specification Integer Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-integer-value">5.2.3.118. Specification Integer Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-list">5.2.3.119. Specification List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-mandatory-attributes">5.2.3.120. Specification Mandatory Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-member-link-role">5.2.3.121. Specification Member Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-refinement-link-role">5.2.3.122. Specification Refinement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-string-assert">5.2.3.123. Specification String Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#specification-string-value">5.2.3.124. Specification String Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-case-action">5.2.3.125. Test Case Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-case-check">5.2.3.126. Test Case Check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-context-member">5.2.3.127. Test Context Member</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-header">5.2.3.128. Test Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-run-parameter">5.2.3.129. Test Run Parameter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#test-support-method">5.2.3.130. Test Support Method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#uid">5.2.3.131. UID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="items.html#unit-test-link-role">5.2.3.132. Unit Test Link Role</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="traceability.html">5.3. Traceability of Specification Items</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="traceability.html#history-of-specification-items">5.3.1. History of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="traceability.html#backward-traceability-of-specification-items">5.3.2. Backward Traceability of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="traceability.html#forward-traceability-of-specification-items">5.3.3. Forward Traceability of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="traceability.html#traceability-between-software-requirements-architecture-and-design">5.3.4. Traceability between Software Requirements, Architecture and Design</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="management.html">5.4. Requirement Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="management.html#change-control-board">5.4.1. Change Control Board</a></li>
+<li class="toctree-l3"><a class="reference internal" href="management.html#add-a-requirement">5.4.2. Add a Requirement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="management.html#modify-a-requirement">5.4.3. Modify a Requirement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="management.html#mark-a-requirement-as-obsolete">5.4.4. Mark a Requirement as Obsolete</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tooling.html">5.5. Tooling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tooling.html#tool-requirements">5.5.1. Tool Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tooling.html#tool-evaluation">5.5.2. Tool Evaluation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tooling.html#best-available-tool-doorstop">5.5.3. Best Available Tool - Doorstop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tooling.html#custom-requirements-management-tool">5.5.4. Custom Requirements Management Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5.6. How-To</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getting-started">5.6.1. Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#view-the-specification-graph">5.6.2. View the Specification Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-files-from-specification-items">5.6.3. Generate Files from Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#application-configuration-options">5.6.4. Application Configuration Options</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#modify-an-existing-group">5.6.4.1. Modify an Existing Group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modify-an-existing-option">5.6.4.2. Modify an Existing Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-a-new-group">5.6.4.3. Add a New Group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-a-new-option">5.6.4.4. Add a New Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generate-content-after-changes">5.6.4.5. Generate Content after Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#glossary-specification">5.6.5. Glossary Specification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interface-specification">5.6.6. Interface Specification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#specify-an-api-header-file">5.6.6.1. Specify an API Header File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#specify-an-api-element">5.6.6.2. Specify an API Element</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#requirements-depending-on-build-configuration-options">5.6.7. Requirements Depending on Build Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#requirements-depending-on-application-configuration-options">5.6.8. Requirements Depending on Application Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#action-requirements">5.6.9. Action Requirements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#example">5.6.9.1. Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pre-condition-templates">5.6.9.2. Pre-Condition Templates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#post-condition-templates">5.6.9.3. Post-Condition Templates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#validation-test-guidelines">5.6.10. Validation Test Guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verify-the-specification-items">5.6.11. Verify the Specification Items</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../management.html">6. Software Development Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vc-users.html">6.1. Software Development (Git Users)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#browse-the-git-repository-online">6.1.1. Browse the Git Repository Online</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#using-the-git-repository">6.1.2. Using the Git Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#making-changes">6.1.3. Making Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#working-with-branches">6.1.4. Working with Branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#viewing-changes">6.1.5. Viewing Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#reverting-changes">6.1.6. Reverting Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#git-reset">6.1.7. git reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#git-revert">6.1.8. git revert</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#merging-changes">6.1.9. Merging Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#rebasing">6.1.10. Rebasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#accessing-a-developer-s-repository">6.1.11. Accessing a Developer’s Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#commit-message-guidance">6.1.12. Commit Message Guidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#creating-a-patch">6.1.13. Creating a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#submitting-a-patch">6.1.14. Submitting a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#configuring-git-send-email-to-use-gmail">6.1.15. Configuring git send-email to use Gmail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#sending-email">6.1.16. Sending Email</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#troubleshooting">6.1.17. Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#manage-your-code">6.1.18. Manage Your Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#private-servers">6.1.19. Private Servers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-users.html#learn-more-about-git">6.1.20. Learn more about Git</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vc-authors.html">6.2. Software Development (Git Writers)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#ssh-access">6.2.1. SSH Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#personal-repository">6.2.2. Personal Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#create-a-personal-repository">6.2.3. Create a personal repository</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#check-your-setup">6.2.3.1. Check your setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#push-commits-to-personal-repo-master-from-local-master">6.2.3.2. Push commits to personal repo master from local master</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#push-a-branch-onto-personal-repo">6.2.3.3. Push a branch onto personal repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#update-from-upstream-master-rtems-head">6.2.3.4. Update from upstream master (RTEMS head)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#migrate-a-personal-repository-to-top-level">6.2.4. Migrate a Personal Repository to top-level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#git-push-configuration">6.2.5. GIT Push Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#pull-a-developer-s-repo">6.2.6. Pull a Developer’s Repo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#committing">6.2.7. Committing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#ticket-updates">6.2.7.1. Ticket Updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vc-authors.html#commands">6.2.7.2. Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#pushing-multiple-commits">6.2.8. Pushing Multiple Commits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vc-authors.html#ooops">6.2.9. Ooops!</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../coding.html">6.3. Coding Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../coding-conventions.html">6.3.1. Coding Conventions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#source-documentation">6.3.1.1. Source Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#licenses">6.3.1.2. Licenses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#language-and-compiler">6.3.1.3. Language and Compiler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#readability">6.3.1.4. Readability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#robustness">6.3.1.5. Robustness</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#portability">6.3.1.6. Portability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#maintainability">6.3.1.7. Maintainability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#performance">6.3.1.8. Performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#miscellaneous">6.3.1.9. Miscellaneous</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#header-files">6.3.1.10. Header Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#layering">6.3.1.11. Layering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#exceptions-to-the-rules">6.3.1.12. Exceptions to the Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-conventions.html#tools">6.3.1.13. Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../coding-formatting.html">6.3.2. Formatting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../coding-formatting.html#rules">6.3.2.1. Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-formatting.html#eighty-character-line-limit">6.3.2.2. Eighty Character Line Limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-formatting.html#breaking-long-lines">6.3.2.3. Breaking Long Lines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../coding-deprecating.html">6.3.3. Deprectating Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../coding-doxygen.html">6.3.4. Doxygen Guidelines</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#group-names">6.3.4.1. Group Names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#use-groups">6.3.4.2. Use Groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#files">6.3.4.3. Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#type-definitions">6.3.4.4. Type Definitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#function-declarations">6.3.4.5. Function Declarations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-doxygen.html#header-file-examples">6.3.4.6. Header File Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../coding-file-hdr.html">6.3.5. File Templates</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#copyright-and-license-block">6.3.5.1. Copyright and License Block</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#c-c-header-file-template">6.3.5.2. C/C++ Header File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#c-c-assembler-source-file-template">6.3.5.3. C/C++/Assembler Source File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#python-file-template">6.3.5.4. Python File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#shell-scripts">6.3.5.5. Shell Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coding-file-hdr.html#restructuredtext-file-template">6.3.5.6. reStructuredText File Template</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../coding-naming.html">6.3.6. Naming Rules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../coding-naming.html#general-rules">6.3.6.1. General Rules</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../doc-guide.html">6.4. Documentation Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../doc-guide.html#application-configuration-options">6.4.1. Application Configuration Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python-devel.html">6.5. Python Development Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#python-language-versions">6.5.1. Python Language Versions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#python-code-formatting">6.5.2. Python Code Formatting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#static-analysis-tools">6.5.3. Static Analysis Tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#type-annotations">6.5.4. Type Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#testing">6.5.5. Testing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../python-devel.html#test-organization">6.5.5.1. Test Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#documentation">6.5.6. Documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#existing-code">6.5.7. Existing Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python-devel.html#third-party-code">6.5.8. Third-Party Code</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../change-management.html">6.6. Change Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../issue-tracking.html">6.7. Issue Tracking</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../test-plan.html">7. Software Test Plan Assurance and Procedures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../test-plan.html#testing-and-coverage">7.1. Testing and Coverage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../test-suites.html">7.1.1. Test Suites</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../test-suites.html#legacy-test-suites">7.1.1.1. Legacy Test Suites</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tester.html">7.1.2. RTEMS Tester</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../test-framework.html">8. Software Test Framework</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../test-framework.html#the-rtems-test-framework">8.1. The RTEMS Test Framework</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#nomenclature">8.1.1. Nomenclature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-cases">8.1.2. Test Cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-fixture">8.1.3. Test Fixture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-case-planning">8.1.4. Test Case Planning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-case-resource-accounting">8.1.5. Test Case Resource Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-case-scoped-dynamic-memory">8.1.6. Test Case Scoped Dynamic Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-case-destructors">8.1.7. Test Case Destructors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-checks">8.1.8. Test Checks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#test-check-variant-conventions">8.1.8.1. Test Check Variant Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#test-check-parameter-conventions">8.1.8.2. Test Check Parameter Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#test-check-condition-conventions">8.1.8.3. Test Check Condition Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#test-check-type-conventions">8.1.8.4. Test Check Type Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#integers">8.1.8.5. Integers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#boolean-expressions">8.1.8.6. Boolean Expressions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#generic-types">8.1.8.7. Generic Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#pointers">8.1.8.8. Pointers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#memory-areas">8.1.8.9. Memory Areas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#strings">8.1.8.10. Strings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#characters">8.1.8.11. Characters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#rtems-status-codes">8.1.8.12. RTEMS Status Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#posix-error-numbers">8.1.8.13. POSIX Error Numbers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../test-framework.html#posix-status-codes">8.1.8.14. POSIX Status Codes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#log-messages-and-formatted-output">8.1.9. Log Messages and Formatted Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#utility">8.1.10. Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#time-services">8.1.11. Time Services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#code-runtime-measurements">8.1.12. Code Runtime Measurements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#interrupt-tests">8.1.13. Interrupt Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-runner">8.1.14. Test Runner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-verbosity">8.1.15. Test Verbosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-reporting">8.1.16. Test Reporting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-report-validation">8.1.17. Test Report Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#supported-platforms">8.1.18. Supported Platforms</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../test-framework.html#test-framework-requirements-for-rtems">8.2. Test Framework Requirements for RTEMS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#license-requirements">8.2.1. License Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#portability-requirements">8.2.2. Portability Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#reporting-requirements">8.2.3. Reporting Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#environment-requirements">8.2.4. Environment Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#usability-requirements">8.2.5. Usability Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#performance-requirements">8.2.6. Performance Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../test-framework.html#off-the-shelf-test-frameworks">8.3. Off-the-shelf Test Frameworks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#bdd-for-c">8.3.1. bdd-for-c</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#cbdd">8.3.2. CBDD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#google-test">8.3.3. Google Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#unity">8.3.4. Unity</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../test-framework.html#standard-test-report-formats">8.4. Standard Test Report Formats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#junit-xml">8.4.1. JUnit XML</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../test-framework.html#test-anything-protocol">8.4.2. Test Anything Protocol</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../fv/index.html">9. Formal Verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fv/overview.html">9.1. Formal Verification Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/approaches.html">9.2. Formal Verification Approaches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/approaches.html#formal-methods-overview">9.2.1. Formal Methods Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/approaches.html#formal-methods-actively-considered">9.2.2. Formal Methods actively considered</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/approaches.html#frama-c">9.2.2.1. Frama-C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/approaches.html#isabelle-hol">9.2.2.2. Isabelle/HOL</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/approaches.html#formal-method-actually-used">9.2.3. Formal Method actually used</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/approaches.html#promela-spin">9.2.3.1. Promela/SPIN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/methodology.html">9.3. Test Generation Methodology</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/methodology.html#model-desired-behavior">9.3.1. Model desired behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/methodology.html#make-claims-about-undesired-behavior">9.3.2. Make claims about undesired behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/methodology.html#map-good-behavior-scenarios-to-tests">9.3.3. Map good behavior scenarios to tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/tool-setup.html">9.4. Formal Tools Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/tool-setup.html#installing-tools">9.4.1. Installing Tools</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/tool-setup.html#installing-promela-spin">9.4.1.1. Installing Promela/SPIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/tool-setup.html#installing-test-generation-tools">9.4.1.2. Installing Test Generation Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/tool-setup.html#tool-configuration">9.4.2. Tool Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/tool-setup.html#testsuite-setup">9.4.2.1. Testsuite Setup</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/tool-setup.html#running-test-generation">9.4.3. Running Test Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/promela.html">9.5. Modelling with Promela</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-execution">9.5.1. Promela Execution</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/promela.html#simulation-vs-verification">9.5.1.1. Simulation vs. Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-datatypes">9.5.2. Promela Datatypes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-declarations">9.5.3. Promela Declarations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/promela.html#special-identifiers">9.5.3.1. Special Identifiers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-atomic-statements">9.5.4. Promela Atomic Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-composite-statements">9.5.5. Promela Composite Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/promela.html#promela-top-level">9.5.6. Promela Top-Level</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/refinement.html">9.6. Promela to C Refinement</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#model-annotations">9.6.1. Model Annotations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#annotation-syntax">9.6.1.1. Annotation Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#annotation-lookup">9.6.2. Annotation Lookup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#specifying-refinement">9.6.3. Specifying Refinement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#lookup-example">9.6.3.1. Lookup Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#annotation-refinement-guide">9.6.4. Annotation Refinement Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#log">9.6.4.1. LOG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#name">9.6.4.2. NAME</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#init">9.6.4.3. INIT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#task">9.6.4.4. TASK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#signal">9.6.4.5. SIGNAL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#wait">9.6.4.6. WAIT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#def">9.6.4.7. DEF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#decl">9.6.4.8. DECL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#dclarray">9.6.4.9. DCLARRAY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#call">9.6.4.10. CALL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#state">9.6.4.11. STATE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#struct">9.6.4.12. STRUCT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#seq">9.6.4.13. SEQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#ptr">9.6.4.14. PTR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#scalar">9.6.4.15. SCALAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#end">9.6.4.16. END</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#suspend-and-wakeup">9.6.4.17. SUSPEND and WAKEUP</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#annotation-ordering">9.6.5. Annotation Ordering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#test-code-assembly">9.6.6. Test Code Assembly</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#scenario-generation">9.6.6.1. Scenario Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#test-code-generation">9.6.6.2. Test Code Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#test-code-deployment">9.6.6.3. Test Code Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/refinement.html#performing-tests">9.6.6.4. Performing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/refinement.html#traceability">9.6.7. Traceability</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../build-system.html">10. BSP Build System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#goals">10.1. Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#overview">10.2. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#commands">10.3. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#bsp-list">10.3.1. BSP List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#bsp-defaults">10.3.2. BSP Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#configure">10.3.3. Configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#build-clean-and-install">10.3.4. Build, Clean, and Install</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#uid-naming-conventions">10.4. UID Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#build-specification-items">10.5. Build Specification Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build-system.html#how-to">10.6. How-To</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#find-the-right-item">10.6.1. Find the Right Item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#create-a-bsp-architecture">10.6.2. Create a BSP Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#create-a-bsp-family">10.6.3. Create a BSP Family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#add-a-base-bsp-to-a-bsp-family">10.6.4. Add a Base BSP to a BSP Family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#add-a-bsp-option">10.6.5. Add a BSP Option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#extend-a-bsp-family-with-a-group">10.6.6. Extend a BSP Family with a Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#add-a-test-program">10.6.7. Add a Test Program</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#add-a-library">10.6.8. Add a Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build-system.html#add-an-object">10.6.9. Add an Object</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release-mgmt.html">11. Software Release Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release-process.html">11.1. Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#releases">11.1.1. Releases</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#release-layout">11.1.1.1. Release Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#release-version-numbering">11.1.1.2. Release Version Numbering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#release-scripts">11.1.1.3. Release Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#release-snapshots">11.1.1.4. Release Snapshots</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#release-repositories">11.1.2. Release Repositories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#pre-release-procedure">11.1.3. Pre-Release Procedure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#release-branching">11.1.4. Release Branching</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#libbsd-release-branch">11.1.4.1. LibBSD Release Branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#pre-branch-procedure">11.1.4.2. Pre-Branch Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#branch-procedure">11.1.4.3. Branch Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release-process.html#post-branch-procedure">11.1.4.4. Post-Branch Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#release-procedure">11.1.5. Release Procedure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-process.html#post-release-procedure">11.1.6. Post-Release Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../change-reports.html">11.2. Software Change Report Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vdd-generation.html">11.3. Version Description Document (VDD) Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../users-manuals.html">12. User’s Manuals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../users-manuals.html#documentation-style-guidelines">12.1. Documentation Style Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../license-requirements.html">13. Licensing Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../license-requirements.html#rationale">13.1. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license-requirements.html#license-restrictions">13.2. License restrictions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix-a.html">14. Appendix: Core Qualification Artifacts/Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fv/appendix-fv.html">15. Appendix: RTEMS Formal Model Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#testing-chains">15.1. Testing Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#api-model">15.1.1. API Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#data-structures">15.1.1.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#function-calls">15.1.1.2. Function Calls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#behavior-patterns">15.1.2. Behavior patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#annotations">15.1.3. Annotations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#id1">15.1.3.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#id2">15.1.3.2. Function Calls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#refinement">15.1.4. Refinement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#id3">15.1.4.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#id4">15.1.4.2. Function Calls</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#testing-concurrent-managers">15.2. Testing Concurrent Managers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#testing-strategy">15.2.1. Testing Strategy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#model-structure">15.2.2. Model Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#transforming-model-behavior-to-c-code">15.2.3. Transforming Model Behavior to C Code</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#testing-the-event-manager">15.3. Testing the Event Manager</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id6">15.3.1. API Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#event-send">15.3.1.1. Event Send</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#event-receive">15.3.1.2. Event Receive</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#behaviour-patterns">15.3.2. Behaviour Patterns</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#task-scheduling">15.3.2.1. Task Scheduling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#scenarios">15.3.2.2. Scenarios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#sender-process-worker-task">15.3.2.3. Sender Process (Worker Task)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#receiver-process-runner-task">15.3.2.4. Receiver Process (Runner Task)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#system-process">15.3.2.5. System Process</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#clock-process">15.3.2.6. Clock Process</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../fv/appendix-fv.html#init-process">15.3.2.7. init Process</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id7">15.3.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id8">15.3.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#testing-the-barrier-mananger">15.4. Testing the Barrier Mananger</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id10">15.4.1. API Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id11">15.4.2. Behaviour Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id12">15.4.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id13">15.4.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#testing-the-message-manager">15.5. Testing the Message Manager</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id15">15.5.1. API Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id16">15.5.2. Behaviour Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id17">15.5.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#id18">15.5.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fv/appendix-fv.html#current-state-of-play">15.6. Current State of Play</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#model-state">15.6.1. Model State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#model-refactoring">15.6.2. Model Refactoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fv/appendix-fv.html#test-code-refactoring">15.6.3. Test Code Refactoring</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">16. Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../zreferences.html">17. References</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="../genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">RTEMS Software Engineering</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="index.html"><span class="section-number">5. </span>Software Requirements Engineering</a> &raquo;</li>
+        
+      <li><span class="section-number">5.6. </span>How-To</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="how-to">
+<h1><span class="section-number">5.6. </span>How-To<a class="headerlink" href="#how-to" title="Permalink to this heading">¶</a></h1>
+<section id="getting-started">
+<h2><span class="section-number">5.6.1. </span>Getting Started<a class="headerlink" href="#getting-started" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS specification items and qualification tools are work in progress.  The
+first step to work with the RTEMS specification and the corresponding tools is a
+clone of the following repository:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git clone git://git.rtems.org/rtems-central.git
+git submodule init
+git submodule update
+</pre></div>
+</div>
+<p>The tools need a virtual Python 3 environment. To set it up use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd rtems-central
+make env
+</pre></div>
+</div>
+<p>Each time you want to use one of the tools, you have to activate the
+environment in your shell:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd rtems-central
+. env/bin/activate
+</pre></div>
+</div>
+</section>
+<section id="view-the-specification-graph">
+<h2><span class="section-number">5.6.2. </span>View the Specification Graph<a class="headerlink" href="#view-the-specification-graph" title="Permalink to this heading">¶</a></h2>
+<p>The specification items form directed graphs through <a class="reference internal" href="items.html#spectypelink"><span class="std std-ref">Link</span></a>
+attributes.  Each link has a role.  For a particular view only specific roles
+may be of interest.  For example, the requirements specification of RTEMS
+starts with the <code class="docutils literal notranslate"><span class="pre">spec:/req/root</span></code> specification item.  It should form a tree
+(connected graph without cycles).  A text representation of the tree can be
+printed with the <code class="docutils literal notranslate"><span class="pre">./specview.py</span></code> script:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd rtems-central
+. env/bin/activate
+./specview.py
+</pre></div>
+</div>
+<p>This gives the following example output (shortened):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/req/root (type=requirement/non-functional/design)
+  /bsp/if/group (type=requirement/non-functional/design-group, role=requirement-refinement)
+    /bsp/if/acfg-idle-task-body (type=interface/unspecified-define, role=interface-ingroup)
+      /bsp/sparc/leon3/req/idle-task-body (type=requirement/functional/function, role=interface-function)
+        /bsp/sparc/leon3/req/idle-task-power-down (type=requirement/functional/function, role=requirement-refinement)
+          /bsp/sparc/leon3/val/errata-gr712rc-08 (type=validation, role=validation)
+        /bsp/sparc/leon3/req/idle-task-power-down-errata (type=requirement/functional/function, role=requirement-refinement)
+          /bsp/sparc/leon3/val/errata-gr712rc-08 (type=validation, role=validation)
+</pre></div>
+</div>
+<p>The actual specification graph depends on build configuration options which
+enable or disable specification items.  The <code class="docutils literal notranslate"><span class="pre">--enabled</span></code> command line option
+may be used to specify the build configuration options, for example
+<code class="docutils literal notranslate"><span class="pre">--enabled=sparc,bsps/sparc/leon3,sparc/gr740,RTEMS_SMP,RTEMS_QUAL</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">./specview.py</span></code> script can display other views of the specification
+through the <code class="docutils literal notranslate"><span class="pre">--filter</span></code> command line option.  Transition maps of
+<a class="reference internal" href="items.html#spectypeactionrequirementitemtype"><span class="std std-ref">Action Requirement Item Type</span></a> items can be printed using the
+<code class="docutils literal notranslate"><span class="pre">--filter=action-table</span></code> or <code class="docutils literal notranslate"><span class="pre">--filter=action-list</span></code> filters.  For example,
+<code class="docutils literal notranslate"><span class="pre">./specview.py</span> <span class="pre">--filter=action-table</span> <span class="pre">/rtems/timer/req/create</span></code> prints
+something like this:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.. table::
+    :class: longtable
+
+    ===== ========== ======= ===== ==== ======= ======= =====
+    Entry Descriptor Name    Id    Free Status  Name    IdVar
+    ===== ========== ======= ===== ==== ======= ======= =====
+    0     0          Valid   Valid Yes  Ok      Valid   Set
+    1     0          Valid   Valid No   TooMany Invalid Nop
+    2     0          Valid   Null  Yes  InvAddr Invalid Nop
+    3     0          Valid   Null  No   InvAddr Invalid Nop
+    4     0          Invalid Valid Yes  InvName Invalid Nop
+    5     0          Invalid Valid No   InvName Invalid Nop
+    6     0          Invalid Null  Yes  InvName Invalid Nop
+    7     0          Invalid Null  No   InvName Invalid Nop
+    ===== ========== ======= ===== ==== ======= ======= =====
+</pre></div>
+</div>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">./specview.py</span> <span class="pre">--filter=action-list</span> <span class="pre">/rtems/timer/req/create</span></code>
+prints something like this:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Status = Ok, Name = Valid, IdVar = Set
+
+    * Name = Valid, Id = Valid, Free = Yes
+
+Status = TooMany, Name = Invalid, IdVar = Nop
+
+    * Name = Valid, Id = Valid, Free = No
+
+Status = InvAddr, Name = Invalid, IdVar = Nop
+
+    * Name = Valid, Id = Null, Free = { Yes, No }
+
+Status = InvName, Name = Invalid, IdVar = Nop
+
+    * Name = Invalid, Id = { Valid, Null }, Free = { Yes, No }
+</pre></div>
+</div>
+<p>The view above yields for each variation of post-condition states the list of
+associated pre-condition state variations.</p>
+</section>
+<section id="generate-files-from-specification-items">
+<h2><span class="section-number">5.6.3. </span>Generate Files from Specification Items<a class="headerlink" href="#generate-files-from-specification-items" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">./spec2modules.py</span></code> script generates program and documentation files in
+<code class="file docutils literal notranslate"><span class="pre">modules/rtems</span></code> and <code class="file docutils literal notranslate"><span class="pre">modules/rtems-docs</span></code> using the specification
+items as input.  The script should be invoked whenever a specification item was
+modified.  After running the script, go into the subdirectories and create
+corresponding patch sets.  For these patch sets, the normal patch review
+process applies, see <em>Support and Contributing</em> chapter of the <em>RTEMS User
+Manual</em>.</p>
+</section>
+<section id="application-configuration-options">
+<h2><span class="section-number">5.6.4. </span>Application Configuration Options<a class="headerlink" href="#application-configuration-options" title="Permalink to this heading">¶</a></h2>
+<p>The application configuration options and groups are maintained by
+specification items in the directory <code class="file docutils literal notranslate"><span class="pre">spec/acfg/if</span></code>.  Application
+configuration options are grouped by
+<a class="reference internal" href="items.html#spectypeapplicationconfigurationgroupitemtype"><span class="std std-ref">Application Configuration Group Item Type</span></a> items which should be
+stored in files using the <code class="file docutils literal notranslate"><span class="pre">spec/acfg/if/group-*.yml</span></code> pattern.  Each
+application configuration option shall link to exactly one group item with the
+<a class="reference internal" href="items.html#spectypeinterfacegroupmembershiplinkrole"><span class="std std-ref">Interface Group Membership Link Role</span></a>.  There are four
+application option item types available which cover all existing options:</p>
+<ul class="simple">
+<li><p>The <em>feature enable options</em> let the application enable a feature option.  If
+the option is not defined, then the feature is simply not available or
+active.  There should be no feature-specific code linked to the application
+if the option is not defined.  Examples are options which enable a device
+driver like <code class="docutils literal notranslate"><span class="pre">CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER</span></code>.  These options are
+specified by
+<a class="reference internal" href="items.html#spectypeapplicationconfigurationfeatureenableoptionitemtype"><span class="std std-ref">Application Configuration Feature Enable Option Item Type</span></a> items.</p></li>
+<li><p>The <em>feature options</em> let the application enable a specific feature option.
+If the option is not defined, then a default feature option is used.
+Regardless whether the option is defined or not defined, feature-specific
+code may be linked to the application.  Examples are options which disable a
+feature if the option is defined such as
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_APPLICATION_DISABLE_FILESYSTEM</span></code> and options which provide a stub
+implementation of a feature by default and a full implementation if the
+option is defined such as <code class="docutils literal notranslate"><span class="pre">CONFIGURE_IMFS_ENABLE_MKFIFO</span></code>.  These options
+are specified by <a class="reference internal" href="items.html#spectypeapplicationconfigurationfeatureoptionitemtype"><span class="std std-ref">Application Configuration Feature Option Item Type</span></a>
+items.</p></li>
+<li><p>The <em>integer value options</em> let the application define a specific value for a
+system parameter.  If the option is not defined, then a default value is used
+for the system parameter.  Examples are options which define the maximum
+count of objects available for application use such as
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_MAXIMUM_TASKS</span></code>.  These options are specified by
+<a class="reference internal" href="items.html#spectypeapplicationconfigurationvalueoptionitemtype"><span class="std std-ref">Application Configuration Value Option Item Type</span></a> items.</p></li>
+<li><p>The <em>initializer options</em> let the application define a specific initializer
+for a system parameter.  If the option is not defined, then a default setting
+is used for the system parameter.  An example option of this type is
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_INITIAL_EXTENSIONS</span></code>.  These options are specified by
+<a class="reference internal" href="items.html#spectypeapplicationconfigurationvalueoptionitemtype"><span class="std std-ref">Application Configuration Value Option Item Type</span></a> items.</p></li>
+</ul>
+<p>Sphinx documentation sources and header files with Doxygen markup are generated
+from the specification items.  The descriptions in the items shall use a
+restricted Sphinx formatting.  Emphasis via one asterisk (“*”), strong emphasis
+via two asterisk (“**”), code samples via blockquotes (“``”), code blocks (“..
+code-block:: c”) and lists are allowed.  References to interface items are also
+allowed, for example “${appl-needs-clock-driver:/name}” and
+“${/rtems/task/if/create:/name}”.  References to other parts of the
+documentation are possible, however, they have to be provided by
+<code class="file docutils literal notranslate"><span class="pre">spec:/doc/if/*</span></code> items.</p>
+<section id="modify-an-existing-group">
+<h3><span class="section-number">5.6.4.1. </span>Modify an Existing Group<a class="headerlink" href="#modify-an-existing-group" title="Permalink to this heading">¶</a></h3>
+<p>Search for the group by its section header and edit the specification item
+file.  For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ grep -rl &quot;name: General System Configuration&quot; spec/acfg/if
+spec/acfg/if/group-general.yml
+$ vi spec/acfg/if/group-general.yml
+</pre></div>
+</div>
+</section>
+<section id="modify-an-existing-option">
+<h3><span class="section-number">5.6.4.2. </span>Modify an Existing Option<a class="headerlink" href="#modify-an-existing-option" title="Permalink to this heading">¶</a></h3>
+<p>Search for the option by its C preprocessor define name and edit the
+specification item file.  For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ grep -rl CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER spec/acfg/if
+spec/acfg/if/appl-needs-clock-driver.yml
+$ vi spec/acfg/if/appl-needs-clock-driver.yml
+</pre></div>
+</div>
+</section>
+<section id="add-a-new-group">
+<h3><span class="section-number">5.6.4.3. </span>Add a New Group<a class="headerlink" href="#add-a-new-group" title="Permalink to this heading">¶</a></h3>
+<p>Let <code class="docutils literal notranslate"><span class="pre">new</span></code> be the UID name part of the new group.  Create the file
+<code class="file docutils literal notranslate"><span class="pre">spec/acfg/if/group-new.yml</span></code> and provide all attributes for an
+<a class="reference internal" href="items.html#spectypeapplicationconfigurationgroupitemtype"><span class="std std-ref">Application Configuration Group Item Type</span></a> item.  For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/acfg/if/group-new.yml
+</pre></div>
+</div>
+</section>
+<section id="add-a-new-option">
+<h3><span class="section-number">5.6.4.4. </span>Add a New Option<a class="headerlink" href="#add-a-new-option" title="Permalink to this heading">¶</a></h3>
+<p>Let <code class="docutils literal notranslate"><span class="pre">my-new-option</span></code> be the UID name of the option.  Create the file
+<code class="file docutils literal notranslate"><span class="pre">if/acfg/my-new-option.yml</span></code> and provide all attributes for an appropriate
+refinement of <a class="reference internal" href="items.html#spectypeapplicationconfigurationoptionitemtype"><span class="std std-ref">Application Configuration Option Item Type</span></a>.  For
+example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/acfg/if/my-new-option.yml
+</pre></div>
+</div>
+</section>
+<section id="generate-content-after-changes">
+<h3><span class="section-number">5.6.4.5. </span>Generate Content after Changes<a class="headerlink" href="#generate-content-after-changes" title="Permalink to this heading">¶</a></h3>
+<p>Once you are done with the modifications of an existing item or the creation of
+a new item, the changes need to be propagated to generated source files.  This
+is done by the <code class="file docutils literal notranslate"><span class="pre">spec2modules.py</span></code> script.  Before you call this script,
+make sure the Git submodules are up-to-date.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ./spec2modules.py
+</pre></div>
+</div>
+<p>The script modifies or creates source files in <code class="file docutils literal notranslate"><span class="pre">modules/rtems</span></code> and
+<code class="file docutils literal notranslate"><span class="pre">modules/rtems-docs</span></code>.  Create patch sets for these changes just as if
+these were work done by a human and follow the normal patch review process
+described in the <em>RTEMS User Manual</em>.  When the changes are integrated, update
+the Git submodules and check in the changed items.</p>
+</section>
+</section>
+<section id="glossary-specification">
+<h2><span class="section-number">5.6.5. </span>Glossary Specification<a class="headerlink" href="#glossary-specification" title="Permalink to this heading">¶</a></h2>
+<p>The glossary of terms for the RTEMS Project is defined by
+<a class="reference internal" href="items.html#spectypeglossarytermitemtype"><span class="std std-ref">Glossary Term Item Type</span></a> items in the <code class="file docutils literal notranslate"><span class="pre">spec/glossary</span></code>
+directory.  For a new glossary term add a glossary item to this directory.  As
+the file name use the term in lower case with all white space and special
+characters removed or replaced by alphanumeric characters, for example
+<code class="file docutils literal notranslate"><span class="pre">spec/glossary/magicpower.yml</span></code> for the term <cite>magic power</cite>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">${uid:/attribute}</span></code> substitutions to reference other parts of the
+specification.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">SPDX-License-Identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CC-BY-SA-4.0 OR BSD-2-Clause</span>
+<span class="nt">copyrights</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copyright (C) 2020 embedded brains GmbH &amp; Co. KG</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">glossary-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">term</span>
+<span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">glossary-member</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../glossary-general</span>
+<span class="nt">term</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">magic power</span>
+<span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">Magic power enables a caller to create magic objects using a</span>
+<span class="w">  </span><span class="no">${magicwand:/term}.</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">glossary</span>
+</pre></div>
+</div>
+<p>Define acronyms with the phrase <cite>This term is an acronym for *.</cite> in the
+<code class="docutils literal notranslate"><span class="pre">text</span></code> attribute:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">...</span>
+<span class="nt">term</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MP</span>
+<span class="nn">...</span>
+<span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">This term is an acronym for Magic Power.</span>
+<span class="nn">...</span>
+</pre></div>
+</div>
+<p>Once you are done with the glossary items, run the script
+<code class="file docutils literal notranslate"><span class="pre">spec2modules.py</span></code> to generate the derived documentation content.  Send
+patches for the generated documentation and the specification to the
+<a class="reference external" href="https://lists.rtems.org/mailman/listinfo/devel/">Developers Mailing List</a> and follow the normal patch review process.</p>
+</section>
+<section id="interface-specification">
+<h2><span class="section-number">5.6.6. </span>Interface Specification<a class="headerlink" href="#interface-specification" title="Permalink to this heading">¶</a></h2>
+<section id="specify-an-api-header-file">
+<span id="reqengaddapiheaderfile"></span><h3><span class="section-number">5.6.6.1. </span>Specify an API Header File<a class="headerlink" href="#specify-an-api-header-file" title="Permalink to this heading">¶</a></h3>
+<p>The RTEMS <a class="reference internal" href="../glossary.html#term-API"><span class="xref std std-term">API</span></a> header files are specified under <code class="docutils literal notranslate"><span class="pre">spec:/rtems/*/if</span></code>.
+Create a subdirectory with a corresponding name for the API, for example in
+<code class="file docutils literal notranslate"><span class="pre">spec/rtems/foo/if</span></code> for the <cite>foo</cite> API.  In this new subdirectory place an
+<a class="reference internal" href="items.html#spectypeinterfaceheaderfileitemtype"><span class="std std-ref">Interface Header File Item Type</span></a> item named <code class="file docutils literal notranslate"><span class="pre">header.yml</span></code>
+(<code class="file docutils literal notranslate"><span class="pre">spec/rtems/foo/if/header.yml</span></code>) and populate it with the required
+attributes.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">SPDX-License-Identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CC-BY-SA-4.0 OR BSD-2-Clause</span>
+<span class="nt">copyrights</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copyright (C) 2020 embedded brains GmbH &amp; Co. KG</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">interface-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">header-file</span>
+<span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface-placement</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/if/domain</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface-ingroup</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../req/group</span>
+<span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rtems/rtems/foo.h</span>
+<span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpukit/include</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface</span>
+</pre></div>
+</div>
+</section>
+<section id="specify-an-api-element">
+<h3><span class="section-number">5.6.6.2. </span>Specify an API Element<a class="headerlink" href="#specify-an-api-element" title="Permalink to this heading">¶</a></h3>
+<p>Figure out the corresponding header file item.  If it does not exist, see
+<a class="reference internal" href="#reqengaddapiheaderfile"><span class="std std-ref">Specify an API Header File</span></a>.  Place a specialization of an
+<a class="reference internal" href="items.html#spectypeinterfaceitemtype"><span class="std std-ref">Interface Item Type</span></a> item into the directory of the header file
+item, for example <code class="file docutils literal notranslate"><span class="pre">spec/rtems/foo/if/bar.yml</span></code> for the <code class="xref c c-func docutils literal notranslate"><span class="pre">bar()</span></code>
+function.  Add the required attributes for the new interface item.  Do not hard
+code interface names which are used to define the new interface.  Use
+<code class="docutils literal notranslate"><span class="pre">${uid-of-interface-item:/name}</span></code> instead.  If the referenced interface is
+specified in the same directory, then use a relative UID.  Using interface
+references creates implicit dependencies and helps the header file generator to
+resolve the interface dependencies and header file includes for you.  Use
+<a class="reference internal" href="items.html#spectypeinterfaceunspecifieditemtype"><span class="std std-ref">Interface Unspecified Item Type</span></a> items for interface dependencies to
+other domains such as the C language, the compiler, the implementation, or
+user-provided defines.  To avoid cyclic dependencies between types you may use
+an <a class="reference internal" href="items.html#spectypeinterfaceforwarddeclarationitemtype"><span class="std std-ref">Interface Forward Declaration Item Type</span></a> item.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">SPDX-License-Identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CC-BY-SA-4.0 OR BSD-2-Clause</span>
+<span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tries to create a magic object and returns it.</span>
+<span class="nt">copyrights</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copyright (C) 2020 embedded brains GmbH &amp; Co. KG</span>
+<span class="nt">definition</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">default</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">body</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${magic-wand:/name} ${.:/params[0]/name}</span>
+<span class="w">    </span><span class="nt">return</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${magic-type:/name} *</span>
+<span class="w">  </span><span class="nt">variants</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">The magic object is created out of nothing with the help of a magic wand.</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">interface-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">function</span>
+<span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface-placement</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">header</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface-ingroup</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/groups/api/classic/foo</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar</span>
+<span class="nt">notes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">params</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is the magic wand.</span>
+<span class="w">  </span><span class="nt">dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">magic_wand</span>
+<span class="nt">return</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">return</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Otherwise, the magic object is returned.</span>
+<span class="w">  </span><span class="nt">return-values</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The caller did not have enough magic power.</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${/c/if/null}</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="requirements-depending-on-build-configuration-options">
+<h2><span class="section-number">5.6.7. </span>Requirements Depending on Build Configuration Options<a class="headerlink" href="#requirements-depending-on-build-configuration-options" title="Permalink to this heading">¶</a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">enabled-by</span></code> attribute of items or parts of an item to make it
+dependent on build configuration options such as <code class="xref c c-data docutils literal notranslate"><span class="pre">RTEMS_SMP</span></code> or
+architecture-specific options such as
+<code class="xref c c-data docutils literal notranslate"><span class="pre">CPU_ENABLE_ROBUST_THREAD_DISPATCH</span></code>, see
+<a class="reference internal" href="items.html#spectypeenabledbyexpression"><span class="std std-ref">Enabled-By Expression</span></a>.  With this attribute the specification can
+be customized at the level of an item or parts of an item.  If the
+<code class="docutils literal notranslate"><span class="pre">enabled-by</span></code> attribute evaluates to false for a particular configuration,
+then the item or the associated part is disabled in the specification.  The
+<code class="docutils literal notranslate"><span class="pre">enabled-by</span></code> attribute acts as a formalized <em>where</em> clause, see
+<a class="reference internal" href="req-for-req.html#reqengsyntax"><span class="std std-ref">recommended requirements syntax</span></a>.</p>
+<p>Please have a look at the following example which specifies the transition map
+of <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_signal_catch()</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">transition-map</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">    </span><span class="nt">ASRInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Handler</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">New</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">else</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Inactive</span>
+<span class="w">  </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Pending</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Handler</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Preempt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Timeslice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">ASR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">IntLvl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CPU_ENABLE_ROBUST_THREAD_DISPATCH</span>
+<span class="w">  </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotImplIntLvl</span>
+<span class="w">    </span><span class="nt">ASRInfo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NopIntLvl</span>
+<span class="w">  </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Pending</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Handler</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">Preempt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Timeslice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">ASR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">IntLvl</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Positive</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RTEMS_SMP</span>
+<span class="w">  </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotImplNoPreempt</span>
+<span class="w">    </span><span class="nt">ASRInfo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NopNoPreempt</span>
+<span class="w">  </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Pending</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Handler</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">Preempt</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;No&#39;</span>
+<span class="w">    </span><span class="nt">Timeslice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">ASR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">IntLvl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+</pre></div>
+</div>
+</section>
+<section id="requirements-depending-on-application-configuration-options">
+<h2><span class="section-number">5.6.8. </span>Requirements Depending on Application Configuration Options<a class="headerlink" href="#requirements-depending-on-application-configuration-options" title="Permalink to this heading">¶</a></h2>
+<p>Requirements which depend on application configuration options such as
+<code class="xref c c-data docutils literal notranslate"><span class="pre">CONFIGURE_MAXIMUM_PROCESSORS</span></code> should be written in the following
+<a class="reference internal" href="req-for-req.html#reqengsyntax"><span class="std std-ref">syntax</span></a>:</p>
+<blockquote>
+<div><p><strong>Where</strong> &lt;feature is included&gt;, the &lt;system name&gt; shall &lt;system response&gt;.</p>
+</div></blockquote>
+<p>Use these clauses with care.  Make sure all feature combinations are covered.
+Using a truth table may help.  If a requirement depends on multiple features,
+use:</p>
+<blockquote>
+<div><p><strong>Where</strong> &lt;feature 0&gt;, <strong>where</strong> &lt;feature 1&gt;, <strong>where</strong> &lt;feature …&gt;, the
+&lt;system name&gt; shall &lt;system response&gt;.</p>
+</div></blockquote>
+<p>For application configuration options, use the clauses like this:</p>
+<p><code class="xref c c-data docutils literal notranslate"><span class="pre">CONFIGURE_MAXIMUM_PROCESSORS</span></code> equal to one</p>
+<blockquote>
+<div><p><strong>Where</strong> the system was configured with a processor maximum of exactly
+one, …</p>
+</div></blockquote>
+<p><code class="xref c c-data docutils literal notranslate"><span class="pre">CONFIGURE_MAXIMUM_PROCESSORS</span></code> greater than one</p>
+<blockquote>
+<div><p><strong>Where</strong> the system was configured with a processor maximum greater than
+one, …</p>
+</div></blockquote>
+<p>Please have a look at the following example used to specify
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_signal_catch()</span></code>.  The example is a post-condition state
+specification of an action requirement, so there is an implicit set of
+pre-conditions and the trigger:</p>
+<blockquote>
+<div><p><strong>While</strong> &lt;pre-condition(s)&gt;, <strong>when</strong> rtems_signal_catch() is called, …</p>
+</div></blockquote>
+<p>The <em>where</em> clauses should be mentally placed before the <em>while</em> clauses.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ASRInfo</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NopNoPreempt</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">if ( rtems_configuration_get_maximum_processors() &gt; 1 ) {</span>
+<span class="w">        </span><span class="no">CheckNoASRChange( ctx );</span>
+<span class="w">      </span><span class="no">} else {</span>
+<span class="w">        </span><span class="no">CheckNewASRSettings( ctx );</span>
+<span class="w">      </span><span class="no">}</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">Where the scheduler does not support the no-preempt mode, the ASR</span>
+<span class="w">      </span><span class="no">information of the caller of ${../if/catch:/name} shall not be</span>
+<span class="w">      </span><span class="no">changed by the ${../if/catch:/name} call.</span>
+
+<span class="w">      </span><span class="no">Where the scheduler does support the no-preempt mode, the ASR</span>
+<span class="w">      </span><span class="no">processing for the caller of ${../if/catch:/name} shall be done using</span>
+<span class="w">      </span><span class="no">the handler specified by ${../if/catch:/params[0]/name} in the mode</span>
+<span class="w">      </span><span class="no">specified by ${../if/catch:/params[1]/name}.</span>
+</pre></div>
+</div>
+</section>
+<section id="action-requirements">
+<h2><span class="section-number">5.6.9. </span>Action Requirements<a class="headerlink" href="#action-requirements" title="Permalink to this heading">¶</a></h2>
+<p><a class="reference internal" href="items.html#spectypeactionrequirementitemtype"><span class="std std-ref">Action Requirement Item Type</span></a> items may be used to specify and
+validate directive calls.  They are a generator for event-driven requirements.
+Event-driven requirements should be written in the following <a class="reference internal" href="req-for-req.html#reqengsyntax"><span class="std std-ref">syntax</span></a>:</p>
+<blockquote>
+<div><p><strong>While</strong> &lt;pre-condition 0&gt;, <strong>while</strong> &lt;pre-condition 1&gt;, …, <strong>while</strong>
+&lt;pre-condition <em>n</em>&gt;, <strong>when</strong> &lt;trigger&gt;, the &lt;system name&gt; shall &lt;system
+response&gt;.</p>
+</div></blockquote>
+<p>The list of <em>while</em> &lt;pre-condition <em>i</em>&gt; clauses for <em>i</em> from 1 to <em>n</em> in the
+EARS notation is generated by <em>n</em> pre-condition states in the action
+requirement item, see the <code class="docutils literal notranslate"><span class="pre">pre-condition</span></code> attribute in the
+<a class="reference internal" href="items.html#spectypeactionrequirementitemtype"><span class="std std-ref">Action Requirement Item Type</span></a>.</p>
+<p>The &lt;trigger&gt; in the EARS notation is defined for an action requirement item by
+the link to an <span class="xref std std-ref">SpecTypeInterfaceFunctionItemType</span> or an
+<span class="xref std std-ref">SpecTypeInterfaceMacroItemType</span> item using the
+<a class="reference internal" href="items.html#spectypeinterfacefunctionlinkrole"><span class="std std-ref">Interface Function Link Role</span></a>.  The code provided by the
+<code class="docutils literal notranslate"><span class="pre">test-action</span></code> attribute defines the action code which should invoke the
+trigger directive in a particular set of pre-condition states.</p>
+<p>Each post-condition state of the action requirement item generates a &lt;system
+name&gt; shall &lt;system response&gt; clause in the EARS notation, see the
+<code class="docutils literal notranslate"><span class="pre">post-condition</span></code> attribute in the <a class="reference internal" href="items.html#spectypeactionrequirementitemtype"><span class="std std-ref">Action Requirement Item Type</span></a>.</p>
+<p>Each entry in the transition map is an event-driven requirement composed of the
+pre-condition states, the trigger defined by the link to a directive, and the
+post-condition states.  The transition map is defined by a list of
+<a class="reference internal" href="items.html#spectypeactionrequirementtransition"><span class="std std-ref">Action Requirement Transition</span></a> descriptors.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">CamelCase</span></code> for the pre-condition names, post-condition names, and state
+names in action requirement items.  The more conditions a directive has, the
+shorter should be the names.  The transition map may be documented as a table
+and more conditions need more table columns.  Use item attribute references in
+the <code class="docutils literal notranslate"><span class="pre">text</span></code> attributes.  This allows context-sensitive substitutions.</p>
+<section id="example">
+<h3><span class="section-number">5.6.9.1. </span>Example<a class="headerlink" href="#example" title="Permalink to this heading">¶</a></h3>
+<p>Lets have a look at an example of an action requirement item.  We would like to
+specify and validate the behaviour of the</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="nf">rtems_timer_create</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_name</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">rtems_id</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+<p>directive which is particularly simple.  For a more complex example see the
+specification of <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_signal_catch()</span></code> or <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_signal_send()</span></code> in
+<code class="docutils literal notranslate"><span class="pre">spec:/rtems/signal/req/catch</span></code> or <code class="docutils literal notranslate"><span class="pre">spec:/rtems/signal/send</span></code> respectively.</p>
+<p>The event triggers are calls to <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_timer_create()</span></code>.  Firstly, we need
+the list of pre-conditions relevant to this directive.  Good candidates are the
+directive parameters, this gives us the <code class="docutils literal notranslate"><span class="pre">Name</span></code> and <code class="docutils literal notranslate"><span class="pre">Id</span></code> conditions.  A
+system condition is if an inactive timer object is available so that we can
+create a timer, this gives us the <code class="docutils literal notranslate"><span class="pre">Free</span></code> condition.  Secondly, we need the
+list of post-conditions relevant to this directive.  They are the return status
+of the directive, <code class="docutils literal notranslate"><span class="pre">Status</span></code>, the validity of a unique object name, <code class="docutils literal notranslate"><span class="pre">Name</span></code>,
+and the value of an object identifier variable, <code class="docutils literal notranslate"><span class="pre">IdVar</span></code>.  Each condition has
+a set of states, see the YAML data below for the details.  The specified
+conditions and states yield the following transition map:</p>
+<table class="longtable docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Descriptor</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Id</p></th>
+<th class="head"><p>Free</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>IdVar</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>Valid</p></td>
+<td><p>Valid</p></td>
+<td><p>Yes</p></td>
+<td><p>Ok</p></td>
+<td><p>Valid</p></td>
+<td><p>Set</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>Valid</p></td>
+<td><p>Valid</p></td>
+<td><p>No</p></td>
+<td><p>TooMany</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>Valid</p></td>
+<td><p>Null</p></td>
+<td><p>Yes</p></td>
+<td><p>InvAddr</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>Valid</p></td>
+<td><p>Null</p></td>
+<td><p>No</p></td>
+<td><p>InvAddr</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>Invalid</p></td>
+<td><p>Valid</p></td>
+<td><p>Yes</p></td>
+<td><p>InvName</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>0</p></td>
+<td><p>Invalid</p></td>
+<td><p>Valid</p></td>
+<td><p>No</p></td>
+<td><p>InvName</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>0</p></td>
+<td><p>Invalid</p></td>
+<td><p>Null</p></td>
+<td><p>Yes</p></td>
+<td><p>InvName</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>Invalid</p></td>
+<td><p>Null</p></td>
+<td><p>No</p></td>
+<td><p>InvName</p></td>
+<td><p>Invalid</p></td>
+<td><p>Nop</p></td>
+</tr>
+</tbody>
+</table>
+<p>Not all transition maps are that small, the transition map of
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_task_mode()</span></code> has more than 8000 entries.  We can construct
+requirements from the clauses of the entries.  For example, the three
+requirements of entry 0 (Name=Valid, Id=Valid, and Free=Yes results in
+Status=Ok, Name=Valid, and IdVar=Set) are:</p>
+<blockquote>
+<div><p>While the <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter is valid, while the <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter
+references an object of type rtems_id, while the system has at least one
+inactive timer object available, when rtems_timer_create() is called, the
+return status of rtems_timer_create() shall be RTEMS_SUCCESSFUL.</p>
+<p>While the <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter is valid, while the <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter
+references an object of type rtems_id, while the system has at least one
+inactive timer object available, when rtems_timer_create() is called, the
+unique object name shall identify the timer created by the
+rtems_timer_create() call.</p>
+<p>While the <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter is valid, while the <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter
+references an object of type rtems_id, while the system has at least one
+inactive timer object available, when rtems_timer_create() is called, the
+value of the object referenced by the <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter shall be set to the
+object identifier of the created timer after the return of the
+rtems_timer_create() call.</p>
+</div></blockquote>
+<p>Now we will have a look at the specification item line by line.  The top-level
+attributes are normally in alphabetical order in an item file.  For this
+presentation we use a structured order.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">SPDX-License-Identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CC-BY-SA-4.0 OR BSD-2-Clause</span>
+<span class="nt">copyrights</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copyright (C) 2021 embedded brains GmbH &amp; Co. KG</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">functional-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">action</span>
+<span class="nt">rationale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">references</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="nt">requirement-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">functional</span>
+</pre></div>
+</div>
+<p>The specification items need a bit of boilerplate to tell you what they are,
+who wrote them, and what their license is.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${.:text-template}</span>
+</pre></div>
+</div>
+<p>Each requirement item needs a <code class="docutils literal notranslate"><span class="pre">text</span></code> attribute.  For the action requirements,
+we do not have a single requirement. There is just a template indicator and no
+plain text.  Several event-driven requirements are defined by the
+pre-conditions, the trigger, and the post-conditions.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;name = NAME;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/create:/params[0]/name} parameter is valid.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;name = 0;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/create:/params[0]/name} parameter is invalid.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Id</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = &amp;ctx-&gt;id_value;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/create:/params[1]/name} parameter references an object</span>
+<span class="w">      </span><span class="no">of type ${../../type/if/id:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Null&#39;</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = NULL;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/create:/params[1]/name} parameter is</span>
+<span class="w">      </span><span class="no">${/c/if/null:/name}.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Free</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Yes&#39;</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">/* Ensured by the test suite configuration */</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the system has at least one inactive timer object available.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;No&#39;</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;seized_objects = T_seize_objects( Create, NULL );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the system has no inactive timer object available.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>This list defines the pre-conditions.  Each pre-condition has a list of states
+and corresponding validation test code.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interface-function</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../if/create</span>
+<span class="nt">test-action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">ctx-&gt;status = rtems_timer_create( ctx-&gt;name, ctx-&gt;id );</span>
+</pre></div>
+</div>
+<p>The link to the <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_timer_create()</span></code> interface specification item with
+the <code class="docutils literal notranslate"><span class="pre">interface-function</span></code> link role defines the trigger.  The <code class="docutils literal notranslate"><span class="pre">test-action</span></code>
+defines the how the triggering directive is invoked for the validation test
+depending on the pre-condition states.  The code is not always as simple as in
+this example.  The validation test is defined in this item along with the
+specification.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc_success( ctx-&gt;status );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/create:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/successful:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvName</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_NAME );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/create:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-name:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvAddr</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_ADDRESS );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/create:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-address:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TooMany</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_TOO_MANY );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/create:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/too-many:/name}.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">id = 0;</span>
+<span class="w">      </span><span class="no">sc = rtems_timer_ident( NAME, &amp;id );</span>
+<span class="w">      </span><span class="no">T_rsc_success( sc );</span>
+<span class="w">      </span><span class="no">T_eq_u32( id, ctx-&gt;id_value );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The unique object name shall identify the timer created by the</span>
+<span class="w">      </span><span class="no">${../if/create:/name} call.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">sc = rtems_timer_ident( NAME, &amp;id );</span>
+<span class="w">      </span><span class="no">T_rsc( sc, RTEMS_INVALID_NAME );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The unique object name shall not identify a timer.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">rtems_status_code sc;</span>
+<span class="w">    </span><span class="no">rtems_id          id;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IdVar</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Set</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_eq_ptr( ctx-&gt;id, &amp;ctx-&gt;id_value );</span>
+<span class="w">      </span><span class="no">T_ne_u32( ctx-&gt;id_value, INVALID_ID );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The value of the object referenced by the ${../if/create:/params[1]/name}</span>
+<span class="w">      </span><span class="no">parameter shall be set to the object identifier of the created timer</span>
+<span class="w">      </span><span class="no">after the return of the ${../if/create:/name} call.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nop</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_eq_u32( ctx-&gt;id_value, INVALID_ID );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">Objects referenced by the ${../if/create:/params[1]/name} parameter in</span>
+<span class="w">      </span><span class="no">past calls to ${../if/create:/name} shall not be accessed by the</span>
+<span class="w">      </span><span class="no">${../if/create:/name} call.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>This list defines the post-conditions.  Each post-condition has a list of
+states and corresponding validation test code.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">skip-reasons</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="nt">transition-map</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Status</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvName</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Id</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Null&#39;</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvAddr</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Free</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;No&#39;</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TooMany</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">else</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">    </span><span class="nt">Name</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">else</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid</span>
+<span class="w">    </span><span class="nt">IdVar</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">post-conditions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">Status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">      </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Set</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">else</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nop</span>
+<span class="w">  </span><span class="nt">pre-conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">    </span><span class="nt">Free</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">requirement</span>
+</pre></div>
+</div>
+<p>This list of transition descriptors defines the transition map.  For the
+post-conditions, you can use expressions to ease the specification, see
+<a class="reference internal" href="items.html#spectypeactionrequirementtransitionpostconditionstate"><span class="std std-ref">Action Requirement Transition Post-Condition State</span></a>.  The
+<code class="docutils literal notranslate"><span class="pre">skip-reasons</span></code> can be used to skip entire entries in the transition map, see
+<a class="reference internal" href="items.html#spectypeactionrequirementskipreasons"><span class="std std-ref">Action Requirement Skip Reasons</span></a>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-brief</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">test-description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>The item contains the validation test code.  The validation test in general can
+be described by these two attributes.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">testsuites/validation/tc-timer-create.c</span>
+</pre></div>
+</div>
+<p>This is the target file for the generated validation test code.  Make sure this
+file is included in the build specification, otherwise the test code generation
+will fail.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-includes</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rtems.h</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string.h</span>
+<span class="nt">test-local-includes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</pre></div>
+</div>
+<p>You can specify a list of includes for the validation test.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-header</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>A test header may be used to create a parameterized validation test, see
+<a class="reference internal" href="items.html#spectypetestheader"><span class="std std-ref">Test Header</span></a>.  This is an advanced topic, see the specification of
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_task_ident()</span></code> for an example.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-context-support</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">test-context</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">This member is used by the T_seize_objects() and T_surrender_objects()</span>
+<span class="w">    </span><span class="no">support functions.</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">void *seized_objects</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">This member may contain the object identifier returned by</span>
+<span class="w">    </span><span class="no">rtems_timer_create().</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">rtems_id id_value</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">This member specifies the ${../if/create:/params[0]/name} parameter for the</span>
+<span class="w">    </span><span class="no">action.</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">rtems_name name</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">This member specifies the ${../if/create:/params[1]/name} parameter for the</span>
+<span class="w">    </span><span class="no">action.</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">rtems_id *id</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">This member contains the return status of the action.</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">rtems_status_code status</span>
+</pre></div>
+</div>
+<p>You can specify a list of validation test context members which can be used to
+maintain the state of the validation test.  The context is available through an
+implicit <code class="docutils literal notranslate"><span class="pre">ctx</span></code> variable in all code blocks except the support blocks.  The
+context support code can be used to define test-specific types used by context
+members.  Do not use global variables.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-support</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">#define NAME rtems_build_name( &#39;T&#39;, &#39;E&#39;, &#39;S&#39;, &#39;T&#39; )</span>
+
+<span class="w">  </span><span class="no">#define INVALID_ID 0xffffffff</span>
+
+<span class="w">  </span><span class="no">static rtems_status_code Create( void *arg, uint32_t *id )</span>
+<span class="w">  </span><span class="no">{</span>
+<span class="w">    </span><span class="no">return rtems_timer_create( rtems_build_name( &#39;S&#39;, &#39;I&#39;, &#39;Z&#39;, &#39;E&#39; ), id );</span>
+<span class="w">  </span><span class="no">}</span>
+</pre></div>
+</div>
+<p>The support code block can be used to provide functions, data structures, and
+constants for the validation test.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-prepare</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">test-cleanup</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">if ( ctx-&gt;id_value != INVALID_ID ) {</span>
+<span class="w">    </span><span class="no">rtems_status_code sc;</span>
+
+<span class="w">    </span><span class="no">sc = rtems_timer_delete( ctx-&gt;id_value );</span>
+<span class="w">    </span><span class="no">T_rsc_success( sc );</span>
+
+<span class="w">    </span><span class="no">ctx-&gt;id_value = INVALID_ID;</span>
+<span class="w">  </span><span class="no">}</span>
+
+<span class="w">  </span><span class="no">T_surrender_objects( &amp;ctx-&gt;seized_objects, rtems_timer_delete );</span>
+</pre></div>
+</div>
+<p>The validation test basically executes a couple of nested for loops to iterate
+over each pre-condition and each state of the pre-conditions.  These two
+optional code blocks can be used to prepare the pre-condition state
+preparations and clean up after the post-condition checks in each loop
+iteration.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test-setup</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">memset( ctx, 0, sizeof( *ctx ) );</span>
+<span class="w">    </span><span class="no">ctx-&gt;id_value = INVALID_ID;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">test-stop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">test-teardown</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>These optional code blocks correspond to test fixture methods, see
+<a class="reference internal" href="../test-framework.html#rtemstestframeworkfixture"><span class="std std-ref">Test Fixture</span></a>.</p>
+</section>
+<section id="pre-condition-templates">
+<h3><span class="section-number">5.6.9.2. </span>Pre-Condition Templates<a class="headerlink" href="#pre-condition-templates" title="Permalink to this heading">¶</a></h3>
+<p>Specify all directive parameters as separate pre-conditions.  Use the following
+syntax for directive object identifier parameters:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Id</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NoObj</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = 0xffffffff;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[0]/name} parameter is not</span>
+<span class="w">      </span><span class="no">associated with a thing.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassA</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = ctx-&gt;class_a_id;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[0]/name} parameter is associated</span>
+<span class="w">      </span><span class="no">with a class A thing.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassB</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = ctx-&gt;class_b_id;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[0]/name} parameter is associated</span>
+<span class="w">      </span><span class="no">with a class B thing.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>Do not add specifications for invalid pointers.  In general, there are a lot of
+invalid pointers and the use of an invalid pointer is in almost all cases
+undefined behaviour in RTEMS.  There may be specifications for special cases
+which deal with some very specific invalid pointers such as the <code class="xref c c-data docutils literal notranslate"><span class="pre">NULL</span></code>
+pointer or pointers which do not satisfy a range or boundary condition.  Use
+the following syntax for directive pointer parameters:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Id</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = &amp;ctx-&gt;id_value;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[3]/name} parameter references an</span>
+<span class="w">      </span><span class="no">object of type ${../../type/if/id:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Null&#39;</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;id = NULL;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[3]/name} parameter is</span>
+<span class="w">      </span><span class="no">${/c/if/null:/name}.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>Use the following syntax for other directive parameters:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;name = NAME;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[0]/name} parameter is valid.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">ctx-&gt;name = 0;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">While the ${../if/directive:/params[0]/name} parameter is invalid.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+</section>
+<section id="post-condition-templates">
+<h3><span class="section-number">5.6.9.3. </span>Post-Condition Templates<a class="headerlink" href="#post-condition-templates" title="Permalink to this heading">¶</a></h3>
+<p>Do not mix different things into one post-condition.  If you write multiple
+sentences to describe what happened, then think about splitting up the
+post-condition.  Keep the post-condition simple and focus on one testable
+aspect which may be changed by a directive call.</p>
+<p>For directives returning an <code class="xref c c-type docutils literal notranslate"><span class="pre">rtems_status_code</span></code> use the following
+post-condition states.  Specify only status codes which may be returned by the
+directive.  Use it as the first post-condition.  The first state shall be
+<code class="docutils literal notranslate"><span class="pre">Ok</span></code>.  The other states shall be listed in the order in which they can occur.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ok</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc_success( ctx-&gt;status );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/successful:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IncStat</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INCORRECT_STATE );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/incorrect-state:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvAddr</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_ADDRESS );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-address:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvName</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_NAME );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-name:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvNum</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_NUMBER );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-number:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvSize</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_SIZE );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-size:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InvPrio</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_INVALID_PRIORITY );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/invalid-priority:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotConf</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_NOT_CONFIGURED );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/not-configured:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotDef</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_NOT_DEFINED );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/not-defined:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotImpl</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_NOT_IMPLEMENTED );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/not-implemented:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TooMany</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_TOO_MANY );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/too-many:/name}.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unsat</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">T_rsc( ctx-&gt;status, RTEMS_UNSATISFIED  );</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The return status of ${../if/directive:/name} shall be</span>
+<span class="w">      </span><span class="no">${../../status/if/unsatisfied:/name}.</span>
+<span class="w">  </span><span class="nt">test-epilogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">test-prologue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p>For values which are returned by reference through directive parameters, use
+the following post-condition states.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SomeParamVar</span>
+<span class="w">  </span><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Set</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">/* Add code to check that the object value was set to X */</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">The value of the object referenced by the</span>
+<span class="w">      </span><span class="no">${../if/directive:/params[0]/name} parameter shall be set to X after</span>
+<span class="w">      </span><span class="no">the return of the ${../if/directive:/name} call.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nop</span>
+<span class="w">    </span><span class="nt">test-code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">/* Add code to check that the object was not modified */</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">Objects referenced by the ${../if/directive:/params[0]/name}</span>
+<span class="w">      </span><span class="no">parameter in past calls to ${../if/directive:/name} shall not be</span>
+<span class="w">      </span><span class="no">accessed by the ${../if/directive:/name} call.</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="validation-test-guidelines">
+<h2><span class="section-number">5.6.10. </span>Validation Test Guidelines<a class="headerlink" href="#validation-test-guidelines" title="Permalink to this heading">¶</a></h2>
+<p>The validation test cases, test runners, and test suites are generated by the
+<code class="docutils literal notranslate"><span class="pre">./spec2modules.py</span></code> script from specification items.  For the placement and
+naming of the generated sources use the following rules:</p>
+<ul>
+<li><p>Place architecture-specific validation test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/validation/cpu</span></code> directory.</p></li>
+<li><p>Place BSP-specific validation test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/validation/bsps</span></code> directory.</p></li>
+<li><p>Place all other validation test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/validation</span></code> directory.</p></li>
+<li><p>Place architecture-specific unit test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/unit/cpu</span></code> directory.</p></li>
+<li><p>Place BSP-specific unit test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/unit/bsps</span></code> directory.</p></li>
+<li><p>Place all other unit test sources and programs into the
+<code class="docutils literal notranslate"><span class="pre">testsuites/unit</span></code> directory.</p></li>
+<li><p>Use dashes (<code class="docutils literal notranslate"><span class="pre">-</span></code>) to separate parts of a file name.  Use only dashes, the
+digits <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">9</span></code>, and the lower case characters <code class="docutils literal notranslate"><span class="pre">a</span></code> to <code class="docutils literal notranslate"><span class="pre">z</span></code> for file
+names.  In particular, do not use underscores (<code class="docutils literal notranslate"><span class="pre">_</span></code>).</p></li>
+<li><p>The parts of a file name shall be separated by dashes and ordered from most
+general (left) to more specific (right), for example <code class="docutils literal notranslate"><span class="pre">tc-task-construct.c</span></code>.</p></li>
+<li><p>The file names associated with tests shall be unique within the system since
+the test framework prints out only the base file names.</p></li>
+<li><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">tc-</span></code> for test case files.</p></li>
+<li><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">tr-</span></code> for test runner files.</p></li>
+<li><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">ts-</span></code> for test suite files.</p></li>
+<li><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">tx-</span></code> for test extension files (test support code).</p></li>
+<li><p>Tests for fatal errors shall have <code class="docutils literal notranslate"><span class="pre">fatal</span></code> as the most general file part,
+for example <code class="docutils literal notranslate"><span class="pre">ts-fatal-too-large-tls-size.c</span></code>.</p></li>
+<li><p>Validation test suites shall have <code class="docutils literal notranslate"><span class="pre">validation</span></code> as the most general file
+part, for example <code class="docutils literal notranslate"><span class="pre">ts-validation-no-clock-0.c</span></code>.</p></li>
+<li><p>Unit test suites shall have <code class="docutils literal notranslate"><span class="pre">unit</span></code> as the most general file part, for
+example <code class="docutils literal notranslate"><span class="pre">ts-unit-no-clock-0.c</span></code>.</p></li>
+<li><p>Architecture-specific files shall have the architecture name as a file part,
+for example <code class="docutils literal notranslate"><span class="pre">ts-fatal-sparc-leon3-clock-initialization.c</span></code>.</p></li>
+<li><p>BSP-specific files shall have the BSP family or variant name as a file part,
+for example <code class="docutils literal notranslate"><span class="pre">tc-sparc-gr712rc.c</span></code>.</p></li>
+<li><p>Architecture-specific or BSP-specific tests shall use the <code class="docutils literal notranslate"><span class="pre">enabled-by</span></code>
+attribute of the associated specification item to make the build item
+conditional, for example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">...</span>
+<span class="nt">build-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objects</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build</span>
+<span class="nn">...</span>
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">...</span>
+<span class="nt">build-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test-program</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bsps/sparc/leon3</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build</span>
+<span class="nn">...</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="verify-the-specification-items">
+<h2><span class="section-number">5.6.11. </span>Verify the Specification Items<a class="headerlink" href="#verify-the-specification-items" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">./specverify.py</span></code> script verifies that the specification items have the
+format documented in <a class="reference internal" href="items.html#reqengspecificationitems"><span class="std std-ref">Specification Items</span></a>.  To some extent the
+values of attributes are verified as well.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../management.html" class="btn btn-neutral float-right" title="6. Software Development Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="tooling.html" class="btn btn-neutral float-left" title="5.5. Tooling" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

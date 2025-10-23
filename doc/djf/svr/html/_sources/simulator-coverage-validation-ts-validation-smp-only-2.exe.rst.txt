@@ -1,0 +1,87 @@
+
+.. _simulatorcoverageTestsuitesValidationSmpOnly2:
+
+Test Suite - TestsuitesValidationSmpOnly2
+=========================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-smp-only-2.exe
+
+executable-sha512
+    THsuICcUiMdFL8Z7OhK-1pxSUzluERLBNPcM7-kFKDFjkNli73Qbx22ELLFy-Nk-
+    _Zyjj3OR87rZFMiKkcZWnQ==
+
+execution-start
+    2023-12-05T19:05:17.178322
+
+execution-duration
+    3.858110275992658
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-smp-only-2.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only/coverage``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorcoverageTestsuitesValidationSmpOnly2ScoreSmpValStartOfOptionalProcessorFailed:
+
+Test Case - ScoreSmpValStartOfOptionalProcessorFailed
+-----------------------------------------------------
+
+In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.001955s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreSmpValStartOfOptionalProcessorFailed
+    E:ScoreSmpValStartOfOptionalProcessorFailed:N:2:F:0:D:0.001955
+.. _simulatorcoverageTestsuitesValidationSmpOnly2ReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``53fpnNVX-YEta2mlrC0TLk2O5H56vZG9XEB_XOxSGfU=``

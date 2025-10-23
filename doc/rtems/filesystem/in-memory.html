@@ -1,0 +1,1740 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>7. In-Memory Filesystem &mdash; RTEMS Filesystem Design Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="8. Miniature In-Memory Filesystem" href="minature_in-memory.html" />
+    <link rel="prev" title="6. Filesystem Implementation Requirements" href="fileystem_implmentation.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Filesystem Design Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pathname_eval.html">2. Pathname Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#pathname-evaluation-handlers">2.1. Pathname Evaluation Handlers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#crossing-a-mount-point-during-path-evaluation">2.2. Crossing a Mount Point During Path Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#the-rtems-filesystem-location-info-t-structure">2.3. The rtems_filesystem_location_info_t Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="system_init.html">3. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="system_init.html#base-filesystem">3.1. Base Filesystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="system_init.html#base-filesystem-mounting">3.1.1. Base Filesystem Mounting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mounting_and_unmounting.html">4. Mounting and Unmounting Filesystems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#mount-points">4.1. Mount Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#mount-table-chain">4.2. Mount Table Chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#adding-entries-to-the-chain-during-mount">4.3. Adding entries to the chain during mount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#removing-entries-from-the-chain-during-unmount">4.4. Removing entries from the chain during unmount</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="call_development.html">5. System Call Development Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#access">5.1. access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chdir">5.2. chdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chmod">5.3. chmod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chown">5.4. chown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#close">5.5. close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#closedir">5.6. closedir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#dup-unimplemented">5.7. dup()      Unimplemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#dup2-unimplemented">5.8. dup2()      Unimplemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fchmod">5.9. fchmod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fcntl">5.10. fcntl()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fdatasync">5.11. fdatasync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fpathconf">5.12. fpathconf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fstat">5.13. fstat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#ioctl">5.14. ioctl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#link">5.15. link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#lseek">5.16. lseek</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mkdir">5.17. mkdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mkfifo">5.18. mkfifo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mknod">5.19. mknod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mount">5.20. mount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#open">5.21. open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#opendir">5.22. opendir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#pathconf">5.23. pathconf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#read">5.24. read</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#readdir">5.25. readdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#unmount">5.26. unmount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#eval">5.27. eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#getdentsc">5.28. getdentsc</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fileystem_implmentation.html">6. Filesystem Implementation Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fileystem_implmentation.html#general">6.1. General</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fileystem_implmentation.html#file-and-directory-removal-constraints">6.2. File and Directory Removal Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fileystem_implmentation.html#api-layering">6.3. API Layering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fileystem_implmentation.html#mapping-of-generic-system-calls-to-filesystem-specific-functions">6.3.1. Mapping of Generic System Calls to Filesystem Specific Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fileystem_implmentation.html#file-device-directory-function-access-via-file-control-block-rtems-libio-t-structure">6.3.2. File/Device/Directory function access via file control block - rtems_libio_t structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fileystem_implmentation.html#file-directory-function-access-via-rtems-filesystem-location-info-t-structure">6.3.3. File/Directory function access via rtems_filesystem_location_info_t structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fileystem_implmentation.html#operation-tables">6.4. Operation Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fileystem_implmentation.html#filesystem-handler-table-functions">6.4.1. Filesystem Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#evalpath-handler">6.4.1.1. evalpath Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#evalformake-handler">6.4.1.2. evalformake Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#link-handler">6.4.1.3. link Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#unlink-handler">6.4.1.4. unlink Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#node-type-handler">6.4.1.5. node_type Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#mknod-handler">6.4.1.6. mknod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#rmnod-handler">6.4.1.7. rmnod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#chown-handler">6.4.1.8. chown Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#freenod-handler">6.4.1.9. freenod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#mount-handler">6.4.1.10. mount Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#fsmount-me-handler">6.4.1.11. fsmount_me Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#unmount-handler">6.4.1.12. unmount Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#fsunmount-me-handler">6.4.1.13. fsunmount_me Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#utime-handler">6.4.1.14. utime Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#eval-link-handler">6.4.1.15. eval_link Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#symlink-handler">6.4.1.16. symlink Handler</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fileystem_implmentation.html#file-handler-table-functions">6.4.2. File Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fileystem_implmentation.html#open-handler">6.4.2.1. open Handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. In-Memory Filesystem</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#imfs-per-node-data-structure">7.1. IMFS Per Node Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#miscellaneous-imfs-information">7.2. Miscellaneous IMFS Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#memory-associated-with-the-imfs">7.3. Memory associated with the IMFS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#node-removal-constraints-for-the-imfs">7.3.1. Node removal constraints for the IMFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#imfs-general-housekeeping-notes">7.3.2. IMFS General Housekeeping Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#imfs-operation-tables">7.4. IMFS Operation Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#imfs-filesystem-handler-table-functions">7.4.1. IMFS Filesystem Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-evalpath">7.4.1.1. IMFS_evalpath()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-evalformake">7.4.1.2. IMFS_evalformake()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-link">7.4.1.3. IMFS_link()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-unlink">7.4.1.4. IMFS_unlink()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-node-type">7.4.1.5. IMFS_node_type()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-mknod">7.4.1.6. IMFS_mknod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-rmnod">7.4.1.7. IMFS_rmnod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-chown">7.4.1.8. IMFS_chown()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-freenod">7.4.1.9. IMFS_freenod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-freenodinfo">7.4.1.10. IMFS_freenodinfo()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-mount">7.4.1.11. IMFS_mount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fsmount-me">7.4.1.12. IMFS_fsmount_me()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-unmount">7.4.1.13. IMFS_unmount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fsunmount">7.4.1.14. IMFS_fsunmount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-utime">7.4.1.15. IMFS_utime()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-eval-link">7.4.1.16. IMFS_eval_link()</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#regular-file-handler-table-functions">7.4.2. Regular File Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-open-for-regular-files">7.4.2.1. memfile_open() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-close-for-regular-files">7.4.2.2. memfile_close() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-read-for-regular-files">7.4.2.3. memfile_read() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-write-for-regular-files">7.4.2.4. memfile_write() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-ioctl-for-regular-files">7.4.2.5. memfile_ioctl() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-lseek-for-regular-files">7.4.2.6. memfile_lseek() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-stat-for-regular-files">7.4.2.7. IMFS_stat() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fchmod-for-regular-files">7.4.2.8. IMFS_fchmod() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#memfile-ftruncate-for-regular-files">7.4.2.9. memfile_ftruncate() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-pathconf-for-regular-files">7.4.2.10. No pathconf() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fsync-for-regular-files">7.4.2.11. No fsync() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fdatasync-for-regular-files">7.4.2.12. IMFS_fdatasync() for Regular Files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#directory-handler-table-functions">7.4.3. Directory Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-dir-open-for-directories">7.4.3.1. IMFS_dir_open() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-dir-close-for-directories">7.4.3.2. IMFS_dir_close() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-dir-read-for-directories">7.4.3.3. IMFS_dir_read() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-write-for-directories">7.4.3.4. No write() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-ioctl-for-directories">7.4.3.5. No ioctl() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-dir-lseek-for-directories">7.4.3.6. IMFS_dir_lseek() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-dir-fstat-for-directories">7.4.3.7. IMFS_dir_fstat() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fchmod-for-directories">7.4.3.8. IMFS_fchmod() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-ftruncate-for-directories">7.4.3.9. No ftruncate() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fpathconf-for-directories">7.4.3.10. No fpathconf() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fsync-for-directories">7.4.3.11. No fsync() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fdatasync-for-directories">7.4.3.12. IMFS_fdatasync() for Directories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#device-handler-table-functions">7.4.4. Device Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#device-open-for-devices">7.4.4.1. device_open() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-close-for-devices">7.4.4.2. device_close() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-read-for-devices">7.4.4.3. device_read() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-write-for-devices">7.4.4.4. device_write() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-ioctl-for-devices">7.4.4.5. device_ioctl() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-lseek-for-devices">7.4.4.6. device_lseek() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-stat-for-devices">7.4.4.7. IMFS_stat() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imfs-fchmod-for-devices">7.4.4.8. IMFS_fchmod() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-ftruncate-for-devices">7.4.4.9. No ftruncate() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fpathconf-for-devices">7.4.4.10. No fpathconf() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fsync-for-devices">7.4.4.11. No fsync() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-fdatasync-for-devices">7.4.4.12. No fdatasync() for Devices</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="minature_in-memory.html">8. Miniature In-Memory Filesystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trivial_ftp.html">9. Trivial FTP Client Filesystem</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#rtems-tftp-filesystem-implementation">9.1. RTEMS TFTP Filesystem Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#prerequisites">9.2. Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-tools">9.2.1. RTEMS Tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-board-support-package">9.2.2. RTEMS Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-libbsd">9.2.3. RTEMS libbsd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-configuration">9.2.4. RTEMS Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#application-linkage">9.2.5. Application Linkage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#network-configuration-and-tftp-server">9.2.6. Network Configuration and TFTP Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#external-tftp-server-example-for-opensuse">9.2.7. External TFTP Server Example for OpenSUSE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#usage">9.3. Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#mounting-the-tftp-filesystem">9.3.1. Mounting the TFTP Filesystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#opening-a-file">9.3.2. Opening a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#closing-a-file">9.3.3. Closing a File</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#use-from-shell">9.4. Use From Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#tftp-client-api">9.5. TFTP Client API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#software-design">9.6. Software Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#test-suite">9.6.1. Test Suite</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command_and_variable.html">10. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Filesystem Design Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">7. </span>In-Memory Filesystem</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="in-memory-filesystem">
+<h1><span class="section-number">7. </span>In-Memory Filesystem<a class="headerlink" href="#in-memory-filesystem" title="Permalink to this heading">¶</a></h1>
+<p>This chapter describes the In-Memory FileSystem (IMFS).  The IMFS is a full
+featured POSIX filesystem that keeps all information in memory.</p>
+<section id="imfs-per-node-data-structure">
+<h2><span class="section-number">7.1. </span>IMFS Per Node Data Structure<a class="headerlink" href="#imfs-per-node-data-structure" title="Permalink to this heading">¶</a></h2>
+<p>Each regular file, device, hard link, and directory is represented by a data
+structure called a <code class="docutils literal notranslate"><span class="pre">jnode</span></code>. The <code class="docutils literal notranslate"><span class="pre">jnode</span></code> is formally represented by the
+structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">IMFS_jnode_tt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Chain_Node</span><span class="w">          </span><span class="n">Node</span><span class="p">;</span><span class="w">             </span><span class="cm">/* for chaining them together */</span>
+<span class="w">    </span><span class="n">IMFS_jnode_t</span><span class="w">       </span><span class="o">*</span><span class="n">Parent</span><span class="p">;</span><span class="w">           </span><span class="cm">/* Parent node */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                </span><span class="n">name</span><span class="p">[</span><span class="n">NAME_MAX</span><span class="o">+</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="cm">/* &quot;basename&quot; */</span>
+<span class="w">    </span><span class="kt">mode_t</span><span class="w">              </span><span class="n">st_mode</span><span class="p">;</span><span class="w">          </span><span class="cm">/* File mode */</span>
+<span class="w">    </span><span class="n">nlink_t</span><span class="w">             </span><span class="n">st_nlink</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Link count */</span>
+<span class="w">    </span><span class="kt">ino_t</span><span class="w">               </span><span class="n">st_ino</span><span class="p">;</span><span class="w">           </span><span class="cm">/* inode */</span>
+<span class="w">    </span><span class="kt">uid_t</span><span class="w">               </span><span class="n">st_uid</span><span class="p">;</span><span class="w">           </span><span class="cm">/* User ID of owner */</span>
+<span class="w">    </span><span class="kt">gid_t</span><span class="w">               </span><span class="n">st_gid</span><span class="p">;</span><span class="w">           </span><span class="cm">/* Group ID of owner */</span>
+<span class="w">    </span><span class="kt">time_t</span><span class="w">              </span><span class="n">st_atime</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Time of last access */</span>
+<span class="w">    </span><span class="kt">time_t</span><span class="w">              </span><span class="n">st_mtime</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Time of last modification */</span>
+<span class="w">    </span><span class="kt">time_t</span><span class="w">              </span><span class="n">st_ctime</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Time of last status change */</span>
+<span class="w">    </span><span class="n">IMFS_jnode_types_t</span><span class="w">  </span><span class="n">type</span><span class="p">;</span><span class="w">             </span><span class="cm">/* Type of this entry */</span>
+<span class="w">    </span><span class="n">IMFS_typs_union</span><span class="w">     </span><span class="n">info</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The key elements of this structure are listed below together with a brief
+explanation of their role in the filesystem.</p>
+<dl>
+<dt><em>Node</em></dt><dd><p>exists to allow the entire <code class="docutils literal notranslate"><span class="pre">jnode</span></code> structure to be included in a chain.</p>
+</dd>
+<dt><em>Parent</em></dt><dd><p>is a pointer to another <code class="docutils literal notranslate"><span class="pre">jnode</span></code> structure that is the logical parent of
+the node in which it appears.  This field may be NULL if the file
+associated with this node is deleted but there are open file descriptors on
+this file or there are still hard links to this node.</p>
+</dd>
+<dt><em>name</em></dt><dd><p>is the name of this node within the filesystem hierarchical tree. Example:
+If the fully qualified pathname to the <code class="docutils literal notranslate"><span class="pre">jnode</span></code> was <code class="docutils literal notranslate"><span class="pre">/a/b/c</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">jnode</span></code> name field would contain the null terminated string <code class="docutils literal notranslate"><span class="pre">&quot;c&quot;</span></code>.</p>
+</dd>
+<dt><em>st_mode</em></dt><dd><p>is the standard Unix access permissions for the file or directory.</p>
+</dd>
+<dt><em>st_nlink</em></dt><dd><p>is the number of hard links to this file. When a <code class="docutils literal notranslate"><span class="pre">jnode</span></code> is first created
+its link count is set to 1. A <code class="docutils literal notranslate"><span class="pre">jnode</span></code> and its associated resources cannot
+be deleted unless its link count is less than 1.</p>
+</dd>
+<dt><em>st_ino</em></dt><dd><p>is a unique node identification number</p>
+</dd>
+<dt><em>st_uid</em></dt><dd><p>is the user ID of the file’s owner</p>
+</dd>
+<dt><em>st_gid</em></dt><dd><p>is the group ID of the file’s owner</p>
+</dd>
+<dt><em>st_atime</em></dt><dd><p>is the time of the last access to this file</p>
+</dd>
+<dt><em>st_mtime</em></dt><dd><p>is the time of the last modification of this file</p>
+</dd>
+<dt><em>st_ctime</em></dt><dd><p>is the time of the last status change to the file</p>
+</dd>
+<dt><em>type</em></dt><dd><dl class="simple">
+<dt>is the indication of node type must be one of the following states:</dt><dd><ul class="simple">
+<li><p>IMFS_DIRECTORY</p></li>
+<li><p>IMFS_MEMORY_FILE</p></li>
+<li><p>IMFS_HARD_LINK</p></li>
+<li><p>IMFS_SYM_LINK</p></li>
+<li><p>IMFS_DEVICE</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+<dt><em>info</em></dt><dd><p>is this contains a structure that is unique to file type (See
+IMFS_typs_union in imfs.h).</p>
+<ul>
+<li><p>IMFS_DIRECTORY</p>
+<p>An IMFS directory contains a dynamic chain structure that records all
+files and directories that are subordinate to the directory node.</p>
+</li>
+<li><p>IMFS_MEMORY_FILE</p>
+<p>Under the in memory filesystem regular files hold data. Data is
+dynamically allocated to the file in 128 byte chunks of memory.  The
+individual chunks of memory are tracked by arrays of pointers that record
+the address of the allocated chunk of memory. Single, double, and triple
+indirection pointers are used to record the locations of all segments of
+the file.  The memory organization of an IMFS file are discussed
+elsewhere in this manual.</p>
+</li>
+<li><p>IMFS_HARD_LINK</p>
+<p>The IMFS filesystem supports the concept of hard links to other nodes in
+the IMFS filesystem.  These hard links are actual pointers to other nodes
+in the same filesystem. This type of link cannot cross-filesystem
+boundaries.</p>
+</li>
+<li><p>IMFS_SYM_LINK</p>
+<p>The IMFS filesystem supports the concept of symbolic links to other nodes
+in any filesystem. A symbolic link consists of a pointer to a character
+string that represents the pathname to the target node. This type of link
+can cross-filesystem boundaries.  Just as with most versions of UNIX
+supporting symbolic links, a symbolic link can point to a non-existent
+file.</p>
+</li>
+<li><p>IMFS_DEVICE</p>
+<p>All RTEMS devices now appear as files under the in memory filesystem. On
+system initialization, all devices are registered as nodes under the file
+system.</p>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="miscellaneous-imfs-information">
+<h2><span class="section-number">7.2. </span>Miscellaneous IMFS Information<a class="headerlink" href="#miscellaneous-imfs-information" title="Permalink to this heading">¶</a></h2>
+<p>TBD</p>
+</section>
+<section id="memory-associated-with-the-imfs">
+<h2><span class="section-number">7.3. </span>Memory associated with the IMFS<a class="headerlink" href="#memory-associated-with-the-imfs" title="Permalink to this heading">¶</a></h2>
+<p>A memory based filesystem draws its resources for files and directories from
+the memory resources of the system. When it is time to un-mount the filesystem,
+the memory resources that supported filesystem are set free.  In order to free
+these resources, a recursive walk of the filesystems tree structure will be
+performed. As the leaf nodes under the filesystem are encountered their
+resources are freed. When directories are made empty by this process, their
+resources are freed.</p>
+<section id="node-removal-constraints-for-the-imfs">
+<h3><span class="section-number">7.3.1. </span>Node removal constraints for the IMFS<a class="headerlink" href="#node-removal-constraints-for-the-imfs" title="Permalink to this heading">¶</a></h3>
+<p>The IMFS conforms to the general filesystem requirements for node removal.  See
+<a class="reference internal" href="fileystem_implmentation.html#file-and-directory-removal-constraints"><span class="std std-ref">File and Directory Removal Constraints</span></a>.</p>
+</section>
+<section id="imfs-general-housekeeping-notes">
+<h3><span class="section-number">7.3.2. </span>IMFS General Housekeeping Notes<a class="headerlink" href="#imfs-general-housekeeping-notes" title="Permalink to this heading">¶</a></h3>
+<p>The following is a list of odd housekeeping notes for the IMFS.</p>
+<ul class="simple">
+<li><p>If the global variable rtems_filesystem_current refers to the node that we
+are trying to remove, the node_access element of this structure must be set
+to NULL to invalidate it.</p></li>
+<li><p>If the node was of IMFS_MEMORY_FILE type, free the memory associated with the
+memory file before freeing the node. Use the IMFS_memfile_remove() function.</p></li>
+</ul>
+</section>
+</section>
+<section id="imfs-operation-tables">
+<h2><span class="section-number">7.4. </span>IMFS Operation Tables<a class="headerlink" href="#imfs-operation-tables" title="Permalink to this heading">¶</a></h2>
+<section id="imfs-filesystem-handler-table-functions">
+<h3><span class="section-number">7.4.1. </span>IMFS Filesystem Handler Table Functions<a class="headerlink" href="#imfs-filesystem-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>OPS table functions are defined in a rtems_filesystem_operations_table
+structure.  It defines functions that are specific to a given filesystem.  One
+table exists for each filesystem that is supported in the RTEMS
+configuration. The structure definition appears below and is followed by
+general developmental information on each of the functions contained in this
+function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_operations_table</span><span class="w">  </span><span class="n">IMFS_ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">IMFS_eval_path</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_evaluate_for_make</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_link</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_unlink</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_node_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_mknod</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_rmnod</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_chown</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_freenodinfo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_mount</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_initialize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_unmount</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_fsunmount</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_utime</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_evaluate_link</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_symlink</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_readlink</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="imfs-evalpath">
+<h4><span class="section-number">7.4.1.1. </span>IMFS_evalpath()<a class="headerlink" href="#imfs-evalpath" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-evalformake">
+<h4><span class="section-number">7.4.1.2. </span>IMFS_evalformake()<a class="headerlink" href="#imfs-evalformake" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-link">
+<h4><span class="section-number">7.4.1.3. </span>IMFS_link()<a class="headerlink" href="#imfs-link" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">to_loc</span><span class="p">,</span><span class="w">      </span><span class="cm">/* IN */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">parent_loc</span><span class="p">,</span><span class="w">  </span><span class="cm">/* IN */</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">token</span><span class="w">        </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_link.c</span></code></p>
+</dd>
+</dl>
+<p>Description:</p>
+<blockquote>
+<div><p>This routine is used in the IMFS filesystem to create a hard-link.</p>
+<p>It will first examine the st_nlink count of the node that we are trying to.
+If the link count exceeds LINK_MAX an error will be returned.</p>
+<p>The name of the link will be normalized to remove extraneous separators
+from the end of the name.</p>
+<p>IMFS_create_node will be used to create a filesystem node that will have
+the following characteristics:</p>
+<ul class="simple">
+<li><p>parent that was determined in the link() function in file link.c</p></li>
+<li><p>Type will be set to IMFS_HARD_LINK</p></li>
+<li><p>name will be set to the normalized name</p></li>
+<li><p>mode of the hard-link will be set to the mode of the target node</p></li>
+</ul>
+<p>If there was trouble allocating memory for the new node an error will be
+returned.</p>
+<p>The st_nlink count of the target node will be incremented to reflect the
+new link.</p>
+<p>The time fields of the link will be set to reflect the creation time of the
+hard-link.</p>
+</div></blockquote>
+</section>
+<section id="imfs-unlink">
+<h4><span class="section-number">7.4.1.4. </span>IMFS_unlink()<a class="headerlink" href="#imfs-unlink" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-node-type">
+<h4><span class="section-number">7.4.1.5. </span>IMFS_node_type()<a class="headerlink" href="#imfs-node-type" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_node_type()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">        </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_ntype.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will locate the IMFS_jnode_t structure that holds ownership
+information for the selected node in the filesystem.</p>
+<p>This structure is pointed to by pathloc-&gt;node_access.</p>
+<p>The IMFS_jnode_t type element indicates one of the node types listed below:</p>
+<ul class="simple">
+<li><p>RTEMS_FILESYSTEM_DIRECTORY</p></li>
+<li><p>RTEMS_FILESYSTEM_DEVICE</p></li>
+<li><p>RTEMS_FILESYSTEM_HARD_LINK</p></li>
+<li><p>RTEMS_FILESYSTEM_MEMORY_FILE</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="imfs-mknod">
+<h4><span class="section-number">7.4.1.6. </span>IMFS_mknod()<a class="headerlink" href="#imfs-mknod" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_mknod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">token</span><span class="p">,</span><span class="w">        </span><span class="cm">/* IN */</span>
+<span class="kt">mode_t</span><span class="w">                               </span><span class="n">mode</span><span class="p">,</span><span class="w">         </span><span class="cm">/* IN */</span>
+<span class="kt">dev_t</span><span class="w">                                </span><span class="n">dev</span><span class="p">,</span><span class="w">          </span><span class="cm">/* IN */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">       </span><span class="cm">/* IN/OUT */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_mknod.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will examine the mode argument to determine is we are trying
+to create a directory, regular file and a device node. The creation of
+other node types is not permitted and will cause an assert.</p>
+<p>Memory space will be allocated for a <code class="docutils literal notranslate"><span class="pre">jnode</span></code> and the node will be set up
+according to the nodal type that was specified. The IMFS_create_node()
+function performs the allocation and setup of the node.</p>
+<p>The only problem that is currently reported is the lack of memory when we
+attempt to allocate space for the <code class="docutils literal notranslate"><span class="pre">jnode</span></code> (ENOMEN).</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-rmnod">
+<h4><span class="section-number">7.4.1.7. </span>IMFS_rmnod()<a class="headerlink" href="#imfs-rmnod" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-chown">
+<h4><span class="section-number">7.4.1.8. </span>IMFS_chown()<a class="headerlink" href="#imfs-chown" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_chown()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">        </span><span class="cm">/* IN */</span>
+<span class="kt">uid_t</span><span class="w">                                </span><span class="n">owner</span><span class="w">          </span><span class="cm">/* IN */</span>
+<span class="kt">gid_t</span><span class="w">                                </span><span class="n">group</span><span class="w">          </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_chown.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will locate the IMFS_jnode_t structure that holds ownership
+information for the selected node in the filesystem.</p>
+<p>This structure is pointed to by pathloc-&gt;node_access.</p>
+<p>The st_uid and st_gid fields of the node are then modified. Since this is a
+memory based filesystem, no further action is required to alter the
+ownership of the IMFS_jnode_t structure.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-freenod">
+<h4><span class="section-number">7.4.1.9. </span>IMFS_freenod()<a class="headerlink" href="#imfs-freenod" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_freenod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">      </span><span class="o">*</span><span class="n">pathloc</span><span class="w">       </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_free.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This method is a private function to the IMFS.  It is called by IMFS
+routines to free nodes that have been allocated.  Examples of where this
+routine may be called from are unlink and rmnod.</p>
+<p>Note: This routine should not be confused with the filesystem callback
+freenod.  The IMFS allocates memory until the node no longer exists.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-freenodinfo">
+<h4><span class="section-number">7.4.1.10. </span>IMFS_freenodinfo()<a class="headerlink" href="#imfs-freenodinfo" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_freenodinfo()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">      </span><span class="o">*</span><span class="n">pathloc</span><span class="w">       </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_free.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>The In-Memory File System does not need to allocate memory during the
+evaluate routines. Therefore, this routine simply routines PASS.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-mount">
+<h4><span class="section-number">7.4.1.11. </span>IMFS_mount()<a class="headerlink" href="#imfs-mount" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_mount()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_mount.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine provides the filesystem specific processing required to mount
+a filesystem for the system that contains the mount point. It will
+determine if the point that we are trying to mount onto is a node of
+IMFS_DIRECTORY type.</p>
+<p>If it is the node’s info element is altered so that the
+info.directory.mt_fs element points to the mount table chain entry that is
+associated with the mounted filesystem at this point. The
+info.directory.mt_fs element can be examined to determine if a filesystem
+is mounted at a directory. If it is NULL, the directory does not serve as a
+mount point. A non-NULL entry indicates that the directory does serve as a
+mount point and the value of info.directory.mt_fs can be used to locate the
+mount table chain entry that describes the filesystem mounted at this
+point.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-fsmount-me">
+<h4><span class="section-number">7.4.1.12. </span>IMFS_fsmount_me()<a class="headerlink" href="#imfs-fsmount-me" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_initialize()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_init.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This function is provided with a filesystem to take care of the internal
+filesystem management details associated with mounting that filesystem
+under the RTEMS environment.</p>
+<p>It is not responsible for the mounting details associated the filesystem
+containing the mount point.</p>
+<p>The rtems_filesystem_mount_table_entry_t structure contains the key
+elements below:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">         </span><span class="o">*</span><span class="n">mt_point_node</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This structure contains information about the mount point. This allows us
+to find the ops-table and the handling functions associated with the
+filesystem containing the mount point.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">         </span><span class="o">*</span><span class="n">fs_root_node</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This structure contains information about the root node in the file system
+to be mounted. It allows us to find the ops-table and the handling
+functions associated with the filesystem to be mounted.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_options_t</span><span class="w">                 </span><span class="n">options</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Read only or read/write access</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w">                                         </span><span class="o">*</span><span class="n">fs_info</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This points to an allocated block of memory the will be used to hold any
+filesystem specific information of a global nature. This allocated region
+if important because it allows us to mount the same filesystem type more
+than once under the RTEMS system.  Each instance of the mounted filesystem
+has its own set of global management information that is separate from the
+global management information associated with the other instances of the
+mounted filesystem type.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_limits_and_options_t</span><span class="w">    </span><span class="n">pathconf_info</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>The table contains the following set of values associated with the mounted
+filesystem:</p>
+<ul class="simple">
+<li><p>link_max</p></li>
+<li><p>max_canon</p></li>
+<li><p>max_input</p></li>
+<li><p>name_max</p></li>
+<li><p>path_max</p></li>
+<li><p>pipe_buf</p></li>
+<li><p>posix_async_io</p></li>
+<li><p>posix_chown_restrictions</p></li>
+<li><p>posix_no_trunc</p></li>
+<li><p>posix_prio_io</p></li>
+<li><p>posix_sync_io</p></li>
+<li><p>posix_vdisable</p></li>
+</ul>
+<p>These values are accessed with the pathconf() and the fpathconf ()
+functions.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                                   </span><span class="o">*</span><span class="n">dev</span>
+</pre></div>
+</div>
+<p>The is intended to contain a string that identifies the device that
+contains the filesystem information. The filesystems that are currently
+implemented are memory based and don’t require a device specification.</p>
+<p>If the mt_point_node.node_access is NULL then we are mounting the base file
+system.</p>
+<p>The routine will create a directory node for the root of the IMFS file
+system.</p>
+<p>The node will have read, write and execute permissions for owner, group and
+others.</p>
+<p>The node’s name will be a null string.</p>
+<p>A filesystem information structure(fs_info) will be allocated and
+initialized for the IMFS filesystem. The fs_info pointer in the mount table
+entry will be set to point the filesystem information structure.</p>
+<p>The pathconf_info element of the mount table will be set to the appropriate
+table of path configuration constants ( IMFS_LIMITS_AND_OPTIONS ).</p>
+<p>The fs_root_node structure will be filled in with the following:</p>
+<ul class="simple">
+<li><p>pointer to the allocated root node of the filesystem</p></li>
+<li><p>directory handlers for a directory node under the IMFS filesystem</p></li>
+<li><p>OPS table functions for the IMFS</p></li>
+</ul>
+<p>A 0 will be returned to the calling routine if the process succeeded,
+otherwise a 1 will be returned.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-unmount">
+<h4><span class="section-number">7.4.1.13. </span>IMFS_unmount()<a class="headerlink" href="#imfs-unmount" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_unmount()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_unmount.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine allows the IMFS to unmount a filesystem that has been mounted
+onto a IMFS directory.</p>
+<p>The mount entry mount point node access is verified to be a mounted
+directory.  It’s mt_fs is set to NULL.  This identifies to future calles
+into the IMFS that this directory node is no longer a mount point.
+Additionally, it will allow any directories that were hidden by the mounted
+system to again become visible.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-fsunmount">
+<h4><span class="section-number">7.4.1.14. </span>IMFS_fsunmount()<a class="headerlink" href="#imfs-fsunmount" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fsunmount()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_init.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This method unmounts this instance of the IMFS file system.  It is the
+counterpart to the IMFS_initialize routine.  It is called by the generic
+code under the fsunmount_me callback.</p>
+<p>All method loops finding the first encountered node with no children and
+removing the node from the tree, thus returning allocated resources.  This
+is done until all allocated nodes are returned.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-utime">
+<h4><span class="section-number">7.4.1.15. </span>IMFS_utime()<a class="headerlink" href="#imfs-utime" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-eval-link">
+<h4><span class="section-number">7.4.1.16. </span>IMFS_eval_link()<a class="headerlink" href="#imfs-eval-link" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="regular-file-handler-table-functions">
+<h3><span class="section-number">7.4.2. </span>Regular File Handler Table Functions<a class="headerlink" href="#regular-file-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>Handler table functions are defined in a rtems_filesystem_file_handlers_r
+structure. It defines functions that are specific to a node type in a given
+filesystem. One table exists for each of the filesystem’s node types. The
+structure definition appears below. It is followed by general developmental
+information on each of the functions associated with regular files contained in
+this function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_file_handlers_r</span><span class="w"> </span><span class="n">IMFS_memfile_handlers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">memfile_open</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_close</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_read</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_write</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_ioctl</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_lseek</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_stat</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_fchmod</span><span class="p">,</span>
+<span class="w">    </span><span class="n">memfile_ftruncate</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">                </span><span class="cm">/* fpathconf */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">                </span><span class="cm">/* fsync */</span>
+<span class="w">    </span><span class="n">IMFS_fdatasync</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_fcntl</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="memfile-open-for-regular-files">
+<h4><span class="section-number">7.4.2.1. </span>memfile_open() for Regular Files<a class="headerlink" href="#memfile-open-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile_open()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">   </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">      </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">flag</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>Currently this function is a shell. No meaningful processing is performed
+and a success code is always returned.</p>
+</dd>
+</dl>
+</section>
+<section id="memfile-close-for-regular-files">
+<h4><span class="section-number">7.4.2.2. </span>memfile_close() for Regular Files<a class="headerlink" href="#memfile-close-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile_close()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine is a dummy for regular files under the base filesystem. It
+performs a capture of the IMFS_jnode_t pointer from the file control block
+and then immediately returns a success status.</p>
+</dd>
+</dl>
+</section>
+<section id="memfile-read-for-regular-files">
+<h4><span class="section-number">7.4.2.3. </span>memfile_read() for Regular Files<a class="headerlink" href="#memfile-read-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile_read()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">              </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">count</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will determine the <code class="docutils literal notranslate"><span class="pre">jnode</span></code> that is associated with this
+file.</p>
+<p>It will then call IMFS_memfile_read() with the <code class="docutils literal notranslate"><span class="pre">jnode</span></code>, file position
+index, buffer and transfer count as arguments.</p>
+<p>IMFS_memfile_read() will do the following:</p>
+<ul class="simple">
+<li><p>Verify that the <code class="docutils literal notranslate"><span class="pre">jnode</span></code> is associated with a memory file</p></li>
+<li><p>Verify that the destination of the read is valid</p></li>
+<li><p>Adjust the length of the read if it is too long</p></li>
+<li><p>Acquire data from the memory blocks associated with the file</p></li>
+<li><p>Update the access time for the data in the file</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="memfile-write-for-regular-files">
+<h4><span class="section-number">7.4.2.4. </span>memfile_write() for Regular Files<a class="headerlink" href="#memfile-write-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="memfile-ioctl-for-regular-files">
+<h4><span class="section-number">7.4.2.5. </span>memfile_ioctl() for Regular Files<a class="headerlink" href="#memfile-ioctl-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">   </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">command</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">            </span><span class="o">*</span><span class="n">buffer</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>The current code is a placeholder for future development. The routine
+returns a successful completion status.</p>
+</dd>
+</dl>
+</section>
+<section id="memfile-lseek-for-regular-files">
+<h4><span class="section-number">7.4.2.6. </span>memfile_lseek() for Regular Files<a class="headerlink" href="#memfile-lseek-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">Memfile_lseek()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">off_t</span><span class="w">              </span><span class="n">offset</span><span class="p">,</span>
+<span class="kt">int</span><span class="w">                </span><span class="n">whence</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">memfile.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine make sure that the memory based file is sufficiently large to
+allow for the new file position index.</p>
+<p>The IMFS_memfile_extend() function is used to evaluate the current size of
+the memory file and allocate additional memory blocks if required by the
+new file position index. A success code is always returned from this
+routine.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-stat-for-regular-files">
+<h4><span class="section-number">7.4.2.7. </span>IMFS_stat() for Regular Files<a class="headerlink" href="#imfs-stat-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_stat()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">   </span><span class="o">*</span><span class="n">loc</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">stat</span><span class="w">                        </span><span class="o">*</span><span class="n">buf</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_stat.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine actually performs status processing for both devices and
+regular files.</p>
+<p>The IMFS_jnode_t structure is referenced to determine the type of node
+under the filesystem.</p>
+<p>If the node is associated with a device, node information is extracted and
+transformed to set the st_dev element of the stat structure.</p>
+<p>If the node is a regular file, the size of the regular file is extracted
+from the node.</p>
+<p>This routine rejects other node types.</p>
+<p>The following information is extracted from the node and placed in the stat
+structure:</p>
+<ul class="simple">
+<li><p>st_mode</p></li>
+<li><p>st_nlink</p></li>
+<li><p>st_ino</p></li>
+<li><p>st_uid</p></li>
+<li><p>st_gid</p></li>
+<li><p>st_atime</p></li>
+<li><p>st_mtime</p></li>
+<li><p>st_ctime</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="imfs-fchmod-for-regular-files">
+<h4><span class="section-number">7.4.2.8. </span>IMFS_fchmod() for Regular Files<a class="headerlink" href="#imfs-fchmod-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_fchmod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+<span class="kt">mode_t</span><span class="w">             </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fchmod.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will obtain the pointer to the IMFS_jnode_t structure from the
+information currently in the file control block.</p>
+<p>Based on configuration the routine will acquire the user ID from a call to
+getuid() or from the IMFS_jnode_t structure.</p>
+<p>It then checks to see if we have the ownership rights to alter the mode of
+the file.  If the caller does not, an error code is returned.</p>
+<p>An additional test is performed to verify that the caller is not trying to
+alter the nature of the node. If the caller is attempting to alter more
+than the permissions associated with user group and other, an error is
+returned.</p>
+<p>If all the preconditions are met, the user, group and other fields are set
+based on the mode calling parameter.</p>
+</dd>
+</dl>
+</section>
+<section id="memfile-ftruncate-for-regular-files">
+<h4><span class="section-number">7.4.2.9. </span>memfile_ftruncate() for Regular Files<a class="headerlink" href="#memfile-ftruncate-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="no-pathconf-for-regular-files">
+<h4><span class="section-number">7.4.2.10. </span>No pathconf() for Regular Files<a class="headerlink" href="#no-pathconf-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">NULL</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>File:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>Description:</dt><dd><p>Not Implemented</p>
+</dd>
+</dl>
+</section>
+<section id="no-fsync-for-regular-files">
+<h4><span class="section-number">7.4.2.11. </span>No fsync() for Regular Files<a class="headerlink" href="#no-fsync-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-fdatasync-for-regular-files">
+<h4><span class="section-number">7.4.2.12. </span>IMFS_fdatasync() for Regular Files<a class="headerlink" href="#imfs-fdatasync-for-regular-files" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="directory-handler-table-functions">
+<h3><span class="section-number">7.4.3. </span>Directory Handler Table Functions<a class="headerlink" href="#directory-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>Handler table functions are defined in a rtems_filesystem_file_handlers_r
+structure. It defines functions that are specific to a node type in a given
+filesystem. One table exists for each of the filesystem’s node types. The
+structure definition appears below. It is followed by general developmental
+information on each of the functions associated with directories contained in
+this function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_file_handlers_r</span><span class="w"> </span><span class="n">IMFS_directory_handlers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">IMFS_dir_open</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_dir_close</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_dir_read</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* write */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* ioctl */</span>
+<span class="w">    </span><span class="n">IMFS_dir_lseek</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_dir_fstat</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_fchmod</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* ftruncate */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* fpathconf */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* fsync */</span>
+<span class="w">    </span><span class="n">IMFS_fdatasync</span><span class="p">,</span>
+<span class="w">    </span><span class="n">IMFS_fcntl</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="imfs-dir-open-for-directories">
+<h4><span class="section-number">7.4.3.1. </span>IMFS_dir_open() for Directories<a class="headerlink" href="#imfs-dir-open-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_dir_open()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">  </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">     </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">      </span><span class="n">flag</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">      </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_directory.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will look into the file control block to find the <code class="docutils literal notranslate"><span class="pre">jnode</span></code>
+that is associated with the directory.</p>
+<p>The routine will verify that the node is a directory. If its not a
+directory an error code will be returned.</p>
+<p>If it is a directory, the offset in the file control block will be set
+to 0.  This allows us to start reading at the beginning of the directory.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-dir-close-for-directories">
+<h4><span class="section-number">7.4.3.2. </span>IMFS_dir_close() for Directories<a class="headerlink" href="#imfs-dir-close-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_dir_close()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_directory.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine is a dummy for directories under the base filesystem. It
+immediately returns a success status.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-dir-read-for-directories">
+<h4><span class="section-number">7.4.3.3. </span>IMFS_dir_read() for Directories<a class="headerlink" href="#imfs-dir-read-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_dir_read</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">  </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">           </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">      </span><span class="n">count</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_directory.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will read a fixed number of directory entries from the current
+directory offset. The number of directory bytes read will be returned from
+this routine.</p>
+</dd>
+</dl>
+</section>
+<section id="no-write-for-directories">
+<h4><span class="section-number">7.4.3.4. </span>No write() for Directories<a class="headerlink" href="#no-write-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="no-ioctl-for-directories">
+<h4><span class="section-number">7.4.3.5. </span>No ioctl() for Directories<a class="headerlink" href="#no-ioctl-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">ioctl</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>Not supported</p>
+</dd>
+<dt>File:</dt><dd><p>Not supported</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-dir-lseek-for-directories">
+<h4><span class="section-number">7.4.3.6. </span>IMFS_dir_lseek() for Directories<a class="headerlink" href="#imfs-dir-lseek-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_dir_lseek()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">      </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">off_t</span><span class="w">               </span><span class="n">offset</span><span class="p">,</span>
+<span class="kt">int</span><span class="w">                 </span><span class="n">whence</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_directory.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine alters the offset in the file control block.</p>
+<p>No test is performed on the number of children under the current open
+directory.  The imfs_dir_read() function protects against reads beyond the
+current size to the directory by returning a 0 bytes transfered to the
+calling programs whenever the file position index exceeds the last entry in
+the open directory.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-dir-fstat-for-directories">
+<h4><span class="section-number">7.4.3.7. </span>IMFS_dir_fstat() for Directories<a class="headerlink" href="#imfs-dir-fstat-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_dir_fstat()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">   </span><span class="o">*</span><span class="n">loc</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">stat</span><span class="w">                        </span><span class="o">*</span><span class="n">buf</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_directory.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>The node access information in the rtems_filesystem_location_info_t
+structure is used to locate the appropriate IMFS_jnode_t structure. The
+following information is taken from the IMFS_jnode_t structure and placed
+in the stat structure:</p>
+<ul class="simple">
+<li><p>st_ino</p></li>
+<li><p>st_mode</p></li>
+<li><p>st_nlink</p></li>
+<li><p>st_uid</p></li>
+<li><p>st_gid</p></li>
+<li><p>st_atime</p></li>
+<li><p>st_mtime</p></li>
+<li><p>st_ctime</p></li>
+</ul>
+<p>The st_size field is obtained by running through the chain of directory
+entries and summing the sizes of the dirent structures associated with each
+of the children of the directory.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-fchmod-for-directories">
+<h4><span class="section-number">7.4.3.8. </span>IMFS_fchmod() for Directories<a class="headerlink" href="#imfs-fchmod-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_fchmod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+<span class="kt">mode_t</span><span class="w">             </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fchmod.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will obtain the pointer to the IMFS_jnode_t structure from the
+information currently in the file control block.</p>
+<p>Based on configuration the routine will acquire the user ID from a call to
+getuid() or from the IMFS_jnode_t structure.</p>
+<p>It then checks to see if we have the ownership rights to alter the mode of
+the file.  If the caller does not, an error code is returned.</p>
+<p>An additional test is performed to verify that the caller is not trying to
+alter the nature of the node. If the caller is attempting to alter more
+than the permissions associated with user group and other, an error is
+returned.</p>
+<p>If all the preconditions are met, the user, group and other fields are set
+based on the mode calling parameter.</p>
+</dd>
+</dl>
+</section>
+<section id="no-ftruncate-for-directories">
+<h4><span class="section-number">7.4.3.9. </span>No ftruncate() for Directories<a class="headerlink" href="#no-ftruncate-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="no-fpathconf-for-directories">
+<h4><span class="section-number">7.4.3.10. </span>No fpathconf() for Directories<a class="headerlink" href="#no-fpathconf-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">fpathconf</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>File:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>Description:</dt><dd><p>Not Implemented</p>
+</dd>
+</dl>
+</section>
+<section id="no-fsync-for-directories">
+<h4><span class="section-number">7.4.3.11. </span>No fsync() for Directories<a class="headerlink" href="#no-fsync-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-fdatasync-for-directories">
+<h4><span class="section-number">7.4.3.12. </span>IMFS_fdatasync() for Directories<a class="headerlink" href="#imfs-fdatasync-for-directories" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="device-handler-table-functions">
+<h3><span class="section-number">7.4.4. </span>Device Handler Table Functions<a class="headerlink" href="#device-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>Handler table functions are defined in a rtems_filesystem_file_handlers_r
+structure. It defines functions that are specific to a node type in a given
+filesystem. One table exists for each of the filesystem’s node types. The
+structure definition appears below. It is followed by general developmental
+information on each of the functions associated with devices contained in this
+function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_filesystem_open_t</span><span class="w">           </span><span class="n">open</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_close_t</span><span class="w">          </span><span class="n">close</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_read_t</span><span class="w">           </span><span class="n">read</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_write_t</span><span class="w">          </span><span class="n">write</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_ioctl_t</span><span class="w">          </span><span class="n">ioctl</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_lseek_t</span><span class="w">          </span><span class="n">lseek</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fstat_t</span><span class="w">          </span><span class="n">fstat</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fchmod_t</span><span class="w">         </span><span class="n">fchmod</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_ftruncate_t</span><span class="w">      </span><span class="n">ftruncate</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fpathconf_t</span><span class="w">      </span><span class="n">fpathconf</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fsync_t</span><span class="w">          </span><span class="n">fsync</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fdatasync_t</span><span class="w">      </span><span class="n">fdatasync</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">rtems_filesystem_file_handlers_r</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="device-open-for-devices">
+<h4><span class="section-number">7.4.4.1. </span>device_open() for Devices<a class="headerlink" href="#device-open-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">device_open()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">        </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">flag</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">deviceio.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will use the file control block to locate the node structure
+for the device.</p>
+<p>It will extract the major and minor device numbers from the <code class="docutils literal notranslate"><span class="pre">jnode</span></code>.</p>
+<p>The major and minor device numbers will be used to make a rtems_io_open()
+function call to open the device driver. An argument list is sent to the
+driver that contains the file control block, flags and mode information.</p>
+</dd>
+</dl>
+</section>
+<section id="device-close-for-devices">
+<h4><span class="section-number">7.4.4.2. </span>device_close() for Devices<a class="headerlink" href="#device-close-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">device_close()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">deviceio.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine extracts the major and minor device driver numbers from the
+IMFS_jnode_t that is referenced in the file control block.</p>
+<p>It also forms an argument list that contains the file control block.</p>
+<p>A rtems_io_close() function call is made to close the device specified by
+the major and minor device numbers.</p>
+</dd>
+</dl>
+</section>
+<section id="device-read-for-devices">
+<h4><span class="section-number">7.4.4.3. </span>device_read() for Devices<a class="headerlink" href="#device-read-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">device_read()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">              </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">count</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">deviceio.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will extract the major and minor numbers for the device from
+the - jnode- associated with the file descriptor.</p>
+<p>A rtems_io_read() call will be made to the device driver associated with
+the file descriptor. The major and minor device number will be sent as
+arguments as well as an argument list consisting of:</p>
+<ul class="simple">
+<li><p>file control block</p></li>
+<li><p>file position index</p></li>
+<li><p>buffer pointer where the data read is to be placed</p></li>
+<li><p>count indicating the number of bytes that the program wishes to read from
+the device</p></li>
+<li><p>flags from the file control block</p></li>
+</ul>
+<p>On return from the rtems_io_read() the number of bytes that were actually
+read will be returned to the calling program.</p>
+</dd>
+</dl>
+</section>
+<section id="device-write-for-devices">
+<h4><span class="section-number">7.4.4.4. </span>device_write() for Devices<a class="headerlink" href="#device-write-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="device-ioctl-for-devices">
+<h4><span class="section-number">7.4.4.5. </span>device_ioctl() for Devices<a class="headerlink" href="#device-ioctl-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">ioctl</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">command</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">              </span><span class="o">*</span><span class="n">buffer</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">deviceio.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This handler will obtain status information about a device.</p>
+<p>The form of status is device dependent.</p>
+<p>The rtems_io_control() function uses the major and minor number of the
+device to obtain the status information.</p>
+<p>rtems_io_control() requires an rtems_libio_ioctl_args_t argument list which
+contains the file control block, device specific command and a buffer
+pointer to return the device status information.</p>
+<p>The device specific command should indicate the nature of the information
+that is desired from the device.</p>
+<p>After the rtems_io_control() is processed, the buffer should contain the
+requested device information.</p>
+<p>If the device information is not obtained properly a -1 will be returned to
+the calling program, otherwise the ioctl_return value is returned.</p>
+</dd>
+</dl>
+</section>
+<section id="device-lseek-for-devices">
+<h4><span class="section-number">7.4.4.6. </span>device_lseek() for Devices<a class="headerlink" href="#device-lseek-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">device_lseek()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">off_t</span><span class="w">              </span><span class="n">offset</span><span class="p">,</span>
+<span class="kt">int</span><span class="w">                </span><span class="n">whence</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">deviceio.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>At the present time this is a placeholder function. It always returns a
+successful status.</p>
+</dd>
+</dl>
+</section>
+<section id="imfs-stat-for-devices">
+<h4><span class="section-number">7.4.4.7. </span>IMFS_stat() for Devices<a class="headerlink" href="#imfs-stat-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_stat()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">   </span><span class="o">*</span><span class="n">loc</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">stat</span><span class="w">                        </span><span class="o">*</span><span class="n">buf</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_stat.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine actually performs status processing for both devices and
+regular files.</p>
+<p>The IMFS_jnode_t structure is referenced to determine the type of node
+under the filesystem.</p>
+<p>If the node is associated with a device, node information is extracted and
+transformed to set the st_dev element of the stat structure.</p>
+<p>If the node is a regular file, the size of the regular file is extracted
+from the node.</p>
+<p>This routine rejects other node types.</p>
+<p>The following information is extracted from the node and placed in the stat
+structure:</p>
+<ul class="simple">
+<li><p>st_mode</p></li>
+<li><p>st_nlink</p></li>
+<li><p>st_ino</p></li>
+<li><p>st_uid</p></li>
+<li><p>st_gid</p></li>
+<li><p>st_atime</p></li>
+<li><p>st_mtime</p></li>
+<li><p>st_ctime</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="imfs-fchmod-for-devices">
+<h4><span class="section-number">7.4.4.8. </span>IMFS_fchmod() for Devices<a class="headerlink" href="#imfs-fchmod-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMFS_fchmod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+<span class="kt">mode_t</span><span class="w">             </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>File:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fchmod.c</span></code></p>
+</dd>
+<dt>Description:</dt><dd><p>This routine will obtain the pointer to the IMFS_jnode_t structure from the
+information currently in the file control block.</p>
+<p>Based on configuration the routine will acquire the user ID from a call to
+getuid() or from the IMFS_jnode_t structure.</p>
+<p>It then checks to see if we have the ownership rights to alter the mode of
+the file.  If the caller does not, an error code is returned.</p>
+<p>An additional test is performed to verify that the caller is not trying to
+alter the nature of the node. If the caller is attempting to alter more
+than the permissions associated with user group and other, an error is
+returned.</p>
+<p>If all the preconditions are met, the user, group and other fields are set
+based on the mode calling parameter.</p>
+</dd>
+</dl>
+</section>
+<section id="no-ftruncate-for-devices">
+<h4><span class="section-number">7.4.4.9. </span>No ftruncate() for Devices<a class="headerlink" href="#no-ftruncate-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="no-fpathconf-for-devices">
+<h4><span class="section-number">7.4.4.10. </span>No fpathconf() for Devices<a class="headerlink" href="#no-fpathconf-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">fpathconf</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>File:</dt><dd><p>Not Implemented</p>
+</dd>
+<dt>Description:</dt><dd><p>Not Implemented</p>
+</dd>
+</dl>
+</section>
+<section id="no-fsync-for-devices">
+<h4><span class="section-number">7.4.4.11. </span>No fsync() for Devices<a class="headerlink" href="#no-fsync-for-devices" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="no-fdatasync-for-devices">
+<h4><span class="section-number">7.4.4.12. </span>No fdatasync() for Devices<a class="headerlink" href="#no-fdatasync-for-devices" title="Permalink to this heading">¶</a></h4>
+<p>Not Implemented</p>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>File:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="minature_in-memory.html" class="btn btn-neutral float-right" title="8. Miniature In-Memory Filesystem" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="fileystem_implmentation.html" class="btn btn-neutral float-left" title="6. Filesystem Implementation Requirements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

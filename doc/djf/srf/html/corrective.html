@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>8. Corrective actions &mdash; Software Reuse File 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="9. Configuration status" href="configuration.html" />
+    <link rel="prev" title="7. Detailed results of evaluation" href="evaluation.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Software Reuse File
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applicable.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="terms.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="presentation.html">4. Presentation of the software intended to be reused</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compatibility.html">5. Compatibility of existing software with project requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusion.html">6. Software reuse analysis conclusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Detailed results of evaluation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. Corrective actions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#qualification-toolchain">8.1. Qualification Toolchain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rtems">8.2. RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">9. Configuration status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">10. Bibliography</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Software Reuse File</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">8. </span>Corrective actions</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/corrective.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="corrective-actions">
+<span id="section-corrective-actions"></span><h1><span class="section-number">8. </span>Corrective actions<a class="headerlink" href="#corrective-actions" title="Permalink to this headline">¶</a></h1>
+<section id="qualification-toolchain">
+<h2><span class="section-number">8.1. </span>Qualification Toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline">¶</a></h2>
+<p>The reused Debian and python pypi packages are used as they are, no subject to corrective actions.</p>
+<p>For the RTEMS Tester it was necessary the addition of a feature that allows a user to output the test data (results and other relevant information) using a yaml format, see:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg28276.html">[PATCH v3 0/1] Add yaml format to the supported report formats</a></p></li>
+<li><p><a class="reference external" href="https://www.mail-archive.com/devel&#64;rtems.org/msg28277.html">[PATCH v3 1/1] tester: Add yaml format to the supported report formats</a></p></li>
+</ul>
+<p>This modification was managed by following the standard way of contributing to the RTEMS project, already described in <a class="reference internal" href="presentation.html#section-maintenance"><span class="std std-numref">4.1.1.8</span></a>.
+The patches were accepted by the RTEMS community and are currently part of RTEMS Tester.</p>
+</section>
+<section id="rtems">
+<h2><span class="section-number">8.2. </span>RTEMS<a class="headerlink" href="#rtems" title="Permalink to this headline">¶</a></h2>
+<p>Not applicable, see section <a class="reference internal" href="presentation.html#section-presentation-of-the-software-intended-to-be-reused"><span class="std std-numref">4</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="configuration.html" class="btn btn-neutral float-right" title="9. Configuration status" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="evaluation.html" class="btn btn-neutral float-left" title="7. Detailed results of evaluation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, EDISOFT.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Management &mdash; RTEMS Software Configuration Management Plan 7 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Configuration Management" href="configuration_management.html" />
+    <link rel="prev" title="3. Terms, Definitions and Abbreviated Terms" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Configuration Management Plan
+          </a>
+              <div class="version">
+                7
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#organization">4.1. Organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#responsibilities">4.2. Responsibilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#policies-directives-and-procedures">4.3. Policies, directives and procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security">4.4. Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#esa-gitlab">4.4.1. ESA GitLab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-git-server">4.4.2. RTEMS Git Server</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_management.html">5. Configuration Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="information_documentation_management.html">6. Information/documentation management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schedule_and_resources.html">7. Schedule and resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">8. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Configuration Management Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">4. </span>Management</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/management.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="management">
+<span id="section-management"></span><h1><span class="section-number">4. </span>Management<a class="headerlink" href="#management" title="Permalink to this headline"></a></h1>
+<section id="organization">
+<h2><span class="section-number">4.1. </span>Organization<a class="headerlink" href="#organization" title="Permalink to this headline"></a></h2>
+<p>The project’s organisation is presented below.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/project_organisation_structure.pdf"><img alt="_images/project_organisation_structure.pdf" src="_images/project_organisation_structure.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.1 </span><span class="caption-text">Project Organisation Structure</span><a class="headerlink" href="#id3" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>The key personnel within the RTEMS SMP project have been identified and their role is presented below.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 4.1 </span><span class="caption-text">The key personnel involved</span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p><strong>Main Role</strong></p></th>
+<th class="head"><p><strong>Company</strong></p></th>
+<th class="head"><p><strong>% Time Allocation</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Teresa Cardoso</p></td>
+<td><p>Contract Officer</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>As needed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Helder Silva</p></td>
+<td><p>Product owner &amp; Configuration Manager</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>15%</p></td>
+</tr>
+<tr class="row-even"><td><p>Manuel Coutinho</p></td>
+<td><p>Scrum Master</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>15%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Andre Ribeiro</p></td>
+<td><p>QA Manager</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5%</p></td>
+</tr>
+<tr class="row-even"><td><p>Matthias Gobel</p></td>
+<td><p>Project Manager</p></td>
+<td><p>EB</p></td>
+<td><p>2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sebastian Huber</p></td>
+<td><p>Software Engineer</p></td>
+<td><p>EB</p></td>
+<td><p>50%</p></td>
+</tr>
+<tr class="row-even"><td><p>Christian Mauderer</p></td>
+<td><p>Software Engineer</p></td>
+<td><p>EB</p></td>
+<td><p>9%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Thomas Dorfler</p></td>
+<td><p>General Manager</p></td>
+<td><p>EB</p></td>
+<td><p>4%</p></td>
+</tr>
+<tr class="row-even"><td><p>Andrew Butterfield</p></td>
+<td><p>Formal Methods Expert</p></td>
+<td><p>TCD</p></td>
+<td><p>10%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Olivier Ballereau</p></td>
+<td><p>Project Manager</p></td>
+<td><p>JOP</p></td>
+<td><p>20%</p></td>
+</tr>
+<tr class="row-even"><td><p>Michael Schwarz</p></td>
+<td><p>Software Engineer</p></td>
+<td><p>JOP</p></td>
+<td><p>As needed</p></td>
+</tr>
+</tbody>
+</table>
+<p>The key personnel can be contacted by telephone, fax or email, using the coordinates below:</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 4.2 </span><span class="caption-text">The key personnel contacts</span><a class="headerlink" href="#id5" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Telephone</p></th>
+<th class="head"><p>Fax</p></th>
+<th class="head"><p>E-mail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Teresa Cardoso</p></td>
+<td><p>+351 212 945 900</p></td>
+<td><p>+351 212 945 999</p></td>
+<td><p><a class="reference external" href="mailto:teresa&#46;cardoso&#37;&#52;&#48;edisoft&#46;pt">teresa<span>&#46;</span>cardoso<span>&#64;</span>edisoft<span>&#46;</span>pt</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Helder Silva</p></td>
+<td><p>+351 212 945 900</p></td>
+<td><p>+351 212 945 999</p></td>
+<td><p><a class="reference external" href="mailto:helder&#46;silva&#37;&#52;&#48;edisoft&#46;pt">helder<span>&#46;</span>silva<span>&#64;</span>edisoft<span>&#46;</span>pt</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Andre Ribeiro</p></td>
+<td><p>+351 212 945 900</p></td>
+<td><p>+351 212 945 999</p></td>
+<td><p><a class="reference external" href="mailto:andre&#46;ribeiro&#37;&#52;&#48;edisoft&#46;pt">andre<span>&#46;</span>ribeiro<span>&#64;</span>edisoft<span>&#46;</span>pt</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Manuel Coutinho</p></td>
+<td><p>+351 212 945 900</p></td>
+<td><p>+351 212 945 999</p></td>
+<td><p><a class="reference external" href="mailto:jose&#46;valdez&#37;&#52;&#48;edisoft&#46;pt">jose<span>&#46;</span>valdez<span>&#64;</span>edisoft<span>&#46;</span>pt</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Matthias Gobel</p></td>
+<td><p>+49 89 189 474 1-20</p></td>
+<td><p>+49 89 189 474 1-09</p></td>
+<td><p><a class="reference external" href="mailto:matthias&#46;goebel&#37;&#52;&#48;embedded-brains&#46;de">matthias<span>&#46;</span>goebel<span>&#64;</span>embedded-brains<span>&#46;</span>de</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sebastian Huber</p></td>
+<td><p>+49 89 189 474 1-16</p></td>
+<td><p>+49 89 189 474 1-08</p></td>
+<td><p><a class="reference external" href="mailto:sebastian&#46;huber&#37;&#52;&#48;embedded-brains&#46;de">sebastian<span>&#46;</span>huber<span>&#64;</span>embedded-brains<span>&#46;</span>de</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Christian Mauderer</p></td>
+<td><p>+49 89 189 47 41 18</p></td>
+<td><p>+49 89 189 47 41 08</p></td>
+<td><p><a class="reference external" href="mailto:christian&#46;mauderer&#37;&#52;&#48;embedded-brains&#46;de">christian<span>&#46;</span>mauderer<span>&#64;</span>embedded-brains<span>&#46;</span>de</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Thomas Dorfler</p></td>
+<td><p>+49 89 189 4741 12</p></td>
+<td><p>+49 89 189 4741 09</p></td>
+<td><p><a class="reference external" href="mailto:thomas&#46;laroche&#37;&#52;&#48;spacebel&#46;be">thomas<span>&#46;</span>laroche<span>&#64;</span>spacebel<span>&#46;</span>be</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Andrew Butterfield</p></td>
+<td><p>+353-1-896-2517</p></td>
+<td><p>+353-1-677-2204</p></td>
+<td><p><a class="reference external" href="mailto:Andrew&#46;Butterfield&#37;&#52;&#48;scss&#46;tcd&#46;ie">Andrew<span>&#46;</span>Butterfield<span>&#64;</span>scss<span>&#46;</span>tcd<span>&#46;</span>ie</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Olivier Ballereau</p></td>
+<td><p>+49 3641 200-172</p></td>
+<td><p>+49 3641 200-222</p></td>
+<td><p><a class="reference external" href="mailto:Olivier&#46;Ballereau&#37;&#52;&#48;jena-optronik&#46;de">Olivier<span>&#46;</span>Ballereau<span>&#64;</span>jena-optronik<span>&#46;</span>de</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Michael Schwarz</p></td>
+<td><p>+49 3641 200-172</p></td>
+<td><p>+49 3641 200-222</p></td>
+<td><p><a class="reference external" href="mailto:Michael&#46;Schwarz&#37;&#52;&#48;jena-optronik&#46;de">Michael<span>&#46;</span>Schwarz<span>&#64;</span>jena-optronik<span>&#46;</span>de</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Or by mail, using the following address for EDISOFT’s personnel:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Rua Calvet Magalhaes, 245
+2770-153 Paco de Arcos
+Portugal
+</pre></div>
+</div>
+<p>The project has two dedicated mailing lists, the <a class="reference external" href="mailto:qualrtemssmp&#46;tech&#37;&#52;&#48;edisoft&#46;pt">qualrtemssmp<span>&#46;</span>tech<span>&#64;</span>edisoft<span>&#46;</span>pt</a> for the technical personnel and the <a class="reference external" href="mailto:qualrtemssmp&#46;man&#37;&#52;&#48;edisoft&#46;pt">qualrtemssmp<span>&#46;</span>man<span>&#64;</span>edisoft<span>&#46;</span>pt</a> for the management personnel.</p>
+<p>Interface with ESA is performed through two actors, the Edisoft Project Director for contractual and managerial aspects and the Edisoft Product owner for all technical and quality aspects.</p>
+<p>Interface with the project by any external actor shall be made through the Edisoft Product owner, using the email, fax, mail presented above or through the Ticket system (SPR/NCR).
+The Configuration Management System can be accessed by all project personnel.</p>
+<p>The current envisaged interfaces between RTEMS SMP project
+and external entities providing hardware and software interfaces to the Configuration Items are:
+European Space Agency (ESA),
+and OAR for the RTEMS software.</p>
+<p>The points of contact for the external entities are:</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 4.3 </span><span class="caption-text">External Entities Contact Points</span><a class="headerlink" href="#id6" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entity</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Telephone</p></th>
+<th class="head"><p>Fax</p></th>
+<th class="head"><p>E-mail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ESA</p></td>
+<td><p>Javier Fernandez Salgado</p></td>
+<td><p>+31 71 565 4892</p></td>
+<td><p>+31 71 565 5420</p></td>
+<td><p><a class="reference external" href="mailto:Javierfernandezsalgado&#37;&#52;&#48;esa&#46;int">Javierfernandezsalgado<span>&#64;</span>esa<span>&#46;</span>int</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>OAR</p></td>
+<td><p>Joel Scherrill</p></td>
+<td><ol class="arabic simple" start="256">
+<li><p>722-9985</p></li>
+</ol>
+</td>
+<td><ol class="arabic simple" start="256">
+<li><p>722-0985</p></li>
+</ol>
+</td>
+<td><p><a class="reference external" href="mailto:joel&#46;scherrill&#37;&#52;&#48;oarcorp&#46;com">joel<span>&#46;</span>scherrill<span>&#64;</span>oarcorp<span>&#46;</span>com</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The points of contact for configuration management will be performed through the Edisoft Product owner.
+The contact information is provided in section <a class="reference internal" href="#section-management"><span class="std std-numref">4</span></a>.
+The Configuration Manager will interface with the Project Team, PA Manager, V&amp;V Team, Quality Manager and Project Director for Configuration Management activities.</p>
+<p>The interface between RTEMS SMP project and RTEMS community is made through the RTEMS mailing list and RTEMS Ticket system.
+The emails in the mailing list are analysed by the RTEMS SMP team and when any problem is related with the project, a ticket is created in the OAR ticket system with the appropriate relevance (action/SPR/NCR, depending on the gravity and phase of the project).</p>
+</section>
+<section id="responsibilities">
+<h2><span class="section-number">4.2. </span>Responsibilities<a class="headerlink" href="#responsibilities" title="Permalink to this headline"></a></h2>
+<p>In this project, the Edisoft Product owner will accumulate the Edisoft Configuration Manager responsibilities.
+The Configuration Manager will be responsible for the general implementation and execution of the CM process.
+Within this project, some of the configuration activities and sub-activities could be delegated in a deputy belonging to the project team.</p>
+<p>The Quality Manager is responsible for:</p>
+<ul class="simple">
+<li><p>Applying the configuration identification marking</p></li>
+<li><p>Implementing information/documentation management</p>
+<ul>
+<li><p>Create and revise</p></li>
+<li><p>Deliver</p></li>
+<li><p>Store and retrieve</p></li>
+</ul>
+</li>
+</ul>
+<p>The Edisoft PA Manager is responsible to:</p>
+<ul class="simple">
+<li><p>Configuration baseline contribution</p></li>
+<li><p>Apply the configuration identification marking</p></li>
+<li><p>Participate in the configuration control</p></li>
+<li><p>Audit the configuration management system</p></li>
+<li><p>Implement information/documentation management</p>
+<ul>
+<li><p>Create and revise</p></li>
+<li><p>Deliver</p></li>
+<li><p>Store and retrieve</p></li>
+</ul>
+</li>
+</ul>
+<p>The Edisoft Project Director is responsible to:</p>
+<ul class="simple">
+<li><p>Apply the configuration identification marking</p></li>
+<li><p>Implement information/documentation management</p>
+<ul>
+<li><p>Create and revise</p></li>
+<li><p>Deliver</p></li>
+<li><p>Store and retrieve</p></li>
+</ul>
+</li>
+</ul>
+<p>The Edisoft Configuration Manager is responsible to:</p>
+<ul class="simple">
+<li><p>Develop a Configuration Management Plan</p></li>
+<li><p>Manage the internal CM procedures</p></li>
+<li><p>Manage the configuration management interfaces</p></li>
+<li><p>Configuration of the procurement process</p></li>
+<li><p>Configuration Baseline establishment</p></li>
+<li><p>Manage the configuration items identification marking</p></li>
+<li><p>Report configuration status</p></li>
+<li><p>Implement information/documentation management</p>
+<ul>
+<li><p>Create and revise</p></li>
+<li><p>Deliver</p></li>
+<li><p>Store and retrieve</p></li>
+<li><p>Archive and retrieve</p></li>
+</ul>
+</li>
+</ul>
+<p>The Edisoft Project Team is responsible to:</p>
+<ul class="simple">
+<li><p>Configuration baseline contribution</p></li>
+<li><p>Apply the configuration identification marking</p></li>
+<li><p>Participate in the configuration control</p></li>
+<li><p>Report configuration status</p></li>
+<li><p>Implement information/documentation management</p>
+<ul>
+<li><p>Create and revise</p></li>
+<li><p>Deliver</p></li>
+<li><p>Store and retrieve</p></li>
+</ul>
+</li>
+</ul>
+<p>The Teams are responsible to:</p>
+<ul class="simple">
+<li><p>Configuration baseline contribution</p></li>
+<li><p>Verify the configuration identification marking</p></li>
+<li><p>Report configuration status</p></li>
+<li><p>Verify the Configuration Management System</p></li>
+</ul>
+</section>
+<section id="policies-directives-and-procedures">
+<h2><span class="section-number">4.3. </span>Policies, directives and procedures<a class="headerlink" href="#policies-directives-and-procedures" title="Permalink to this headline"></a></h2>
+<p>SCMP follows closely the policies, the directives and the procedures defined in <a class="bibtex reference internal" href="zreferences.html#ecss-m-st-40c-r1" id="id1">[ECS09a]</a> and the Software Development Plan (SDP) <a class="bibtex reference internal" href="zreferences.html#sdp" id="id2">[EDI19]</a>.
+Any update in the SDP has impact in this SCMP.</p>
+</section>
+<section id="security">
+<h2><span class="section-number">4.4. </span>Security<a class="headerlink" href="#security" title="Permalink to this headline"></a></h2>
+<p>RTEMS SMP will use ESA and RTEMS community repositories.
+Both project’s mechanism to assure that all data is kept safely stored is described below.</p>
+<section id="esa-gitlab">
+<h3><span class="section-number">4.4.1. </span>ESA GitLab<a class="headerlink" href="#esa-gitlab" title="Permalink to this headline"></a></h3>
+<p>The ESA GitLab has a process taking daily backups of both the repositories’ data and their metadata (i.e. the GitLab database containing tickets, etc).
+This allows to restore a specific day’s data and metadata if needed.</p>
+</section>
+<section id="rtems-git-server">
+<h3><span class="section-number">4.4.2. </span>RTEMS Git Server<a class="headerlink" href="#rtems-git-server" title="Permalink to this headline"></a></h3>
+<p>RTEMS has a dedicated Git server.
+The machine runs cgit to provide a web interface to Git, the Git protocol for direct read-only access and ssh accounts for those with commit access.
+The configuration is standard with two hooks currently used to send commit details to the rtems-vc&#64;… mailing list and to synchronize with github at <a class="reference external" href="https://github.com/RTEMS">https://github.com/RTEMS</a></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="3. Terms, Definitions and Abbreviated Terms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configuration_management.html" class="btn btn-neutral float-right" title="5. Configuration Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

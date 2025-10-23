@@ -1,0 +1,70 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _TestDesign:
+
+Software unit test / integration test design
+********************************************
+
+.. _SpecTestsuitesUnitNoClock0:
+
+spec:/testsuites/unit-no-clock-0
+================================
+
+This general purpose unit test suite provides enough resources to run
+basic tests without a Clock Driver for all specified
+managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/unit/ts-unit-no-clock-0.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesUnitNoClock0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "../validation/ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/compiler/unit/builtins <SpecCompilerUnitBuiltins>`
+
+* :ref:`spec:/rtems/config/unit/config <SpecRtemsConfigUnitConfig>`
+
+* :ref:`spec:/score/msgq/unit/msgq <SpecScoreMsgqUnitMsgq>`
+
+* :ref:`spec:/score/rbtree/unit/rbtree <SpecScoreRbtreeUnitRbtree>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/unit/ts-unit-no-clock-0.exe

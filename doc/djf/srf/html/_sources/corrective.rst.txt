@@ -1,0 +1,27 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Corrective_actions:
+
+Corrective actions
+******************
+
+Qualification Toolchain
+=======================
+
+The reused Debian and python pypi packages are used as they are, no subject to corrective actions.
+
+For the RTEMS Tester it was necessary the addition of a feature that allows a user to output the test data (results and other relevant information) using a yaml format, see:
+
+* `[PATCH v3 0/1] Add yaml format to the supported report formats <https://www.mail-archive.com/devel@rtems.org/msg28276.html>`_
+* `[PATCH v3 1/1] tester: Add yaml format to the supported report formats <https://www.mail-archive.com/devel@rtems.org/msg28277.html>`_
+
+This modification was managed by following the standard way of contributing to the RTEMS project, already described in :numref:`%s <section_maintenance>`.
+The patches were accepted by the RTEMS community and are currently part of RTEMS Tester.
+
+RTEMS
+=====
+
+Not applicable, see section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`.
+

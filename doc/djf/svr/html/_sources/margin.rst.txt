@@ -1,0 +1,1262 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Margin_Budget_Status:
+
+Margin and Technical Budget Status
+**********************************
+
+The question to answer is whether there is enough
+CPU computing power and memory in the embedded
+hardware so that a give (real-time) application
+can be executed successfully even in the worst case.
+
+    * Is there enough memory ...
+
+        + to store the code?
+        + to store all data?
+        + for each thread: to store function call frames on the stack?
+
+    * Are the CPU cores fast enough to meet all
+      real time deadlines?
+
+    * Especially, will the application operate close to some memory
+      or computing power limits of the hardware or will there be a lot
+      of room for safety margins?
+
+These questions can only be answered for an application build on top
+of the pre-qualified part of the :term:`RTEMS` operating system.
+The sections below report on the memory use and computing power
+consumption of the :term:`RTEMS` operating system and its :term:`ABI`
+functions. This shall enable application developers to calculate
+the technical budgets and margins for their applications.
+
+.. _TechnicalBudgetsAndMarginsComputation:
+
+Technical Budgets and Margins Computation
+=========================================
+
+Section  *4.6 Guidelines for the Application Build* and
+subsections of the accompanying |SCF| :cite:`QDP:SCF` describe how a
+user of this :term:`QDP` can calculate the technical budgets and margins
+for her application.
+
+Moreover, the mentioned subsections also provide the
+numbers for memory consumption while the numbers for time consumption
+can be found in this :term:`SVR` in subsections *Test Suite - Performance0*
+of chapter :ref:`SoftwareTestReports` and following chapters.
+For accurate results, the performance tests for the time figures may need to
+be re-run on the users hardware while the memory consumption will
+not change as long as the instruction set architecture is not completely
+different.
+
+.. _`Issue #659`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/659
+
+.. What applications need to calculate is:
+   * memory consumption
+      ** static code size
+      ** static data size
+      ** Stack size
+         per thread measured on lowest level component
+   * computing power (i.e. time) consumption
+      ** CPU utilization (worst case)
+      ** deadline fulfillment
+      ** I: process interference time, the time that the
+         process can be interrupted by processes of
+         higher priority
+      ** B: process blocking time, the time that the
+         process can be blocked on a protected object
+         access by a process of lower priority
+
+.. _SoftwareBudget:
+
+Software Budget (Sizing and Timing)
+===================================
+
+Static Memory Usage Benchmarks
+------------------------------
+
+The software budget in terms of memory consumption (sizing) and timing of
+services of :term:`RTEMS` is provided by memory and runtime
+performance benchmark programs.  The memory benchmarks are presented also in
+the *Static Memory Usage Benchmarks* section of the |SCF| :cite:`QDP:SCF`.  The
+results of the memory benchmarks can be used by an application designer to
+estimate the static memory consumption if certain services of the operating
+system (for example tasks, message queues, semaphores) are used by the
+application.  All objects used by services of the pre-qualified feature set of
+RTEMS are statically allocated by the linker.
+
+.. _BenchmarksBasedOnSpecRtemsValMemBasic:
+
+Benchmarks Based on: spec:/rtems/val/mem-basic
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The following static memory benchmarks are based on the
+reference memory benchmark specified by
+:ref:`spec:/rtems/val/mem-basic <MembenchRtemsValMemBasic>`.
+The numbers of the first row represent the section sizes of the reference
+memory benchmark program in bytes.  The numbers in the following rows indicate
+the change in bytes of the section sizes with respect to the reference memory
+benchmark program of the first row.  A ``+`` indicates a size increase and a
+``-`` indicates a size decrease.  This hints how the static memory usage
+changes when the feature set changes with respect to the reference memory
+benchmark.
+
+.. table::
+    :class: longtable
+
+    ================================================================================= ====== ======= ===== ===== =======
+    Specification                                                                     .text  .rodata .data .bss  .noinit
+    ================================================================================= ====== ======= ===== ===== =======
+    :ref:`/rtems/val/mem-basic <MembenchRtemsValMemBasic>`                            33728  96      560   4080  14048
+    :ref:`/bsp/val/mem-clock <MembenchBspValMemClock>`                                +2624  +0      +48   +32   +0
+    :ref:`/rtems/barrier/val/mem-wait-rel <MembenchRtemsBarrierValMemWaitRel>`        +1424  +0      +64   +0    +48
+    :ref:`/rtems/barrier/val/mem-wait-rel-del <MembenchRtemsBarrierValMemWaitRelDel>` +1584  +0      +64   +0    +80
+    :ref:`/rtems/clock/val/mem-get-uptime <MembenchRtemsClockValMemGetUptime>`        +352   +0      +16   +0    +32
+    :ref:`/rtems/clock/val/mem-set <MembenchRtemsClockValMemSet>`                     +3088  +0      +64   +16   -16
+    :ref:`/rtems/clock/val/mem-set-get-tod <MembenchRtemsClockValMemSetGetTod>`       +5264  +0      +64   +16   -16
+    :ref:`/rtems/event/val/mem-snd-rcv <MembenchRtemsEventValMemSndRcv>`              +1248  +0      +16   +0    +32
+    :ref:`/rtems/fatal/val/mem-fatal <MembenchRtemsFatalValMemFatal>`                 +0     +0      +0    +0    +0
+    :ref:`/rtems/message/val/mem-bcst-rcv <MembenchRtemsMessageValMemBcstRcv>`        +4624  +0      +64   +0    +112
+    :ref:`/rtems/message/val/mem-snd-rcv <MembenchRtemsMessageValMemSndRcv>`          +4752  +0      +64   +0    +112
+    :ref:`/rtems/message/val/mem-snd-rcv-del <MembenchRtemsMessageValMemSndRcvDel>`   +4928  +0      +64   +0    +128
+    :ref:`/rtems/message/val/mem-ugt-rcv <MembenchRtemsMessageValMemUgtRcv>`          +4720  +0      +64   +0    +80
+    :ref:`/rtems/part/val/mem-get-ret <MembenchRtemsPartValMemGetRet>`                +752   +0      +64   +0    +80
+    :ref:`/rtems/part/val/mem-get-ret-del <MembenchRtemsPartValMemGetRetDel>`         +944   +0      +64   +0    +80
+    :ref:`/rtems/ratemon/val/mem-period <MembenchRtemsRatemonValMemPeriod>`           +1984  +0      +48   +0    +192
+    :ref:`/rtems/ratemon/val/mem-period-del <MembenchRtemsRatemonValMemPeriodDel>`    +2240  +0      +48   +0    +192
+    :ref:`/rtems/val/mem-smp-1 <MembenchRtemsValMemSmp1>`                             +17920 +0      +0    -3008 +0
+    :ref:`/rtems/val/mem-smp-global-2 <MembenchRtemsValMemSmpGlobal2>`                +17936 +0      +0    -2496 +9072
+    :ref:`/rtems/val/mem-smp-global-4 <MembenchRtemsValMemSmpGlobal4>`                +17952 +0      +0    -1408 +27232
+    :ref:`/rtems/val/mem-smp-part-2 <MembenchRtemsValMemSmpPart2>`                    +18048 +0      +0    -2384 +9728
+    :ref:`/rtems/val/mem-smp-part-4 <MembenchRtemsValMemSmpPart4>`                    +18288 +0      +0    -960  +30480
+    :ref:`/rtems/scheduler/val/mem-add-cpu <MembenchRtemsSchedulerValMemAddCpu>`      +18400 +0      +0    -3008 +32
+    :ref:`/rtems/scheduler/val/mem-rm-cpu <MembenchRtemsSchedulerValMemRmCpu>`        +19168 +0      +0    -3008 +32
+    :ref:`/rtems/sem/val/mem-obt-rel <MembenchRtemsSemValMemObtRel>`                  +9008  +0      +48   +0    +80
+    :ref:`/rtems/sem/val/mem-obt-rel-del <MembenchRtemsSemValMemObtRelDel>`           +9360  +0      +48   +0    +112
+    :ref:`/rtems/signal/val/mem-catch-snd <MembenchRtemsSignalValMemCatchSnd>`        +1216  +0      +16   +0    +0
+    :ref:`/rtems/task/val/mem-delete <MembenchRtemsTaskValMemDelete>`                 +912   +0      +16   +0    -16
+    :ref:`/rtems/task/val/mem-exit <MembenchRtemsTaskValMemExit>`                     +96    +0      +16   +0    +32
+    :ref:`/rtems/task/val/mem-get-affinity <MembenchRtemsTaskValMemGetAffinity>`      +400   +0      +0    +0    -16
+    :ref:`/rtems/task/val/mem-get-priority <MembenchRtemsTaskValMemGetPriority>`      +640   +0      +0    +0    +0
+    :ref:`/rtems/task/val/mem-get-scheduler <MembenchRtemsTaskValMemGetScheduler>`    +160   +0      +0    +0    +32
+    :ref:`/rtems/task/val/mem-mode <MembenchRtemsTaskValMemMode>`                     +672   +0      +16   +0    +32
+    :ref:`/rtems/task/val/mem-restart <MembenchRtemsTaskValMemRestart>`               +1184  +0      +16   +0    +32
+    :ref:`/rtems/task/val/mem-set-affinity <MembenchRtemsTaskValMemSetAffinity>`      +480   +0      +16   +0    +32
+    :ref:`/rtems/task/val/mem-set-priority <MembenchRtemsTaskValMemSetPriority>`      +976   +0      +16   +0    -16
+    :ref:`/rtems/task/val/mem-set-scheduler <MembenchRtemsTaskValMemSetScheduler>`    +1728  +0      +16   +0    +0
+    :ref:`/rtems/task/val/mem-sus-res <MembenchRtemsTaskValMemSusRes>`                +224   +0      +16   +0    +32
+    :ref:`/rtems/task/val/mem-wake-after <MembenchRtemsTaskValMemWakeAfter>`          +432   +0      +16   +0    +16
+    :ref:`/rtems/task/val/mem-wake-when <MembenchRtemsTaskValMemWakeWhen>`            +1056  +0      +16   +0    +32
+    :ref:`/rtems/timer/val/mem-after <MembenchRtemsTimerValMemAfter>`                 +864   +0      +48   +0    +96
+    :ref:`/rtems/timer/val/mem-cancel <MembenchRtemsTimerValMemCancel>`               +448   +0      +48   +0    +64
+    :ref:`/rtems/timer/val/mem-delete <MembenchRtemsTimerValMemDelete>`               +496   +0      +48   +0    +80
+    :ref:`/rtems/timer/val/mem-reset <MembenchRtemsTimerValMemReset>`                 +736   +0      +48   +0    +96
+    :ref:`/rtems/timer/val/mem-srv-after <MembenchRtemsTimerValMemSrvAfter>`          +1344  +0      +48   +0    +64
+    :ref:`/rtems/timer/val/mem-srv-init <MembenchRtemsTimerValMemSrvInit>`            +1520  +0      +64   +32   +80
+    :ref:`/rtems/timer/val/mem-srv-when <MembenchRtemsTimerValMemSrvWhen>`            +2000  +0      +64   +0    +112
+    :ref:`/rtems/timer/val/mem-when <MembenchRtemsTimerValMemWhen>`                   +1488  +0      +64   +0    +112
+    :ref:`/rtems/userext/val/mem-create <MembenchRtemsUserextValMemCreate>`           +208   +0      +64   +0    +112
+    :ref:`/rtems/userext/val/mem-delete <MembenchRtemsUserextValMemDelete>`           +784   +0      +64   +0    +112
+    ================================================================================= ====== ======= ===== ===== =======
+
+.. _BenchmarksBasedOnSpecRtemsValMemSmp1:
+
+Benchmarks Based on: spec:/rtems/val/mem-smp-1
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The following static memory benchmarks are based on the
+reference memory benchmark specified by
+:ref:`spec:/rtems/val/mem-smp-1 <MembenchRtemsValMemSmp1>`.
+The numbers of the first row represent the section sizes of the reference
+memory benchmark program in bytes.  The numbers in the following rows indicate
+the change in bytes of the section sizes with respect to the reference memory
+benchmark program of the first row.  A ``+`` indicates a size increase and a
+``-`` indicates a size decrease.  This hints how the static memory usage
+changes when the feature set changes with respect to the reference memory
+benchmark.
+
+.. table::
+    :class: longtable
+
+    ============================================================================ ===== ======= ===== ===== =======
+    Specification                                                                .text .rodata .data .bss  .noinit
+    ============================================================================ ===== ======= ===== ===== =======
+    :ref:`/rtems/val/mem-smp-1 <MembenchRtemsValMemSmp1>`                        51648 96      560   1072  14048
+    :ref:`/rtems/val/mem-smp-global-2 <MembenchRtemsValMemSmpGlobal2>`           +16   +0      +0    +512  +9072
+    :ref:`/rtems/val/mem-smp-global-4 <MembenchRtemsValMemSmpGlobal4>`           +32   +0      +0    +1600 +27232
+    :ref:`/rtems/val/mem-smp-part-2 <MembenchRtemsValMemSmpPart2>`               +128  +0      +0    +624  +9728
+    :ref:`/rtems/val/mem-smp-part-4 <MembenchRtemsValMemSmpPart4>`               +368  +0      +0    +2048 +30480
+    :ref:`/rtems/scheduler/val/mem-add-cpu <MembenchRtemsSchedulerValMemAddCpu>` +480  +0      +0    +0    +32
+    :ref:`/rtems/scheduler/val/mem-rm-cpu <MembenchRtemsSchedulerValMemRmCpu>`   +1248 +0      +0    +0    +32
+    ============================================================================ ===== ======= ===== ===== =======
+
+.. _MembenchRtemsValMemBasic:
+
+Benchmark: spec:/rtems/val/mem-basic
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration.
+
+This resource benchmark is configured for exactly one processor, no clock
+driver, no Newlib reentrancy support, and no file system.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33728 96      560   4080 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchBspValMemClock:
+
+Benchmark: spec:/bsp/val/mem-clock
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with the clock driver enabled
+(:c:data:`CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    36352 96      608   4112 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsBarrierValMemWaitRel:
+
+Benchmark: spec:/rtems/barrier/val/mem-wait-rel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_BARRIERS` defined to one and
+calls to :c:func:`rtems_barrier_create`, :c:func:`rtems_barrier_wait`, and
+:c:func:`rtems_barrier_release`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35152 96      624   4080 14096
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsBarrierValMemWaitRelDel:
+
+Benchmark: spec:/rtems/barrier/val/mem-wait-rel-del
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_BARRIERS` defined to one and
+calls to :c:func:`rtems_barrier_create`, :c:func:`rtems_barrier_wait`,
+:c:func:`rtems_barrier_release`, and :c:func:`rtems_barrier_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35312 96      624   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsClockValMemGetUptime:
+
+Benchmark: spec:/rtems/clock/val/mem-get-uptime
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_clock_get_uptime`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34080 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsClockValMemSet:
+
+Benchmark: spec:/rtems/clock/val/mem-set
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_clock_set`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    36816 96      624   4096 14032
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsClockValMemSetGetTod:
+
+Benchmark: spec:/rtems/clock/val/mem-set-get-tod
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_clock_set` and
+:c:func:`rtems_clock_get_tod`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    38992 96      624   4096 14032
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsEventValMemSndRcv:
+
+Benchmark: spec:/rtems/event/val/mem-snd-rcv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_event_send` and
+:c:func:`rtems_event_receive`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34976 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsFatalValMemFatal:
+
+Benchmark: spec:/rtems/fatal/val/mem-fatal
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_fatal`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33728 96      560   4080 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsMessageValMemBcstRcv:
+
+Benchmark: spec:/rtems/message/val/mem-bcst-rcv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_message_queue_construct`,
+:c:func:`rtems_message_queue_broadcast`, and
+:c:func:`rtems_message_queue_receive`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    38352 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsMessageValMemSndRcv:
+
+Benchmark: spec:/rtems/message/val/mem-snd-rcv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_message_queue_construct`,
+:c:func:`rtems_message_queue_send`, and :c:func:`rtems_message_queue_receive`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    38480 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsMessageValMemSndRcvDel:
+
+Benchmark: spec:/rtems/message/val/mem-snd-rcv-del
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_message_queue_construct`,
+:c:func:`rtems_message_queue_send`, :c:func:`rtems_message_queue_receive`, and
+:c:func:`rtems_message_queue_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    38656 96      624   4080 14176
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsMessageValMemUgtRcv:
+
+Benchmark: spec:/rtems/message/val/mem-ugt-rcv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_message_queue_construct`,
+:c:func:`rtems_message_queue_urgent`, and
+:c:func:`rtems_message_queue_receive`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    38448 96      624   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsPartValMemGetRet:
+
+Benchmark: spec:/rtems/part/val/mem-get-ret
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PARTITIONS` defined to one and
+calls to :c:func:`rtems_partition_create`,
+:c:func:`rtems_partition_get_buffer`, and
+:c:func:`rtems_partition_return_buffer`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34480 96      624   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsPartValMemGetRetDel:
+
+Benchmark: spec:/rtems/part/val/mem-get-ret-del
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PARTITIONS` defined to one and
+calls to :c:func:`rtems_partition_create`,
+:c:func:`rtems_partition_get_buffer`, :c:func:`rtems_partition_return_buffer`,
+and :c:func:`rtems_partition_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34672 96      624   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsRatemonValMemPeriod:
+
+Benchmark: spec:/rtems/ratemon/val/mem-period
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PERIODS` defined to one and calls
+to :c:func:`rtems_rate_monotonic_create` and
+:c:func:`rtems_rate_monotonic_period`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35712 96      608   4080 14240
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsRatemonValMemPeriodDel:
+
+Benchmark: spec:/rtems/ratemon/val/mem-period-del
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PERIODS` defined to one and calls
+to :c:func:`rtems_rate_monotonic_create`,
+:c:func:`rtems_rate_monotonic_period`, and
+:c:func:`rtems_rate_monotonic_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35968 96      608   4080 14240
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsValMemSmp1:
+
+Benchmark: spec:/rtems/val/mem-smp-1
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PROCESSORS` defined to one using
+the SMP EDF scheduler (:c:data:`CONFIGURE_SCHEDULER_EDF_SMP`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    51648 96      560   1072 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsValMemSmpGlobal2:
+
+Benchmark: spec:/rtems/val/mem-smp-global-2
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PROCESSORS` defined to two using
+the global SMP EDF scheduler (:c:data:`CONFIGURE_SCHEDULER_EDF_SMP`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    51664 96      560   1584 23120
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsValMemSmpGlobal4:
+
+Benchmark: spec:/rtems/val/mem-smp-global-4
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PROCESSORS` defined to four using
+the global SMP EDF scheduler (:c:data:`CONFIGURE_SCHEDULER_EDF_SMP`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    51680 96      560   2672 41280
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsValMemSmpPart2:
+
+Benchmark: spec:/rtems/val/mem-smp-part-2
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PROCESSORS` defined to two using
+one SMP EDF scheduler for each configured processor
+(:c:data:`CONFIGURE_SCHEDULER_EDF_SMP`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    51776 96      560   1696 23776
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsValMemSmpPart4:
+
+Benchmark: spec:/rtems/val/mem-smp-part-4
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_PROCESSORS` defined to four using
+one SMP EDF scheduler for each configured processor
+(:c:data:`CONFIGURE_SCHEDULER_EDF_SMP`).
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    52016 96      560   3120 44528
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsSchedulerValMemAddCpu:
+
+Benchmark: spec:/rtems/scheduler/val/mem-add-cpu
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_scheduler_add_processor`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    52128 96      560   1072 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsSchedulerValMemRmCpu:
+
+Benchmark: spec:/rtems/scheduler/val/mem-rm-cpu
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_scheduler_remove_processor`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    52896 96      560   1072 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsSemValMemObtRel:
+
+Benchmark: spec:/rtems/sem/val/mem-obt-rel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_SEMAPHORES` defined to one and
+calls to :c:func:`rtems_semaphore_create`, :c:func:`rtems_semaphore_obtain`,
+and :c:func:`rtems_semaphore_release`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    42736 96      608   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsSemValMemObtRelDel:
+
+Benchmark: spec:/rtems/sem/val/mem-obt-rel-del
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_SEMAPHORES` defined to one and
+calls to :c:func:`rtems_semaphore_create`, :c:func:`rtems_semaphore_obtain`,
+:c:func:`rtems_semaphore_release`, and :c:func:`rtems_semaphore_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    43088 96      608   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsSignalValMemCatchSnd:
+
+Benchmark: spec:/rtems/signal/val/mem-catch-snd
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_signal_catch` and
+:c:func:`rtems_signal_send`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34944 96      576   4080 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemDelete:
+
+Benchmark: spec:/rtems/task/val/mem-delete
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34640 96      576   4080 14032
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemExit:
+
+Benchmark: spec:/rtems/task/val/mem-exit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_exit`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33824 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemGetAffinity:
+
+Benchmark: spec:/rtems/task/val/mem-get-affinity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_get_affinity`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34128 96      560   4080 14032
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemGetPriority:
+
+Benchmark: spec:/rtems/task/val/mem-get-priority
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_get_priority`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34368 96      560   4080 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemGetScheduler:
+
+Benchmark: spec:/rtems/task/val/mem-get-scheduler
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_get_scheduler`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33888 96      560   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemMode:
+
+Benchmark: spec:/rtems/task/val/mem-mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_mode`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34400 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemRestart:
+
+Benchmark: spec:/rtems/task/val/mem-restart
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_restart`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34912 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemSetAffinity:
+
+Benchmark: spec:/rtems/task/val/mem-set-affinity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_set_affinity`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34208 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemSetPriority:
+
+Benchmark: spec:/rtems/task/val/mem-set-priority
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_set_priority`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34704 96      576   4080 14032
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemSetScheduler:
+
+Benchmark: spec:/rtems/task/val/mem-set-scheduler
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_set_scheduler`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35456 96      576   4080 14048
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemSusRes:
+
+Benchmark: spec:/rtems/task/val/mem-sus-res
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_task_suspend` and
+:c:func:`rtems_task_resume`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33952 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemWakeAfter:
+
+Benchmark: spec:/rtems/task/val/mem-wake-after
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_wake_after`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34160 96      576   4080 14064
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTaskValMemWakeWhen:
+
+Benchmark: spec:/rtems/task/val/mem-wake-when
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_task_wake_when`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34784 96      576   4080 14080
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemAfter:
+
+Benchmark: spec:/rtems/timer/val/mem-after
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_fire_after`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34592 96      608   4080 14144
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemCancel:
+
+Benchmark: spec:/rtems/timer/val/mem-cancel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_cancel`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34176 96      608   4080 14112
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemDelete:
+
+Benchmark: spec:/rtems/timer/val/mem-delete
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34224 96      608   4080 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemReset:
+
+Benchmark: spec:/rtems/timer/val/mem-reset
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_reset`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34464 96      608   4080 14144
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemSrvAfter:
+
+Benchmark: spec:/rtems/timer/val/mem-srv-after
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_server_fire_after`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35072 96      608   4080 14112
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemSrvInit:
+
+Benchmark: spec:/rtems/timer/val/mem-srv-init
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with a call to :c:func:`rtems_timer_initiate_server`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35248 96      624   4112 14128
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemSrvWhen:
+
+Benchmark: spec:/rtems/timer/val/mem-srv-when
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_server_fire_when`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35728 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsTimerValMemWhen:
+
+Benchmark: spec:/rtems/timer/val/mem-when
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with calls to :c:func:`rtems_timer_create` and
+:c:func:`rtems_timer_fire_when`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    35216 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsUserextValMemCreate:
+
+Benchmark: spec:/rtems/userext/val/mem-create
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_USER_EXTENSIONS` defined to one
+and a call to :c:func:`rtems_extension_create`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    33936 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+.. _MembenchRtemsUserextValMemDelete:
+
+Benchmark: spec:/rtems/userext/val/mem-delete
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This static memory usage benchmark program facilitates a basic application
+configuration with :c:data:`CONFIGURE_MAXIMUM_USER_EXTENSIONS` defined to one
+and calls to :c:func:`rtems_extension_create` and
+:c:func:`rtems_extension_delete`.
+
+.. table::
+    :class: longtable
+
+    ===== ======= ===== ==== =======
+    .text .rodata .data .bss .noinit
+    ===== ======= ===== ==== =======
+    34512 96      624   4080 14160
+    ===== ======= ===== ==== =======
+
+Performance Measurement Results
+-------------------------------
+
+The timing of operating system services (for example obtaining an available
+mutex) is measured by runtime performance benchmark programs.  The benchmarks
+exercise typical usage scenarios of operating system services.  The measured
+scenarios are executed in different :term:`target` system
+environments to estimate best case and worst case timings.  The execution
+environments and the runtime performance measurement approach are described in
+the
+`Code Runtime Measurements </opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/test-framework.html#code-runtime-measurements>`_
+section of the |RSE| manual :cite:`RTEMS:Engineering`.  The table below lists
+all runtime performance requirements.  For each requirement, target- and
+configuration-specific margins are specified for measured timing values such as
+the minimum, median, and maximum execution duration of a specified and measured
+code path.  The status indicates if the actually measured timings on the target
+are within the specified margins (``P``) or not (``F``).
+
+.. list-table:: Performance Requirement Status
+    :class: longtable
+    :header-rows: 1
+    :widths: 40, 40, 20
+
+    * - Requirement
+      - Test Measurement
+      - Status
+    * - /score/cpu/req/perf-empty
+      - ScoreCpuReqPerfEmpty
+      - :ref:`P <simulatorstandardScoreCpuReqPerfEmptyFullCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyHotCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyDirtyCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyLoad-1>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyLoad-2>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyLoad-3>`, :ref:`P <simulatorstandardScoreCpuReqPerfEmptyLoad-4>`, :ref:`P <boardstandardScoreCpuReqPerfEmptyFullCache>`, :ref:`P <boardstandardScoreCpuReqPerfEmptyHotCache>`, :ref:`F <boardstandardScoreCpuReqPerfEmptyDirtyCache>`, :ref:`F <boardstandardScoreCpuReqPerfEmptyLoad-1>`, :ref:`F <boardstandardScoreCpuReqPerfEmptyLoad-2>`, :ref:`F <boardstandardScoreCpuReqPerfEmptyLoad-3>`, :ref:`F <boardstandardScoreCpuReqPerfEmptyLoad-4>`
+    * - /score/cpu/req/perf-nops
+      - ScoreCpuReqPerfNops
+      - :ref:`P <simulatorstandardScoreCpuReqPerfNopsFullCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsHotCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsDirtyCache>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsLoad-1>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsLoad-2>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsLoad-3>`, :ref:`P <simulatorstandardScoreCpuReqPerfNopsLoad-4>`, :ref:`P <boardstandardScoreCpuReqPerfNopsFullCache>`, :ref:`P <boardstandardScoreCpuReqPerfNopsHotCache>`, :ref:`F <boardstandardScoreCpuReqPerfNopsDirtyCache>`, :ref:`F <boardstandardScoreCpuReqPerfNopsLoad-1>`, :ref:`P <boardstandardScoreCpuReqPerfNopsLoad-2>`, :ref:`F <boardstandardScoreCpuReqPerfNopsLoad-3>`, :ref:`F <boardstandardScoreCpuReqPerfNopsLoad-4>`
+    * - /rtems/task/req/perf-construct
+      - RtemsTaskReqPerfConstruct
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfConstructFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfConstructLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfConstructLoad-4>`
+    * - /rtems/task/req/perf-restart
+      - RtemsTaskReqPerfRestart
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfRestartFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartLoad-4>`
+    * - /rtems/task/req/perf-restart-preempt
+      - RtemsTaskReqPerfRestartPreempt
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartPreemptLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartPreemptLoad-4>`
+    * - /rtems/task/req/perf-restart-self
+      - RtemsTaskReqPerfRestartSelf
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfRestartSelfLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfRestartSelfLoad-4>`
+    * - /rtems/task/req/perf-set-scheduler-move
+      - RtemsTaskReqPerfSetSchedulerMove
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerMoveLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerMoveLoad-4>`
+    * - /rtems/task/req/perf-set-scheduler-nop
+      - RtemsTaskReqPerfSetSchedulerNop
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerNopLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerNopLoad-4>`
+    * - /rtems/task/req/perf-set-scheduler-other
+      - RtemsTaskReqPerfSetSchedulerOther
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerOtherLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerOtherLoad-4>`
+    * - /rtems/task/req/perf-set-scheduler-preempt
+      - RtemsTaskReqPerfSetSchedulerPreempt
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfSetSchedulerPreemptLoad-4>`
+    * - /rtems/task/req/perf-start
+      - RtemsTaskReqPerfStart
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfStartFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfStartFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfStartLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfStartLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfStartLoad-4>`
+    * - /rtems/task/req/perf-start-preempt
+      - RtemsTaskReqPerfStartPreempt
+      - :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptFullCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptHotCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsTaskReqPerfStartPreemptLoad-4>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptFullCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptHotCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptDirtyCache>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptLoad-1>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptLoad-2>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptLoad-3>`, :ref:`P <boardstandardRtemsTaskReqPerfStartPreemptLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-obtain
+      - RtemsSemReqPerfMtxPiObtain
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiObtainLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiObtainFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiObtainHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiObtainDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiObtainLoad-1>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiObtainLoad-2>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiObtainLoad-3>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiObtainLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-release
+      - RtemsSemReqPerfMtxPiRelease
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseLoad-1>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiReleaseLoad-2>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiReleaseLoad-3>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiReleaseLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-release-one
+      - RtemsSemReqPerfMtxPiReleaseOne
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOneLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneLoad-1>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneLoad-2>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneLoad-3>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOneLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-release-other-cpu
+      - RtemsSemReqPerfMtxPiReleaseOtherCpu
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-1>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-2>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-3>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleaseOtherCpuLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-release-preempt
+      - RtemsSemReqPerfMtxPiReleasePreempt
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-1>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-2>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-3>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiReleasePreemptLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-try
+      - RtemsSemReqPerfMtxPiTry
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiTryFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiTryHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiTryDirtyCache>`, :ref:`F <simulatorstandardRtemsSemReqPerfMtxPiTryLoad-1>`, :ref:`F <simulatorstandardRtemsSemReqPerfMtxPiTryLoad-2>`, :ref:`F <simulatorstandardRtemsSemReqPerfMtxPiTryLoad-3>`, :ref:`F <simulatorstandardRtemsSemReqPerfMtxPiTryLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiTryFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiTryHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiTryDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiTryLoad-1>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiTryLoad-2>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiTryLoad-3>`, :ref:`F <boardstandardRtemsSemReqPerfMtxPiTryLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-wait-forever
+      - RtemsSemReqPerfMtxPiWaitForever
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitForeverLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverLoad-1>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverLoad-2>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverLoad-3>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitForeverLoad-4>`
+    * - /rtems/sem/req/perf-mtx-pi-wait-timed
+      - RtemsSemReqPerfMtxPiWaitTimed
+      - :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedFullCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedHotCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedDirtyCache>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedLoad-1>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedLoad-2>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedLoad-3>`, :ref:`P <simulatorstandardRtemsSemReqPerfMtxPiWaitTimedLoad-4>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedFullCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedHotCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedDirtyCache>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedLoad-1>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedLoad-2>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedLoad-3>`, :ref:`P <boardstandardRtemsSemReqPerfMtxPiWaitTimedLoad-4>`
+    * - /rtems/part/req/perf-get-buffer
+      - RtemsPartReqPerfGetBuffer
+      - :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferFullCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferHotCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferDirtyCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferLoad-1>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferLoad-2>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferLoad-3>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetBufferLoad-4>`, :ref:`P <boardstandardRtemsPartReqPerfGetBufferFullCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetBufferHotCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetBufferDirtyCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetBufferLoad-1>`, :ref:`F <boardstandardRtemsPartReqPerfGetBufferLoad-2>`, :ref:`F <boardstandardRtemsPartReqPerfGetBufferLoad-3>`, :ref:`P <boardstandardRtemsPartReqPerfGetBufferLoad-4>`
+    * - /rtems/part/req/perf-get-no-buffer
+      - RtemsPartReqPerfGetNoBuffer
+      - :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferFullCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferHotCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferDirtyCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferLoad-1>`, :ref:`F <simulatorstandardRtemsPartReqPerfGetNoBufferLoad-2>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferLoad-3>`, :ref:`P <simulatorstandardRtemsPartReqPerfGetNoBufferLoad-4>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferFullCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferHotCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferDirtyCache>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferLoad-1>`, :ref:`F <boardstandardRtemsPartReqPerfGetNoBufferLoad-2>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferLoad-3>`, :ref:`P <boardstandardRtemsPartReqPerfGetNoBufferLoad-4>`
+    * - /rtems/part/req/perf-return-buffer
+      - RtemsPartReqPerfReturnBuffer
+      - :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferFullCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferHotCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferDirtyCache>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferLoad-1>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferLoad-2>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferLoad-3>`, :ref:`P <simulatorstandardRtemsPartReqPerfReturnBufferLoad-4>`, :ref:`P <boardstandardRtemsPartReqPerfReturnBufferFullCache>`, :ref:`P <boardstandardRtemsPartReqPerfReturnBufferHotCache>`, :ref:`P <boardstandardRtemsPartReqPerfReturnBufferDirtyCache>`, :ref:`P <boardstandardRtemsPartReqPerfReturnBufferLoad-1>`, :ref:`F <boardstandardRtemsPartReqPerfReturnBufferLoad-2>`, :ref:`P <boardstandardRtemsPartReqPerfReturnBufferLoad-3>`, :ref:`F <boardstandardRtemsPartReqPerfReturnBufferLoad-4>`
+    * - /rtems/message/req/perf-receive-try
+      - RtemsMessageReqPerfReceiveTry
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveTryFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveTryHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveTryDirtyCache>`, :ref:`F <simulatorstandardRtemsMessageReqPerfReceiveTryLoad-1>`, :ref:`F <simulatorstandardRtemsMessageReqPerfReceiveTryLoad-2>`, :ref:`F <simulatorstandardRtemsMessageReqPerfReceiveTryLoad-3>`, :ref:`F <simulatorstandardRtemsMessageReqPerfReceiveTryLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveTryFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveTryHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveTryDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveTryLoad-1>`, :ref:`F <boardstandardRtemsMessageReqPerfReceiveTryLoad-2>`, :ref:`F <boardstandardRtemsMessageReqPerfReceiveTryLoad-3>`, :ref:`F <boardstandardRtemsMessageReqPerfReceiveTryLoad-4>`
+    * - /rtems/message/req/perf-receive-wait-forever
+      - RtemsMessageReqPerfReceiveWaitForever
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverDirtyCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverLoad-1>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverLoad-2>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverLoad-3>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitForeverLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverLoad-1>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverLoad-3>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitForeverLoad-4>`
+    * - /rtems/message/req/perf-receive-wait-timed
+      - RtemsMessageReqPerfReceiveWaitTimed
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedDirtyCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedLoad-1>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedLoad-2>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedLoad-3>`, :ref:`P <simulatorstandardRtemsMessageReqPerfReceiveWaitTimedLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedLoad-1>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedLoad-3>`, :ref:`P <boardstandardRtemsMessageReqPerfReceiveWaitTimedLoad-4>`
+    * - /rtems/message/req/perf-send
+      - RtemsMessageReqPerfSend
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfSendFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendDirtyCache>`, :ref:`F <simulatorstandardRtemsMessageReqPerfSendLoad-1>`, :ref:`F <simulatorstandardRtemsMessageReqPerfSendLoad-2>`, :ref:`F <simulatorstandardRtemsMessageReqPerfSendLoad-3>`, :ref:`F <simulatorstandardRtemsMessageReqPerfSendLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfSendFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendLoad-1>`, :ref:`F <boardstandardRtemsMessageReqPerfSendLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfSendLoad-3>`, :ref:`F <boardstandardRtemsMessageReqPerfSendLoad-4>`
+    * - /rtems/message/req/perf-send-other
+      - RtemsMessageReqPerfSendOther
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherDirtyCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherLoad-1>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherLoad-2>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherLoad-3>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherLoad-1>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherLoad-3>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherLoad-4>`
+    * - /rtems/message/req/perf-send-other-cpu
+      - RtemsMessageReqPerfSendOtherCpu
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuDirtyCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuLoad-1>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuLoad-2>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuLoad-3>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendOtherCpuLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuLoad-1>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuLoad-3>`, :ref:`P <boardstandardRtemsMessageReqPerfSendOtherCpuLoad-4>`
+    * - /rtems/message/req/perf-send-preempt
+      - RtemsMessageReqPerfSendPreempt
+      - :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptFullCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptHotCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsMessageReqPerfSendPreemptLoad-4>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptFullCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptHotCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptDirtyCache>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptLoad-1>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptLoad-2>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptLoad-3>`, :ref:`P <boardstandardRtemsMessageReqPerfSendPreemptLoad-4>`
+    * - /rtems/event/req/perf-isr-preempt
+      - RtemsEventReqPerfIsrPreempt
+      - :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptFullCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptHotCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsEventReqPerfIsrPreemptLoad-4>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptFullCache>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptHotCache>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptDirtyCache>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptLoad-1>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptLoad-2>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptLoad-3>`, :ref:`P <boardstandardRtemsEventReqPerfIsrPreemptLoad-4>`
+    * - /rtems/event/req/perf-other
+      - RtemsEventReqPerfOther
+      - :ref:`P <simulatorstandardRtemsEventReqPerfOtherFullCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherHotCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherDirtyCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherLoad-1>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherLoad-2>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherLoad-3>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherLoad-4>`, :ref:`P <boardstandardRtemsEventReqPerfOtherFullCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherHotCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherDirtyCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherLoad-1>`, :ref:`P <boardstandardRtemsEventReqPerfOtherLoad-2>`, :ref:`P <boardstandardRtemsEventReqPerfOtherLoad-3>`, :ref:`P <boardstandardRtemsEventReqPerfOtherLoad-4>`
+    * - /rtems/event/req/perf-other-cpu
+      - RtemsEventReqPerfOtherCpu
+      - :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuFullCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuHotCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuDirtyCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuLoad-1>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuLoad-2>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuLoad-3>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherCpuLoad-4>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuFullCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuHotCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuDirtyCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuLoad-1>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuLoad-2>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuLoad-3>`, :ref:`P <boardstandardRtemsEventReqPerfOtherCpuLoad-4>`
+    * - /rtems/event/req/perf-other-not-satisfied
+      - RtemsEventReqPerfOtherNotSatisfied
+      - :ref:`P <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedFullCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedHotCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedDirtyCache>`, :ref:`F <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedLoad-1>`, :ref:`F <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedLoad-2>`, :ref:`F <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedLoad-3>`, :ref:`F <simulatorstandardRtemsEventReqPerfOtherNotSatisfiedLoad-4>`, :ref:`P <boardstandardRtemsEventReqPerfOtherNotSatisfiedFullCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherNotSatisfiedHotCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherNotSatisfiedDirtyCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherNotSatisfiedLoad-1>`, :ref:`F <boardstandardRtemsEventReqPerfOtherNotSatisfiedLoad-2>`, :ref:`F <boardstandardRtemsEventReqPerfOtherNotSatisfiedLoad-3>`, :ref:`F <boardstandardRtemsEventReqPerfOtherNotSatisfiedLoad-4>`
+    * - /rtems/event/req/perf-other-preempt
+      - RtemsEventReqPerfOtherPreempt
+      - :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptFullCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptHotCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsEventReqPerfOtherPreemptLoad-4>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptFullCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptHotCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptDirtyCache>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptLoad-1>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptLoad-2>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptLoad-3>`, :ref:`P <boardstandardRtemsEventReqPerfOtherPreemptLoad-4>`
+    * - /rtems/barrier/req/perf-release-auto
+      - RtemsBarrierReqPerfReleaseAuto
+      - :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoFullCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoHotCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoDirtyCache>`, :ref:`F <simulatorstandardRtemsBarrierReqPerfReleaseAutoLoad-1>`, :ref:`F <simulatorstandardRtemsBarrierReqPerfReleaseAutoLoad-2>`, :ref:`F <simulatorstandardRtemsBarrierReqPerfReleaseAutoLoad-3>`, :ref:`F <simulatorstandardRtemsBarrierReqPerfReleaseAutoLoad-4>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoFullCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoHotCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoDirtyCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoLoad-1>`, :ref:`F <boardstandardRtemsBarrierReqPerfReleaseAutoLoad-2>`, :ref:`F <boardstandardRtemsBarrierReqPerfReleaseAutoLoad-3>`, :ref:`F <boardstandardRtemsBarrierReqPerfReleaseAutoLoad-4>`
+    * - /rtems/barrier/req/perf-release-auto-other-cpu
+      - RtemsBarrierReqPerfReleaseAutoOtherCpu
+      - :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuFullCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuHotCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuDirtyCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-1>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-2>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-3>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-4>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuFullCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuHotCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuDirtyCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-1>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-2>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-3>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseAutoOtherCpuLoad-4>`
+    * - /rtems/barrier/req/perf-release-manual
+      - RtemsBarrierReqPerfReleaseManual
+      - :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualFullCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualHotCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualDirtyCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualLoad-1>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualLoad-2>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualLoad-3>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualLoad-4>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualFullCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualHotCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualDirtyCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualLoad-1>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualLoad-2>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualLoad-3>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualLoad-4>`
+    * - /rtems/barrier/req/perf-release-manual-preempt
+      - RtemsBarrierReqPerfReleaseManualPreempt
+      - :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptFullCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptHotCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptDirtyCache>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-1>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-2>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-3>`, :ref:`P <simulatorstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-4>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptFullCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptHotCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptDirtyCache>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-1>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-2>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-3>`, :ref:`P <boardstandardRtemsBarrierReqPerfReleaseManualPreemptLoad-4>`
+
+**All measurements have associated a specification item.**
+
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-12-08, review 2021-10-21 opened `Issue #770`_
+* **Input Item:** Table *Performance Requirement Status* above for a
+  GR712RC :term:`SMP` build with tests on the simulator only
+  (:term:`QDP` build from commit ``dac80a461c3dfa6e5ca1eae625744da13c5f50d``).
+* **Compliant:** OK
+* **Verification:**
+
+    + All test are passed ("P").
+    + All test have an associated specification.
+
+.. _`Issue #770`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/770
+
+Schedulability Simulation and Analysis
+======================================
+
+Not applicable because schedulability analysis and simulation
+can only be performed for an application.

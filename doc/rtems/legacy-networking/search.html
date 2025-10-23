@@ -1,0 +1,308 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Search &mdash; RTEMS Legacy Networking User Manual 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+    
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <script type="text/javascript" src="_static/searchtools.js"></script>
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="#" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Legacy Networking User Manual
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="#" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">2. Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network_task_structure.html">3. Network Task Structure and Data Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="networking_driver.html">4. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#learn-about-the-network-device">4.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#understand-the-network-scheduling-conventions">4.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#network-driver-makefile">4.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-attach-function">4.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-start-function">4.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-initialization-function">4.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-transmit-task">4.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-receive-task">4.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-interrupt-handler">4.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-ioctl-function">4.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-statistic-printing-function">4.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="using_networking_rtems_app.html">5. Using Networking in an RTEMS Application</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="using_networking_rtems_app.html#makefile-changes">5.1. Makefile changes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#including-the-required-managers">5.1.1. Including the required managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#increasing-the-size-of-the-heap">5.1.2. Increasing the size of the heap</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="using_networking_rtems_app.html#system-configuration">5.2. System Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using_networking_rtems_app.html#initialization">5.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#additional-include-files">5.3.1. Additional include files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#network-configuration">5.3.2. Network Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#network-device-configuration">5.3.3. Network device configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#network-initialization">5.3.4. Network initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="using_networking_rtems_app.html#application-programming-interface">5.4. Application Programming Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#network-statistics">5.4.1. Network Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#tapping-into-an-interface">5.4.2. Tapping Into an Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#socket-options">5.4.3. Socket Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#adding-an-ip-alias">5.4.4. Adding an IP Alias</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#adding-a-default-route">5.4.5. Adding a Default Route</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_networking_rtems_app.html#time-synchronization-using-ntp">5.4.6. Time Synchronization Using NTP</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing_the_driver.html">6. Testing the Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#preliminary-setup">6.1. Preliminary Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#debug-output">6.2. Debug Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#monitor-commands">6.3. Monitor Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#driver-basic-operation">6.4. Driver basic operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#bootp-dhcp-operation">6.5. BOOTP/DHCP operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#stress-tests">6.6. Stress Tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#giant-packets">6.6.1. Giant packets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#resource-exhaustion">6.6.2. Resource Exhaustion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#cable-faults">6.6.3. Cable Faults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#throughput">6.6.4. Throughput</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_servers.html">7. Network Servers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_servers.html#rtems-ftp-daemon">7.1. RTEMS FTP Daemon</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#configuration-parameters">7.1.1. Configuration Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#initializing-ftpd-starting-the-daemon">7.1.2. Initializing FTPD (Starting the daemon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#using-hooks">7.1.3. Using Hooks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dec_21140.html">8. DEC 21140 Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#dec-21240-driver-introduction">8.1. DEC 21240 Driver Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#document-revision-history">8.2. Document Revision History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#dec21140-pci-board-generalities">8.3. DEC21140 PCI Board Generalities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#rtems-driver-software-architecture">8.4. RTEMS Driver Software Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#initialization-phase">8.4.1. Initialization phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#memory-buffer">8.4.2. Memory Buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#receiver-thread">8.4.3. Receiver Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#transmitter-thread">8.4.4. Transmitter Thread</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#encountered-problems">8.5. Encountered Problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#netboot-dec-driver">8.6. Netboot DEC driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#list-of-ethernet-cards-using-the-dec-chip">8.7. List of Ethernet cards using the DEC chip</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">9. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Legacy Networking User Manual</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Search</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <noscript>
+  <div id="fallback" class="admonition warning">
+    <p class="last">
+      Please activate JavaScript to enable the search functionality.
+    </p>
+  </div>
+  </noscript>
+
+  
+  <div id="search-results">
+  
+  </div>
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+  
+  <script type="text/javascript">
+    jQuery(function() { Search.loadIndex("searchindex.js"); });
+  </script>
+  
+  <script type="text/javascript" id="searchindexloader"></script>
+   
+
+
+</body>
+</html>

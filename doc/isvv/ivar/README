@@ -1,0 +1,74 @@
+Test procedures can be found in CSW-RTEMSISVV-2021-RPT-04962_3-rtems-isvv-independent-validation-report-procedures-annex.zip
+
+The example given bellow works with the GR740 in SMP QDP, to run with gr712rc in SMP susbstitute gr740 for gr712rc.
+
+BUILD TESTS
+  Makefiles
+    In order to build isolated tests a Make file was prepared for the GR740-SMP case.
+
+  Using waf
+    One can find two relevant files in order to run these tests using .waf build system:
+
+    	-wafbuild.patch
+    	-sparc-gr740-qual-only.ini
+
+  Prepare auxiliary files
+    Pull the QDP and follow instructions to start building apps.
+
+  Create a folder named isvv under the testsuites directory
+    mkdir /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/testsuites/isvv
+
+  copy the contents of this folder to the folder
+
+
+  Apply Patch to RTEMS folder
+    cd /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/testsuites/isvv
+    cp wafbuild.patch /opt/rtems-6-sparc-gr740-smp-4/src/rtems/
+    cd /opt/rtems-6-sparc-gr740-smp-4/src/rtems/
+    git apply wafbuild.patch
+
+  Copy .ini information to RTEMS-QUAL-ONLY folder
+    cd /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/testsuites/isvv
+    cp sparc-gr740-qual-only.ini /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/
+
+  Test the build
+
+  The ESA QDPs come with a tool folder that can be used to run tests  or even to rebuild the whole QDP for another bsp. Most of the tools use python scripts, a python environment is available to help manage all the dependencies.
+
+  Initialize the python environment
+    cd /opt/rtems-6-sparc-gr740-smp-4/qual-tool
+    make env
+    . env/bin/activate
+
+  After that just build
+
+    cd /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only
+    ./waf configure --prefix=/opt/rtems-6-sparc-gr740-smp-4 --rtems-config=/opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/sparc-gr740-qual-only.ini --rtems-specs=/opt/rtems-6-sparc-gr740-smp-4/src/rtems/spec/build
+    ./waf build
+
+  If everything went well you should be able to see the isvv tests executables under /opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/build/sparc/gr740/testsuites/isvv/
+
+  The first time it will build all the libs and tests under rtems-qual-only directory for qual only subset incluiding the isvv tests, after that it should detect the changes made and build only the affected libs and executables.
+
+  When cleaning the build is needed
+
+    ./waf clean
+
+  After cleaning it will build the entire RTEMS again.
+
+RUN THE TESTS
+
+  run_tests.sh has a number of input arguments:
+
+    -p <path> allows the user to provide a path to the location of the test executables. If no -p is given this defaults to "/opt/rtems-6-sparc-gr740-smp-4/src/rtems-qual-only/build/sparc/gr740/testsuites/isvv"
+    -b <bsp> is the board support package, at the time of writing this expects either gr740 or gr712rc which is the information given to the SIS emulation
+    -o <output> allows the user to choose an ouptut file for a summary of the test results. If no -o is given this defaults to "results.txt"
+    -E causes the script to look for results of tests pre-run on the real boards provided by ESA in the directory specified by -d.
+    -d <Local ESA directory> the path to the local git repo containing tests pre-run on ESA boards. If no -d is given this defaults to "$HOME/RTEMS/RemoteExecutionOfTestBinaries/". Tip: ensure you are on the correct git branch correspodning to the board support package for the -b flag.
+
+  Test automation scripts are written to create a number of different outputs.
+
+    An output file (see above) that summarises the test results.
+    Individual test log files that include the results of the test, the stdout from running the test executable and the json chunk for the test.
+    A print to stdout of the json of all ran tests to act as an interface for further automation (e.g. automatically filling the test case specification worksheet test data sections)
+

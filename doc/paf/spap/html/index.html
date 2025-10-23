@@ -1,0 +1,438 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Software Product Assurance Plan &mdash; RTEMS Software Product Assurance Plan 7 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="1. Introduction" href="introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="#" class="icon icon-home"> RTEMS Software Product Assurance Plan
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                7
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview.html">4. System Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_assurance_programme_implementation.html">5. Software Product Assurance Programme implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_process_assurance.html">6. Software Process assurance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_quality_assurance.html">7. Software product quality assurance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compliance_matrix.html">8. Compliance Matrix to software product assurance requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">9. Bibliography</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">RTEMS Software Product Assurance Plan</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="#" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Software Product Assurance Plan</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="software-product-assurance-plan">
+<h1>Software Product Assurance Plan<a class="headerlink" href="#software-product-assurance-plan" title="Permalink to this headline">¶</a></h1>
+<div class="topic">
+<p class="topic-title">Identification, Copyrights and License</p>
+<div class="line-block">
+<div class="line">© 2021 EDISOFT</div>
+</div>
+<p>The copyright holders listed above grant that this document may be
+reproduced in whole or in part, or stored in a retrieval system, or
+transmitted in any form, or by any means electronic, mechanical,
+photocopying or otherwise, under the <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">Creative Commons
+Attribution-ShareAlike 4.0 International Public License</a>.</p>
+</div>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Release</p></th>
+<th class="head"><p>Git Hash</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Changes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>f83dcf1</p></td>
+<td><p>Jun 28, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Initial version of the RTEMS Software Product Assurance Plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>aa933e2</p></td>
+<td><p>Oct 18, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of SRR RIDs: RID-1, 2, 3, 5, 7, 8, 23, 30, 67, 68</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>bcae2de</p></td>
+<td><p>Nov 12, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated according with the following RID: PDR-MF-08, PDR-TT-03, PDR-MF-31, PDR-MF-28, PDR-MF-25, PDR-MF-22, PDR-MF-21, PDR-MF-27, PDR-MF-26, PDR-MF-01, PDR-MF-23</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>f78440bf</p></td>
+<td><p>Jun 23, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of RIDs:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>PDR-MF-26 #241</p></li>
+<li><p>PDR-MF-25 #240</p></li>
+<li><p>SRR-MF-32 #456</p></li>
+<li><p>SRR-MF-06 #449</p></li>
+<li><p>PDR-MF-30 #473</p></li>
+<li><p>SRR-MF-25 #453</p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>198f2f41</p></td>
+<td><p>Oct 19, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of RIDs:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>DDR1-MV-04: SPAP community actions #515</p></li>
+<li><p>ISVV not in scope of Cat C / Cat. D #498</p></li>
+<li><p>Staff names not updated #497</p></li>
+<li><p>Compliance to coding standard as stated is not acceptable #495</p></li>
+<li><p>Reused existing SW should match criticality level #494</p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>8b742b9c</p></td>
+<td><p>Jan 07, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Update license according with issue
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/572">#572</a></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>48bb6b6a</p></td>
+<td><p>Jun 10, 2021</p></td>
+<td><p>Approved</p></td>
+<td><p>Removed TBCs</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Company</p></th>
+<th class="head"><p>Signature</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Written by</p></td>
+<td><p>Andre Ribeiro/Rute Mateus</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Verified by</p></td>
+<td><p>Helder Silva</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Approved by</p></td>
+<td><p>Nuno Ramos</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Signature (if necessary)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Approved by customer (if necessary)</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#applicable-documents">2.1. Applicable Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#reference-documents">2.2. Reference Documents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview.html">4. System Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_assurance_programme_implementation.html">5. Software Product Assurance Programme implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#organization">5.1. Organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#responsibilities">5.2. Responsibilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#resources">5.3. Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#reporting">5.4. Reporting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#quality-models">5.5. Quality models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#risk-management">5.6. Risk management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#supplier-selection-and-control">5.7. Supplier Selection and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#methods-and-tools">5.8. Methods and tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#process-assessment-and-improvement">5.9. Process assessment and improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_assurance_programme_implementation.html#operations-and-maintenance">5.10. Operations and maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software_process_assurance.html">6. Software Process assurance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#software-development-cycle">6.1. Software Development cycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#project-plans">6.2. Project Plans</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_process_assurance.html#phase-independent-activities">6.2.1. Phase Independent Activities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#software-dependability-and-safety">6.3. Software Dependability and safety</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#software-documentation-and-configuration-management">6.4. Software documentation and configuration management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#process-metrics">6.5. Process metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#reuse-of-software">6.6. Reuse of software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#product-assurance-planning-for-individual-processes-and-activities">6.7. Product Assurance planning for individual processes and activities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_process_assurance.html#activities-for-the-software-specification-phase">6.7.1. Activities for the Software Specification Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_process_assurance.html#activities-for-the-software-design-phase">6.7.2. Activities for the Software Design Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_process_assurance.html#activities-for-the-software-implementation-phase">6.7.3. Activities for the Software Implementation Phase</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="software_process_assurance.html#verification-of-source-and-executable-object-code">6.7.3.1. Verification of Source and Executable Object Code</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="software_process_assurance.html#activities-for-the-software-integration-validation-and-testing">6.7.4. Activities for the Software Integration, Validation and Testing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="software_process_assurance.html#related-to-the-acceptance-data-package-adp">6.7.4.1. Related to the Acceptance Data Package (ADP)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="software_process_assurance.html#related-to-certificate-of-conformance">6.7.4.2. Related to Certificate of Conformance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_process_assurance.html#procedures-and-standards">6.8. Procedures and standards</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_quality_assurance.html">7. Software product quality assurance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software_product_quality_assurance.html#methodology-to-determine-the-modularity-size-profile-per-file">7.1. Methodology to determine the Modularity Size Profile per file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_product_quality_assurance.html#methodology-for-code-written-in-assembly-language">7.1.1. Methodology for code written in Assembly language</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_product_quality_assurance.html#methodology-for-code-written-in-c-language">7.1.2. Methodology for code written in C language</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_quality_assurance.html#methodology-to-determine-the-cyclomatic-number">7.2. Methodology to determine the Cyclomatic Number</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_product_quality_assurance.html#id1">7.2.1. Methodology for code written in C language</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_product_quality_assurance.html#methodology-for-code-written-in-python-language">7.2.2. Methodology for code written in Python language</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_product_quality_assurance.html#methodology-to-determine-the-nesting-level">7.3. Methodology to determine the Nesting level</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="compliance_matrix.html">8. Compliance Matrix to software product assurance requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="compliance_matrix.html#statement-of-compliance-ecss-q-st-80c-rev-1">8.1. Statement of Compliance ECSS-Q-ST-80C Rev.1</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">9. Bibliography</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="introduction.html" class="btn btn-neutral float-right" title="1. Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, EDISOFT.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

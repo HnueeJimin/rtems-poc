@@ -1,0 +1,2448 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>6. Software Process assurance &mdash; RTEMS Software Product Assurance Plan 7 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Software product quality assurance" href="software_product_quality_assurance.html" />
+    <link rel="prev" title="5. Software Product Assurance Programme implementation" href="software_product_assurance_programme_implementation.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS Software Product Assurance Plan
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                7
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview.html">4. System Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_assurance_programme_implementation.html">5. Software Product Assurance Programme implementation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Software Process assurance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#software-development-cycle">6.1. Software Development cycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#project-plans">6.2. Project Plans</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#phase-independent-activities">6.2.1. Phase Independent Activities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-dependability-and-safety">6.3. Software Dependability and safety</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-documentation-and-configuration-management">6.4. Software documentation and configuration management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#process-metrics">6.5. Process metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reuse-of-software">6.6. Reuse of software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#product-assurance-planning-for-individual-processes-and-activities">6.7. Product Assurance planning for individual processes and activities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#activities-for-the-software-specification-phase">6.7.1. Activities for the Software Specification Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#activities-for-the-software-design-phase">6.7.2. Activities for the Software Design Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#activities-for-the-software-implementation-phase">6.7.3. Activities for the Software Implementation Phase</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#verification-of-source-and-executable-object-code">6.7.3.1. Verification of Source and Executable Object Code</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#activities-for-the-software-integration-validation-and-testing">6.7.4. Activities for the Software Integration, Validation and Testing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#related-to-the-acceptance-data-package-adp">6.7.4.1. Related to the Acceptance Data Package (ADP)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#related-to-certificate-of-conformance">6.7.4.2. Related to Certificate of Conformance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#procedures-and-standards">6.8. Procedures and standards</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software_product_quality_assurance.html">7. Software product quality assurance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compliance_matrix.html">8. Compliance Matrix to software product assurance requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">9. Bibliography</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Product Assurance Plan</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">6. </span>Software Process assurance</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/software_process_assurance.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="software-process-assurance">
+<h1><span class="section-number">6. </span>Software Process assurance<a class="headerlink" href="#software-process-assurance" title="Permalink to this headline">¶</a></h1>
+<section id="software-development-cycle">
+<h2><span class="section-number">6.1. </span>Software Development cycle<a class="headerlink" href="#software-development-cycle" title="Permalink to this headline">¶</a></h2>
+<p>Concerning the software development life cycle, please refer to <a class="bibtex reference internal" href="zreferences.html#sdp" id="id1">[EDI19b]</a>, management objectives and priorities.</p>
+</section>
+<section id="project-plans">
+<h2><span class="section-number">6.2. </span>Project Plans<a class="headerlink" href="#project-plans" title="Permalink to this headline">¶</a></h2>
+<p>During the Planning Phase, the PA Manager shall establish a Product Assurance Plan, compliant with the ECSS, and that plan must be maintained during the whole project life-cycle.
+This document is the plan and constitutes the evidence of the requirement implementation.</p>
+<p>The compliance of the project with respect to the ECSS requirements is stated on the delivered Statement of Compliance to ECSS.
+The evidence of the performance is stated on the Verification Report and Product Assurance Report, which will be updated through the different deliveries with phase by phase evidence.</p>
+<section id="phase-independent-activities">
+<h3><span class="section-number">6.2.1. </span>Phase Independent Activities<a class="headerlink" href="#phase-independent-activities" title="Permalink to this headline">¶</a></h3>
+<p>There are verification tasks dependent and independent from the phase, this subsection describes the activities that shall be performed on every phase.</p>
+<p>The PA Manager shall ensure the quality of the formal documents delivered.</p>
+<p>The PA Manager shall participate to all software project reviews and ensure that objectives and success criteria are met.
+It has to be reported in the Software Product Assurance Report, but direct evidence is the Minutes of Meeting signed.</p>
+<p>The PA Manager shall ensure that procured software is in conformance with ECSS and/or accepted to be used by ESA.</p>
+<p>At the start of the related phases the PA Manager will verify that development and test environment is inline with the provisions in the Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id2">[EDI19b]</a>, and that the configuration is recorded.</p>
+<p>The inputs are the Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id3">[EDI19b]</a>, tools readiness and methods (defined and known by the users).
+Those responsible to prepare the environment are the Development Team and the V&amp;V Team, the PA Manager only verifies it.</p>
+<p>The output of this requirement is the corresponding verification stated in the Software Product Assurance Report.
+Tests, validation and acceptance are performed according to the procedures (in each phase).</p>
+<p>Inputs to this activity are the Software Development Plan, the test plans (VTS and SIP), the Verification Report and the Generic Test Report.</p>
+<p>The output is the corresponding verification stated in Software Product Assurance Report.</p>
+<p>The PA Manager shall verify that documents and Software items are under configuration control according to the Qualification RTEMS SMP Configuration Management Plan <a class="bibtex reference internal" href="zreferences.html#scmp" id="id4">[EDI19a]</a>.
+The input to this activity is the set of documents produced by the team, and the set of documents that are output of Configuration Management area.
+The activity consists of:</p>
+<ul class="simple">
+<li><p>Verifying in general the inputs to this task to check compliance with the ECSS requirements</p></li>
+<li><p>Verifying requirements concerning Configuration Items</p></li>
+<li><p>Verifying requirements concerning Software Change Control Board, SPRs and NCRs</p></li>
+<li><p>Verifying the Configuration (FCV and PCV)</p></li>
+<li><p>Others: tools and deliveries</p></li>
+</ul>
+<p>The evidence is the corresponding verification stated in Software Product Assurance Report, the records from the CCB meetings and the Audit results on configuration management.</p>
+</section>
+</section>
+<section id="software-dependability-and-safety">
+<h2><span class="section-number">6.3. </span>Software Dependability and safety<a class="headerlink" href="#software-dependability-and-safety" title="Permalink to this headline">¶</a></h2>
+<p>The Qualification RTEMS SMP project is classified as category level -B- for the RTEMS source code whereas the Qualification toolchain is partially developed at category level C and partially at category level D.
+Category level reduction techniques (e.g. combine sub-systems with lower level of criticality) are not envisaged.
+In the RTEMS Improvement, a SFW FMECA was produced. The table below presents the requirements raised in the FMECA and a view how they could be or not applicable to the Qualification RTEMS SMP.</p>
+<span id="table-swfmeca2"></span><table class="colwidths-given longtable docutils align-default" id="id17">
+<caption><span class="caption-number">Table 6.1 </span><span class="caption-text">RTEMS Improvement FMECA applied to Qualification RTEMS SMP</span><a class="headerlink" href="#id17" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 22%" />
+<col style="width: 9%" />
+<col style="width: 4%" />
+<col style="width: 9%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>FAILURE ID</p></th>
+<th class="head"><p>SW 
+Component
+(SDD)</p></th>
+<th class="head"><p>SW 
+Sub-Component
+(SDD)</p></th>
+<th class="head"><p>Failure Mode</p></th>
+<th class="head"><p>Failure Cause</p></th>
+<th class="head"><p>Local Effects</p></th>
+<th class="head"><p>End Effects</p></th>
+<th class="head"><p>Severity</p></th>
+<th class="head"><p>Failure Detection</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-01</p></td>
+<td><p>RTEMS API</p></td>
+<td><p>Common</p></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Common functionality.
+2.Fault in the interfaces or other functions invoking this functionality.</p></td>
+<td><p>1.The “Task Manager” cannot: clear the attributes given a mask; Determine if the attributes of a task say it is floating point; Determine if the attributes state if it is a system task; Set a new set of attributes into another one; Get the interrupt level of a mode set; Determine if the preemptive mode is set on a mode set; Determine if the timeslice mode is set on a mode set; Set the interrupt level of a given mode set; Determine if a name is valid; Determine if the status is successful</p>
+<p>2.The “Semaphore Manager” cannot determine: if the attributes of a semaphore say it is binary; if the attributes of a semaphore say it is a counting semaphore; if the attributes of a semaphore say it is has the inherence protocol; if the attributes say if it is priority; if the attributes of a semaphore say it is has the ceiling protocol; if the attributes of a semaphore say it is a simple binary semaphore; if a given mode set has the no wait mode; if a name is valid.</p>
+<p>3.The “Message Queue Manager” cannot determine: if the attributes say if it is priority; if a given mode set has the no wait mode; if a name is valid.</p>
+<p>4.The “Timer Manager” cannot: determine if the attributes state if it is a system task; set a new set of attributes into another one; determine if a name is valid
+Build a name</p>
+<p>5.The “Event Manager” cannot: remove an event set given an event set mask; set an event set given an event set condition; determine if an event set is empty
+Post a set of events into an event set; determine if any of the events are set on a given event set; determine if a given mode set has the no wait mode</p>
+<p>6.The “Rate Monotonic” cannot determine if a name is valid.</p>
+<p>7.The “User Extension Manager” cannot determine if a name is valid.</p>
+<p>8.The User Application cannot Build a Name.</p>
+<p>9.The Barrier Manager cannot determine if the name is valid</p>
+<p>10.The Partition manager cannot determine if the name is valid</p>
+<p>11.The Region manager cannot determine if the name is valid</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+<p>The RTEMS status codes reported are:</p>
+<p>RTEMS_​SUCCESSFUL</p>
+<p>RTEMS_​TASK_EXITTED</p>
+<p>RTEMS_​INVALID_​NAME</p>
+<p>RTEMS_​INVALID_​ID</p>
+<p>RTEMS_​TOO_MANY</p>
+<p>RTEMS_​TIMEOUT</p>
+<p>RTEMS_​OBJECT_​WAS_​DELETED</p>
+<p>RTEMS_​INVALID_​SIZE</p>
+<p>RTEMS_​INVALID_​ADDRESS</p>
+<p>RTEMS_​INVALID_​NUMBER</p>
+<p>RTEMS_​NOT_​DEFINED</p>
+<p>RTEMS_​RESOURCE_​IN_​USE</p>
+<p>RTEMS_​UNSATISFIED</p>
+<p>RTEMS_​INCORRECT_​STATE</p>
+<p>RTEMS_​ALREADY_​SUSPENDED</p>
+<p>RTEMS_​ILLEGAL_​ON_​SELF</p>
+<p>RTEMS_​CALLED_​FROM_​ISR</p>
+<p>RTEMS_​INVALID_​PRIORITY</p>
+<p>RTEMS_​INVALID_​CLOCK</p>
+<p>RTEMS_​NOT_​CONFIGURED</p>
+<p>RTEMS_​NOT_​OWNER_​OF_​RESOURCE</p>
+<p>RTEMS_​INTERNAL_​ERROR</p>
+<p>RTEMS_​NO_MEMORY</p>
+<p>RTEMS_​IO_​ERROR</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>Fault in the Common functionality.</p></td>
+<td><p>1.The “Task Manager” erroneously: clear the attributes given a mask; Determine if the attributes of a task say it is floating point; Determine if the attributes state if it is a system task; Set a new set of attributes into another one; Get the interrupt level of a mode set; Determine if the preemptive mode is set on a mode set; Determine if the timeslice mode is set on a mode set; Set the interrupt level of a given mode set; Determine if a name is valid; Determine if the status is successful</p>
+<p>2.The “Semaphore Manager” erroneously determine: if the attributes of a semaphore say it is binary; if the attributes of a semaphore say it is a counting semaphore; if the attributes of a semaphore say it is has the inherence protocol; if the attributes say if it is priority; if the attributes of a semaphore say it is has the ceiling protocol; if the attributes of a semaphore say it is a simple binary semaphore; if a given mode set has the no wait mode; if a name is valid.</p>
+<p>3.The “Message Queue Manager” erroneously determine: if the attributes say if it is priority; if a given mode set has the no wait mode; if a name is valid.</p>
+<p>4.The “Timer Manager” erroneously determine if the attributes state if it is a system task; set a new set of attributes into another one; determine if a name is valid
+Build a name</p>
+<p>5.The “Event Manager” erroneously remove an event set given an event set mask; set an event set given an event set condition; determine if an event set is empty
+Post a set of events into an event set; determine if any of the events are set on a given event set; determine if a given mode set has the no wait mode</p>
+<p>6.The “Rate Monotonic” erroneously determine if a name is valid.</p>
+<p>7.The “User Extension Manager” erroneously determine if a name is valid.</p>
+<p>8.The User Application erroneously Build a Name.</p>
+<p>9.The Barrier Manager erroneously build the name</p>
+<p>10.The Partition Manager errouneously build the name and buffer size and area are aligned</p>
+<p>11.The Region Manager errouneuosly build the name</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The Common functionality cannot manage the events sets, mode sets, attribute sets, status and names.</p>
+<p>2.The “Task Manager”, “Semaphore Manager”, “Message Queue Manager”, “Timer Manager”, “Event Manager”, “Rate Monotonic Manager”, “User Extension Manager” and User Application cannot use the common functionality.</p>
+<p>3.Barrier, Partition and Region Manager cannot use the common functionality.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-04</p></td>
+<td></td>
+<td><p>Clock Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Clock Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Clock Manager” cannot obtain a time value in the internal time format from TOD.</p>
+<p>2.The “Clock Manager” cannot obtain the system uptime from TOD.</p>
+<p>3.The “RTEMS API” on “Super API” cannot initialize the Clock Manager.</p>
+<p>4.The User Application cannot set the current date and time.</p>
+<p>5.The “Shared Between BSPs” component cannot set nanosecond extension and announce the passage of a clock tick.</p>
+</td>
+<td><p>Unable to manage the Time in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failures.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+<p>3.The failure will be visible to the User Application if is unable to set the current date and time.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-05</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Clock Manager functionality</p></td>
+<td><p>1.The “Clock Manager” cannot set the current time of the day (TOD).</p>
+<p>2.The “Clock Manager” cannot increment the number of clock ticks of the current time of day (TOD).</p>
+<p>3.The User Application cannot get the uptime, the current date and time.</p>
+<p>4.The “Task Manager” cannot convert time of day to seconds and determine if a time of day is valid.</p>
+<p>5.The “Timer Manager” cannot convert time of day to seconds and determine if a time of day is valid.</p>
+<p>6.The “Clock Manager” cannot update the number of clock ticks elapsed in the “Watchdog Handler ” and “Time Of Day Handler”.</p>
+</td>
+<td><p>Unable to manage the Time in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failures.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+<p>3.The failure will be visible to the User Application if is unable to set the current date and time.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-06</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Clock Manager functionality</p>
+<p>2.Fault in the Clock Manager functionality</p>
+</td>
+<td><p>1.Erroneous set of the current time of the day by the “Clock Manager”.</p>
+<p>2.Erroneous increment of the number of clock ticks for the current time of day by the “Clock Manager”.</p>
+<p>3.The “Clock Manager” receives an erroneous time value in the internal time format.</p>
+<p>4.The “Clock Manager” receives an erroneous value for the  system uptime.</p>
+<p>5.The “RTEMS API” on “Super API” initialize erroneously the “Clock Manager”.</p>
+<p>6.The User Application set an erroneous value in the current date and time.</p>
+<p>7.The “Shared Between BSPs” component erroneously set nanosecond extension and announce the passage of a clock tick.</p>
+<p>8.The User Application get an erroneous value for the uptime and an erroneous date and time.</p>
+<p>9.The “Task Manager” convert erroneously the time of day to seconds. The  “Task Manager” could determine erroneously that a time of day is valid.</p>
+<p>10.The “Timer Manager” convert erroneously the time of day to seconds. The “Timer Manager” could determine erroneously that a time of day is valid.</p>
+<p>11.The Watchdog Handler update erroneously the number of clock ticks elapsed</p>
+</td>
+<td><p>Erroneous Time in the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Fatal Error.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-07</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.RTEMS cannot manage the time in RTEMS.</p>
+<p>2.RTEMS internal components cannot access to the current time.</p>
+<p>3.The User Application cannot access to the current time in RTEMS.</p>
+</td>
+<td><p>Unable to manage the Time in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Fatal Error.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-08</p></td>
+<td></td>
+<td><p>Event Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Event Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Event Manager.</p>
+<p>2.The User Application cannot send an event.</p>
+<p>3.The Event Manager cannot synchronize the Threads.</p>
+<p>4.The Watchdog Handler cannot specify that a routine must be called if a timeout is reached.</p>
+<p>5.The “Thread Handler” cannot determine the status of the Threads.</p>
+</td>
+<td><p>Unable to synchronize the Threads</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-09</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Event Manager functionality</p></td>
+<td><p>1.The User Application cannot receive an event.</p>
+<p>2.The Watchdog Handler cannot determine if a watchdog is active.</p>
+<p>3.The Watchdog Handler cannot specify that a routine must be called if a timeout is reached.</p>
+<p>4.The “Thread Handler” cannot manage the Threads events.</p>
+<p>5.The Event Manager cannot invoke “ISR Handler” to Enable/Disable interrupts.</p>
+</td>
+<td><p>Unable to synchronize the Threads</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-10</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Event Manager functionality</p>
+<p>2.Fault in the Event Manager functionality</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Event Manager.</p>
+<p>2.The User Application send erroneously an event.</p>
+<p>3.The User Application receive erroneously an event.</p>
+<p>4.The Watchdog Handler determine erroneously that a watchdog is active.</p>
+<p>5.The Watchdog Handler erroneously specify that a routine must be called if a timeout is reached</p>
+<p>6.The “Thread Handler” determine erroneously the status of the Threads.</p>
+<p>7.The “Thread Handler” erroneously manage the Threads events.</p>
+<p>8.The Event Manager erroneously Enable/Disable interrupts (“ISR Handler”).</p>
+</td>
+<td><p>Erroneous synchronization of the Threads</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-11</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The User Application cannot send and receive events.</p>
+<p>2.The Event Manager cannot synchronize the Threads.</p>
+</td>
+<td><p>Unable to synchronize the Threads</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-12</p></td>
+<td></td>
+<td><p>Interrupt Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Interrupt Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Interrupt Manager.</p>
+<p>2.The User Application cannot establish a routine to catch a specified interrupt; disable interrupts; enable interrupts; flash interrupts.</p>
+<p>3.The “SPARC ERC32 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>4.The “SPARC Leon2 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>5.The “SPARC Leon3 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>6.The “Interrupt Manager” cannot determine if the user routine is a valid interrupt service routine address and if the interrupt vector is valid (from “ISR Handler”).</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+<p>3.The System will hang up.</p>
+<p>4.The erroneous enable/disable of interrupts could lead to the race condition (e.g. a global variable  accessed by a Task and an  ISR).</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-13</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Interrupt Manager functionality</p></td>
+<td><p>1.The User Application cannot establish a routine to catch a specified interrupt and cannot determine if an interrupt is in progress.</p>
+<p>2.The “SPARC ERC32 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>3.The “SPARC Leon2 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>4.The “SPARC Leon3 BSP” cannot establish a routine to catch a specified interrupt.</p>
+<p>5.The impossibility to enable/disable the Interruptions could hang up the system.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+<p>3.The System will hang up.</p>
+<p>4.The erroneous enable/disable of interrupts could lead to the race condition (e.g. a global variable  accessed by a Task and an  ISR).</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-14</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Interrupt Manager functionality</p>
+<p>2.Fault in the Interrupt Manager functionality</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Interrupt Manager.</p>
+<p>2.The User Application erroneously: establish a routine to catch a specified interrupt; disable interrupts; enable interrupts; flash interrupts.</p>
+<p>3.The “SPARC ERC32 BSP” establish erroneously a routine to catch a specified interrupt.</p>
+<p>4.The “SPARC Leon2 BSP” establish erroneously a routine to catch a specified interrupt.</p>
+<p>5.The “SPARC Leon3 BSP” establish erroneously a routine to catch a specified interrupt.</p>
+<p>6.The User Application establish erroneously a routine to catch a specified interrupt and could determine erroneously if an interrupt is in progress.</p>
+<p>7.The erroneous enable/disable of the Interruptions could hang up the system.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+<p>3.The System will hang up.</p>
+<p>4.The erroneous enable/disable of interrupts could lead to the race condition (e.g. a global variable  accessed by a Task and an  ISR).</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-15</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The “Interrupt Manager” is unable to disable/enable the interrupts.</p></td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+<p>3.The System will hang up.</p>
+<p>4.The erroneous enable/disable of interrupts could lead to the race condition (e.g. a global variable  accessed by a Task and an  ISR).</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-16</p></td>
+<td></td>
+<td><p>Message Queue Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Message Queue Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Message Queue Manager.</p>
+<p>2.The User Application cannot broadcast a message to a message queue.</p>
+<p>3.The User Application cannot create a message queue</p>
+<p>4.The User Application cannot delete a message queue.</p>
+<p>5.The User Application cannot flush a message queue.</p>
+<p>6.The User Application cannot receive a message from a message queue</p>
+<p>7.The User Application cannot send a message to a message queue.</p>
+<p>8.The User Application cannot send a message to a message queue with high priority.</p>
+<p>9.The Message Queue Manager cannot interact with the “Message Queue Handler”</p>
+</td>
+<td><p>Unable to communicate/synchronize Threads with Message Queues</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-17</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Message Queue Manager functionality</p></td>
+<td><p>1.The User Application cannot broadcast a message to a message queue.</p>
+<p>2.The User Application cannot create a message queue</p>
+<p>3.The User Application cannot get the number of pending messages</p>
+<p>4.The User Application cannot obtain the message queue identifier from its name.</p>
+<p>5.The User Application cannot receive a message from a message queue</p>
+<p>6.The Message Queue Manager cannot synchronize the Threads  through the passage of messages from one thread to another(s).</p>
+<p>7.The “Object Handler” cannot allocate an object to the “Message Queue Manager”.</p>
+<p>8.The Message Queue Manager cannot interact with the “Message Queue Handler”.</p>
+</td>
+<td><p>Unable to communicate/synchronize Threads with Message Queues</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-18</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Message Queue Manager functionality</p>
+<p>2.Fault in the Message Queue Manager functionality</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Message Queue Manager.</p>
+<p>2.The User Application broadcast a message to a erroneous message queue.</p>
+<p>3.The User Application create a erroneous message queue.</p>
+<p>4.The User Application delete erroneously a message queue.</p>
+<p>5.The User Application flush erroneously a message queue.</p>
+<p>6.The User Application receive erroneously a message from a message queue</p>
+<p>7.The User Application send a message to a erroneous message queue.</p>
+<p>8.The User Application send a message to a erroneous message queue with high priority. The User Application send a high priority message to a message queue with low priority.</p>
+<p>9.The Message Queue Manager synchronize erroneously the Threads.</p>
+<p>10.The User Application get a erroneous number of pending messages.</p>
+<p>11.The User Application obtain a erroneous message queue identifier.</p>
+</td>
+<td><p>Erroneous synchronization of the Threads</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-19</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The User Application cannot send and receive messages to/from the Message Queue.</p>
+<p>2.The Message Queue Manager cannot synchronize the Threads  through the passage of messages from one thread to another(s).</p>
+</td>
+<td><p>Unable to communicate/synchronize Threads with Message Queues</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-20</p></td>
+<td></td>
+<td><p>Rate Monotonic Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Rate Monotonic Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Rate Monotonic Manager.</p>
+<p>2.The User Application cannot cancel a rate monotonic.</p>
+<p>3.The User Application cannot create a rate monotonic.</p>
+<p>4.The User Application cannot delete a rate monotonic.</p>
+<p>5.The User Application cannot refresh a period of a rate monotonic.</p>
+<p>6.The Rate Monotonic Manager cannot produce periodic tasks.</p>
+</td>
+<td><p>Unable to produce periodic tasks and may block tasks</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Failure.</p></td>
+<td><p>[SW-FMECA-5]</p>
+<p>[SW-FMECA-6]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-21</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Rate Monotonic Manager functionality</p></td>
+<td><p>1.The User Application cannot create a rate monotonic.</p>
+<p>2.The User Application cannot obtain a rate monotonic identifier from its name</p>
+<p>3.The User Application cannot get the status of a rate monotonic.</p>
+<p>4.The User Application cannot refresh a period of a rate monotonic.</p>
+<p>5.The Rate Monotonic Manager cannot produce periodic tasks.</p>
+<p>6.The “Object Handler” cannot allocate an object.</p>
+<p>7.The “Watchdog Handler” cannot Initialize/Re-initialize a watchdog.</p>
+</td>
+<td><p>Unable to produce periodic tasks and may block tasks</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failure.</p>
+<p>2.If the User Application is trying to refresh a period of a rate monotonic and if the period has already been passed an error is triggered.</p>
+</td>
+<td><p>[SW-FMECA-5]</p>
+<p>[SW-FMECA-6]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-22</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Rate Monotonic Manager functionality</p>
+<p>2.Fault in the Rate Monotonic Manager functionality</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Rate Monotonic Manager.</p>
+<p>2.The User Application cancel erroneously a rate monotonic.</p>
+<p>3.The User Application create erroneously a rate monotonic.</p>
+<p>4.The User Application delete erroneously a rate monotonic.</p>
+<p>5.The User Application refresh erroneously a period of a rate monotonic.</p>
+<p>6.The Rate Monotonic Manager produce erroneous periodic tasks.</p>
+<p>7.The User Application obtain a erroneous rate monotonic identifier from its name.</p>
+<p>8.The User Application get the wrong status of a rate monotonic.</p>
+<p>9.The “Watchdog Handler” Initialize/Re-initialize an erroneous watchdog.</p>
+</td>
+<td><p>Erroneous produce of periodic tasks</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failure.</p>
+<p>2.If the User Application is trying to refresh a period of a rate monotonic and if the period has already been passed an error is triggered.</p>
+</td>
+<td><p>[SW-FMECA-5]</p>
+<p>[SW-FMECA-6]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-23</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The User Application cannot manage the Rate Monotonic.</p>
+<p>2.The Rate Monotonic Manager cannot produce periodic tasks.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Failure.</p></td>
+<td><p>[SW-FMECA-5]</p>
+<p>[SW-FMECA-6]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-24</p></td>
+<td></td>
+<td><p>Semaphore Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Semaphore Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Semaphore Manager.</p>
+<p>2.The User Application cannot create a semaphore.</p>
+<p>3.The User Application cannot delete a semaphore</p>
+<p>4.The User Application cannot flush a semaphore</p>
+<p>5.The User Application cannot obtain a semaphore</p>
+<p>6.The User Application cannot release a semaphore</p>
+<p>7.The Semaphore Manager cannot synchronize the Threads through the use of Semaphores.</p>
+</td>
+<td><p>Unable to Synchronize Threads using a Semaphore</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Failures.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-25</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Semaphore Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The User Application cannot create a semaphore.</p>
+<p>2.The User Application cannot flush a semaphore</p>
+<p>3.The User Application cannot obtain a semaphore identifier from its name</p>
+<p>4.The User Application cannot obtain a semaphore.</p>
+<p>5.The User Application cannot release a semaphore</p>
+<p>6.The Semaphore Manager cannot synchronize the Threads through the use of Semaphores.</p>
+<p>7.The “Object Handler” cannot allocate an object.</p>
+<p>8.The “Thread Handler” cannot enable/disable task dispatching.</p>
+</td>
+<td><p>Unable to Synchronize Threads using a Semaphore</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Failures.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-26</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>Fault in the Semaphore Manager functionality.</p></td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Semaphore Manager.</p>
+<p>2.The User Application create a erroneous semaphore (binary instead of counting semaphore or vice versa).</p>
+<p>3.The User Application delete a erroneous semaphore</p>
+<p>4.The User Application flush a erroneous semaphore</p>
+<p>5.The User Application obtain a erroneous semaphore</p>
+<p>6.The User Application erroneously release a semaphore</p>
+<p>7.The User Application obtain a different semaphore identifier from its name</p>
+<p>8.The Semaphore Manager cannot synchronize the Threads through the use of Semaphores.</p>
+<p>9.The “Thread Handler” erroneously enable/disable task dispatching.</p>
+</td>
+<td><p>Erroneous handling of a Semaphore</p></td>
+<td><p>2</p></td>
+<td><p>The User Application shall receive an error reporting the Failures.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-27</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The Semaphore Manager cannot synchronize the Threads through the use of Semaphores.</p>
+<p>2.The Threads launched by the User Application cannot use Semaphores.</p>
+</td>
+<td><p>Unable to Synchronize Threads using a Semaphore</p></td>
+<td><p>2</p></td>
+<td><p>The User Application could hang up.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-28</p></td>
+<td></td>
+<td><p>Task Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Task Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Task Manager.</p>
+<p>2.The Timer Manager cannot create a task or start a task.</p>
+<p>3.The User Application cannot Create, Start, Restart, Suspend, Resume or Delete a task.</p>
+<p>4.The User Application cannot change the mode of a task</p>
+<p>5.The User Application cannot set a task note</p>
+<p>6.The User Application cannot set a task priority</p>
+<p>7.The User Application cannot add a variable to a task</p>
+<p>8.The User Application cannot delete a variable of a task</p>
+<p>9.The User Application cannot sleep a task for a specified number of clock ticks</p>
+<p>10.The User Application cannot sleep a task until a wall time is reached.</p>
+<p>11.The Task Manager cannot manage the Threads.</p>
+<p>12.The “Object Handler” cannot allocate an object.</p>
+<p>13.The “Workspace Handler” cannot Allocate/Deallocate memory space</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The User Application and RTEMS could hang up.</p>
+<p>3.If RTEMS cannot Allocate/Deallocate memory space an error is reported to the User Application.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-29</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Task Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The Timer Manager cannot create a task.</p>
+<p>2.The Timer Manager cannot determine if a priority is valid for a user task.</p>
+<p>3.The User Application cannot Create, Start, Restart, Suspend or Resume Task.</p>
+<p>4.The User Application cannot get a task note</p>
+<p>5.The User Application cannot get a task identifier from its name</p>
+<p>6.The User Application cannot determine if a task is suspended.</p>
+<p>7.The User Application cannot change the mode of a task</p>
+<p>8.The User Application cannot set a task priority</p>
+<p>9.The User Application cannot get a variable of a task</p>
+<p>10.The User Application cannot sleep a task for a specified number of clock ticks</p>
+<p>11.The User Application cannot sleep a task until a wall time is reached.</p>
+<p>12.The Task Manager cannot manage the Threads.</p>
+<p>13.The “Workspace Handler” cannot Allocate/Deallocate memory space</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The User Application and RTEMS could hang up.</p>
+<p>3.If RTEMS cannot Allocate/Deallocate memory space an error is reported to the User Application.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-30</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>Fault in the Task Manager functionality.</p></td>
+<td><p>1.The “RTEMS API” on “Super API” initialize erroneously the Task Manager.</p>
+<p>2.The Timer Manager create erroneously a task or start erroneously a task.</p>
+<p>3.The User Application erroneously Create, Start, Restart, Suspend, Resume or Delete a task.</p>
+<p>4.The User Application change erroneously the mode of a task</p>
+<p>5.The User Application set an erroneous task note</p>
+<p>6.The User Application set an erroneous task priority</p>
+<p>7.The User Application add a variable to an erroneous task</p>
+<p>8.The User Application delete a variable of an erroneous task</p>
+<p>9.The User Application sleep erroneously a task for a specified number of clock ticks</p>
+<p>10.The User Application sleep erroneously a task until a wall time is reached.</p>
+<p>11.The Task Manager manage erroneously the Threads.</p>
+<p>12.The Timer Manager determine that a erroneous priority is valid for a user task.</p>
+<p>13.The User Application get an erroneous task note</p>
+<p>14.The User Application get an erroneous task identifier from its name</p>
+<p>15.The User Application determine erroneously if a task is suspended (the task is not suspended).</p>
+<p>16.The User Application cannot get a variable of a task</p>
+<p>17.The “Workspace Handler” Allocate/Deallocate erroneously memory space.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The User Application and RTEMS could hang up.</p>
+<p>3.If  RTEMS erroneously Allocate/Deallocate memory space, the failure could not be detected if no FATAL_ERROR occurs.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-31</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The Task Manager cannot manage the Threads.</p>
+<p>2.The User Application cannot Create, Start, Restart, Suspend or Resume Tasks.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The User Application and RTEMS could hang up.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-32</p></td>
+<td></td>
+<td><p>Timer Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Timer Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Timer Manager.</p>
+<p>2.The User Application cannot Create, Cancel, Delete or reset a timer</p>
+<p>3.The User Application cannot fire a timer after a number of clock ticks</p>
+<p>4.The User Application cannot fire a timer when a wall time is reached</p>
+<p>5.The User Application cannot initialize timer server task</p>
+<p>6.The User Application cannot fire a timer after a number of clock ticks in the time server task.</p>
+<p>7.The User Application cannot fire a timer when a wall time is reached in the time server task</p>
+</td>
+<td><p>Unable to manage the Timers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-33</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Timer Manager functionality</p></td>
+<td><p>1.The User Application cannot create a timer.</p>
+<p>2.The User Application cannot fire a timer after a number of clock ticks.</p>
+<p>3.The User Application cannot fire a timer when a wall time is reached</p>
+<p>4.The User Application cannot obtain a timer name from its identifier.</p>
+<p>5.The User Application cannot fire a timer after a number of clock ticks in the time server task.</p>
+<p>6.The User Application cannot fire a timer when a wall time is reached in the time server task</p>
+<p>7.The “Object Handler” cannot allocate an object.</p>
+<p>8.The “Watchdog Handler” cannot adjust the number of clock ticks of the watchdog chain.</p>
+<p>9.The “Watchdog Handler” cannot initialize or remove a watchdog timer.</p>
+</td>
+<td><p>Unable to manage the Timers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-1-34</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Timer Manager functionality</p>
+<p>2.Fault in the Timer Manager functionality</p>
+</td>
+<td><p>1.The User Application erroneously Create, Cancel, Delete or reset a timer</p>
+<p>2.The User Application fire an erroneous timer after a number of clock ticks</p>
+<p>3.The User Application fire an erroneous timer when a wall time is reached</p>
+<p>4.The User Application initialize erroneously the timer server task.</p>
+<p>5.The User Application fire an erroneous timer after a number of clock ticks in the time server task.</p>
+<p>6.The User Application fire an erroneous timer when a wall time is reached in the time server task</p>
+<p>7.The “RTEMS API” on “Super API” initialize erroneously the “Timer Manager”.</p>
+<p>8.The “Timer Manager” convert erroneously the time of day to seconds. The “Timer Manager” could determine erroneously that a time of day is valid.</p>
+<p>9.The User Application obtains an erroneous timer name from its identifier.</p>
+</td>
+<td><p>Erroneous management of the Timers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The current time accuracy can only be checked by the User Application when it is synchronized with a “Time Server” in the Ground facilities.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-1-35</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The Timer Manager cannot manage the Timers on RTEMS.</p></td>
+<td><p>Unable to manage the Timers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-01</p></td>
+<td><p>Super API</p></td>
+<td><p>RTEMS API</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the RTEMS API functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>The RTEMS API cannot be initialized by the “Initialization Manager” (FATAL_ERROR).</p></td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the RTEMS API functionality</p>
+<p>2.Fault in the RTEMS API functionality</p>
+</td>
+<td><p>Erroneous Initialization of the RTEMS API (FATAL_ERROR).</p></td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The RTEMS API cannot be initialized (FATAL_ERROR).</p></td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-04</p></td>
+<td></td>
+<td><p>Initialization Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Initialization Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The Initialization Manager cannot initialize the RTEMS components (FATAL_ERROR).</p>
+<p>2.The Initialization Manager cannot initialize the RTEMS Multi-Threading Environment.</p>
+<p>3.The Initialization Manager cannot start the RTEMS Multi-Threading Environment.</p>
+<p>4.The User Application cannot Shutdown RTEMS.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.The impossibility to shutdown RTEMS  cannot be detected.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-05</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Initialization Manager functionality</p>
+<p>2.Fault in the Initialization Manager functionality</p>
+</td>
+<td><p>1.Erroneous Initialization of the RTEMS Components (FATAL_ERROR).</p>
+<p>2.The Initialization Manager initialize erroneously the RTEMS Multi-Threading Environment.</p>
+<p>3.The Initialization Manager start erroneously the RTEMS Multi-Threading Environment.</p>
+<p>4.The User Application cannot Shutdown RTEMS.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.The impossibility to shutdown RTEMS  cannot be detected.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-06</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.RTEMS Components cannot be initialized (FATAL_ERROR).</p>
+<p>2.Initialization Manager is unable to initialize the RTEMS Multi-Threading Environment.</p>
+<p>3.The Initialization Manager is unable to start the RTEMS Multi-Threading Environment.</p>
+<p>4.The User Application cannot Shutdown RTEMS.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.The impossibility to shutdown RTEMS  cannot be detected.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-11</p></td>
+<td></td>
+<td><p>Fatal Error Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Fatal Error Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Shared between BSPs” component cannot announce that a fatal error has occurred in the System.</p>
+<p>2.The User Application cannot announce that a fatal error has occurred.</p>
+</td>
+<td><p>Unable to handle the Fatal Errors</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application is able to detect if a FATAL ERROR is not raised as expected (the user error handler is not invoked).</p>
+<p>2.The FATAL ERRORS raised by the “Shared Between BSPs” cannot be detected.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-12</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Fatal Error Manager functionality</p>
+<p>2.Fault in the Fatal Error Manager functionality</p>
+</td>
+<td><p>1.The “Shared between BSPs” component report that a fatal error has occurred in the System. However, no error has occurred.</p>
+<p>2.The “Shared between BSPs” component do not report that a fatal error occurred in the System.</p>
+<p>3.The User Application report that a fatal error has occurred. However, no error has occurred.</p>
+<p>4.The “Fatal Error Manager” reports errors not occurred to the “Internal Error Handler”.</p>
+</td>
+<td><p>Erroneous handling of the Fatal Errors</p></td>
+<td><p>2</p></td>
+<td><p>1.If the Internal Errors Handler receives the report of errors not occurred, the “failure” is reported to the User Application.</p>
+<p>2.If the Internal Error Handler do not receive the report of the Fatal Errors, the Failure will not be detected.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-13</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Shared between BSPs” component cannot announce that a fatal error has occurred in the System.</p>
+<p>2.The User Application cannot announce that a fatal error has occurred.</p>
+</td>
+<td><p>Unable to handle the Fatal Errors</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application is able to detect if a FATAL ERROR is not raised as expected (the user error handler is not invoked).</p>
+<p>2.The FATAL ERRORS raised by the “Shared Between BSPs” cannot be detected.</p>
+<p>3.The User Application could hang up.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-14</p></td>
+<td></td>
+<td><p>User Extension Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the User Extension Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The Initialization Manager cannot initialize the User Extension Manager (FATAL_ERROR).</p>
+<p>2.The User Application cannot create a User Extension.</p>
+<p>3.The User Application cannot delete a User Extension.</p>
+<p>4.The User Application cannot close a device of a device driver</p>
+<p>5.The User Application cannot obtain the identifier of a user extension.</p>
+</td>
+<td><p>Unable to manage the User Extensions</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.If the User Application cannot create an User Extension, the user error handler is not installed).</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-15</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the User Extension Manager functionality</p></td>
+<td><p>The User Application cannot create a User Extension.</p></td>
+<td><p>Unable to manage the User Extensions</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The User Extension Manager does not invoke the User Error Handler.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-16</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the User Extension Manager functionality</p>
+<p>2.Fault in the User Extension Manager functionality</p>
+</td>
+<td><p>1.Erroneous initialization of the User Extension Manager (FATAL_ERROR).</p>
+<p>2.The User Application create an erroneous User Extension.</p>
+<p>3.The User Application delete an erroneous User Extension.</p>
+<p>4.The User Application close an erroneous device of a device driver</p>
+<p>5.The User Application obtain a wrong identifier of a user extension.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-17</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The User Application cannot manage (Create, Delete or obtain) a user extension.</p></td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>The User Application and RTEMS will hang up.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-18</p></td>
+<td></td>
+<td><p>Configuration</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Configuration functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>The application resources cannot be configured (stack size, maximum threads, maximum semaphores, maximum message queues, etc).</p></td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>RTEMS should not be initialized, if the application resources are not configured.</p></td>
+<td><p>[SW-FMECA-12]</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-2-19</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Configuration functionality</p>
+<p>2.Fault in the Configuration functionality</p>
+</td>
+<td><p>The application resources is erroneously configured (stack size, maximum threads, maximum semaphores, maximum message queues, etc).</p></td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.This failure could lead to the loss of the Operating System, for the resources wrongly configured.</p>
+<p>2.RTEMS should not be initialized, if the application resources are not configured.</p>
+</td>
+<td><p>RTEMS should test in range the configuration values, to avoid the wrong behaviour of the System.</p>
+<p>[SW-FMECA-9]
+[SW-FMECA-10]
+[SW-FMECA-11]
+[SW-FMECA-12]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-2-20</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The application resources cannot be configured (stack size, maximum threads, maximum semaphores, maximum message queues, etc).</p></td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>RTEMS should not be initialized, if the application resources are not configured.</p></td>
+<td><p>[SW-FMECA-12]</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-3-73</p></td>
+<td></td>
+<td><p>User Extension Handler</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the User Extension Handler functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Task Manager” and “User Extension Manager” cannot add an API extension set and a user extension set to the active list.</p>
+<p>2.The “User Extension Manager” cannot remove a user extension set from the active list.</p>
+<p>3.The “Internal Error Occurred” cannot invoke the appropriate user extension routine when a fatal error occurs.</p>
+<p>4.The User Extension Handler cannot be initialized by the “Initialization Manager” (FATAL_ERROR).</p>
+<p>5.The “Thread Handler” cannot invoke the appropriate user extension routines when a thread begins, exits, starts, is created, is deleted, is restarted and when a Thread dispatch occurs.</p>
+</td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failures.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.The FATAL ERRORS will not be detected by the User Application, since the User Extension Error Handler is invoked by the User Extension Handler component.</p>
+</td>
+<td><p>The report of this error is only included in the requirements for the User extension creation. However, for the other cases the report of errors is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-3-74</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the User Extension Handler functionality</p>
+<p>2.Fault in the User Extension Handler functionality</p>
+</td>
+<td><p>1.Erroneous add of an API extension set and a user extension set to the active list by the “Task Manager” and “User Extension Manager” .</p>
+<p>2.Erroneous remove of a user extension set from the active list by the “User Extension Manager”.</p>
+<p>3.Erroneous invocation or no invocation of the appropriate user extension routine when a fatal error occurs by the “Internal Error Occurred” .</p>
+<p>4.Erroneous Initialization of the User Extension Handler (FATAL_ERROR).</p>
+<p>5.Erroneous invocation or no invocation of the appropriate user extension routines when a thread begins, exits, starts, is created, is deleted, is restarted and when a Thread dispatch occurs by the “Thread Handler” .</p>
+</td>
+<td><p>Erroneous add, remove or invoke user extensions</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Failures.</p>
+<p>2.A Fatal Error in the “Initialization Manager” will not be detected, since the User Application is not yet started.</p>
+<p>3.The FATAL ERRORS will not be detected by the User Application, since the User Extension Error Handler is invoked by the User Extension Handler component.</p>
+</td>
+<td><p>The report of this error is only included in the requirements for the User extension creation. However, for the other cases the report of errors is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-3-75</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The Operating System cannot add, remove or invoke user extensions (FATAL_ERROR).</p></td>
+<td><p>Partial loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application shall receive an error reporting the Fatal Error.</p>
+<p>2.The FATAL ERRORS will not be detected by the User Application, since the User Extension Error Handler is invoked by the User Extension Handler component.</p>
+</td>
+<td><p>The report of this error is only included in the requirements for the User extension creation. However, for the other cases the report of errors is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-3-84</p></td>
+<td></td>
+<td><p>Super Core SPARC CPU Support</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Super Core SPARC CPU Support functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Thread Handler” cannot restore the CPU context with a specified context.</p>
+<p>2.The “Internal Error Handler” cannot halt the CPU (default action).</p>
+<p>3.The “ISR Handler” cannot disable, enable or flash interrupts.</p>
+<p>4.The “ISR Handler” cannot install interrupt vector</p>
+<p>5.The “ISR Handler” cannot set the current interrupt level to the specified</p>
+<p>6.The “ISR Handler” cannot install the RTEMS handler for the specified vector.</p>
+<p>7.The “SPARC ERC32 BSP” cannot install a specified handler as a “raw” non-executive supported trap handler.</p>
+<p>8.The “SPARC ERC32 BSP” cannot enable or disable the interrupts.</p>
+<p>9.The “SPARC Leon2 BSP” cannot install a specified handler as a “raw” non-executive supported trap handler</p>
+<p>10.The “SPARC Leon2 BSP” cannot enable or disable the interrupts</p>
+<p>11.The “SPARC Leon3 BSP” cannot install a specified handler as a “raw” non-executive supported trap handler</p>
+<p>12.The “SPARC Leon3 BSP” cannot enable or disable the interrupts</p>
+</td>
+<td><p>Completely loss of the Operating System for SPARC CPUs</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-3-85</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Super Core SPARC CPU Support functionality</p></td>
+<td><p>1.The “Thread Handler” cannot determine if idle thread is floating point intensive</p>
+<p>2.The “ISR Handler” cannot determine the maximum number of interrupts</p>
+<p>3.The “ISR Handler” cannot get the current interrupt level</p>
+<p>4.The “Address Handler” cannot get CPU alignment</p>
+<p>5.The “Heap Handler” cannot get CPU alignment</p>
+<p>6.The “Stack Handler” cannot get stack alignment</p>
+<p>7.The “SPARC ERC32 BSP” cannot get the real trap number</p>
+<p>8.The “SPARC ERC32 BSP” cannot get the synchronous/asynchronous trap number</p>
+<p>9.The “SPARC Leon2 BSP” cannot get the real trap number</p>
+<p>10.The “SPARC Leon2 BSP” cannot get the synchronous/asynchronous trap number</p>
+<p>11.The “SPARC Leon3 BSP” cannot get the real trap number</p>
+<p>12.The “SPARC Leon3 BSP” cannot get the synchronous/asynchronous trap number</p>
+<p>13.The “SPARC Leon3 BSP” cannot get the CPU alignment</p>
+</td>
+<td><p>Completely loss of the Operating System for SPARC CPUs</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-3-86</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Super Core SPARC CPU Support functionality</p>
+<p>2.Fault in the Super Core SPARC CPU Support functionality</p>
+</td>
+<td><p>1.The “Thread Handler” erroneous restore the CPU context with a specified context.</p>
+<p>2.The “Internal Error Handler” halt the CPU continuously.</p>
+<p>3.The “ISR Handler” disable, enable or flash interrupts erroneously.</p>
+<p>4.The “ISR Handler” install erroneously interrupt vector</p>
+<p>5.The “ISR Handler” wrongly set the current interrupt level to the specified</p>
+<p>6.The “ISR Handler” install erroneously the RTEMS handler for the specified vector.</p>
+<p>7.The “SPARC ERC32 BSP” install erroneously a specified handler as a “raw” non-executive supported trap handler.</p>
+<p>8.The “SPARC ERC32 BSP” enable or disable the interrupts erroneously.</p>
+<p>9.The “SPARC Leon2 BSP” install erroneously a specified handler as a “raw” non-executive supported trap handler</p>
+<p>10.The “SPARC Leon2 BSP” enable or disable the interrupts erroneously</p>
+<p>11.The “SPARC Leon3 BSP” install erroneously a specified handler as a “raw” non-executive supported trap handler</p>
+<p>12.The “SPARC Leon3 BSP” enable or disable the interrupts erroneously”</p>
+<p>13.The “Thread Handler” cannot restore the CPU context with a specified context.</p>
+<p>14.The “Thread Handler” determine erroneously that the idle thread is floating point intensive</p>
+<p>15.The “ISR Handler” determine erroneously the maximum number of interrupts</p>
+<p>16.The “ISR Handler” get erroneously the current interrupt level</p>
+<p>17.The “Address Handler” get an erroneous CPU alignment</p>
+<p>18.The “Heap Handler” get an erroneously CPU alignment</p>
+<p>19.The “Stack Handler” get stack alignment erroneously</p>
+<p>20.The “SPARC ERC32 BSP” get the real trap number</p>
+<p>21.The “SPARC ERC32 BSP” get the synchronous/asynchronous trap number erroneously</p>
+<p>22.The “SPARC Leon2 BSP” get the real trap number erroneously</p>
+<p>23.The “SPARC Leon2 BSP” get the synchronous/asynchronous trap number erroneously</p>
+<p>24.The “SPARC Leon3 BSP” get the real trap number erroneously</p>
+<p>25.The “SPARC Leon3 BSP” get the synchronous/asynchronous trap number erroneously</p>
+<p>26.The “SPARC Leon3 BSP” get the CPU alignment erroneously</p>
+</td>
+<td><p>Completely loss of the Operating System for SPARC CPUs</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+</td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-3-87</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.RTEMS cannot customize the Super Core component for SPARC CPU Support.</p>
+<p>2.RTEMS for SPARC CPUs can hang up.</p>
+</td>
+<td><p>Completely loss of the Operating System for SPARC CPUs</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p>
+<p>2.The impossibility to enable the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-4-01</p></td>
+<td><p>Shared between BSPs</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Shared between BSPs functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Shared Between SPARC” component cannot boot the System.</p>
+<p>2.The User Application cannot install the Clock Driver.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.If the System cannot be started the failure will be visible to the “Maintenance Team” in charge of the operation.</p>
+</td>
+<td><p>[SW-FMECA-13]
+[SW-FMECA-14]</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-4-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Shared between BSPs functionality</p>
+<p>2.Fault in the Shared between BSPs functionality</p>
+</td>
+<td><p>1.The “Shared Between SPARC” component boot the System using a corrupt binary (Bad checksum, not detected).</p>
+<p>2.The User Application install erroneously the Clock Driver.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>None. Undetected</p></td>
+<td><p>[SW-FMECA-13]
+[SW-FMECA-14]</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-4-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Shared Between SPARC” component cannot boot the System.</p>
+<p>2.The User Application cannot install the Clock Driver.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.If the System cannot be started the failure will be visible to the “Maintenance Team” in charge of the operation.</p>
+</td>
+<td><p>[SW-FMECA-13]
+[SW-FMECA-14]</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-5-01</p></td>
+<td><p>SPARC ERC32 BSP</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Shared between BSPs functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts (place a default handler).</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-5-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Shared between BSPs functionality</p>
+<p>2.Fault in the Shared between BSPs functionality</p>
+</td>
+<td><p>1.The “Shared Between BSPs” install erroneously the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” initialize erroneously the clock hardware.</p>
+<p>3.The “Shared Between BSPs” shutdown erroneously the clock hardware.</p>
+<p>4.The “Thread Handler” get a wrong idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” initialize erroneously all the interrupts.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-5-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts.</p>
+<p>6.The System cannot be started.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-6-01</p></td>
+<td><p>SPARC LEON2 BSP</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the SPARC LEON2 BSP functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts (place a default handler).</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-6-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the SPARC LEON2 BSP functionality</p>
+<p>2.Fault in the SPARC LEON2 BSP functionality</p>
+</td>
+<td><p>1.The “Shared Between BSPs” install erroneously the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” initialize erroneously the clock hardware.</p>
+<p>3.The “Shared Between BSPs” shutdown erroneously the clock hardware.</p>
+<p>4.The “Thread Handler” get a wrong idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” initialize erroneously all the interrupts.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-6-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts.</p>
+<p>6.The System cannot be started.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-7-01</p></td>
+<td><p>SPARC LEON3 BSP</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the SPARC LEON3 BSP functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts (place a default handler).</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-7-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the SPARC LEON3 BSP functionality</p>
+<p>2.Fault in the SPARC LEON3 BSP functionality</p>
+</td>
+<td><p>1.The “Shared Between BSPs” install erroneously the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” initialize erroneously the clock hardware.</p>
+<p>3.The “Shared Between BSPs” shutdown erroneously the clock hardware.</p>
+<p>4.The “Thread Handler” get a wrong idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” initialize erroneously all the interrupts.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-7-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Shared Between BSPs” cannot install the clock interrupt routine.</p>
+<p>2.The “Shared Between BSPs” cannot initialize the clock hardware.</p>
+<p>3.The “Shared Between BSPs” cannot shutdown the clock hardware.</p>
+<p>4.The “Thread Handler” cannot get idle thread body</p>
+<p>5.The “Shared Between SPARC BSPs” cannot initialize all the interrupts.</p>
+<p>6.The System cannot be started.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.If the User Application cannot install the Clock Driver, the failure will be visible to the User Application.</p>
+<p>2.The impossibility to initialize the Interruptions could hang up the system.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-8-01</p></td>
+<td><p>Shared between SPARC BSPs</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Shared between SPARC BSPs functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “SPARC Leon3 BSP” cannot initialize the interrupts (place a default handler).</p>
+<p>2.The “Shared Between BSPs” cannot initialize the system.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The impossibility to initialize the Interruptions could hang up the system.</p>
+<p>2.If the system is not initialized the failure is visible to the “Maintenance Team” in charge of the operation.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-8-02</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Shared between SPARC BSPs functionality</p></td>
+<td><p>The “SPARC Leon3 BSP” cannot scan for “amba” devices.</p></td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>If the system is not initialized the failure is visible to the “Maintenance Team” in charge of the operation.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-8-03</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Shared between SPARC BSPs functionality</p>
+<p>2.Fault in the Shared between SPARC BSPs functionality</p>
+</td>
+<td><p>1.The “SPARC Leon3 BSP” initialize erroneously the interrupts (place a default handler).</p>
+<p>2.The “Shared Between BSPs” initialize the system erroneously.</p>
+<p>3.The “SPARC Leon3 BSP” cannot scan for “amba” devices.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The impossibility to initialize the Interruptions could hang up the system.</p>
+<p>2.If the system is not initialized the failure is visible to the “Maintenance Team” in charge of the operation.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-8-04</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “SPARC Leon3 BSP” cannot initialize the interrupts (place a default handler).</p>
+<p>2.The “Shared Between BSPs” cannot initialize the system.</p>
+<p>3.The “SPARC Leon3 BSP” cannot scan for “amba” devices.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>1.The impossibility to initialize the Interruptions could hang up the system.</p>
+<p>2.If the system is not initialized the failure is visible to the “Maintenance Team” in charge of the operation.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-9-01</p></td>
+<td><p>Shared between CPUs</p></td>
+<td></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Shared between CPUs functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “Common” functions in the RTEMS API cannot manage the CPU Cache</p>
+<p>2.System will hang up.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>If the system hang up, the failure is visible to the “Maintenance Team” in charge of the operation.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-9-02</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Shared between CPUs functionality</p>
+<p>2.Fault in the Shared between CPUs functionality</p>
+</td>
+<td><p>1.Erroneous management of the CPU Cache by the “Common” functions in the RTEMS API.</p>
+<p>2.System will hang up.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>If the system hang up, the failure is visible to the “Maintenance Team” in charge of the operation.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-9-03</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>1.The “Common” functions in the RTEMS API cannot manage the CPU Cache</p>
+<p>2.System will hang up.</p>
+</td>
+<td><p>Completely loss of the Operating System</p></td>
+<td><p>2</p></td>
+<td><p>If the system hang up, the failure is visible to the “Maintenance Team” in charge of the operation.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-10-01</p></td>
+<td></td>
+<td><p>Barrier Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Barrier Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Barrier Manager.</p>
+<p>2.The User Application cannot Create or Delete a barrier</p>
+<p>3.The User Application cannot wait ina barrier</p>
+<p>4.The User Application cannot release a barrier</p>
+</td>
+<td><p>Unable to manage the barriers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-10-02</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Barrier Manager functionality</p></td>
+<td><p>1.The User Application cannot create a barrier.</p>
+<p>2.The User Application cannot release a barrier</p>
+<p>3.The User Application cannot wait in a barrier</p>
+<p>4.The User Application cannot delete a barrier</p>
+</td>
+<td><p>Unable to manage the barriers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-10-03</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Barrier Manager functionality</p>
+<p>2.Fault in the Barrier Manager functionality</p>
+</td>
+<td><p>1.The User Application erroneously Create or Delete a barrier</p>
+<p>2.The User Application release erroneous barrier</p>
+<p>3.The User Application wait erroneusly in the barrier</p>
+<p>4.The “RTEMS API” on “Super API” initialize erroneously the Barrier Manager”.</p>
+<p>5.The User Application obtains an erroneous barrier name from its identifier.</p>
+</td>
+<td><p>Erroneous management of the Barriers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>1.The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-10-04</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The Barrier Manager cannot manage the Barriers on RTEMS.</p></td>
+<td><p>Unable to manage the barriers in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-11-01</p></td>
+<td></td>
+<td><p>Partition Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Partition Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Partition Manager.</p>
+<p>2.The User Application cannot Create or Delete a partition</p>
+<p>3.The User Application cannot get a buffer in the partition</p>
+<p>4.The User Application cannot release a buffer</p>
+</td>
+<td><p>Unable to manage the partitions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-11-02</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Partition Manager functionality</p></td>
+<td><p>1.The User Application cannot create a partition.</p>
+<p>2.The User Application cannot return a parition</p>
+<p>3.The User Application cannot get a partition</p>
+<p>4.The User Application cannot delete a partition</p>
+</td>
+<td><p>Unable to manage the partitions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-11-03</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Partition Manager functionality</p>
+<p>2.Fault in the Partition Manager functionality</p>
+</td>
+<td><p>1.The User Application erroneously Create or Delete a partition</p>
+<p>2.The User Application return erroneous a partition</p>
+<p>3.The User Application get erroneusly a partition</p>
+<p>4.The “RTEMS API” on “Super API” initialize erroneously the Partition Manager”.</p>
+<p>5.The User Application obtains an erroneous partition name from its identifier.</p>
+</td>
+<td><p>Erroneous management of the partitions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-11-04</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The Partition Manager cannot manage the partitions on RTEMS.</p></td>
+<td><p>Unable to manage the partitions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-12-01</p></td>
+<td></td>
+<td><p>Region Manager</p></td>
+<td><p>No Inputs (Data, Commands)</p></td>
+<td><p>1.Fault in the Region Manager functionality.</p>
+<p>2.Fault in the interfaces or other functions invoking this functionality.</p>
+</td>
+<td><p>1.The “RTEMS API” on “Super API” cannot initialize the Region Manager.</p>
+<p>2.The User Application cannot Create or Delete a region</p>
+<p>3.The User Application cannot extend the region</p>
+<p>4.The User Application cannot get the segment and segment size</p>
+<p>5.The User Application cannot return the segment</p>
+<p>6.The User Application cannot resize the segment</p>
+</td>
+<td><p>Unable to manage the regions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-12-02</p></td>
+<td></td>
+<td></td>
+<td><p>No Outputs (Data, Commands)</p></td>
+<td><p>Fault in the Region Manager functionality</p></td>
+<td><p>1.The User Application cannot create a region.</p>
+<p>2.The User Application cannot extend a region</p>
+<p>3.The User Application cannot return a partition</p>
+<p>4.The User Application cannot delete a partition</p>
+<p>5.The User Application cannot resize a partition</p>
+</td>
+<td><p>Unable to manage the regions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS-FM-S-12-03</p></td>
+<td></td>
+<td></td>
+<td><p>Erroneous Handling of Data and Commands (Malfunction of the functionality)</p></td>
+<td><p>1.Erroneous initialization of the Region Manager functionality</p>
+<p>2.Fault in the Region Manager functionality</p>
+</td>
+<td><p>1.The User Application erroneously Create or Delete a region</p>
+<p>2.The User Application return erroneous a region</p>
+<p>3.The User Application get erroneusly a partition segment</p>
+<p>4.The “RTEMS API” on “Super API” initialize erroneously the Region Manager”.</p>
+<p>5.The User Application obtains an erroneous region name from its identifier.</p>
+</td>
+<td><p>Erroneous management of the regions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>RTEMS-FM-S-12-04</p></td>
+<td></td>
+<td></td>
+<td><p>Loss of Function</p></td>
+<td><p>Fatal error in the functionality</p></td>
+<td><p>The Region Manager cannot manage the regions on RTEMS.</p></td>
+<td><p>Unable to manage the regions in RTEMS</p></td>
+<td><p>2</p></td>
+<td><p>The User Application, if possible, shall receive an error reporting the Failure.</p></td>
+<td><p>The report of this error is not included in the requirements.</p>
+<p>[SW-FMECA-2]</p>
+</td>
+</tr>
+</tbody>
+</table>
+<span id="table-fmeca"></span><table class="colwidths-given longtable docutils align-default" id="id18">
+<caption><span class="caption-number">Table 6.2 </span><span class="caption-text">RTEMS Improvement FMECA results applied to Qualification RTEMS SMP</span><a class="headerlink" href="#id18" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>RTEMS Improvement Recommendation by RAMS Team</p></th>
+<th class="head"><p>Derived Requirement/Justification in RTEMS Improvement</p></th>
+<th class="head"><p>Suggestion for applicability to the RTEMS SMP</p></th>
+<th class="head"><p>Applicability to SpaceProfile</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>[SW-FMECA-1]</p></td>
+<td><p>All</p></td>
+<td><p>When a “Fatal Error” (in any state) occurs the RTEMS Operating System, before the User Application starts the system, shall switch to a “SAFER” state (APP_SAFE_STATE). The transition from the “APP_SAFE_STATE” to the “BEFORE_INIT” state  shall be done through the Operating System reinitialization (performed by the User Application).</p></td>
+<td><p>When a “Fatal Error” occurs the RTEMS Operating System (in any state) before the User Application starts the system shall switch to a “SAFER” state (APP_SAFE_STATE). The transition from the “APP_SAFE_STATE” to the “BEFORE_INIT” state  shall be done through the Operating System reinitialization (performed by the User Application).</p></td>
+<td><p>The RTEMS SMP is already reporting the errors occurred in the initialization. A derived requirement is already implemented</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-2]</p></td>
+<td><p>All</p></td>
+<td><p>All errors from the RTEMS Operating System and HW device drivers shall be reported to the User Application.</p></td>
+<td><p>The requirement was implemented in the RTEMS LEON Upgrade project.</p></td>
+<td><p>Same as above</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-3]</p></td>
+<td><p>All</p></td>
+<td><p>An Error/Event Handler (Log Manager) to receive all errors from the RTEMS Operating System and HW devices shall be foreseen in the next version of RTEMS Operating System, to improve the management of all errors. The User Application shall access to this “Log Manager” to have the RTEMS Operating System and HW devices errors.</p></td>
+<td><p>The requirements were implemented in the RTEMS LEON Upgrade project.</p></td>
+<td><p>The Log Manager suggested is implemented in the RTEMS SMP event recording (<a class="reference external" href="https://docs.rtems.org/branches/master/user/tracing/eventrecording.html">https://docs.rtems.org/branches/master/user/tracing/eventrecording.html</a>).</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-4]</p></td>
+<td><p>All</p></td>
+<td><p>A Memory Management Unit shall be foreseen in the next version of RTEMS Operating System, to improve the management of the memory and avoiding the problems with the access to the data in memory (one component can access to the data of other components).</p></td>
+<td><p>This requirement was never implemented</p></td>
+<td><p>The implementation of MMU will required major refactoring of the RTEMS source code and cannot be considered.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-5]</p></td>
+<td><p>Rate Monotonic Manager</p></td>
+<td><p>The Rate Monotonic Manager shall define the deadline for each Thread on the System, in order to avoid that:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>one thread blocks the execution of other Threads (low priority Threads could not be executed and miss their deadlines).</p></li>
+<li><p>the execution of one faulty Thread (running in loop not programmed) uses all the resources of the system.</p></li>
+<li><p>the system enters in degraded mode.</p></li>
+</ul>
+</div></blockquote>
+</td>
+<td><p>The requirement was implemented in the RTEMS LEON Upgrade project.</p></td>
+<td><p>The RTEMS SMP implements the EDF. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-6]</p></td>
+<td><p>Rate Monotonic Manager</p></td>
+<td><p>The Rate Monotonic Manager shall generate an event when one Thread in the System reaches its deadline execution (see [SW_FMECA-05]). The generated event shall be also reported to the User Application as an error in the “faulty” Thread.</p></td>
+<td><p>The requirement was implemented in the RTEMS LEON Upgrade project.</p></td>
+<td><p>The RTEMS SMP implements the EDF. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-7]</p></td>
+<td><p>Rate Monotonic Manager</p></td>
+<td><p>The execution time (maximum and minimum) of each Thread should be determined, in Run Time, in each period of each Thread, in order to determine the faulty Thread (reaching the Deadline). In this way, the User Application could re-start the “faulty” Thread.</p></td>
+<td><p>The requirement was implemented in the RTEMS LEON Upgrade project.</p></td>
+<td><p>The RTEMS SMP implements the EDF. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-8]</p></td>
+<td><p>Heap handler</p></td>
+<td><p>The use of Dynamic Memory by the “Heap Handler” during the Initialization of the RTEMS components like, semaphores, Threads, Message Queues, timers shall be avoided.</p></td>
+<td><p>Implementation was performed in the RTEMS LEON Upgrade. The implementation was never placed in the head of the RTEMS Improvement due to major modifications to the RTEMS Improvement.</p></td>
+<td><p>Based on previous experience in RTEMS LEON Upgrade, we propose to not implement this requirement in the RTEMS SMP. RTEMS SMP will lose significant product service history.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-9]</p></td>
+<td><p>Configuration Parameters</p></td>
+<td><p>RTEMS should test, during the initialization phase (and optionally during the configuration phase) the range of the configuration values, to avoid the wrong behaviour of the System.</p>
+<p>The use of wrong values in the configuration shall generate an event. The generated event shall be also reported to the User Application as an error in the wrong parameters.</p>
+</td>
+<td><p>RTEMS should test, during the initialization phase (and optionally during the configuration phase) the range of the configuration values, to avoid the wrong behaviour of the System.  The use of wrong values in the configuration shall generate an event. The generated event shall be also reported to the User Application as an error in the wrong parameters.</p></td>
+<td><p>The RTEMS SMP does not define specific requirements limiting the number of objects inside of RTEMS. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-10]</p></td>
+<td><p>Configuration Parameters</p></td>
+<td><p>RTEMS shall define in the requirements the range of each parameter, that can be configured. For example, the value for the parameter “maximum_tasks” should be between [0, 50].</p></td>
+<td></td>
+<td><p>The RTEMS SMP does not define specific requirements limiting the number of objects inside of RTEMS. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-11]</p></td>
+<td><p>Configuration Parameters</p></td>
+<td><p>RTEMS shall send a warning (if possible) during the compilation time notifying the user that the parameters (configured by the user) are outside the range defined for each one. The notification shall warn the user that the system could not work properly with the configured values.</p></td>
+<td><p>RTEMS shall send a warning (if possible) during the compilation time notifying the user that the parameters (configured by the user) are outside the range defined for each one. The notification shall warn the user that the system could not work properly with the configured values.</p></td>
+<td><p>The RTEMS SMP does not define specific requirements limiting the number of objects inside of RTEMS. This requirement is deprecated.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-12]</p></td>
+<td><p>Configuration Parameters</p></td>
+<td><p>RTEMS should not be initialized if the configuration parameters are not set or if they are wrongly provided. The System should switch to the “APP_SAFE_STATE” ([SW-FMECA-1]).</p></td>
+<td><p>RTEMS should not be initialized if the configuration parameters are not set or if they are wrongly provided. The System should switch to the “APP_SAFE_STATE” ([SW-FMECA-1]).</p></td>
+<td><p>The RTEMS SMP is already reporting the errors occurred in the initialization. A derived requirement is already implemented</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-13]</p></td>
+<td><p>SW Binary Integrity</p></td>
+<td><p>The binary file resulted from the RTEMS SW and the Application SW shall be protected at File level with checksum (MD5 or CRC-32) checksum to guarantee the integrity of the system.</p></td>
+<td><p>The effort for this task requires major resources, not available at RTEMS Improvement project.</p></td>
+<td><p>This should not be a RTEMS requirement but a requirement for Bootloader or even for FDIR mechanism</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-14]</p></td>
+<td><p>SW Binary Integrity Check</p></td>
+<td><p>The RTEMS binary (RTEMS SW and Application SW) integrity shall be checked before the system is initialized/started in <a class="reference internal" href="glossary.html#term-SCC"><span class="xref std std-term">SCC</span></a> B to guarantee the integrity of the system. If one error is detected in the checksum check, the system state should be switched to “APP_SAFE_STATE” ([SW-FMECA-1]).</p></td>
+<td><p>The effort for this task requires major resources, not available at RTEMS Improvement project. This requirement was never implemented in RTEMS Improvement.</p></td>
+<td><p>The Forward Error Correction Mechanism included in the Radiation Tolerant CPUs already account for this type of errors</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-15]</p></td>
+<td><p>PBIT Tests</p></td>
+<td><p>RTEMS Operating System shall provide the capability to perform PBIT (Power On Built-In-Tests) when the system is initiated, in the HW devices supported in the scope of the project (Clock device and Processor).</p></td>
+<td><p>The effort for this task requires major resources, not available at RTEMS Improvement project. This requirement was never implemented in RTEMS Improvement.</p></td>
+<td><p>The Forward Error Correction Mechanism included in the Radiation Tolerant CPUs already account for this type of errors</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-16]</p></td>
+<td><p>Failures in PBIT</p></td>
+<td><p>RTEMS Operating System shall switch to “APP_SAFE_STATE” ([SW-FMECA-1]) when an error is detected during the PBIT tests. RTEMS shall send the report of the error to the User Application.</p></td>
+<td><p>The effort for this task requires major resources, not available at RTEMS Improvement project. This requirement was never implemented in RTEMS Improvement.</p></td>
+<td><p>The PBIT tests should be included in the bootloader instead of the RTOS.</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>[SW-FMECA-17]</p></td>
+<td><p>Stack management</p></td>
+<td><p>RTEMS shall optimize the use of the stack preventing and detecting the stack faults, like when becomes empty (stack Underflow - an item is called from the stack, but the stack is empty) and when is full (stack Overflow - when there is no room in the stack for a new item). If this detection is done before the stack fault occurs, the FATAL ERROR and consequent loss of the system could be avoided.</p></td>
+<td><p>In the current phase of the project there is not enough knowledge to accept this recommendation, therefore it was rejected. However, an action is raised to study this issue.</p></td>
+<td><p>RTEMS SMP already implements the Stack Checker. Space profile does not include Stack Checker</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p>[SW-FMECA-18]</p></td>
+<td><p>FATAL ERROR</p></td>
+<td><p>RTEMS shall be able to state the file and line number where the FATAL ERROR occurred (in the error reported to the User Application)</p></td>
+<td><p>This recommendation was implemented in the RTEMS LEON Upgrade.</p></td>
+<td><p>See SW-FMECA-3</p></td>
+<td><p>N</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software-documentation-and-configuration-management">
+<h2><span class="section-number">6.4. </span>Software documentation and configuration management<a class="headerlink" href="#software-documentation-and-configuration-management" title="Permalink to this headline">¶</a></h2>
+<p>The deliverable documents to be produced during the course of the project are described in the Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id5">[EDI19b]</a>.</p>
+<p>All documents will be checked for adequacy through:</p>
+<ul class="simple">
+<li><p>Verification of compliance with the applicable standards (ECSS)</p></li>
+<li><p>Verification of compliance with the applicable Document Requirements Description</p></li>
+<li><p>Verification of its completeness</p></li>
+</ul>
+<p>All deliverable documents are subject to internal review, prior to delivery.
+The purpose of these reviews is to ensure that the quality of the deliverables meets their defined criteria.</p>
+<p>The draft deliverable is reviewed against the set criteria.
+Observations are documented and, after approval by the PA Manager, included in an update of the deliverable.
+The update will be checked for completeness by the reviewer.</p>
+<p>To support the reviews, checklists will be made available.
+This will increase the chances that errors will be found.
+Categorizing errors will support the identification of guidelines for improvement, making future activities more efficient.</p>
+<p>A Quality Report is created with the findings of each deliverable review.</p>
+</section>
+<section id="process-metrics">
+<span id="section-process-metrics"></span><h2><span class="section-number">6.5. </span>Process metrics<a class="headerlink" href="#process-metrics" title="Permalink to this headline">¶</a></h2>
+<p>Software process metrics will be collected on a regular basis and summarized in the <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMRs</span></a>.</p>
+<p>For metrics that are out of bounds a justification shall be provided on the <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> and a corrective action must be applied when possible.</p>
+<p>The following metrics will be reported:</p>
+<ul class="simple">
+<li><p>duration: how phases and tasks are being completed versus the planned schedule</p></li>
+<li><p>number of problems detected during verification</p></li>
+<li><p>number of problems detected during integration and validation testing and use</p></li>
+</ul>
+<p>These metrics are applicable for category level B, category level C and category level D components.</p>
+</section>
+<section id="reuse-of-software">
+<h2><span class="section-number">6.6. </span>Reuse of software<a class="headerlink" href="#reuse-of-software" title="Permalink to this headline">¶</a></h2>
+<p>External software is used in RTEMS compilation such as some functions used from the compiler, some libraries (OpenMP and MTAPI, which are out of scope of the project) and red-black tree (from freeBSD). These libraries and functions were already selected by the community.
+The Qualification Toolchain will use external libraries but the Qualification Toolchain is not used to generate RTEMS Software or flight software.
+This project will not consider any reuse software.</p>
+</section>
+<section id="product-assurance-planning-for-individual-processes-and-activities">
+<h2><span class="section-number">6.7. </span>Product Assurance planning for individual processes and activities<a class="headerlink" href="#product-assurance-planning-for-individual-processes-and-activities" title="Permalink to this headline">¶</a></h2>
+<section id="activities-for-the-software-specification-phase">
+<h3><span class="section-number">6.7.1. </span>Activities for the Software Specification Phase<a class="headerlink" href="#activities-for-the-software-specification-phase" title="Permalink to this headline">¶</a></h3>
+<p>The specific activities for this phase are mainly related to the verification of the adequacy of the current document as described in the Software Development Plan.</p>
+<p>The PA Manager shall verify:</p>
+<ul class="simple">
+<li><p>The compliance of the requirements document with SOW to be verified by sampling. Requirements are unambiguous and complete. The non-functional requirements are included.</p></li>
+<li><p>Requirements Documents are subject to Configuration Control</p></li>
+<li><p>Delta SFW FMECA requirements were analysed by engineering and included, if applicable, in the requirements documents</p></li>
+<li><p>The V&amp;V methods are consistent with the methods defined in the Software Development Plan</p></li>
+</ul>
+<p>The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.</p>
+</section>
+<section id="activities-for-the-software-design-phase">
+<h3><span class="section-number">6.7.2. </span>Activities for the Software Design Phase<a class="headerlink" href="#activities-for-the-software-design-phase" title="Permalink to this headline">¶</a></h3>
+<p>The specific activities for this phase are mainly related to the Software Design Document.</p>
+<p>The PA Manager shall verify:</p>
+<ul class="simple">
+<li><p>The compliance of the SDD with the Software Design Standards shall be verified by sampling.</p></li>
+<li><p>The SDD is subject to Configuration Control.</p></li>
+<li><p>Doxygen model will be fully verified.</p></li>
+<li><p>Analyse the complexity and modularity comply with the quality model requirements and identify corrective actions.</p></li>
+</ul>
+<p>The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.</p>
+</section>
+<section id="activities-for-the-software-implementation-phase">
+<h3><span class="section-number">6.7.3. </span>Activities for the Software Implementation Phase<a class="headerlink" href="#activities-for-the-software-implementation-phase" title="Permalink to this headline">¶</a></h3>
+<p>The requirements for this phase are directly verified by the PA Manager through the review process of the documents.</p>
+<p>Some of the outputs are from the development team and others are outputs from the V&amp;V Team.</p>
+<p>The PA Manager will verify:</p>
+<ul class="simple">
+<li><p>Verification that the source code complies with the SCS and is consistent with the quality requirements and metrics thresholds.</p></li>
+<li><p>Corrective actions are identified and transmitted to the development team.</p></li>
+<li><p>The source code is subject to configuration control.</p></li>
+<li><p>That the whole documentation requested has been done, through random samples of the V&amp;V tasks.</p></li>
+<li><p>Verify the coverage and correctness of the test plans, and assure that the test methods planned are performed by the V&amp;V team, through their outputs</p></li>
+</ul>
+<p>The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.</p>
+<section id="verification-of-source-and-executable-object-code">
+<h4><span class="section-number">6.7.3.1. </span>Verification of Source and Executable Object Code<a class="headerlink" href="#verification-of-source-and-executable-object-code" title="Permalink to this headline">¶</a></h4>
+<p>The source code and executable code are verified by test and source code inspections.</p>
+<p>The PA verification is from a Process Assurance view, it’s not the verification of the product, but verification of the process.</p>
+<p>The embedded brains V&amp;V Team is requested to verify the code and the PA Manager must verify that the verification has been done according to Software Development Plan.</p>
+<p>Compliance with Software Coding Standards shall be performed (the tool(s) used are reported in the SDP document) and the findings will be reported in the SVR.
+Outputs shall be recorded in the excel like sheets (CSV format) prepared for this activity and the findings will be reported in the SVR.</p>
+<p>The PA Manager shall assure that code inspections are performed covering at least:</p>
+<ul class="simple">
+<li><p>Accuracy and consistency of the source code shall be verified;</p></li>
+<li><p>Compliance of the source code with the detailed design shall be verified;</p></li>
+<li><p>Code shall be analysed or inspected to ensure that there is no unreachable code if statement coverage is not 100% (for the RTEMS SMP source code). For unreachable code the traceability between Design components and source code guarantees the confidence of not existence of unreachable code.</p></li>
+<li><p>Code shall be analysed or inspected to ensure that there is no deactivated code (the executable shall be checked with objdump to verify that the deactivated code is not in the executable);</p></li>
+</ul>
+<ul class="simple">
+<li><p>Compliance of source code with the coding standard shall be verified for all source code if verification is done automatically;</p></li>
+<li><p>Compliance of source code with the coding standard shall be verified for at least a source code file from any SW programmer if verification is done manually;</p></li>
+<li><p>Absence of Trojan horses or backdoors in software products concerned by security shall be verified;</p></li>
+<li><p>Compatibility of the executable object code with the target computer shall be verified;</p></li>
+<li><p>Robustness of executable object code against the detailed design shall be verified.</p></li>
+</ul>
+<p>The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.</p>
+</section>
+</section>
+<section id="activities-for-the-software-integration-validation-and-testing">
+<h3><span class="section-number">6.7.4. </span>Activities for the Software Integration, Validation and Testing<a class="headerlink" href="#activities-for-the-software-integration-validation-and-testing" title="Permalink to this headline">¶</a></h3>
+<p>The PA Manager must verify that:</p>
+<ul class="simple">
+<li><p>Test Tools have been planned</p></li>
+<li><p>Tests were performed with the strategy identified</p></li>
+<li><p>Analysis of Test Coverage</p></li>
+<li><p>Analysis that the test procedures (in different configurations) and data are adequate (plans and tests)</p></li>
+<li><p>Analysis of the TRR</p></li>
+<li><p>Verification of SPRs and NCRs (no major NCR/SPR open), including boards decision and Modifications Reports</p></li>
+<li><p>Tests are subject of Configuration Control</p></li>
+<li><p>Verify that the tests are reproducible and the results are correct. Deactivated code shall be checked to guarantee it is deactivated (the executable shall be checked with objdump to verify that the deactivated code is not in the executable).</p></li>
+<li><p>Verify the regression approach was followed</p></li>
+<li><p>Validation was correctly performed before sending to customer</p></li>
+</ul>
+<p>Additionally the PA Manager has to perform the FCV and the PCV audits. The FCV and PCV are performed from CDR onwards.
+Findings are reported on the SPAMR.</p>
+<p>In addition to these common verifications for the three phases, there are some specific ones, described in the following sections</p>
+<section id="related-to-the-acceptance-data-package-adp">
+<h4><span class="section-number">6.7.4.1. </span>Related to the Acceptance Data Package (ADP)<a class="headerlink" href="#related-to-the-acceptance-data-package-adp" title="Permalink to this headline">¶</a></h4>
+<p>The PA Manager shall ensure the preparation of the final ADP and that the ADP is under configuration management control.</p>
+<p>The activity is the verification of the document:</p>
+<ul class="simple">
+<li><p>It is under CM control</p></li>
+<li><p>The installation is in accordance with the installation procedure</p></li>
+<li><p>The QDP is validated and in accordance with the contract</p></li>
+<li><p>All changes are implemented</p></li>
+<li><p>NCRs are resolved and closed</p></li>
+<li><p>Its contents are correct</p></li>
+</ul>
+<p>Findings are reported on the SPAMR.</p>
+</section>
+<section id="related-to-certificate-of-conformance">
+<h4><span class="section-number">6.7.4.2. </span>Related to Certificate of Conformance<a class="headerlink" href="#related-to-certificate-of-conformance" title="Permalink to this headline">¶</a></h4>
+<p>The PA Manager will verify and sign the Certificate of Conformance according to the EDISOFT Quality System, including a list of all project deliverables, RFWs, RFDs, and NCRs/SPRs open that are the only restrictions to the specification or the requirements of the contract.</p>
+</section>
+</section>
+</section>
+<section id="procedures-and-standards">
+<h2><span class="section-number">6.8. </span>Procedures and standards<a class="headerlink" href="#procedures-and-standards" title="Permalink to this headline">¶</a></h2>
+<p>It is the responsibility of the PA Manager to assure that the defined standards, practices and conventions are applied and followed.</p>
+<ul class="simple">
+<li><p>The project will follow closely the ECSS standards, category level B- (without ISVV) for RTEMS SMP and category level D/C for the qualification toolchain.</p></li>
+<li><p>The deliverables, when applicable, will follow the DRDs defined in both ECSS E40 and Q80.</p></li>
+<li><p>Any non-compliance with the applicable documents will be identified and justified in the Verification Report or Product Assurance Report.</p></li>
+<li><p>Analysis of the GSWS, RTCA DO-333/330 and 178-C, IEC 60158 and ISO 26262 to guaranteed and identify issues with future qualifications.</p></li>
+<li><p>The Doxygen will be used for the design of the RTEMS SMP.</p></li>
+<li><p>RTEMS source code will take into consideration the guidelines of the MISRA C Software Coding Standard, as defined in <a class="bibtex reference internal" href="zreferences.html#sdp" id="id6">[EDI19b]</a>.</p></li>
+</ul>
+<dl class="simple">
+<dt>The standards, practices and procedures to be used in the are:</dt><dd><ul class="simple">
+<li><p>Project Management, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id7">[EDI19b]</a>, section 4</p></li>
+<li><p>Risk Management, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id8">[EDI19b]</a>, section 4.5</p></li>
+<li><p>Configuration and Documentation Management, Software Configuration Management Plan, <a class="bibtex reference internal" href="zreferences.html#scmp" id="id9">[EDI19a]</a>, sections 5 and 6</p></li>
+<li><p>Verification and Validation, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id10">[EDI19b]</a>, annexes A and E</p></li>
+<li><p>Requirements Engineering, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id11">[EDI19b]</a>, section 5.3</p></li>
+<li><p>Design, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id12">[EDI19b]</a>, section 5.3</p></li>
+<li><p>Coding, Doxygen, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id13">[EDI19b]</a>, section 5.3</p></li>
+<li><p>Metrication, this document, section 5.3</p></li>
+<li><p>Non-conformance Control, Software Configuration Management Plan, <a class="bibtex reference internal" href="zreferences.html#scmp" id="id14">[EDI19a]</a>, section 5.3</p></li>
+<li><p>Audits, Software Configuration Management Plan, <a class="bibtex reference internal" href="zreferences.html#scmp" id="id15">[EDI19a]</a>, section 5.8</p></li>
+<li><p>Use of methods and tools, Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id16">[EDI19b]</a>, sections 5.4 and 6.1.6</p></li>
+<li><p>Delivery, installation and acceptance, in the future QDP User Manuat. RB and acceptance stages have been descoped.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="software_product_quality_assurance.html" class="btn btn-neutral float-right" title="7. Software product quality assurance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="software_product_assurance_programme_implementation.html" class="btn btn-neutral float-left" title="5. Software Product Assurance Programme implementation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, EDISOFT.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,1165 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Index &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="#"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Index</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-1">alias</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-0">blksync</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-4">cat</a>
+</li>
+      <li><a href="file_and_directory.html#index-8">cd</a>
+</li>
+      <li><a href="file_and_directory.html#index-12">chdir</a>
+</li>
+      <li><a href="file_and_directory.html#index-16">chmod</a>
+</li>
+      <li><a href="file_and_directory.html#index-20">chroot</a>
+</li>
+      <li><a href="general_commands.html#index-11">cmdchmod</a>
+</li>
+      <li><a href="general_commands.html#index-8">cmdchown</a>
+</li>
+      <li><a href="general_commands.html#index-5">cmdls</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-29">config</a>
+</li>
+      <li><a href="general_commands.html#index-3">CONFIGURE_SHELL_COMMAND_ALIAS</a>
+</li>
+      <li><a href="file_and_directory.html#index-2">CONFIGURE_SHELL_COMMAND_BLKSYNC</a>
+</li>
+      <li><a href="file_and_directory.html#index-6">CONFIGURE_SHELL_COMMAND_CAT</a>
+</li>
+      <li><a href="file_and_directory.html#index-10">CONFIGURE_SHELL_COMMAND_CD</a>
+</li>
+      <li><a href="file_and_directory.html#index-14">CONFIGURE_SHELL_COMMAND_CHDIR</a>
+</li>
+      <li><a href="file_and_directory.html#index-18">CONFIGURE_SHELL_COMMAND_CHMOD</a>
+</li>
+      <li><a href="file_and_directory.html#index-22">CONFIGURE_SHELL_COMMAND_CHROOT</a>
+</li>
+      <li><a href="general_commands.html#index-13">CONFIGURE_SHELL_COMMAND_CMDCHMOD</a>
+</li>
+      <li><a href="general_commands.html#index-10">CONFIGURE_SHELL_COMMAND_CMDCHOWN</a>
+</li>
+      <li><a href="general_commands.html#index-7">CONFIGURE_SHELL_COMMAND_CMDLS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-31">CONFIGURE_SHELL_COMMAND_CONFIG</a>
+</li>
+      <li><a href="file_and_directory.html#index-26">CONFIGURE_SHELL_COMMAND_CP</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-8">CONFIGURE_SHELL_COMMAND_CPUINFO</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-12">CONFIGURE_SHELL_COMMAND_CPUUSE</a>
+</li>
+      <li><a href="general_commands.html#index-16">CONFIGURE_SHELL_COMMAND_DATE</a>
+</li>
+      <li><a href="file_and_directory.html#index-30">CONFIGURE_SHELL_COMMAND_DD</a>
+</li>
+      <li><a href="file_and_directory.html#index-34">CONFIGURE_SHELL_COMMAND_DEBUGRFS</a>
+</li>
+      <li><a href="file_and_directory.html#index-38">CONFIGURE_SHELL_COMMAND_DF</a>
+</li>
+      <li><a href="file_and_directory.html#index-42">CONFIGURE_SHELL_COMMAND_DIR</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-71">CONFIGURE_SHELL_COMMAND_DNAME</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-67">CONFIGURE_SHELL_COMMAND_DRIVER</a>
+</li>
+      <li><a href="general_commands.html#index-20">CONFIGURE_SHELL_COMMAND_ECHO</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-39">CONFIGURE_SHELL_COMMAND_EXTENSION</a>
+</li>
+      <li><a href="file_and_directory.html#index-46">CONFIGURE_SHELL_COMMAND_FDISK</a>
+</li>
+      <li><a href="general_commands.html#index-40">CONFIGURE_SHELL_COMMAND_GETENV</a>
+</li>
+      <li><a href="file_and_directory.html#index-49">CONFIGURE_SHELL_COMMAND_HEXDUMP</a>
+</li>
+      <li><a href="general_commands.html#index-63">CONFIGURE_SHELL_COMMAND_I2CDETECT</a>
+</li>
+      <li><a href="general_commands.html#index-66">CONFIGURE_SHELL_COMMAND_I2CGET</a>
+</li>
+      <li><a href="general_commands.html#index-69">CONFIGURE_SHELL_COMMAND_I2CSET</a>
+</li>
+      <li><a href="general_commands.html#index-28">CONFIGURE_SHELL_COMMAND_ID</a>
+</li>
+      <li><a href="network_commands.html#index-6">CONFIGURE_SHELL_COMMAND_IFCONFIG</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-35">CONFIGURE_SHELL_COMMAND_ITASK</a>
+</li>
+      <li><a href="memory_commands.html#index-10">CONFIGURE_SHELL_COMMAND_LDUMP</a>
+</li>
+      <li><a href="file_and_directory.html#index-53">CONFIGURE_SHELL_COMMAND_LN</a>
+</li>
+      <li><a href="general_commands.html#index-56">CONFIGURE_SHELL_COMMAND_LOGOFF</a>
+</li>
+      <li><a href="file_and_directory.html#index-57">CONFIGURE_SHELL_COMMAND_LS</a>
+</li>
+      <li><a href="memory_commands.html#index-26">CONFIGURE_SHELL_COMMAND_MALLOC</a>
+</li>
+      <li><a href="file_and_directory.html#index-61">CONFIGURE_SHELL_COMMAND_MD5</a>
+</li>
+      <li><a href="memory_commands.html#index-2">CONFIGURE_SHELL_COMMAND_MDUMP</a>
+</li>
+      <li><a href="memory_commands.html#index-14">CONFIGURE_SHELL_COMMAND_MEDIT</a>
+</li>
+      <li><a href="memory_commands.html#index-18">CONFIGURE_SHELL_COMMAND_MFILL</a>
+</li>
+      <li><a href="file_and_directory.html#index-65">CONFIGURE_SHELL_COMMAND_MKDIR</a>
+</li>
+      <li><a href="file_and_directory.html#index-69">CONFIGURE_SHELL_COMMAND_MKDOS</a>
+</li>
+      <li><a href="file_and_directory.html#index-73">CONFIGURE_SHELL_COMMAND_MKNOD</a>
+</li>
+      <li><a href="file_and_directory.html#index-77">CONFIGURE_SHELL_COMMAND_MKRFS</a>
+</li>
+      <li><a href="memory_commands.html#index-22">CONFIGURE_SHELL_COMMAND_MMOVE</a>
+</li>
+      <li><a href="file_and_directory.html#index-81">CONFIGURE_SHELL_COMMAND_MOUNT</a>
+</li>
+      <li><a href="file_and_directory.html#index-85">CONFIGURE_SHELL_COMMAND_MV</a>
+</li>
+      <li><a href="network_commands.html#index-2">CONFIGURE_SHELL_COMMAND_NETSTATS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-63">CONFIGURE_SHELL_COMMAND_OBJECT</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-59">CONFIGURE_SHELL_COMMAND_PART</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-20">CONFIGURE_SHELL_COMMAND_PERIODUSE</a>
+</li>
+      <li><a href="network_commands.html#index-14">CONFIGURE_SHELL_COMMAND_PING</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-24">CONFIGURE_SHELL_COMMAND_PROFREPORT</a>
+</li>
+      <li><a href="file_and_directory.html#index-89">CONFIGURE_SHELL_COMMAND_PWD</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-47">CONFIGURE_SHELL_COMMAND_QUEUE</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-55">CONFIGURE_SHELL_COMMAND_REGION</a>
+</li>
+      <li><a href="file_and_directory.html#index-97">CONFIGURE_SHELL_COMMAND_RM</a>
+</li>
+      <li><a href="file_and_directory.html#index-93">CONFIGURE_SHELL_COMMAND_RMDIR</a>
+</li>
+      <li><a href="network_commands.html#index-10">CONFIGURE_SHELL_COMMAND_ROUTE</a>
+</li>
+      <li><a href="general_commands.html#index-60">CONFIGURE_SHELL_COMMAND_RTC</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-2">CONFIGURE_SHELL_COMMAND_RTEMS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-51">CONFIGURE_SHELL_COMMAND_SEMA</a>
+</li>
+      <li><a href="general_commands.html#index-44">CONFIGURE_SHELL_COMMAND_SETENV</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-5">CONFIGURE_SHELL_COMMAND_SHUTDOWN</a>
+</li>
+      <li><a href="general_commands.html#index-24">CONFIGURE_SHELL_COMMAND_SLEEP</a>
+</li>
+      <li><a href="general_commands.html#index-72">CONFIGURE_SHELL_COMMAND_SPI</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-16">CONFIGURE_SHELL_COMMAND_STACKUSE</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-43">CONFIGURE_SHELL_COMMAND_TASK</a>
+</li>
+      <li><a href="general_commands.html#index-52">CONFIGURE_SHELL_COMMAND_TIME</a>
+</li>
+      <li><a href="general_commands.html#index-32">CONFIGURE_SHELL_COMMAND_TTY</a>
+</li>
+      <li><a href="file_and_directory.html#index-101">CONFIGURE_SHELL_COMMAND_UMASK</a>
+</li>
+      <li><a href="file_and_directory.html#index-105">CONFIGURE_SHELL_COMMAND_UNMOUNT</a>
+</li>
+      <li><a href="general_commands.html#index-48">CONFIGURE_SHELL_COMMAND_UNSETENV</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="memory_commands.html#index-6">CONFIGURE_SHELL_COMMAND_WDUMP</a>
+</li>
+      <li><a href="general_commands.html#index-36">CONFIGURE_SHELL_COMMAND_WHOAMI</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-27">CONFIGURE_SHELL_COMMAND_WKSPACE</a>
+</li>
+      <li><a href="general_commands.html#index-2">CONFIGURE_SHELL_NO_COMMAND_ALIAS</a>
+</li>
+      <li><a href="file_and_directory.html#index-1">CONFIGURE_SHELL_NO_COMMAND_BLKSYNC</a>
+</li>
+      <li><a href="file_and_directory.html#index-5">CONFIGURE_SHELL_NO_COMMAND_CAT</a>
+</li>
+      <li><a href="file_and_directory.html#index-9">CONFIGURE_SHELL_NO_COMMAND_CD</a>
+</li>
+      <li><a href="file_and_directory.html#index-13">CONFIGURE_SHELL_NO_COMMAND_CHDIR</a>
+</li>
+      <li><a href="file_and_directory.html#index-17">CONFIGURE_SHELL_NO_COMMAND_CHMOD</a>
+</li>
+      <li><a href="file_and_directory.html#index-21">CONFIGURE_SHELL_NO_COMMAND_CHROOT</a>
+</li>
+      <li><a href="general_commands.html#index-12">CONFIGURE_SHELL_NO_COMMAND_CMDCHMOD</a>
+</li>
+      <li><a href="general_commands.html#index-9">CONFIGURE_SHELL_NO_COMMAND_CMDCHOWN</a>
+</li>
+      <li><a href="general_commands.html#index-6">CONFIGURE_SHELL_NO_COMMAND_CMDLS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-30">CONFIGURE_SHELL_NO_COMMAND_CONFIG</a>
+</li>
+      <li><a href="file_and_directory.html#index-25">CONFIGURE_SHELL_NO_COMMAND_CP</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-7">CONFIGURE_SHELL_NO_COMMAND_CPUINFO</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-11">CONFIGURE_SHELL_NO_COMMAND_CPUUSE</a>
+</li>
+      <li><a href="general_commands.html#index-15">CONFIGURE_SHELL_NO_COMMAND_DATE</a>
+</li>
+      <li><a href="file_and_directory.html#index-29">CONFIGURE_SHELL_NO_COMMAND_DD</a>
+</li>
+      <li><a href="file_and_directory.html#index-33">CONFIGURE_SHELL_NO_COMMAND_DEBUGRFS</a>
+</li>
+      <li><a href="file_and_directory.html#index-37">CONFIGURE_SHELL_NO_COMMAND_DF</a>
+</li>
+      <li><a href="file_and_directory.html#index-41">CONFIGURE_SHELL_NO_COMMAND_DIR</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-70">CONFIGURE_SHELL_NO_COMMAND_DNAME</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-66">CONFIGURE_SHELL_NO_COMMAND_DRIVER</a>
+</li>
+      <li><a href="general_commands.html#index-19">CONFIGURE_SHELL_NO_COMMAND_ECHO</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-38">CONFIGURE_SHELL_NO_COMMAND_EXTENSION</a>
+</li>
+      <li><a href="file_and_directory.html#index-45">CONFIGURE_SHELL_NO_COMMAND_FDISK</a>
+</li>
+      <li><a href="general_commands.html#index-39">CONFIGURE_SHELL_NO_COMMAND_GETENV</a>
+</li>
+      <li><a href="file_and_directory.html#index-48">CONFIGURE_SHELL_NO_COMMAND_HEXDUMP</a>
+</li>
+      <li><a href="general_commands.html#index-62">CONFIGURE_SHELL_NO_COMMAND_I2CDETECT</a>
+</li>
+      <li><a href="general_commands.html#index-65">CONFIGURE_SHELL_NO_COMMAND_I2CGET</a>
+</li>
+      <li><a href="general_commands.html#index-68">CONFIGURE_SHELL_NO_COMMAND_I2CSET</a>
+</li>
+      <li><a href="general_commands.html#index-27">CONFIGURE_SHELL_NO_COMMAND_ID</a>
+</li>
+      <li><a href="network_commands.html#index-5">CONFIGURE_SHELL_NO_COMMAND_IFCONFIG</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-34">CONFIGURE_SHELL_NO_COMMAND_ITASK</a>
+</li>
+      <li><a href="memory_commands.html#index-9">CONFIGURE_SHELL_NO_COMMAND_LDUMP</a>
+</li>
+      <li><a href="file_and_directory.html#index-52">CONFIGURE_SHELL_NO_COMMAND_LN</a>
+</li>
+      <li><a href="general_commands.html#index-55">CONFIGURE_SHELL_NO_COMMAND_LOGOFF</a>
+</li>
+      <li><a href="file_and_directory.html#index-56">CONFIGURE_SHELL_NO_COMMAND_LS</a>
+</li>
+      <li><a href="memory_commands.html#index-25">CONFIGURE_SHELL_NO_COMMAND_MALLOC</a>
+</li>
+      <li><a href="file_and_directory.html#index-60">CONFIGURE_SHELL_NO_COMMAND_MD5</a>
+</li>
+      <li><a href="memory_commands.html#index-1">CONFIGURE_SHELL_NO_COMMAND_MDUMP</a>
+</li>
+      <li><a href="memory_commands.html#index-13">CONFIGURE_SHELL_NO_COMMAND_MEDIT</a>
+</li>
+      <li><a href="memory_commands.html#index-17">CONFIGURE_SHELL_NO_COMMAND_MFILL</a>
+</li>
+      <li><a href="file_and_directory.html#index-64">CONFIGURE_SHELL_NO_COMMAND_MKDIR</a>
+</li>
+      <li><a href="file_and_directory.html#index-68">CONFIGURE_SHELL_NO_COMMAND_MKDOS</a>
+</li>
+      <li><a href="file_and_directory.html#index-72">CONFIGURE_SHELL_NO_COMMAND_MKNOD</a>
+</li>
+      <li><a href="file_and_directory.html#index-76">CONFIGURE_SHELL_NO_COMMAND_MKRFS</a>
+</li>
+      <li><a href="memory_commands.html#index-21">CONFIGURE_SHELL_NO_COMMAND_MMOVE</a>
+</li>
+      <li><a href="file_and_directory.html#index-80">CONFIGURE_SHELL_NO_COMMAND_MOUNT</a>
+</li>
+      <li><a href="file_and_directory.html#index-84">CONFIGURE_SHELL_NO_COMMAND_MV</a>
+</li>
+      <li><a href="network_commands.html#index-1">CONFIGURE_SHELL_NO_COMMAND_NETSTATS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-62">CONFIGURE_SHELL_NO_COMMAND_OBJECT</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-58">CONFIGURE_SHELL_NO_COMMAND_PART</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-19">CONFIGURE_SHELL_NO_COMMAND_PERIODUSE</a>
+</li>
+      <li><a href="network_commands.html#index-13">CONFIGURE_SHELL_NO_COMMAND_PING</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-23">CONFIGURE_SHELL_NO_COMMAND_PROFREPORT</a>
+</li>
+      <li><a href="file_and_directory.html#index-88">CONFIGURE_SHELL_NO_COMMAND_PWD</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-46">CONFIGURE_SHELL_NO_COMMAND_QUEUE</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-54">CONFIGURE_SHELL_NO_COMMAND_REGION</a>
+</li>
+      <li><a href="file_and_directory.html#index-96">CONFIGURE_SHELL_NO_COMMAND_RM</a>
+</li>
+      <li><a href="file_and_directory.html#index-92">CONFIGURE_SHELL_NO_COMMAND_RMDIR</a>
+</li>
+      <li><a href="network_commands.html#index-9">CONFIGURE_SHELL_NO_COMMAND_ROUTE</a>
+</li>
+      <li><a href="general_commands.html#index-59">CONFIGURE_SHELL_NO_COMMAND_RTC</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-1">CONFIGURE_SHELL_NO_COMMAND_RTEMS</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-50">CONFIGURE_SHELL_NO_COMMAND_SEMA</a>
+</li>
+      <li><a href="general_commands.html#index-43">CONFIGURE_SHELL_NO_COMMAND_SETENV</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-4">CONFIGURE_SHELL_NO_COMMAND_SHUTDOWN</a>
+</li>
+      <li><a href="general_commands.html#index-23">CONFIGURE_SHELL_NO_COMMAND_SLEEP</a>
+</li>
+      <li><a href="general_commands.html#index-71">CONFIGURE_SHELL_NO_COMMAND_SPI</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-15">CONFIGURE_SHELL_NO_COMMAND_STACKUSE</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-42">CONFIGURE_SHELL_NO_COMMAND_TASK</a>
+</li>
+      <li><a href="general_commands.html#index-51">CONFIGURE_SHELL_NO_COMMAND_TIME</a>
+</li>
+      <li><a href="general_commands.html#index-31">CONFIGURE_SHELL_NO_COMMAND_TTY</a>
+</li>
+      <li><a href="file_and_directory.html#index-100">CONFIGURE_SHELL_NO_COMMAND_UMASK</a>
+</li>
+      <li><a href="file_and_directory.html#index-104">CONFIGURE_SHELL_NO_COMMAND_UNMOUNT</a>
+</li>
+      <li><a href="general_commands.html#index-47">CONFIGURE_SHELL_NO_COMMAND_UNSETENV</a>
+</li>
+      <li><a href="memory_commands.html#index-5">CONFIGURE_SHELL_NO_COMMAND_WDUMP</a>
+</li>
+      <li><a href="general_commands.html#index-35">CONFIGURE_SHELL_NO_COMMAND_WHOAMI</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-26">CONFIGURE_SHELL_NO_COMMAND_WKSPACE</a>
+</li>
+      <li><a href="file_and_directory.html#index-24">cp</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-6">cpuinfo</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-10">cpuuse</a>
+</li>
+      <li><a href="configuration_and_init.html#index-0">crypt_add_format</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-14">date</a>
+</li>
+      <li><a href="file_and_directory.html#index-28">dd</a>
+</li>
+      <li><a href="file_and_directory.html#index-32">debugrfs</a>
+</li>
+      <li><a href="file_and_directory.html#index-36">df</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-40">dir</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-69">dname</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-65">driver</a>
+</li>
+      <li><a href="dl_commands.html#index-8">duplicate symbols</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-18">echo</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-73">exit</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-37">extension</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-44">fdisk</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-38">getenv</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-0">help</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-47">hexdump</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-61">i2cdetect</a>
+</li>
+      <li><a href="general_commands.html#index-64">i2cget</a>
+</li>
+      <li><a href="general_commands.html#index-67">i2cset</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-26">id</a>
+</li>
+      <li><a href="network_commands.html#index-4">ifconfig</a>
+</li>
+      <li><a href="configuration_and_init.html#index-1">initialization</a>, <a href="configuration_and_init.html#index-3">[1]</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-33">itask</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="memory_commands.html#index-8">ldump</a>
+</li>
+      <li><a href="dl_commands.html#index-7">list archive symbols</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-51">ln</a>
+</li>
+      <li><a href="general_commands.html#index-54">logoff</a>
+</li>
+      <li><a href="file_and_directory.html#index-55">ls</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="memory_commands.html#index-24">malloc</a>
+</li>
+      <li><a href="file_and_directory.html#index-59">md5</a>
+</li>
+      <li><a href="memory_commands.html#index-0">mdump</a>
+</li>
+      <li><a href="memory_commands.html#index-12">medit</a>
+</li>
+      <li><a href="memory_commands.html#index-16">mfill</a>
+</li>
+      <li><a href="file_and_directory.html#index-63">mkdir</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-67">mkdos</a>
+</li>
+      <li><a href="file_and_directory.html#index-71">mknod</a>
+</li>
+      <li><a href="file_and_directory.html#index-75">mkrfs</a>
+</li>
+      <li><a href="memory_commands.html#index-20">mmove</a>
+</li>
+      <li><a href="file_and_directory.html#index-79">mount</a>
+</li>
+      <li><a href="file_and_directory.html#index-83">mv</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="network_commands.html#index-0">netstats</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-61">object</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-57">part</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-18">perioduse</a>
+</li>
+      <li><a href="network_commands.html#index-12">ping</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-22">profreport</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-73">pthread</a>
+</li>
+      <li><a href="file_and_directory.html#index-87">pwd</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-45">queue</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-53">region</a>
+</li>
+      <li><a href="file_and_directory.html#index-95">rm</a>
+</li>
+      <li><a href="file_and_directory.html#index-91">rmdir</a>
+</li>
+      <li><a href="network_commands.html#index-8">route</a>
+</li>
+      <li><a href="general_commands.html#index-58">rtc</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-0">rtems</a>
+</li>
+      <li><a href="dl_commands.html#index-13">rtems_rtl_shell_archive</a>
+</li>
+      <li><a href="dl_commands.html#index-14">rtems_rtl_shell_call</a>
+</li>
+      <li><a href="dl_commands.html#index-9">rtems_rtl_shell_command</a>
+</li>
+      <li><a href="dl_commands.html#index-10">rtems_rtl_shell_list</a>
+</li>
+      <li><a href="dl_commands.html#index-11">rtems_rtl_shell_object</a>, <a href="dl_commands.html#index-12">[1]</a>
+</li>
+      <li><a href="configuration_and_init.html#index-2">rtems_shell_init</a>
+</li>
+      <li><a href="configuration_and_init.html#index-4">rtems_shell_login_check</a>
+</li>
+      <li><a href="file_and_directory.html#index-27">rtems_shell_main_cp</a>
+</li>
+      <li><a href="file_and_directory.html#index-86">rtems_shell_main_mv</a>
+</li>
+      <li><a href="file_and_directory.html#index-98">rtems_shell_main_rm</a>
+</li>
+      <li><a href="general_commands.html#index-4">rtems_shell_rtems_main_alias</a>
+</li>
+      <li><a href="file_and_directory.html#index-3">rtems_shell_rtems_main_blksync</a>
+</li>
+      <li><a href="file_and_directory.html#index-7">rtems_shell_rtems_main_cat</a>
+</li>
+      <li><a href="file_and_directory.html#index-11">rtems_shell_rtems_main_cd</a>
+</li>
+      <li><a href="file_and_directory.html#index-15">rtems_shell_rtems_main_chdir</a>
+</li>
+      <li><a href="file_and_directory.html#index-19">rtems_shell_rtems_main_chmod</a>
+</li>
+      <li><a href="file_and_directory.html#index-23">rtems_shell_rtems_main_chroot</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-32">rtems_shell_rtems_main_config</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-9">rtems_shell_rtems_main_cpuinfo</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-13">rtems_shell_rtems_main_cpuuse</a>
+</li>
+      <li><a href="general_commands.html#index-17">rtems_shell_rtems_main_date</a>
+</li>
+      <li><a href="file_and_directory.html#index-31">rtems_shell_rtems_main_dd</a>
+</li>
+      <li><a href="file_and_directory.html#index-35">rtems_shell_rtems_main_debugrfs</a>
+</li>
+      <li><a href="file_and_directory.html#index-39">rtems_shell_rtems_main_df</a>
+</li>
+      <li><a href="file_and_directory.html#index-43">rtems_shell_rtems_main_dir</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-72">rtems_shell_rtems_main_dname</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-68">rtems_shell_rtems_main_driver</a>
+</li>
+      <li><a href="general_commands.html#index-21">rtems_shell_rtems_main_echo</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-40">rtems_shell_rtems_main_extension</a>
+</li>
+      <li><a href="general_commands.html#index-41">rtems_shell_rtems_main_getenv</a>
+</li>
+      <li><a href="file_and_directory.html#index-50">rtems_shell_rtems_main_hexdump</a>
+</li>
+      <li><a href="general_commands.html#index-29">rtems_shell_rtems_main_id</a>
+</li>
+      <li><a href="network_commands.html#index-7">rtems_shell_rtems_main_ifconfig</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-36">rtems_shell_rtems_main_itask</a>
+</li>
+      <li><a href="memory_commands.html#index-11">rtems_shell_rtems_main_ldump</a>
+</li>
+      <li><a href="file_and_directory.html#index-54">rtems_shell_rtems_main_ln</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-57">rtems_shell_rtems_main_logoff</a>
+</li>
+      <li><a href="file_and_directory.html#index-58">rtems_shell_rtems_main_ls</a>
+</li>
+      <li><a href="memory_commands.html#index-27">rtems_shell_rtems_main_malloc</a>
+</li>
+      <li><a href="file_and_directory.html#index-62">rtems_shell_rtems_main_md5</a>
+</li>
+      <li><a href="memory_commands.html#index-3">rtems_shell_rtems_main_mdump</a>
+</li>
+      <li><a href="memory_commands.html#index-15">rtems_shell_rtems_main_medit</a>
+</li>
+      <li><a href="memory_commands.html#index-19">rtems_shell_rtems_main_mfill</a>
+</li>
+      <li><a href="file_and_directory.html#index-66">rtems_shell_rtems_main_mkdir</a>
+</li>
+      <li><a href="file_and_directory.html#index-70">rtems_shell_rtems_main_mkdos</a>
+</li>
+      <li><a href="file_and_directory.html#index-74">rtems_shell_rtems_main_mknod</a>
+</li>
+      <li><a href="file_and_directory.html#index-78">rtems_shell_rtems_main_mkrfs</a>
+</li>
+      <li><a href="memory_commands.html#index-23">rtems_shell_rtems_main_mmove</a>
+</li>
+      <li><a href="file_and_directory.html#index-82">rtems_shell_rtems_main_mount</a>
+</li>
+      <li><a href="network_commands.html#index-3">rtems_shell_rtems_main_netstats</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-64">rtems_shell_rtems_main_object</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-60">rtems_shell_rtems_main_part</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-21">rtems_shell_rtems_main_perioduse</a>
+</li>
+      <li><a href="network_commands.html#index-15">rtems_shell_rtems_main_ping</a>
+</li>
+      <li><a href="file_and_directory.html#index-90">rtems_shell_rtems_main_pwd</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-48">rtems_shell_rtems_main_queue</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-56">rtems_shell_rtems_main_region</a>
+</li>
+      <li><a href="file_and_directory.html#index-94">rtems_shell_rtems_main_rmdir</a>
+</li>
+      <li><a href="network_commands.html#index-11">rtems_shell_rtems_main_route</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-52">rtems_shell_rtems_main_sema</a>
+</li>
+      <li><a href="general_commands.html#index-45">rtems_shell_rtems_main_setenv</a>
+</li>
+      <li><a href="general_commands.html#index-25">rtems_shell_rtems_main_sleep</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-17">rtems_shell_rtems_main_stackuse</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-44">rtems_shell_rtems_main_task</a>
+</li>
+      <li><a href="general_commands.html#index-53">rtems_shell_rtems_main_time</a>
+</li>
+      <li><a href="general_commands.html#index-33">rtems_shell_rtems_main_tty</a>
+</li>
+      <li><a href="file_and_directory.html#index-102">rtems_shell_rtems_main_umask</a>
+</li>
+      <li><a href="file_and_directory.html#index-106">rtems_shell_rtems_main_unmount</a>
+</li>
+      <li><a href="general_commands.html#index-49">rtems_shell_rtems_main_unsetenv</a>
+</li>
+      <li><a href="memory_commands.html#index-7">rtems_shell_rtems_main_wdump</a>
+</li>
+      <li><a href="general_commands.html#index-37">rtems_shell_rtems_main_whoami</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-28">rtems_shell_rtems_main_wkspace</a>
+</li>
+      <li><a href="dl_commands.html#index-0">rtl</a>
+</li>
+      <li><a href="dl_commands.html#index-4">rtl ar</a>
+</li>
+      <li><a href="dl_commands.html#index-5">rtl call</a>
+</li>
+      <li><a href="dl_commands.html#index-1">rtl list</a>
+</li>
+      <li><a href="dl_commands.html#index-3">rtl obj</a>
+</li>
+      <li><a href="dl_commands.html#index-2">rtl sym</a>
+</li>
+      <li><a href="dl_commands.html#index-6">rtl trace</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-49">sema</a>
+</li>
+      <li><a href="general_commands.html#index-42">setenv</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-3">shutdown</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-22">sleep</a>
+</li>
+      <li><a href="general_commands.html#index-70">spi</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-14">stackuse</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="rtems_specific_commands.html#index-41">task</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-50">time</a>
+</li>
+      <li><a href="general_commands.html#index-30">tty</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-99">umask</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="file_and_directory.html#index-103">unmount</a>
+</li>
+      <li><a href="general_commands.html#index-46">unsetenv</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="memory_commands.html#index-4">wdump</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="general_commands.html#index-34">whoami</a>
+</li>
+      <li><a href="rtems_specific_commands.html#index-25">wkspace</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

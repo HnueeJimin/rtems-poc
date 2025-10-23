@@ -1,0 +1,1199 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>6. Filesystem Implementation Requirements &mdash; RTEMS Filesystem Design Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. In-Memory Filesystem" href="in-memory.html" />
+    <link rel="prev" title="5. System Call Development Notes" href="call_development.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Filesystem Design Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pathname_eval.html">2. Pathname Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#pathname-evaluation-handlers">2.1. Pathname Evaluation Handlers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#crossing-a-mount-point-during-path-evaluation">2.2. Crossing a Mount Point During Path Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pathname_eval.html#the-rtems-filesystem-location-info-t-structure">2.3. The rtems_filesystem_location_info_t Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="system_init.html">3. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="system_init.html#base-filesystem">3.1. Base Filesystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="system_init.html#base-filesystem-mounting">3.1.1. Base Filesystem Mounting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mounting_and_unmounting.html">4. Mounting and Unmounting Filesystems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#mount-points">4.1. Mount Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#mount-table-chain">4.2. Mount Table Chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#adding-entries-to-the-chain-during-mount">4.3. Adding entries to the chain during mount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mounting_and_unmounting.html#removing-entries-from-the-chain-during-unmount">4.4. Removing entries from the chain during unmount</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="call_development.html">5. System Call Development Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#access">5.1. access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chdir">5.2. chdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chmod">5.3. chmod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#chown">5.4. chown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#close">5.5. close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#closedir">5.6. closedir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#dup-unimplemented">5.7. dup()      Unimplemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#dup2-unimplemented">5.8. dup2()      Unimplemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fchmod">5.9. fchmod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fcntl">5.10. fcntl()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fdatasync">5.11. fdatasync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fpathconf">5.12. fpathconf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#fstat">5.13. fstat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#ioctl">5.14. ioctl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#link">5.15. link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#lseek">5.16. lseek</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mkdir">5.17. mkdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mkfifo">5.18. mkfifo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mknod">5.19. mknod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#mount">5.20. mount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#open">5.21. open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#opendir">5.22. opendir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#pathconf">5.23. pathconf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#read">5.24. read</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#readdir">5.25. readdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#unmount">5.26. unmount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#eval">5.27. eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_development.html#getdentsc">5.28. getdentsc</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Filesystem Implementation Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#general">6.1. General</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#file-and-directory-removal-constraints">6.2. File and Directory Removal Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api-layering">6.3. API Layering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mapping-of-generic-system-calls-to-filesystem-specific-functions">6.3.1. Mapping of Generic System Calls to Filesystem Specific Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-device-directory-function-access-via-file-control-block-rtems-libio-t-structure">6.3.2. File/Device/Directory function access via file control block - rtems_libio_t structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-directory-function-access-via-rtems-filesystem-location-info-t-structure">6.3.3. File/Directory function access via rtems_filesystem_location_info_t structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#operation-tables">6.4. Operation Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#filesystem-handler-table-functions">6.4.1. Filesystem Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#evalpath-handler">6.4.1.1. evalpath Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#evalformake-handler">6.4.1.2. evalformake Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#link-handler">6.4.1.3. link Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unlink-handler">6.4.1.4. unlink Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#node-type-handler">6.4.1.5. node_type Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mknod-handler">6.4.1.6. mknod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rmnod-handler">6.4.1.7. rmnod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#chown-handler">6.4.1.8. chown Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#freenod-handler">6.4.1.9. freenod Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mount-handler">6.4.1.10. mount Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fsmount-me-handler">6.4.1.11. fsmount_me Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unmount-handler">6.4.1.12. unmount Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fsunmount-me-handler">6.4.1.13. fsunmount_me Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#utime-handler">6.4.1.14. utime Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eval-link-handler">6.4.1.15. eval_link Handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#symlink-handler">6.4.1.16. symlink Handler</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#file-handler-table-functions">6.4.2. File Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#open-handler">6.4.2.1. open Handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="in-memory.html">7. In-Memory Filesystem</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="in-memory.html#imfs-per-node-data-structure">7.1. IMFS Per Node Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="in-memory.html#miscellaneous-imfs-information">7.2. Miscellaneous IMFS Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="in-memory.html#memory-associated-with-the-imfs">7.3. Memory associated with the IMFS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#node-removal-constraints-for-the-imfs">7.3.1. Node removal constraints for the IMFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#imfs-general-housekeeping-notes">7.3.2. IMFS General Housekeeping Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="in-memory.html#imfs-operation-tables">7.4. IMFS Operation Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#imfs-filesystem-handler-table-functions">7.4.1. IMFS Filesystem Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-evalpath">7.4.1.1. IMFS_evalpath()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-evalformake">7.4.1.2. IMFS_evalformake()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-link">7.4.1.3. IMFS_link()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-unlink">7.4.1.4. IMFS_unlink()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-node-type">7.4.1.5. IMFS_node_type()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-mknod">7.4.1.6. IMFS_mknod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-rmnod">7.4.1.7. IMFS_rmnod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-chown">7.4.1.8. IMFS_chown()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-freenod">7.4.1.9. IMFS_freenod()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-freenodinfo">7.4.1.10. IMFS_freenodinfo()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-mount">7.4.1.11. IMFS_mount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fsmount-me">7.4.1.12. IMFS_fsmount_me()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-unmount">7.4.1.13. IMFS_unmount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fsunmount">7.4.1.14. IMFS_fsunmount()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-utime">7.4.1.15. IMFS_utime()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-eval-link">7.4.1.16. IMFS_eval_link()</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#regular-file-handler-table-functions">7.4.2. Regular File Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-open-for-regular-files">7.4.2.1. memfile_open() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-close-for-regular-files">7.4.2.2. memfile_close() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-read-for-regular-files">7.4.2.3. memfile_read() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-write-for-regular-files">7.4.2.4. memfile_write() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-ioctl-for-regular-files">7.4.2.5. memfile_ioctl() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-lseek-for-regular-files">7.4.2.6. memfile_lseek() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-stat-for-regular-files">7.4.2.7. IMFS_stat() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fchmod-for-regular-files">7.4.2.8. IMFS_fchmod() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#memfile-ftruncate-for-regular-files">7.4.2.9. memfile_ftruncate() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-pathconf-for-regular-files">7.4.2.10. No pathconf() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fsync-for-regular-files">7.4.2.11. No fsync() for Regular Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fdatasync-for-regular-files">7.4.2.12. IMFS_fdatasync() for Regular Files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#directory-handler-table-functions">7.4.3. Directory Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-dir-open-for-directories">7.4.3.1. IMFS_dir_open() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-dir-close-for-directories">7.4.3.2. IMFS_dir_close() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-dir-read-for-directories">7.4.3.3. IMFS_dir_read() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-write-for-directories">7.4.3.4. No write() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-ioctl-for-directories">7.4.3.5. No ioctl() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-dir-lseek-for-directories">7.4.3.6. IMFS_dir_lseek() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-dir-fstat-for-directories">7.4.3.7. IMFS_dir_fstat() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fchmod-for-directories">7.4.3.8. IMFS_fchmod() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-ftruncate-for-directories">7.4.3.9. No ftruncate() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fpathconf-for-directories">7.4.3.10. No fpathconf() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fsync-for-directories">7.4.3.11. No fsync() for Directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fdatasync-for-directories">7.4.3.12. IMFS_fdatasync() for Directories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="in-memory.html#device-handler-table-functions">7.4.4. Device Handler Table Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-open-for-devices">7.4.4.1. device_open() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-close-for-devices">7.4.4.2. device_close() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-read-for-devices">7.4.4.3. device_read() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-write-for-devices">7.4.4.4. device_write() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-ioctl-for-devices">7.4.4.5. device_ioctl() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#device-lseek-for-devices">7.4.4.6. device_lseek() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-stat-for-devices">7.4.4.7. IMFS_stat() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#imfs-fchmod-for-devices">7.4.4.8. IMFS_fchmod() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-ftruncate-for-devices">7.4.4.9. No ftruncate() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fpathconf-for-devices">7.4.4.10. No fpathconf() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fsync-for-devices">7.4.4.11. No fsync() for Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="in-memory.html#no-fdatasync-for-devices">7.4.4.12. No fdatasync() for Devices</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="minature_in-memory.html">8. Miniature In-Memory Filesystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trivial_ftp.html">9. Trivial FTP Client Filesystem</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#rtems-tftp-filesystem-implementation">9.1. RTEMS TFTP Filesystem Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#prerequisites">9.2. Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-tools">9.2.1. RTEMS Tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-board-support-package">9.2.2. RTEMS Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-libbsd">9.2.3. RTEMS libbsd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#rtems-configuration">9.2.4. RTEMS Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#application-linkage">9.2.5. Application Linkage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#network-configuration-and-tftp-server">9.2.6. Network Configuration and TFTP Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#external-tftp-server-example-for-opensuse">9.2.7. External TFTP Server Example for OpenSUSE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#usage">9.3. Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#mounting-the-tftp-filesystem">9.3.1. Mounting the TFTP Filesystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#opening-a-file">9.3.2. Opening a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#closing-a-file">9.3.3. Closing a File</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#use-from-shell">9.4. Use From Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#tftp-client-api">9.5. TFTP Client API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trivial_ftp.html#software-design">9.6. Software Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trivial_ftp.html#test-suite">9.6.1. Test Suite</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command_and_variable.html">10. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Filesystem Design Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">6. </span>Filesystem Implementation Requirements</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="filesystem-implementation-requirements">
+<h1><span class="section-number">6. </span>Filesystem Implementation Requirements<a class="headerlink" href="#filesystem-implementation-requirements" title="Permalink to this heading">¶</a></h1>
+<p>This chapter details the behavioral requirements that all filesystem
+implementations must adhere to.</p>
+<section id="general">
+<h2><span class="section-number">6.1. </span>General<a class="headerlink" href="#general" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS filesystem framework was intended to be compliant with the POSIX
+Files and Directories interface standard. The following filesystem
+characteristics resulted in a functional switching layer.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Figure<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Filesystem<span class="w"> </span>Functional<span class="w"> </span>Layering<span class="w"> </span>goes<span class="w"> </span>here.
+This<span class="w"> </span>figure<span class="w"> </span>includes<span class="w"> </span>networking<span class="w"> </span>and<span class="w"> </span>disk<span class="w"> </span>caching<span class="w"> </span>layering.
+</pre></div>
+</div>
+<dl class="simple">
+<dt># Application programs are presented with a standard set of POSIX compliant</dt><dd><p>functions that allow them to interface with the files, devices and
+directories in the filesystem. The interfaces to these routines do not
+reflect the type of subordinate filesystem implementation in which the file
+will be found.</p>
+</dd>
+<dt># The filesystem framework developed under RTEMS allows for mounting filesystem</dt><dd><p>of different types under the base filesystem.</p>
+</dd>
+<dt># The mechanics of locating file information may be quite different between</dt><dd><p>filesystem types.</p>
+</dd>
+</dl>
+<p># The process of locating a file may require crossing filesystem boundaries.</p>
+<dl class="simple">
+<dt># The transitions between filesystem and the processing required to access</dt><dd><p>information in different filesystem is not visible at the level of the POSIX
+function call.</p>
+</dd>
+<dt># The POSIX interface standard provides file access by character pathname to</dt><dd><p>the file in some functions and through an integer file descriptor in other
+functions.</p>
+</dd>
+<dt># The nature of the integer file descriptor and its associated processing is</dt><dd><p>operating system and filesystem specific.</p>
+</dd>
+<dt># Directory and device information must be processed with some of the same</dt><dd><p>routines that apply to files.</p>
+</dd>
+<dt># The form and content of directory and device information differs greatly from</dt><dd><p>that of a regular file.</p>
+</dd>
+<dt># Files, directories and devices represent elements (nodes) of a tree</dt><dd><p>hierarchy.</p>
+</dd>
+<dt># The rules for processing each of the node types that exist under the</dt><dd><p>filesystem are node specific but are still not reflected in the POSIX
+interface routines.</p>
+</dd>
+</dl>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Figure<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Filesystem<span class="w"> </span>Functional<span class="w"> </span>Layering<span class="w"> </span>goes<span class="w"> </span>here.
+This<span class="w"> </span>figure<span class="w"> </span>focuses<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>Base<span class="w"> </span>Filesystem<span class="w"> </span>and<span class="w"> </span>IMFS.
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Figure<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>IMFS<span class="w"> </span>Memfile<span class="w"> </span>control<span class="w"> </span>blocks
+</pre></div>
+</div>
+</section>
+<section id="file-and-directory-removal-constraints">
+<span id="id1"></span><h2><span class="section-number">6.2. </span>File and Directory Removal Constraints<a class="headerlink" href="#file-and-directory-removal-constraints" title="Permalink to this heading">¶</a></h2>
+<p>The following POSIX constraints must be honored by all filesystems.</p>
+<ul class="simple">
+<li><p>If a node is a directory with children it cannot be removed.</p></li>
+<li><p>The root node of any filesystem, whether the base filesystem or a mounted
+filesystem, cannot be removed.</p></li>
+<li><p>A node that is a directory that is acting as the mount point of a file system
+cannot be removed.</p></li>
+<li><p>On filesystems supporting hard links, a link count is maintained.  Prior to
+node removal, the node’s link count is decremented by one.  The link count
+must be less than one to allow for removal of the node.</p></li>
+</ul>
+</section>
+<section id="api-layering">
+<h2><span class="section-number">6.3. </span>API Layering<a class="headerlink" href="#api-layering" title="Permalink to this heading">¶</a></h2>
+<section id="mapping-of-generic-system-calls-to-filesystem-specific-functions">
+<h3><span class="section-number">6.3.1. </span>Mapping of Generic System Calls to Filesystem Specific Functions<a class="headerlink" href="#mapping-of-generic-system-calls-to-filesystem-specific-functions" title="Permalink to this heading">¶</a></h3>
+<p>The list of generic system calls includes the routines open(), read(), write(),
+close(), etc..</p>
+<p>The Files and Directories section of the POSIX Application Programs Interface
+specifies a set of functions with calling arguments that are used to gain
+access to the information in a filesystem. To the application program, these
+functions allow access to information in any mounted filesystem without
+explicit knowledge of the filesystem type or the filesystem mount
+configuration. The following are functions that are provided to the
+application:</p>
+<ol class="arabic simple">
+<li><p>access()</p></li>
+<li><p>chdir()</p></li>
+<li><p>chmod()</p></li>
+<li><p>chown()</p></li>
+<li><p>close()</p></li>
+<li><p>closedir()</p></li>
+<li><p>fchmod()</p></li>
+<li><p>fcntl()</p></li>
+<li><p>fdatasync()</p></li>
+<li><p>fpathconf()</p></li>
+<li><p>fstat()</p></li>
+<li><p>fsync()</p></li>
+<li><p>ftruncate()</p></li>
+<li><p>link()</p></li>
+<li><p>lseek()</p></li>
+<li><p>mkdir()</p></li>
+<li><p>mknod()</p></li>
+<li><p>mount()</p></li>
+<li><p>open()</p></li>
+<li><p>opendir()</p></li>
+<li><p>pathconf()</p></li>
+<li><p>read()</p></li>
+<li><p>readdir()</p></li>
+<li><p>rewinddir()</p></li>
+<li><p>rmdir()</p></li>
+<li><p>rmnod()</p></li>
+<li><p>scandir()</p></li>
+<li><p>seekdir()</p></li>
+<li><p>stat()</p></li>
+<li><p>telldir()</p></li>
+<li><p>umask()</p></li>
+<li><p>unlink()</p></li>
+<li><p>unmount()</p></li>
+<li><p>utime()</p></li>
+<li><p>write()</p></li>
+</ol>
+<p>The filesystem’s type as well as the node type within the filesystem determine
+the nature of the processing that must be performed for each of the functions
+above. The RTEMS filesystem provides a framework that allows new filesystem to
+be developed and integrated without alteration to the basic framework.</p>
+<p>To provide the functional switching that is required, each of the POSIX file
+and directory functions have been implemented as a shell function.  The shell
+function adheres to the POSIX interface standard. Within this functional shell,
+filesystem and node type information is accessed which is then used to invoke
+the appropriate filesystem and node type specific routine to process the POSIX
+function call.</p>
+</section>
+<section id="file-device-directory-function-access-via-file-control-block-rtems-libio-t-structure">
+<h3><span class="section-number">6.3.2. </span>File/Device/Directory function access via file control block - rtems_libio_t structure<a class="headerlink" href="#file-device-directory-function-access-via-file-control-block-rtems-libio-t-structure" title="Permalink to this heading">¶</a></h3>
+<p>The POSIX open() function returns an integer file descriptor that is used as a
+reference to file control block information for a specific file. The file
+control block contains information that is used to locate node, file system,
+mount table and functional handler information. The diagram in Figure 8 depicts
+the relationship between and among the following components.</p>
+<dl>
+<dt>File Descriptor Table:</dt><dd><p>This is an internal RTEMS structure that tracks all currently defined file
+descriptors in the system. The index that is returned by the file open()
+operation references a slot in this table. The slot contains a pointer to the
+file descriptor table entry for this file. The rtems_libio_t structure
+represents the file control block.</p>
+</dd>
+<dt>Allocation of entry in the File Descriptor Table:</dt><dd><p>Access to the file descriptor table is controlled through a semaphore that is
+implemented using the rtems_libio_allocate() function. This routine will grab
+a semaphore and then scan the file control blocks to determine which slot is
+free for use. The first free slot is marked as used and the index to this
+slot is returned as the file descriptor for the open() request. After the
+alterations have been made to the file control block table, the semaphore is
+released to allow further operations on the table.</p>
+<p>Maximum number of entries in the file descriptor table is configurable
+through the src/exec/sapi/headers/confdefs.h file. If the
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_LIBIO_MAXIMUM_FILE_DESCRIPTORS</span></code> constant is defined its value
+will represent the maximum number of file descriptors that are allowed.  If
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_LIBIO_MAXIMUM_FILE_DESCRIPTORS</span></code> is not specified a default value
+of 20 will be used as the maximum number of file descriptors allowed.</p>
+</dd>
+<dt>File control block - rtems_libio_t structure:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_libio_tt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_driver_name_t</span><span class="w">              </span><span class="o">*</span><span class="n">driver</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">off_t</span><span class="w">                             </span><span class="n">size</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">off_t</span><span class="w">                             </span><span class="n">offset</span><span class="p">;</span>
+<span class="w">    </span><span class="n">unsigned32</span><span class="w">                        </span><span class="n">flags</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_location_info_t</span><span class="w">  </span><span class="n">pathinfo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Objects_Id</span><span class="w">                        </span><span class="n">sem</span><span class="p">;</span>
+<span class="w">    </span><span class="n">unsigned32</span><span class="w">                        </span><span class="n">data0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">                              </span><span class="n">data1</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">                              </span><span class="n">file_info</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_file_handlers_r</span><span class="w">  </span><span class="n">handlers</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>A file control block can exist for regular files, devices and directories.
+The following fields are important for regular file and directory access:</p>
+<ul class="simple">
+<li><p>Size - For a file this represents the number of bytes currently stored in a
+file. For a directory this field is not filled in.</p></li>
+<li><p>Offset - For a file this is the byte file position index relative to the
+start of the file. For a directory this is the byte offset into a sequence
+of dirent structures.</p></li>
+<li><p>Pathinfo - This is a structure that provides a pointer to node information,
+OPS table functions, Handler functions and the mount table entry associated
+with this node.</p></li>
+<li><p>file_info - A pointer to node information that is used by Handler functions</p></li>
+<li><p>handlers - A pointer to a table of handler functions that operate on a
+file, device or directory through a file descriptor index</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="file-directory-function-access-via-rtems-filesystem-location-info-t-structure">
+<h3><span class="section-number">6.3.3. </span>File/Directory function access via rtems_filesystem_location_info_t structure<a class="headerlink" href="#file-directory-function-access-via-rtems-filesystem-location-info-t-structure" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rtems_filesystem_location_info_tt</span></code> structure below provides sufficient
+information to process nodes under a mounted filesystem.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_filesystem_location_info_tt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">                                     </span><span class="o">*</span><span class="n">node_access</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_file_handlers_r</span><span class="w">         </span><span class="o">*</span><span class="n">handlers</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_operations_table</span><span class="w">        </span><span class="o">*</span><span class="n">ops</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">     </span><span class="o">*</span><span class="n">mt_entry</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>It contains a void pointer to filesystem specific nodal structure, pointers to
+the OPS table for the filesystem that contains the node, the node type specific
+handlers for the node and a reference pointer to the mount table entry
+associated with the filesystem containing the node</p>
+</section>
+</section>
+<section id="operation-tables">
+<h2><span class="section-number">6.4. </span>Operation Tables<a class="headerlink" href="#operation-tables" title="Permalink to this heading">¶</a></h2>
+<p>Filesystem specific operations are invoked indirectly.  The set of routines
+that implement the filesystem are configured into two tables.  The Filesystem
+Handler Table has routines that are specific to a filesystem but remain
+constant regardless of the actual file type.  The File Handler Table has
+routines that are both filesystem and file type specific.</p>
+<section id="filesystem-handler-table-functions">
+<h3><span class="section-number">6.4.1. </span>Filesystem Handler Table Functions<a class="headerlink" href="#filesystem-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>OPS table functions are defined in a <code class="docutils literal notranslate"><span class="pre">rtems_filesystem_operations_table</span></code>
+structure.  It defines functions that are specific to a given filesystem.  One
+table exists for each filesystem that is supported in the RTEMS
+configuration. The structure definition appears below and is followed by
+general developmental information on each of the functions contained in this
+function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_filesystem_evalpath_t</span><span class="w">        </span><span class="n">evalpath</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_evalmake_t</span><span class="w">        </span><span class="n">evalformake</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_link_t</span><span class="w">            </span><span class="n">link</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_unlink_t</span><span class="w">          </span><span class="n">unlink</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_node_type_t</span><span class="w">       </span><span class="n">node_type</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_mknod_t</span><span class="w">           </span><span class="n">mknod</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_rmnod_t</span><span class="w">           </span><span class="n">rmnod</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_chown_t</span><span class="w">           </span><span class="n">chown</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_freenode_t</span><span class="w">        </span><span class="n">freenod</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_mount_t</span><span class="w">           </span><span class="n">mount</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fsmount_me_t</span><span class="w">      </span><span class="n">fsmount_me</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_unmount_t</span><span class="w">         </span><span class="n">unmount</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fsunmount_me_t</span><span class="w">    </span><span class="n">fsunmount_me</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_utime_t</span><span class="w">           </span><span class="n">utime</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_evaluate_link_t</span><span class="w">   </span><span class="n">eval_link</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_symlink_t</span><span class="w">         </span><span class="n">symlink</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">rtems_filesystem_operations_table</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="evalpath-handler">
+<h4><span class="section-number">6.4.1.1. </span>evalpath Handler<a class="headerlink" href="#evalpath-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">evalpath</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                        </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span><span class="w">      </span><span class="cm">/* IN     */</span>
+<span class="kt">int</span><span class="w">                                </span><span class="n">flags</span><span class="p">,</span><span class="w">         </span><span class="cm">/* IN     */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w">  </span><span class="o">*</span><span class="n">pathloc</span><span class="w">        </span><span class="cm">/* IN/OUT */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>This routine is responsible for evaluating the pathname passed in based
+upon the flags and the valid <code class="docutils literal notranslate"><span class="pre">rthems_filesystem_location_info_t</span></code>.
+Additionally, it must make any changes to pathloc necessary to identify the
+pathname node.  This should include calling the evalpath for a mounted
+filesystem, if the given filesystem supports the mount command.</p>
+<p>This routine returns a 0 if the evaluation was successful.  Otherwise, it
+returns a -1 and sets errno to the correct error.</p>
+<p>This routine is required and should NOT be set to NULL.</p>
+</dd>
+</dl>
+</section>
+<section id="evalformake-handler">
+<h4><span class="section-number">6.4.1.2. </span>evalformake Handler<a class="headerlink" href="#evalformake-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">evalformake</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                       </span><span class="o">*</span><span class="n">path</span><span class="p">,</span><span class="w">       </span><span class="cm">/* IN */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">pathloc</span><span class="p">,</span><span class="w">    </span><span class="cm">/* IN/OUT */</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                      </span><span class="o">**</span><span class="n">name</span><span class="w">        </span><span class="cm">/* OUT */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>This method is given a path to evaluate and a valid start location.  It is
+responsible for finding the parent node for a requested make command,
+setting pathloc information to identify the parent node, and setting the
+name pointer to the first character of the name of the new node.
+Additionally, if the filesystem supports the mount command, this method
+should call the evalformake routine for the mounted filesystem.</p>
+<p>This routine returns a 0 if the evaluation was successful.  Otherwise, it
+returns a -1 and sets errno to the correct error.</p>
+<p>This routine is required and should NOT be set to NULL.  However, if the
+filesystem does not support user creation of a new node, it may set errno
+to ENOSYS and return -1.</p>
+</dd>
+</dl>
+</section>
+<section id="link-handler">
+<h4><span class="section-number">6.4.1.3. </span>link Handler<a class="headerlink" href="#link-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">to_loc</span><span class="p">,</span><span class="w">      </span><span class="cm">/* IN */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">parent_loc</span><span class="p">,</span><span class="w">  </span><span class="cm">/* IN */</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">token</span><span class="w">        </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>This routine is used to create a hard-link.</p>
+<p>It will first examine the st_nlink count of the node that we are trying to.
+If the link count exceeds LINK_MAX an error will be returned.</p>
+<p>The name of the link will be normalized to remove extraneous separators
+from the end of the name.</p>
+<p>This routine is not required and may be set to NULL.</p>
+</dd>
+</dl>
+</section>
+<section id="unlink-handler">
+<h4><span class="section-number">6.4.1.4. </span>unlink Handler<a class="headerlink" href="#unlink-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">unlink</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="node-type-handler">
+<h4><span class="section-number">6.4.1.5. </span>node_type Handler<a class="headerlink" href="#node-type-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">node_type()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">        </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="mknod-handler">
+<h4><span class="section-number">6.4.1.6. </span>mknod Handler<a class="headerlink" href="#mknod-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">mknod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">token</span><span class="p">,</span><span class="w">        </span><span class="cm">/* IN */</span>
+<span class="kt">mode_t</span><span class="w">                               </span><span class="n">mode</span><span class="p">,</span><span class="w">         </span><span class="cm">/* IN */</span>
+<span class="kt">dev_t</span><span class="w">                                </span><span class="n">dev</span><span class="p">,</span><span class="w">          </span><span class="cm">/* IN */</span>
+<span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">       </span><span class="cm">/* IN/OUT */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="rmnod-handler">
+<h4><span class="section-number">6.4.1.7. </span>rmnod Handler<a class="headerlink" href="#rmnod-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">rmnod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="chown-handler">
+<h4><span class="section-number">6.4.1.8. </span>chown Handler<a class="headerlink" href="#chown-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">chown()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">    </span><span class="o">*</span><span class="n">pathloc</span><span class="w">        </span><span class="cm">/* IN */</span>
+<span class="kt">uid_t</span><span class="w">                                </span><span class="n">owner</span><span class="w">          </span><span class="cm">/* IN */</span>
+<span class="kt">gid_t</span><span class="w">                                </span><span class="n">group</span><span class="w">          </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="freenod-handler">
+<h4><span class="section-number">6.4.1.9. </span>freenod Handler<a class="headerlink" href="#freenod-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">freenod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">      </span><span class="o">*</span><span class="n">pathloc</span><span class="w">       </span><span class="cm">/* IN */</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>This routine is used by the generic code to allow memory to be allocated
+during the evaluate routines, and set free when the generic code is
+finished accessing a node.  If the evaluate routines allocate memory to
+identify a node this routine should be utilized to free that memory.</p>
+<p>This routine is not required and may be set to NULL.</p>
+</dd>
+</dl>
+</section>
+<section id="mount-handler">
+<h4><span class="section-number">6.4.1.10. </span>mount Handler<a class="headerlink" href="#mount-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">mount()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fsmount-me-handler">
+<h4><span class="section-number">6.4.1.11. </span>fsmount_me Handler<a class="headerlink" href="#fsmount-me-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fsmount_me</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>This function is provided with a filesystem to take care of the internal
+filesystem management details associated with mounting that filesystem
+under the RTEMS environment.</p>
+<p>It is not responsible for the mounting details associated the filesystem
+containing the mount point.</p>
+<p>The rtems_filesystem_mount_table_entry_t structure contains the key
+elements below:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">         </span><span class="o">*</span><span class="n">mt_point_node</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This structure contains information about the mount point. This allows us
+to find the ops-table and the handling functions associated with the
+filesystem containing the mount point.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">         </span><span class="o">*</span><span class="n">fs_root_node</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This structure contains information about the root node in the file system
+to be mounted. It allows us to find the ops-table and the handling
+functions associated with the filesystem to be mounted.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<p>rtems_filesystem_options_t                 options,</p>
+<p>Read only or read/write access</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w">                                         </span><span class="o">*</span><span class="n">fs_info</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>This points to an allocated block of memory the will be used to hold any
+filesystem specific information of a global nature. This allocated region
+if important because it allows us to mount the same filesystem type more
+than once under the RTEMS system.  Each instance of the mounted filesystem
+has its own set of global management information that is separate from the
+global management information associated with the other instances of the
+mounted filesystem type.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_limits_and_options_t</span><span class="w">    </span><span class="n">pathconf_info</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>The table contains the following set of values associated with the mounted
+filesystem:</p>
+<ul class="simple">
+<li><p>link_max</p></li>
+<li><p>max_canon</p></li>
+<li><p>max_input</p></li>
+<li><p>name_max</p></li>
+<li><p>path_max</p></li>
+<li><p>pipe_buf</p></li>
+<li><p>posix_async_io</p></li>
+<li><p>posix_chown_restrictions</p></li>
+<li><p>posix_no_trunc</p></li>
+<li><p>posix_prio_io</p></li>
+<li><p>posix_sync_io</p></li>
+<li><p>posix_vdisable</p></li>
+</ul>
+<p>These values are accessed with the pathconf() and the fpathconf () functions.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                                   </span><span class="o">*</span><span class="n">dev</span>
+</pre></div>
+</div>
+<p>The is intended to contain a string that identifies the device that
+contains the filesystem information. The filesystems that are currently
+implemented are memory based and don’t require a device specification.</p>
+<p>If the mt_point_node.node_access is NULL then we are mounting the base file
+system.</p>
+<p>The routine will create a directory node for the root of the IMFS file
+system.</p>
+<p>The node will have read, write and execute permissions for owner, group and
+others.</p>
+<p>The node’s name will be a null string.</p>
+<p>A filesystem information structure(fs_info) will be allocated and
+initialized for the IMFS filesystem. The fs_info pointer in the mount table
+entry will be set to point the filesystem information structure.</p>
+<p>The pathconf_info element of the mount table will be set to the appropriate
+table of path configuration constants (LIMITS_AND_OPTIONS).</p>
+<p>The fs_root_node structure will be filled in with the following:</p>
+<ul class="simple">
+<li><p>pointer to the allocated root node of the filesystem</p></li>
+<li><p>directory handlers for a directory node under the IMFS filesystem</p></li>
+<li><p>OPS table functions for the IMFS</p></li>
+</ul>
+<p>A 0 will be returned to the calling routine if the process succeeded,
+otherwise a 1 will be returned.</p>
+</dd>
+</dl>
+</section>
+<section id="unmount-handler">
+<h4><span class="section-number">6.4.1.12. </span>unmount Handler<a class="headerlink" href="#unmount-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fsunmount-me-handler">
+<h4><span class="section-number">6.4.1.13. </span>fsunmount_me Handler<a class="headerlink" href="#fsunmount-me-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">imfs_fsunmount_me()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_mount_table_entry_t</span><span class="w">   </span><span class="o">*</span><span class="n">mt_entry</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="utime-handler">
+<h4><span class="section-number">6.4.1.14. </span>utime Handler<a class="headerlink" href="#utime-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="eval-link-handler">
+<h4><span class="section-number">6.4.1.15. </span>eval_link Handler<a class="headerlink" href="#eval-link-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="symlink-handler">
+<h4><span class="section-number">6.4.1.16. </span>symlink Handler<a class="headerlink" href="#symlink-handler" title="Permalink to this heading">¶</a></h4>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="file-handler-table-functions">
+<h3><span class="section-number">6.4.2. </span>File Handler Table Functions<a class="headerlink" href="#file-handler-table-functions" title="Permalink to this heading">¶</a></h3>
+<p>Handler table functions are defined in a <code class="docutils literal notranslate"><span class="pre">rtems_filesystem_file_handlers_r</span></code>
+structure. It defines functions that are specific to a node type in a given
+filesystem. One table exists for each of the filesystem’s node types. The
+structure definition appears below. It is followed by general developmental
+information on each of the functions associated with regular files contained in
+this function management structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rtems_filesystem_open_t</span><span class="w">           </span><span class="n">open</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_close_t</span><span class="w">          </span><span class="n">close</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_read_t</span><span class="w">           </span><span class="n">read</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_write_t</span><span class="w">          </span><span class="n">write</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_ioctl_t</span><span class="w">          </span><span class="n">ioctl</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_lseek_t</span><span class="w">          </span><span class="n">lseek</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fstat_t</span><span class="w">          </span><span class="n">fstat</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fchmod_t</span><span class="w">         </span><span class="n">fchmod</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_ftruncate_t</span><span class="w">      </span><span class="n">ftruncate</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fpathconf_t</span><span class="w">      </span><span class="n">fpathconf</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fsync_t</span><span class="w">          </span><span class="n">fsync</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fdatasync_t</span><span class="w">      </span><span class="n">fdatasync</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rtems_filesystem_fcntl_t</span><span class="w">          </span><span class="n">fcntl</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">rtems_filesystem_file_handlers_r</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="open-handler">
+<h4><span class="section-number">6.4.2.1. </span>open Handler<a class="headerlink" href="#open-handler" title="Permalink to this heading">¶</a></h4>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">open()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">   </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">      </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">flag</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+<section id="close-handler">
+<h5><span class="section-number">6.4.2.1.1. </span>close Handler<a class="headerlink" href="#close-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">close()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="read-handler">
+<h5><span class="section-number">6.4.2.1.2. </span>read Handler<a class="headerlink" href="#read-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">read()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">              </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">         </span><span class="n">count</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="write-handler">
+<h5><span class="section-number">6.4.2.1.3. </span>write Handler<a class="headerlink" href="#write-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="ioctl-handler">
+<h5><span class="section-number">6.4.2.1.4. </span>ioctl Handler<a class="headerlink" href="#ioctl-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="n">unsigned32</span><span class="w">       </span><span class="n">command</span><span class="p">,</span>
+<span class="kt">void</span><span class="w">              </span><span class="o">*</span><span class="n">buffer</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="lseek-handler">
+<h5><span class="section-number">6.4.2.1.5. </span>lseek Handler<a class="headerlink" href="#lseek-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">lseek()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span><span class="p">,</span>
+<span class="kt">off_t</span><span class="w">              </span><span class="n">offset</span><span class="p">,</span>
+<span class="kt">int</span><span class="w">                </span><span class="n">whence</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fstat-handler">
+<h5><span class="section-number">6.4.2.1.6. </span>fstat Handler<a class="headerlink" href="#fstat-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">fstat()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_filesystem_location_info_t</span><span class="w">   </span><span class="o">*</span><span class="n">loc</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">stat</span><span class="w">                        </span><span class="o">*</span><span class="n">buf</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>The following information is extracted from the filesystem specific node
+and placed in the <code class="docutils literal notranslate"><span class="pre">stat</span></code> structure:</p>
+<ul class="simple">
+<li><p>st_mode</p></li>
+<li><p>st_nlink</p></li>
+<li><p>st_ino</p></li>
+<li><p>st_uid</p></li>
+<li><p>st_gid</p></li>
+<li><p>st_atime</p></li>
+<li><p>st_mtime</p></li>
+<li><p>st_ctime</p></li>
+</ul>
+</dd>
+<dt>NOTES:</dt><dd><p>Both the <code class="docutils literal notranslate"><span class="pre">stat()</span></code> and <code class="docutils literal notranslate"><span class="pre">lstat()</span></code> services are implemented directly using
+the <code class="docutils literal notranslate"><span class="pre">fstat()</span></code> handler.  The difference in behavior is determined by how
+the path is evaluated prior to this handler being called on a particular
+file entity.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fstat()</span></code> system call is implemented directly on top of this
+filesystem handler.</p>
+</dd>
+</dl>
+</section>
+<section id="fchmod-handler">
+<h5><span class="section-number">6.4.2.1.7. </span>fchmod Handler<a class="headerlink" href="#fchmod-handler" title="Permalink to this heading">¶</a></h5>
+<dl>
+<dt>Corresponding Structure Element:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">fchmod()</span></code></p>
+</dd>
+<dt>Arguments:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_libio_t</span><span class="w">     </span><span class="o">*</span><span class="n">iop</span>
+<span class="kt">mode_t</span><span class="w">             </span><span class="n">mode</span>
+</pre></div>
+</div>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="ftruncate-handler">
+<h5><span class="section-number">6.4.2.1.8. </span>ftruncate Handler<a class="headerlink" href="#ftruncate-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fpathconf-handler">
+<h5><span class="section-number">6.4.2.1.9. </span>fpathconf Handler<a class="headerlink" href="#fpathconf-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fsync-handler">
+<h5><span class="section-number">6.4.2.1.10. </span>fsync Handler<a class="headerlink" href="#fsync-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fdatasync-handler">
+<h5><span class="section-number">6.4.2.1.11. </span>fdatasync Handler<a class="headerlink" href="#fdatasync-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+<section id="fcntl-handler">
+<h5><span class="section-number">6.4.2.1.12. </span>fcntl Handler<a class="headerlink" href="#fcntl-handler" title="Permalink to this heading">¶</a></h5>
+<dl class="simple">
+<dt>Corresponding Structure Element:</dt><dd><p>XXX</p>
+</dd>
+<dt>Arguments:</dt><dd><p>XXX</p>
+</dd>
+<dt>Description:</dt><dd><p>XXX</p>
+</dd>
+<dt>NOTES:</dt><dd><p>XXX</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="in-memory.html" class="btn btn-neutral float-right" title="7. In-Memory Filesystem" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="call_development.html" class="btn btn-neutral float-left" title="5. System Call Development Notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

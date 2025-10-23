@@ -1,0 +1,2376 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Index &mdash; RTEMS User Manual 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS User Manual
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="overview/index.html">1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview/index.html#overview">1.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview/index.html#features">1.2. Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview/index.html#ecosystem">1.3. Ecosystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="overview/index.html#rational">1.3.1. Rational</a></li>
+<li class="toctree-l3"><a class="reference internal" href="overview/index.html#open-source">1.3.2. Open Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="overview/index.html#deployment">1.3.3. Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="overview/index.html#real-time-application-systems">1.4. Real-time Application Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview/index.html#real-time-executive">1.5. Real-time Executive</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="start/index.html">2. Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="start/preparation.html">2.1. Preparation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/preparation.html#host-computer">2.1.1. Host Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/preparation.html#selecting-a-bsp">2.1.2. Selecting a BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/preparation.html#selecting-a-version-of-rtems">2.1.3. Selecting a Version of RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="start/prefixes.html">2.2. Choose an Installation Prefix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start/sources.html">2.3. Obtain the Sources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/sources.html#releases">2.3.1. Releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/sources.html#git">2.3.2. Git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/sources.html#offline-download">2.3.3. Offline Download</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="start/tools.html">2.4. Install the Tool Suite</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/tools.html#need-for-rtems-specific-cross-compiler">2.4.1. Need for RTEMS-Specific Cross-Compiler</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="start/bsp-build.html">2.5. Build a Board Support Package (BSP)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/bsp-build.html#rsb-bsp-build">2.5.1. RSB BSP Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/bsp-build.html#manual-bsp-build">2.5.2. Manual BSP Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="start/bsp-test.html">2.6. Test a Board Support Package (BSP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start/app.html">2.7. Build Your Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start/rsb-packages.html">2.8. Build an RSB Package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/rsb-packages.html#rtems-packages">2.8.1. RTEMS Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/rsb-packages.html#bsp-stack-build">2.8.2. BSP Stack Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/rsb-packages.html#package-build">2.8.3. Package Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="start/gsoc.html">2.9. GSoC Getting Started</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#installing-dependencies">2.9.1. Installing Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#choosing-an-installation-prefix">2.9.2. Choosing an installation prefix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#downloading-the-sources">2.9.3. Downloading the Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#installing-the-tool-suite">2.9.4. Installing the Tool Suite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#building-the-board-support-package">2.9.5. Building the Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#testing-the-board-support-package">2.9.6. Testing the Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#prove-you-can-work-on-rtems">2.9.7. Prove You Can Work On RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="start/gsoc.html#creating-and-sending-patches">2.9.8. Creating and Sending Patches</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="support/index.html">3. Support and Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="support/support-project.html">3.1. RTEMS Project Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="support/support-project.html#users-mailing-list">3.1.1. Users Mailing List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/support-project.html#documentation">3.1.2. Documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/support-project.html#all-mailing-lists">3.1.3. All Mailing Lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/support-project.html#irc">3.1.4. IRC</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="support/bugs.html">3.2. Report Bugs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="support/bugs.html#search-for-existing-bugs">3.2.1. Search for Existing Bugs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/bugs.html#not-rtems-bugs">3.2.2. Not RTEMS Bugs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/bugs.html#good-bug-reports">3.2.3. Good Bug Reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/bugs.html#nobody-fixes-my-bug">3.2.4. Nobody Fixes my Bug</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="support/contrib.html">3.3. Contributing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#how-to-contribute">3.3.1. How to Contribute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#preparing-and-sending-patches">3.3.2. Preparing and Sending Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#checklist-for-patches">3.3.3. Checklist for Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#patch-review-process">3.3.4. Patch Review Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#why-contribute">3.3.5. Why Contribute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="support/contrib.html#common-questions-and-answers">3.3.6. Common Questions and Answers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="support/support-commercial.html">3.4. Commercial Support Services</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hosts/index.html">4. Host Computer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hosts/python.html">4.1. Python</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hosts/python.html#virtual-environment">4.1.1. Virtual Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/python.html#symbolic-link">4.1.2. Symbolic Link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/python.html#directly-invoking-python">4.1.3. Directly Invoking Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="hosts/os.html">4.2. Host Operating Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hosts/posix.html">4.3. POSIX Hosts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hosts/posix.html#root-access">4.3.1. Root Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/posix.html#linux">4.3.2. Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#archlinux">4.3.2.1. ArchLinux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#centos">4.3.2.2. CentOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#fedora">4.3.2.3. Fedora</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#raspbian">4.3.2.4. Raspbian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#xubuntu">4.3.2.5. Ubuntu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#linux-mint">4.3.2.6. Linux Mint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hosts/posix.html#opensuse">4.3.2.7. openSUSE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/posix.html#freebsd">4.3.3. FreeBSD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/posix.html#netbsd">4.3.4. NetBSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="hosts/macos.html">4.4. Apple macOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hosts/macos.html#catalina">4.4.1. Catalina</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/macos.html#sierra">4.4.2. Sierra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/macos.html#mavericks">4.4.3. Mavericks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="hosts/windows.html">4.5. Microsoft Windows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#windows-path-length">4.5.1. Windows Path Length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#windows-spaces-in-paths">4.5.2. Windows Spaces In Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#parallel-builds-with-make">4.5.3. Parallel Builds with Make</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#posix-support">4.5.4. POSIX Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#python">4.5.5. Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#msys2">4.5.6. MSYS2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hosts/windows.html#cygwin">4.5.7. Cygwin</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation/index.html">5. Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation/releases.html">5.1. Releases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation/releases.html#rtems-tools-and-kernel">5.1.1. RTEMS Tools and Kernel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation/developer.html">5.2. Developer (Unstable)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation/developer.html#posix-and-os-x-host-tools-chain">5.2.1. POSIX and OS X Host Tools Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/developer.html#windows-host-tool-chain">5.2.2. Windows Host Tool Chain</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="installation/developer.html#rtems-windows-tools">5.2.2.1. RTEMS Windows Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/developer.html#building-the-kernel">5.2.2.2. Building the Kernel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation/kernel.html">5.3. RTEMS Kernel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation/kernel.html#development-sources">5.3.1. Development Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/kernel.html#building-a-bsp">5.3.2. Building a BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/kernel.html#installing-a-bsp">5.3.3. Installing A BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/kernel.html#contributing-patches">5.3.4. Contributing Patches</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation/project-sandboxing.html">5.4. Project Sandboxing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="deployment/index.html">6. Deployment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="deployment/index.html#rsb-deployment">6.1. RSB Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#deployment-repository">6.1.1. Deployment Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#tools-configuration">6.1.2. Tools Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#tools-and-kernel">6.1.3. Tools and Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#tools-and-kernel-with-config">6.1.4. Tools and Kernel with Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#tools-kernel-and-packages">6.1.5. Tools, Kernel and Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment/index.html#tools-kernel-with-config-and-packages">6.1.6. Tools, Kernel with Config and Packages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/index.html">7. Target Hardware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/targets.html">7.1. Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/architectures.html">7.2. Architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tiers.html">7.3. Tiers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bld/index.html">8. BSP Build System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bld/index.html#overview">8.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bld/index.html#work-flow">8.2. Work Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bld/index.html#commands">8.3. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bld/index.html#help">8.3.1. Help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bld/index.html#bsp-list">8.3.2. BSP List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bld/index.html#bsp-defaults">8.3.3. BSP Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bld/index.html#configure">8.3.4. Configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bld/index.html#build-clean-and-install">8.3.5. Build, Clean, and Install</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bld/index.html#configuration">8.4. Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bld/index.html#migration-from-autoconf-automake">8.5. Migration from Autoconf/Automake</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bsps/index.html">9. Board Support Packages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-aarch64.html">9.1. aarch64 (AArch64)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-aarch64.html#qemu-a53">9.1.1. Qemu A53</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#boot-via-elf">9.1.1.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#clock-driver">9.1.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#console-driver">9.1.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#running-executables">9.1.1.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-aarch64.html#qemu-a72">9.1.2. Qemu A72</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id1">9.1.2.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id2">9.1.2.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id3">9.1.2.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id4">9.1.2.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-aarch64.html#qemu-xilinx-versal">9.1.3. Qemu Xilinx Versal</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id5">9.1.3.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id6">9.1.3.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id7">9.1.3.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id8">9.1.3.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-aarch64.html#qemu-xilinx-zynqmp">9.1.4. Qemu Xilinx ZynqMP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#boot-on-qemu">9.1.4.1. Boot on QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#boot-on-zynqmp-hardware">9.1.4.2. Boot on ZynqMP Hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#hardware-boot-image-generation">9.1.4.3. Hardware Boot Image Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#example-booting-a-rtems-image-on-the-zcu102-zynqmp-board">9.1.4.4. Example: Booting a RTEMS image on the ZCU102 ZynqMP board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id11">9.1.4.5. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id12">9.1.4.6. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#sdhci-driver">9.1.4.7. SDHCI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#network-configuration">9.1.4.8. Network Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#running-executables-on-qemu">9.1.4.9. Running Executables on QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-aarch64.html#raspberry-pi-4b">9.1.5. Raspberry Pi 4B</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id13">9.1.5.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#id14">9.1.5.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#preparing-to-boot">9.1.5.3. Preparing to boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-aarch64.html#jtag-setup">9.1.5.4. JTAG Setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-arm.html">9.2. arm (ARM)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html">9.2.1. altera-cyclone-v (Intel Cyclone V)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#boot-via-u-boot">9.2.1.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#clock-driver">9.2.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#console-driver">9.2.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#i2c-driver">9.2.1.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#network-interface-driver">9.2.1.5. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#mmc-sdcard-driver">9.2.1.6. MMC/SDCard Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#usb-host-driver">9.2.1.7. USB Host Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/altera-cyclone-v.html#caveats">9.2.1.8. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/atsam.html">9.2.2. atsam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/beagle.html">9.2.3. beagle</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#boot-via-u-boot">9.2.3.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#getting-the-device-tree-blob">9.2.3.2. Getting the Device Tree Blob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#writing-the-uenv-txt-file">9.2.3.3. Writing the uEnv.txt file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#i2c-driver">9.2.3.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#spi-driver">9.2.3.5. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#debugging-using-libdebugger">9.2.3.6. Debugging using libdebugger</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/beagle.html#debugging-beagle-bone-black-using-a-jtag-debugger-and-gdb">9.2.3.7. Debugging Beagle Bone Black using a JTAG debugger and gdb</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/csb336.html">9.2.4. csb336</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/csb337.html">9.2.5. csb337</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/edb7312.html">9.2.6. edb7312</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/fvp.html">9.2.7. fvp (Fixed Virtual Platform)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/fvp.html#run-an-executable">9.2.7.1. Run an Executable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/fvp.html#clock-driver">9.2.7.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/fvp.html#console-driver">9.2.7.3. Console Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/gumstix.html">9.2.8. gumstix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/imx.html">9.2.9. imx (NXP i.MX)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#build-configuration-options">9.2.9.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#clock-settings-for-different-boards">9.2.9.2. Clock settings for different boards</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#boot-via-u-boot">9.2.9.3. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#boot-via-barebox">9.2.9.4. Boot via barebox</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#clock-driver">9.2.9.5. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#console-driver">9.2.9.6. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#i2c-driver">9.2.9.7. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#spi-driver">9.2.9.8. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#network-interface-driver">9.2.9.9. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#mmc-sdcard-driver">9.2.9.10. MMC/SDCard Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imx.html#caveats">9.2.9.11. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/imxrt.html">9.2.10. imxrt (NXP i.MXRT)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#build-configuration-options">9.2.10.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#adapting-to-a-different-board">9.2.10.2. Adapting to a different board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#boot-process-of-imxrt1050-evkb">9.2.10.3. Boot Process of IMXRT1050-EVKB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#flash-image">9.2.10.4. Flash Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#fdt">9.2.10.5. FDT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#clock-driver">9.2.10.6. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#iomux">9.2.10.7. IOMUX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#console-driver">9.2.10.8. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#i2c-driver">9.2.10.9. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#spi-driver">9.2.10.10. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#network-interface-driver">9.2.10.11. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#nxp-sdk-files">9.2.10.12. NXP SDK files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#clocks-and-sdram">9.2.10.13. Clocks and SDRAM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/imxrt.html#caveats">9.2.10.14. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/lm3s69xx.html">9.2.11. lm3s69xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/lpc176x.html">9.2.12. lpc176x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/lpc24xx.html">9.2.13. lpc24xx (NXP LPC17XX/LPC24XX/LPC40XX)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#clock-driver">9.2.13.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#console-driver">9.2.13.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#i2c-bus-driver">9.2.13.3. I2C Bus Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#spi-bus-driver">9.2.13.4. SPI Bus Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#network-interface-driver">9.2.13.5. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#usb-driver">9.2.13.6. USB Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#framebuffer-driver">9.2.13.7. Framebuffer Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/lpc24xx.html#rtc-driver">9.2.13.8. RTC Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/raspberrypi.html">9.2.14. raspberrypi</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/raspberrypi.html#setup-sd-card">9.2.14.1. Setup SD card</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/raspberrypi.html#kernel-image">9.2.14.2. Kernel image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/raspberrypi.html#spi-driver">9.2.14.3. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/raspberrypi.html#i2c-driver">9.2.14.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/raspberrypi.html#testing-using-qemu">9.2.14.5. Testing using QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/realview-pbx-a9.html">9.2.15. realview-pbx-a9</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/rtl22xx.html">9.2.16. rtl22xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/smdk2410.html">9.2.17. smdk2410</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/stm32f4.html">9.2.18. stm32f4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/stm32h7.html">9.2.19. stm32h7</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#clock-driver">9.2.19.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#console-driver">9.2.19.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#network-interface-driver">9.2.19.3. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#usb-host-driver">9.2.19.4. USB Host Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#sd-mmc-driver">9.2.19.5. SD/MMC Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/stm32h7.html#how-to-run-rtems-on-the-board">9.2.19.6. How to run RTEMS on the board</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/tms570.html">9.2.20. tms570</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/xen.html">9.2.21. xen (Xen on ARM)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xen.html#execution">9.2.21.1. Execution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xen.html#additional-information">9.2.21.2. Additional Information</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/xilinx-zynq.html">9.2.22. xilinx-zynq</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xilinx-zynq.html#bootloader">9.2.22.1. Bootloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xilinx-zynq.html#clocks">9.2.22.2. Clocks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xilinx-zynq.html#console">9.2.22.3. Console</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xilinx-zynq.html#network">9.2.22.4. Network</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/arm/xilinx-zynq.html#debugging-with-xilinx-zynq-a9-qemu">9.2.22.5. Debugging with xilinx_zynq_a9_qemu</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/arm/xilinx-zynqmp.html">9.2.23. xilinx-zynqmp</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-bfin.html">9.3. bfin (Blackfin)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-bfin.html#bf537stamp">9.3.1. bf537Stamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-bfin.html#ezkit533">9.3.2. eZKit533</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-bfin.html#tll6527m">9.3.3. TLL6527M</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-i386.html">9.4. i386</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-i386.html#pc386">9.4.1. pc386</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#build-configuration-options">9.4.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#runtime-options">9.4.1.2. Runtime Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#testing-with-qemu">9.4.1.3. Testing with Qemu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#running-on-a-pc-hardware">9.4.1.4. Running on a PC hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#clock-drivers">9.4.1.5. Clock Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#console-drivers">9.4.1.6. Console Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#frame-buffer-drivers">9.4.1.7. Frame-Buffer Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#network-interface-drivers">9.4.1.8. Network Interface Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#usb-host-drivers">9.4.1.9. USB Host Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#rtc-drivers">9.4.1.10. RTC Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#i2c-drivers">9.4.1.11. I2C Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#spi-drivers">9.4.1.12. SPI Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-i386.html#legacy-drivers">9.4.1.13. Legacy Drivers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-lm32.html">9.5. lm32 (LatticeMicro32)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-lm32.html#lm32-evr">9.5.1. lm32_evr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-lm32.html#milkymist">9.5.2. milkymist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-m68k.html">9.6. m68k (Motorola 68000 / ColdFire)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#av5282">9.6.1. av5282</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#csb360">9.6.2. csb360</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#gen68340">9.6.3. gen68340</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#gen68360">9.6.4. gen68360</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#genmcf548x">9.6.5. genmcf548x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mcf5206elite">9.6.6. mcf5206elite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mcf52235">9.6.7. mcf52235</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mcf5225x">9.6.8. mcf5225x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mcf5235">9.6.9. mcf5235</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mcf5329">9.6.10. mcf5329</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-m68k.html#overview">9.6.10.1. Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mrm332">9.6.11. mrm332</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mvme147">9.6.12. mvme147</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mvme147s">9.6.13. mvme147s</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mvme162">9.6.14. mvme162</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-m68k.html#id1">9.6.14.1. Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-m68k.html#board-setup">9.6.14.2. Board Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-m68k.html#downloading-and-executing">9.6.14.3. Downloading and Executing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#mvme167">9.6.15. mvme167</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-m68k.html#uc5282">9.6.16. uC5282</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-microblaze.html">9.7. microblaze (MicroBlaze)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-microblaze.html#kcu105-qemu">9.7.1. KCU105 QEMU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#boot-via-elf">9.7.1.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#clock-driver">9.7.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#console-driver">9.7.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#network-driver">9.7.1.4. Network Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#qspi-nor-jffs2-driver">9.7.1.5. QSPI NOR JFFS2 Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#running-executables">9.7.1.6. Running Executables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#debugging-with-qemu">9.7.1.7. Debugging with QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-microblaze.html#kcu105">9.7.2. KCU105</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#id1">9.7.2.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#id2">9.7.2.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-microblaze.html#debugging">9.7.2.3. Debugging</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-mips.html">9.8. mips (MIPS)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#csb350">9.8.1. csb350</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#hurricane">9.8.2. hurricane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#jmr3904">9.8.3. jmr3904</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#malta">9.8.4. malta</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#rbtx4925">9.8.5. rbtx4925</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-mips.html#rbtx4938">9.8.6. rbtx4938</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-moxie.html">9.9. moxie</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-moxie.html#moxiesim">9.9.1. moxiesim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-nios2.html">9.10. nios2 (Nios II)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-nios2.html#nios2-iss">9.10.1. nios2_iss</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-or1k.html">9.11. or1k (OpenRISC 1000)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-or1k.html#generic-or1k">9.11.1. generic_or1k</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-powerpc.html">9.12. powerpc (PowerPC)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#beatnik">9.12.1. beatnik</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#gen5200">9.12.2. gen5200</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#gen83xx">9.12.3. gen83xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#haleakala">9.12.4. haleakala</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#motorola-powerpc">9.12.5. motorola_powerpc</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#boot-image-generation">9.12.5.1. Boot Image Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#mpc55xxevb">9.12.6. mpc55xxevb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#mpc8260ads">9.12.7. mpc8260ads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#mvme3100">9.12.8. mvme3100</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#mvme5500">9.12.9. mvme5500</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#psim">9.12.10. psim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#qemuppc">9.12.11. qemuppc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#qoriq-qoriq">9.12.12. qoriq (QorIQ)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#boot-via-u-boot">9.12.12.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#clock-driver">9.12.12.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#console-driver">9.12.12.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#network-interface-driver">9.12.12.4. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-powerpc.html#topaz-hypervisor-guest">9.12.12.5. Topaz Hypervisor Guest</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#ss555">9.12.13. ss555</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#t32mppc">9.12.14. t32mppc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#tqm8xx">9.12.15. tqm8xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#virtex">9.12.16. virtex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#virtex4">9.12.17. virtex4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-powerpc.html#virtex5">9.12.18. virtex5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-riscv.html">9.13. riscv (RISC-V)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-riscv.html#riscv">9.13.1. riscv</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#build-configuration-options">9.13.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#interrupt-controller">9.13.1.2. Interrupt Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#clock-driver">9.13.1.3. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#console-driver">9.13.1.4. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#qemu">9.13.1.5. QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#spike">9.13.1.6. Spike</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#microchip-polarfire-soc">9.13.1.7. Microchip PolarFire SoC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#kendryte-k210">9.13.1.8. Kendryte K210</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-riscv.html#noel">9.13.2. noel</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#reference-designs">9.13.2.1. Reference Designs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-riscv.html#id1">9.13.2.2. Build Configuration Options</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-riscv.html#griscv">9.13.3. griscv</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-sh.html">9.14. sh (SuperH)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sh.html#gensh1">9.14.1. gensh1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sh.html#gensh2">9.14.2. gensh2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sh.html#gensh4">9.14.3. gensh4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sh.html#shsim">9.14.4. shsim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-sparc64.html">9.15. sparc64 (SPARC V9)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sparc64.html#niagara">9.15.1. niagara</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sparc64.html#usiii">9.15.2. usiii</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-sparc.html">9.16. sparc (SPARC / LEON)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sparc.html#erc32">9.16.1. erc32</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sparc.html#leon2">9.16.2. leon2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-sparc.html#leon3">9.16.3. leon3</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-sparc.html#driver-manager">9.16.3.1. Driver Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-sparc.html#build-configuration-options">9.16.3.2. Build Configuration Options</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-v850.html">9.17. v850 (V850)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-v850.html#gdbv850sim">9.17.1. gdbv850sim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsps/bsps-x86_64.html">9.18. x86_64</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsps/bsps-x86_64.html#amd64">9.18.1. amd64</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#build-configuration-options">9.18.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#testing-with-qemu">9.18.1.2. Testing with QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#boot-rtems-via-freebsd-s-bootloader">9.18.1.3. Boot RTEMS via FreeBSD’s bootloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#paging">9.18.1.4. Paging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#interrupt-setup">9.18.1.5. Interrupt Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#clock-driver">9.18.1.6. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bsps/bsps-x86_64.html#console-driver">9.18.1.7. Console Driver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="exe/index.html">10. Executables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="exe/executables.html">10.1. RTEMS Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exe/executables.html#building-an-application">10.2. Building an Application</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exe/executables.html#machine-flags-and-abi">10.2.1. Machine Flags and ABI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="exe/execution.html">10.3. Target Execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exe/initialization.html">10.4. BSP Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exe/initialization.html#rtems-initialization">10.5. RTEMS Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exe/initialization.html#system-initialization-handlers">10.5.1. System Initialization Handlers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="exe/debugging.html">10.6. Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exe/loader.html">10.7. Dynamic Loader</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#system-design">10.7.1. System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#loader-interface">10.7.2. Loader Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#symbols">10.7.3. Symbols</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#base-image-symbols">10.7.3.1. Base Image Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#embedded-symbols">10.7.3.2. Embedded Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#loadable-symbols">10.7.3.3. Loadable Symbols</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#unresolved-symbols">10.7.4. Unresolved Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#libraries">10.7.5. Libraries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#large-memory">10.7.6. Large Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#allocator">10.7.7. Allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#languages">10.7.8. Languages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#thread-local-storage">10.7.9. Thread Local Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/loader.html#architectures">10.7.10. Architectures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#aarch64">10.7.10.1. AArch64</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#arm">10.7.10.2. ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exe/loader.html#powerpc">10.7.10.3. PowerPC</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="exe/device-tree.html">10.8. Device Tree</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exe/device-tree.html#building-the-dtb">10.8.1. Building the DTB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exe/device-tree.html#using-device-tree-overlay">10.8.2. Using Device Tree Overlay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing/index.html">11. Testing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing/tests.html">11.1. Test Banners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/tests.html#test-controls">11.2. Test Controls</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="testing/tests.html#expected-test-states">11.2.1. Expected Test States</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing/tests.html#test-configuration">11.2.2. Test Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="testing/tests.html#test-builds">11.3. Test Builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/configuration.html">11.4. Tester Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="testing/configuration.html#defaults">11.4.1. Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing/configuration.html#bsp-and-user-configuration">11.4.2. BSP and User Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing/configuration.html#configuration-scripts">11.4.3. Configuration Scripts</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="testing/configuration.html#console">11.4.3.1. Console</a></li>
+<li class="toctree-l4"><a class="reference internal" href="testing/configuration.html#execute">11.4.3.2. Execute</a></li>
+<li class="toctree-l4"><a class="reference internal" href="testing/configuration.html#gdb">11.4.3.3. GDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="testing/configuration.html#tftp">11.4.3.4. TFTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="testing/configuration.html#wait">11.4.3.5. Wait</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="testing/coverage.html">11.5. Coverage Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/consoles.html">11.6. Consoles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/simulation.html">11.7. Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/gdb-jtag.html">11.8. GDB and JTAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/tftp.html">11.9. TFTP and U-Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="testing/tftp.html#target-hardware">11.9.1. Target Hardware</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="testing/tftp.html#u-boot-set-up">11.9.1.1. U-Boot Set Up</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="testing/tftp.html#bsp-configuration">11.9.2. BSP Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing/tftp.html#tftp-sequences">11.9.3. TFTP Sequences</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tracing/index.html">12. Tracing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tracing/introduction.html">12.1. Introduction to Tracing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tracing/introduction.html#rtems-trace-using-trace-buffering">12.1.1. RTEMS Trace Using Trace Buffering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/introduction.html#rtems-trace-using-printk">12.1.2. RTEMS Trace Using Printk</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tracing/examples.html">12.2. Tracing Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tracing/examples.html#features">12.2.1. Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/examples.html#prerequisites">12.2.2. Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/examples.html#demonstration">12.2.3. Demonstration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tracing/captureengine.html">12.3. Capture Engine</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tracing/captureengine.html#capture-engine-commands">12.3.1. Capture Engine Commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/captureengine.html#example">12.3.2. Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tracing/tracelinker.html">12.4. Trace Linker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tracing/tracelinker.html#command-line">12.4.1. Command Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/tracelinker.html#configuration-ini-files">12.4.2. Configuration (INI) files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tracing/tracelinker.html#tracer-section">12.4.2.1. Tracer Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tracing/tracelinker.html#options-section">12.4.2.2. Options section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tracing/tracelinker.html#trace-section">12.4.2.3. Trace Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tracing/tracelinker.html#function-section">12.4.2.4. Function Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tracing/tracelinker.html#generators">12.4.2.5. Generators</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/tracelinker.html#development">12.4.3. Development</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tracing/eventrecording.html">12.5. Event Recording</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tracing/eventrecording.html#target-system-configuration-and-event-generation">12.5.1. Target System: Configuration and Event Generation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/eventrecording.html#transfer-of-event-records-to-the-host-computer">12.5.2. Transfer of Event Records to the Host Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracing/eventrecording.html#analysis-of-event-records-on-the-host-computer">12.5.3. Analysis of Event Records on the Host Computer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="migration/index.html">13. Changing Versions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration/v4_11-to-v5.html">13.1. RTEMS 4.11 to RTEMS 5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="migration/v4_11-to-v5.html#application-configuration-options">13.1.1. Application Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v4_11-to-v5.html#clock-manager">13.1.2. Clock Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v4_11-to-v5.html#file-descriptors">13.1.3. File Descriptors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v4_11-to-v5.html#networking">13.1.4. Networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v4_11-to-v5.html#shell-environment">13.1.5. Shell Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="migration/v5-to-v6.html">13.2. RTEMS 5 to RTEMS 6</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="migration/v5-to-v6.html#update-to-gcc-10-and-later">13.2.1. Update to GCC 10 and Later</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v5-to-v6.html#no-specs-bsp-specs-gcc-option">13.2.2. No -specs bsp_specs GCC Option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/v5-to-v6.html#replacements-for-removed-apis">13.2.3. Replacements for Removed APIs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tools/index.html">14. Host Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tools/linker.html">14.1. RTEMS Linker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/symbols.html">14.2. RTEMS Symbols</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/symbols.html#symbol-table">14.2.1. Symbol Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/symbols.html#pass-linking">14.2.2. 2-Pass Linking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/symbols.html#command">14.2.3. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/symbols.html#examples">14.2.4. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tools/exeinfo.html">14.3. RTEMS Executable Infomation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/exeinfo.html#system-initialisation">14.3.1. System Initialisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/exeinfo.html#command">14.3.2. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/exeinfo.html#examples">14.3.3. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tools/bsp-builder.html">14.4. RTEMS BSP Builder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/bsp-builder.html#developer-workflows">14.4.1. Developer Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/bsp-builder.html#build-characteristics">14.4.2. Build Characteristics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/bsp-builder.html#profiles">14.4.2.1. Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/bsp-builder.html#builds">14.4.2.2. Builds</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tools/bsp-builder.html#build-configurations">14.4.3. Build Configurations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/bsp-builder.html#performance">14.4.4. Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/bsp-builder.html#command">14.4.5. Command</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/bsp-builder.html#examples">14.4.5.1. Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tools/tester.html">14.5. RTEMS Tester and Run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#available-bsp-testers">14.5.1. Available BSP testers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#building-rtems-tests">14.5.2. Building RTEMS Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#running-the-tests">14.5.3. Running the Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#test-status">14.5.4. Test Status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#pass">14.5.4.1. Pass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#fail">14.5.4.2. Fail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#user-input">14.5.4.3. User-input</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#expected-fail">14.5.4.4. Expected-fail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#indeterminate">14.5.4.5. Indeterminate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#benchmark">14.5.4.6. Benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#timeout">14.5.4.7. Timeout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#invalid">14.5.4.8. Invalid</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#logging">14.5.5. Logging</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#all">14.5.5.1. All</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#failures">14.5.5.2. Failures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/tester.html#none">14.5.5.3. None</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#reporting">14.5.6. Reporting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#running-tests-in-parallel">14.5.7. Running Tests in Parallel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tester.html#command-line-help">14.5.8. Command Line Help</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tools/boot-image.html">14.6. RTEMS Boot Image</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/boot-image.html#boot-loaders">14.6.1. Boot Loaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/boot-image.html#u-boot">14.6.1.1. U-Boot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tools/boot-image.html#hosts">14.6.2. Hosts</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tools/boot-image.html#freebsd">14.6.2.1. FreeBSD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/boot-image.html#linux">14.6.2.2. Linux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tools/boot-image.html#macos">14.6.2.3. MacOS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tools/boot-image.html#configuration">14.6.3. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/boot-image.html#command">14.6.4. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/boot-image.html#examples">14.6.5. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tools/tftp-proxy.html">14.7. RTEMS TFTP Proxy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tools/tftp-proxy.html#operation">14.7.1. Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tftp-proxy.html#configuration">14.7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tftp-proxy.html#command">14.7.3. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools/tftp-proxy.html#examples">14.7.4. Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rsb/index.html">15. Source Builder</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rsb/why-build-from-source.html">15.1. Why Build from Source?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/project-sets.html">15.2. Project Sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/project-sets.html#bare-metal">15.2.1. Bare Metal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/project-sets.html#rtems">15.2.2. RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/project-sets.html#patches">15.2.3. Patches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/project-sets.html#testing-a-newlib-patch">15.2.3.1. Testing a Newlib Patch</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/cross-canadian-cross.html">15.3. Cross and Canadian Cross Building</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/cross-canadian-cross.html#cross-building">15.3.1. Cross Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/cross-canadian-cross.html#canadian-cross-building">15.3.2. Canadian Cross Building</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/third-party-packages.html">15.4. Third-Party Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#vertical-integration">15.4.1. Vertical Integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#building">15.4.2. Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#adding">15.4.3. Adding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#host-and-build-flags">15.4.4. Host and Build Flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#bsp-support">15.4.5. BSP Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/third-party-packages.html#bsp-configuration">15.4.6. BSP Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/configuration.html">15.5. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#source-and-patches">15.5.1. Source and Patches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#http-https-and-ftp">15.5.1.1. HTTP, HTTPS, and FTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#git">15.5.1.2. GIT</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#macros-and-defaults">15.5.2. Macros and Defaults</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#macro-maps-and-files">15.5.2.1. Macro Maps and Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#personal-macros">15.5.2.2. Personal Macros</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#configuration-reports">15.5.3. Configuration Reports</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#report-mailing">15.5.3.1. Report Mailing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#build-set-files">15.5.4. Build Set Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#configuration-control">15.5.5. Configuration Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#personal-configurations">15.5.6. Personal Configurations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#new-configurations">15.5.7. New Configurations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#layering-by-including">15.5.7.1. Layering by Including</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#configuration-file-numbering">15.5.7.2. Configuration File Numbering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#common-configuration-scripts">15.5.7.3. Common Configuration Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#dtc-example">15.5.7.4. DTC Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#debugging">15.5.7.5. Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/configuration.html#scripting">15.5.8. Scripting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#expanding">15.5.8.1. Expanding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#prep">15.5.8.2. %prep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#build">15.5.8.3. %build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#install">15.5.8.4. %install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#clean">15.5.8.5. %clean</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#include">15.5.8.6. %include</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#name">15.5.8.7. %name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#summary">15.5.8.8. %summary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#release">15.5.8.9. %release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#version">15.5.8.10. %version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#buildarch">15.5.8.11. %buildarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#source">15.5.8.12. %source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#patch">15.5.8.13. %patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#hash">15.5.8.14. %hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#echo">15.5.8.15. %echo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#warning">15.5.8.16. %warning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#error">15.5.8.17. %error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#select">15.5.8.18. %select</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#define">15.5.8.19. %define</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#undefine">15.5.8.20. %undefine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#if">15.5.8.21. %if</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#ifn">15.5.8.22. %ifn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#ifarch">15.5.8.23. %ifarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#ifnarch">15.5.8.24. %ifnarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#ifos">15.5.8.25. %ifos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#else">15.5.8.26. %else</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#endfi">15.5.8.27. %endfi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#bconf-with">15.5.8.28. %bconf_with</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rsb/configuration.html#bconf-without">15.5.8.29. %bconf_without</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/commands.html">15.6. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/commands.html#checker-sb-check">15.6.1. Checker (sb-check)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/commands.html#defaults-sb-defaults">15.6.2. Defaults (sb-defaults)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/commands.html#set-builder-sb-set-builder">15.6.3. Set Builder (sb-set-builder)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsb/commands.html#track-sb-track">15.6.4. Track (sb-track)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/deployment.html">15.7. Building and Deploying Tool Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/bug-reporting.html">15.8. Bugs, Crashes, and Build Failures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rsb/bug-reporting.html#contributing">15.8.1. Contributing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rsb/history.html">15.9. History</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary/index.html">16. Glossary</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="#"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS User Manual</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Index</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#Symbols"><strong>Symbols</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ 
+</div>
+<h2 id="Symbols">Symbols</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/configuration.html#index-19">%console</a>
+</li>
+      <li><a href="testing/configuration.html#index-20">%execute</a>
+</li>
+      <li><a href="testing/configuration.html#index-21">%gdb</a>
+</li>
+      <li><a href="testing/configuration.html#index-22">%tftp</a>
+</li>
+      <li><a href="testing/configuration.html#index-23">%wait</a>
+</li>
+      <li>
+    --arch
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-arch">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --bind
+
+      <ul>
+        <li><a href="tools/tftp-proxy.html#cmdoption-B">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --board
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-b">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --bsp
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-bsp">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --build
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-build">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --build-path
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-build-path">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --cc
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-C">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --cflags
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-1">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --config
+
+      <ul>
+        <li><a href="tools/tftp-proxy.html#cmdoption-c">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --config-report
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-config-report">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --console
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-console">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --convert-kernel
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-convert-kernel">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --custom-uenv
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-U">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --disable-com1-com4
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-disable-com1-com4">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --dry-run
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-dry-run">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --embed
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-e">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --exec-prefix
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-E">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --fdt
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-d">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --file
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-0">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --fs-align
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-A">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --fs-format
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-F">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --fs-size
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-S">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --gdb
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --gdb-break
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb-break">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --gdb-remote-debug
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb-remote-debug">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --help
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-h">command line option</a>, <a href="tools/bsp-builder.html#cmdoption-h">[1]</a>, <a href="tools/tftp-proxy.html#cmdoption-h">[2]</a>
+</li>
+      </ul></li>
+      <li>
+    --image-size
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-s">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --jobs
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-jobs">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --keep
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-k">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --kernel
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-k">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --log
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-l">command line option</a>, <a href="tools/bsp-builder.html#cmdoption-log">[1]</a>, <a href="tools/tftp-proxy.html#cmdoption-l">[2]</a>
+</li>
+      </ul></li>
+      <li>
+    --map
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-m">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --net-boot
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --net-boot-dhcp
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-dhcp">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --net-boot-fdt
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-fdt">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --net-boot-file
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-file">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --net-boot-ip
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-ip">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-clean
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-no-clean">command line option</a>, <a href="tools/bsp-builder.html#cmdoption-no-clean">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    --output
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-o">command line option</a>, <a href="tools/symbols.html#cmdoption-o">[1]</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    --port
+
+      <ul>
+        <li><a href="tools/tftp-proxy.html#cmdoption-P">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --prefix
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-prefix">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --printk
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-printk">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --profiles
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-profiles">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --rtems
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-rtems">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --rtems-tools
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-rtems-tools">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --stop-on-error
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-stop-on-error">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --symc
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-S">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --trace
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-v">command line option</a>, <a href="tools/tftp-proxy.html#cmdoption-v">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    --verbose
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-0">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --version
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-V">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --video
+
+      <ul>
+        <li><a href="bsps/bsps-i386.html#cmdoption-video">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --warn
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-w">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --warnings-report
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-warnings-report">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -?
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-0">command line option</a>, <a href="tools/exeinfo.html#cmdoption-1">[1]</a>, <a href="tools/symbols.html#cmdoption-2">[2]</a>
+</li>
+      </ul></li>
+      <li>
+    -A
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-A">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -a
+
+      <ul>
+        <li><a href="tools/exeinfo.html#cmdoption-a">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -B
+
+      <ul>
+        <li><a href="tools/tftp-proxy.html#cmdoption-B">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -b
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-b">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -C
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-C">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -c
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-1">command line option</a>, <a href="tools/tftp-proxy.html#cmdoption-c">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -d
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-d">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -E
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-E">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -e
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-e">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -F
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-F">command line option</a>, <a href="tools/exeinfo.html#cmdoption-F">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -f
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-0">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -h
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-h">command line option</a>, <a href="tools/bsp-builder.html#cmdoption-h">[1]</a>, <a href="tools/exeinfo.html#cmdoption-1">[2]</a>, <a href="tools/symbols.html#cmdoption-2">[3]</a>, <a href="tools/tftp-proxy.html#cmdoption-h">[4]</a>
+</li>
+      </ul></li>
+      <li>
+    -I
+
+      <ul>
+        <li><a href="tools/exeinfo.html#cmdoption-I">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -k
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-k">command line option</a>, <a href="tools/symbols.html#cmdoption-k">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -l
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-l">command line option</a>, <a href="tools/tftp-proxy.html#cmdoption-l">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -m
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-m">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -o
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-o">command line option</a>, <a href="tools/symbols.html#cmdoption-o">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -P
+
+      <ul>
+        <li><a href="tools/tftp-proxy.html#cmdoption-P">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -S
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-S">command line option</a>, <a href="tools/exeinfo.html#cmdoption-S">[1]</a>, <a href="tools/symbols.html#cmdoption-S">[2]</a>
+</li>
+      </ul></li>
+      <li>
+    -s
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-s">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -U
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-U">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -V
+
+      <ul>
+        <li><a href="tools/exeinfo.html#cmdoption-V">command line option</a>, <a href="tools/symbols.html#cmdoption-V">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    -v
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-v">command line option</a>, <a href="tools/exeinfo.html#cmdoption-0">[1]</a>, <a href="tools/symbols.html#cmdoption-0">[2]</a>, <a href="tools/tftp-proxy.html#cmdoption-v">[3]</a>
+</li>
+      </ul></li>
+      <li>
+    -w
+
+      <ul>
+        <li><a href="tools/symbols.html#cmdoption-w">command line option</a>
+</li>
+      </ul></li>
+      <li><a href="testing/configuration.html#index-4">@ARCH@</a>
+</li>
+      <li><a href="testing/configuration.html#index-5">@BSP@</a>
+</li>
+      <li><a href="testing/configuration.html#index-6">@EXE@</a>
+</li>
+      <li><a href="testing/configuration.html#index-7">@FEXE@</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-ABI"><strong>ABI</strong></a>, <a href="exe/executables.html#index-4">[1]</a>
+</li>
+      <li><a href="glossary/index.html#term-APA"><strong>APA</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-API"><strong>API</strong></a>
+</li>
+      <li><a href="exe/executables.html#index-3">Application Binary Interface</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="apps/index.html#index-0">Applications</a>
+</li>
+      <li><a href="testing/configuration.html#index-2">arch</a>
+</li>
+      <li><a href="glossary/index.html#term-Architecture"><strong>Architecture</strong></a>
+</li>
+      <li><a href="hardware/architectures.html#index-0">Architectures</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-18">base image symbols</a>
+</li>
+      <li><a href="glossary/index.html#term-Binutils"><strong>Binutils</strong></a>
+</li>
+      <li><a href="bsps/index.html#index-0">Board Support Packages</a>
+</li>
+      <li><a href="glossary/index.html#term-BSP"><strong>BSP</strong></a>, <a href="bsps/index.html#index-1">[1]</a>
+</li>
+      <li><a href="testing/configuration.html#index-1">bsp</a>
+</li>
+      <li><a href="bld/index.html#index-0">BSP build system</a>
+</li>
+      <li><a href="testing/configuration.html#index-0">BSP configuration</a>
+</li>
+      <li><a href="exe/initialization.html#index-0">BSP Initialization</a>
+</li>
+      <li><a href="testing/configuration.html#index-9">bsp_tty_dev</a>
+</li>
+      <li><a href="support/bugs.html#index-0">bugs</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/tests.html#index-20">build debug</a>
+</li>
+      <li><a href="testing/tests.html#index-15">build default</a>
+</li>
+      <li><a href="testing/tests.html#index-18">build mp</a>
+</li>
+      <li><a href="testing/tests.html#index-19">build paravirt</a>
+</li>
+      <li><a href="testing/tests.html#index-16">build posix</a>
+</li>
+      <li><a href="testing/tests.html#index-21">build profiling</a>
+</li>
+      <li><a href="testing/tests.html#index-17">build smp</a>
+</li>
+      <li><a href="bld/index.html#index-1">build system</a>
+</li>
+      <li><a href="glossary/index.html#term-Buildbot"><strong>Buildbot</strong></a>
+</li>
+      <li><a href="exe/executables.html#index-1">Building an Application</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-C-11"><strong>C++11</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-C11"><strong>C11</strong></a>
+</li>
+      <li>
+    command line option
+
+      <ul>
+        <li><a href="tools/bsp-builder.html#cmdoption-arch">--arch</a>
+</li>
+        <li><a href="tools/tftp-proxy.html#cmdoption-B">--bind</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-b">--board</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-bsp">--bsp</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-build">--build</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-build-path">--build-path</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-C">--cc</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-1">--cflags</a>
+</li>
+        <li><a href="tools/tftp-proxy.html#cmdoption-c">--config</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-config-report">--config-report</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-console">--console</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-convert-kernel">--convert-kernel</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-U">--custom-uenv</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-disable-com1-com4">--disable-com1-com4</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-dry-run">--dry-run</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-e">--embed</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-E">--exec-prefix</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-d">--fdt</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-0">--file</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-A">--fs-align</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-F">--fs-format</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-S">--fs-size</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb">--gdb</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb-break">--gdb-break</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-gdb-remote-debug">--gdb-remote-debug</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-h">--help</a>, <a href="tools/bsp-builder.html#cmdoption-h">[1]</a>, <a href="tools/tftp-proxy.html#cmdoption-h">[2]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-s">--image-size</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-jobs">--jobs</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-k">--keep</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-k">--kernel</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-l">--log</a>, <a href="tools/bsp-builder.html#cmdoption-log">[1]</a>, <a href="tools/tftp-proxy.html#cmdoption-l">[2]</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-m">--map</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot">--net-boot</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-dhcp">--net-boot-dhcp</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-fdt">--net-boot-fdt</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-file">--net-boot-file</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-net-boot-ip">--net-boot-ip</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-no-clean">--no-clean</a>, <a href="tools/bsp-builder.html#cmdoption-no-clean">[1]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-o">--output</a>, <a href="tools/symbols.html#cmdoption-o">[1]</a>
+</li>
+        <li><a href="tools/tftp-proxy.html#cmdoption-P">--port</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-prefix">--prefix</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-printk">--printk</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-profiles">--profiles</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-rtems">--rtems</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-rtems-tools">--rtems-tools</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-stop-on-error">--stop-on-error</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-S">--symc</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-v">--trace</a>, <a href="tools/tftp-proxy.html#cmdoption-v">[1]</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-0">--verbose</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-V">--version</a>
+</li>
+        <li><a href="bsps/bsps-i386.html#cmdoption-video">--video</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-w">--warn</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-warnings-report">--warnings-report</a>
+</li>
+        <li><a href="tools/bsp-builder.html#cmdoption-0">-?</a>, <a href="tools/exeinfo.html#cmdoption-1">[1]</a>, <a href="tools/symbols.html#cmdoption-2">[2]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-A">-A</a>
+</li>
+        <li><a href="tools/exeinfo.html#cmdoption-a">-a</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-b">-b</a>
+</li>
+        <li><a href="tools/tftp-proxy.html#cmdoption-B">-B</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-C">-C</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-1">-c</a>, <a href="tools/tftp-proxy.html#cmdoption-c">[1]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-d">-d</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-e">-e</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-E">-E</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-F">-F</a>, <a href="tools/exeinfo.html#cmdoption-F">[1]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-0">-f</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-h">-h</a>, <a href="tools/bsp-builder.html#cmdoption-h">[1]</a>, <a href="tools/exeinfo.html#cmdoption-1">[2]</a>, <a href="tools/symbols.html#cmdoption-2">[3]</a>, <a href="tools/tftp-proxy.html#cmdoption-h">[4]</a>
+</li>
+        <li><a href="tools/exeinfo.html#cmdoption-I">-I</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-k">-k</a>, <a href="tools/symbols.html#cmdoption-k">[1]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-l">-l</a>, <a href="tools/tftp-proxy.html#cmdoption-l">[1]</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-m">-m</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-o">-o</a>, <a href="tools/symbols.html#cmdoption-o">[1]</a>
+</li>
+        <li><a href="tools/tftp-proxy.html#cmdoption-P">-P</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-s">-s</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-S">-S</a>, <a href="tools/exeinfo.html#cmdoption-S">[1]</a>, <a href="tools/symbols.html#cmdoption-S">[2]</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-U">-U</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-v">-v</a>, <a href="tools/exeinfo.html#cmdoption-0">[1]</a>, <a href="tools/symbols.html#cmdoption-0">[2]</a>, <a href="tools/tftp-proxy.html#cmdoption-v">[3]</a>
+</li>
+        <li><a href="tools/exeinfo.html#cmdoption-V">-V</a>, <a href="tools/symbols.html#cmdoption-V">[1]</a>
+</li>
+        <li><a href="tools/symbols.html#cmdoption-w">-w</a>
+</li>
+        <li><a href="tools/boot-image.html#cmdoption-arg-paths">paths</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    community
+
+      <ul>
+        <li><a href="support/contrib.html#index-0">developers</a>
+</li>
+        <li><a href="support/support-project.html#index-9">IRC</a>
+</li>
+        <li><a href="support/support-project.html#index-1">users mailing list</a>
+</li>
+      </ul></li>
+      <li><a href="testing/configuration.html#index-19">Console</a>
+</li>
+      <li><a href="glossary/index.html#term-Crosscompiler"><strong>Crosscompiler</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-16">data object identifier</a>
+</li>
+      <li><a href="exe/debugging.html#index-0">Debugging</a>
+</li>
+      <li><a href="deployment/index.html#index-0">Deployment</a>
+</li>
+      <li><a href="exe/device-tree.html#index-0">Device Tree</a>
+</li>
+      <li><a href="exe/loader.html#index-9">dlclose</a>
+</li>
+      <li><a href="exe/loader.html#index-12">dlerror</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-7">dlfcn.h</a>
+</li>
+      <li><a href="exe/loader.html#index-11">dlinfo</a>
+</li>
+      <li><a href="glossary/index.html#term-DLL"><strong>DLL</strong></a>
+</li>
+      <li><a href="exe/loader.html#index-8">dlopen</a>
+</li>
+      <li><a href="exe/loader.html#index-10">dlsym</a>
+</li>
+      <li><a href="support/support-project.html#index-3">documentation</a>
+</li>
+      <li><a href="exe/loader.html#index-0">Dynamic Loader</a>, <a href="exe/loader.html#index-1">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="overview/index.html#index-0">Ecosystem</a>
+</li>
+      <li><a href="glossary/index.html#term-EDF"><strong>EDF</strong></a>
+</li>
+      <li><a href="exe/index.html#index-1">Embedded executable</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-19">embedded symbol table</a>
+</li>
+      <li><a href="glossary/index.html#term-EMB2"><strong>EMB²</strong></a>
+</li>
+      <li><a href="exe/index.html#index-0">Executable</a>
+</li>
+      <li><a href="testing/configuration.html#index-20">Execute</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-FAT"><strong>FAT</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-15">function identifier</a>
+</li>
+      <li><a href="glossary/index.html#term-Futex"><strong>Futex</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-GCC"><strong>GCC</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-GDB"><strong>GDB</strong></a>, <a href="testing/configuration.html#index-21">[1]</a>, <a href="testing/gdb-jtag.html#index-0">[2]</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="installation/developer.html#index-0">Git</a>
+</li>
+      <li><a href="exe/loader.html#index-14">global symbol</a>
+</li>
+      <li><a href="glossary/index.html#term-GNU"><strong>GNU</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="hardware/index.html#index-0">Hardware</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-Host"><strong>Host</strong></a>
+</li>
+      <li><a href="hosts/index.html#index-0">Host Computer</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-IMFS"><strong>IMFS</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="installation/index.html#index-0">Installation</a>
+</li>
+      <li><a href="support/support-project.html#index-10">IRC</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-JFFS2"><strong>JFFS2</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/configuration.html#index-8">jobs</a>
+</li>
+      <li><a href="exe/debugging.html#index-3">JTAG</a>, <a href="testing/gdb-jtag.html#index-0">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/debugging.html#index-4">libdebugger</a>
+</li>
+      <li><a href="exe/loader.html#index-4">Libdl</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="tools/linker.html#index-0">linker</a>
+</li>
+      <li><a href="exe/loader.html#index-5">Loader Interface</a>
+</li>
+      <li><a href="exe/loader.html#index-6">Loading object files</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/executables.html#index-2">Machine flags</a>
+</li>
+      <li>
+    mailing lists
+
+      <ul>
+        <li><a href="support/support-project.html#index-4">announce</a>
+</li>
+        <li><a href="support/support-project.html#index-5">bugs</a>
+</li>
+        <li><a href="support/support-project.html#index-6">build</a>
+</li>
+        <li><a href="support/support-project.html#index-7">devel</a>
+</li>
+        <li><a href="support/support-project.html#index-2">users</a>
+</li>
+        <li><a href="support/support-project.html#index-8">vc</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="installation/developer.html#index-1">Microsoft Windows Installation</a>
+</li>
+      <li><a href="migration/index.html#index-0">Migration</a>
+</li>
+      <li><a href="glossary/index.html#term-MinGW"><strong>MinGW</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-MinGW64"><strong>MinGW64</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-MrsP"><strong>MrsP</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-MSYS2"><strong>MSYS2</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-NFSv2"><strong>NFSv2</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-OMIP"><strong>OMIP</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-OpenMP"><strong>OpenMP</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/debugging.html#index-2">OpenOCD</a>
+</li>
+      <li><a href="exe/loader.html#index-17">orphaned object file</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="deployment/index.html#index-1">packages</a>
+</li>
+      <li>
+    paths
+
+      <ul>
+        <li><a href="tools/boot-image.html#cmdoption-arg-paths">command line option</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-POSIX"><strong>POSIX</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-prefix"><strong>prefix</strong></a>, <a href="start/prefixes.html#index-0">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/debugging.html#index-1">QEMU</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="start/index.html#index-0">Quick Start</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="installation/releases.html#index-1">release</a>
+</li>
+      <li><a href="support/bugs.html#index-1">reporting bugs</a>
+</li>
+      <li><a href="glossary/index.html#term-RFS"><strong>RFS</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-RSB"><strong>RSB</strong></a>
+</li>
+      <li><a href="glossary/index.html#term-RTEMS"><strong>RTEMS</strong></a>
+</li>
+      <li><a href="exe/executables.html#index-0">RTEMS Executable</a>
+</li>
+      <li><a href="exe/initialization.html#index-1">RTEMS Initialization</a>
+</li>
+      <li><a href="tools/boot-image.html#index-0">rtems-boot-image</a>
+</li>
+      <li><a href="tools/bsp-builder.html#index-0">rtems-bsp-builder</a>
+</li>
+      <li><a href="tools/exeinfo.html#index-0">rtems-exeinfo</a>
+</li>
+      <li><a href="tools/linker.html#index-0">rtems-ld</a>
+</li>
+      <li><a href="tools/tester.html#index-0">rtems-run</a>
+</li>
+      <li><a href="tools/symbols.html#index-0">rtems-syms</a>
+</li>
+      <li><a href="tools/tester.html#index-0">rtems-test</a>
+</li>
+      <li><a href="tools/tftp-proxy.html#index-0">rtems-tftp-proxy</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="exe/loader.html#index-28">rtems_rtl_alloc_cmd</a>
+</li>
+      <li><a href="exe/loader.html#index-30">RTEMS_RTL_ALLOC_DEL</a>
+</li>
+      <li><a href="exe/loader.html#index-24">RTEMS_RTL_ALLOC_EXTERNAL</a>
+</li>
+      <li><a href="exe/loader.html#index-29">RTEMS_RTL_ALLOC_NEW</a>
+</li>
+      <li><a href="exe/loader.html#index-22">RTEMS_RTL_ALLOC_OBJECT</a>
+</li>
+      <li><a href="exe/loader.html#index-25">RTEMS_RTL_ALLOC_READ</a>
+</li>
+      <li><a href="exe/loader.html#index-27">RTEMS_RTL_ALLOC_READ_EXEC</a>
+</li>
+      <li><a href="exe/loader.html#index-26">RTEMS_RTL_ALLOC_READ_WRITE</a>
+</li>
+      <li><a href="exe/loader.html#index-23">RTEMS_RTL_ALLOC_SYMBOL</a>
+</li>
+      <li><a href="exe/loader.html#index-21">rtems_rtl_alloc_tags</a>
+</li>
+      <li><a href="exe/loader.html#index-32">RTEMS_RTL_ALLOC_WR_DISABLE</a>
+</li>
+      <li><a href="exe/loader.html#index-31">RTEMS_RTL_ALLOC_WR_ENABLE</a>
+</li>
+      <li><a href="exe/loader.html#index-33">rtems_rtl_allocator</a>
+</li>
+      <li><a href="exe/loader.html#index-3">RTL</a>
+</li>
+      <li><a href="exe/loader.html#index-2">Run-time Loader</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/simulation.html#index-0">Simulation</a>
+</li>
+      <li><a href="glossary/index.html#term-SMP"><strong>SMP</strong></a>
+</li>
+      <li><a href="exe/loader.html#index-20">strip library</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="support/index.html#index-0">support</a>
+
+      <ul>
+        <li><a href="support/support-commercial.html#index-0">commercial</a>
+</li>
+        <li><a href="support/support-project.html#index-0">RTEMS Project</a>
+</li>
+      </ul></li>
+      <li><a href="exe/loader.html#index-13">symbol</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="installation/releases.html#index-0">tarball</a>
+</li>
+      <li><a href="glossary/index.html#term-Target"><strong>Target</strong></a>
+</li>
+      <li><a href="exe/execution.html#index-0">Target Execution</a>
+</li>
+      <li><a href="hardware/index.html#index-1">Target Hardware</a>
+</li>
+      <li><a href="testing/configuration.html#index-12">target_exe_filter</a>
+</li>
+      <li><a href="testing/configuration.html#index-17">target_off_command</a>
+</li>
+      <li><a href="testing/configuration.html#index-16">target_on_command</a>
+</li>
+      <li><a href="testing/configuration.html#index-11">target_posttest_command</a>
+</li>
+      <li><a href="testing/configuration.html#index-10">target_pretest_command</a>
+</li>
+      <li><a href="testing/configuration.html#index-18">target_reset_command</a>
+</li>
+      <li><a href="testing/configuration.html#index-14">target_reset_regex</a>
+</li>
+      <li><a href="testing/configuration.html#index-15">target_start_regex</a>
+</li>
+      <li><a href="hardware/targets.html#index-0">Targets</a>
+</li>
+      <li><a href="testing/tests.html#index-2">test banner version</a>
+</li>
+      <li><a href="testing/tests.html#index-0">TEST BEGIN</a>
+</li>
+      <li><a href="testing/tests.html#index-0">test begin</a>
+</li>
+      <li><a href="testing/tests.html#index-4">TEST BUILD</a>
+</li>
+      <li><a href="testing/tests.html#index-4">test build</a>
+</li>
+      <li><a href="testing/tests.html#index-1">TEST END</a>
+</li>
+      <li><a href="testing/tests.html#index-1">test end</a>
+</li>
+      <li><a href="testing/tests.html#index-3">TEST STATE</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/tests.html#index-3">test state</a>
+</li>
+      <li><a href="testing/tests.html#index-12">test state benchmark</a>
+</li>
+      <li><a href="testing/tests.html#index-9">test state expected-fail</a>
+</li>
+      <li><a href="testing/tests.html#index-8">test state failure</a>
+</li>
+      <li><a href="testing/tests.html#index-10">test state indeterminate</a>
+</li>
+      <li><a href="testing/tests.html#index-14">test state invalid</a>
+</li>
+      <li><a href="testing/tests.html#index-7">test state passed</a>
+</li>
+      <li><a href="testing/tests.html#index-13">test state timeout</a>
+</li>
+      <li><a href="testing/tests.html#index-11">test state user-input</a>
+</li>
+      <li><a href="testing/tests.html#index-6">Test states</a>
+</li>
+      <li><a href="glossary/index.html#term-Test-Suite"><strong>Test Suite</strong></a>
+</li>
+      <li><a href="testing/tests.html#index-5">TEST TOOLS</a>
+</li>
+      <li><a href="testing/tests.html#index-5">test tools</a>
+</li>
+      <li><a href="testing/tests.html#index-2">TEST VERSION</a>
+</li>
+      <li><a href="testing/configuration.html#index-13">test_restarts</a>
+</li>
+      <li><a href="testing/configuration.html#index-3">tester</a>
+</li>
+      <li><a href="testing/gdb-jtag.html#index-0">Testing</a>, <a href="testing/simulation.html#index-0">[1]</a>, <a href="testing/tftp.html#index-0">[2]</a>
+</li>
+      <li><a href="glossary/index.html#term-Testsuite"><strong>Testsuite</strong></a>
+</li>
+      <li><a href="testing/configuration.html#index-22">TFTP</a>, <a href="testing/tftp.html#index-0">[1]</a>
+</li>
+      <li><a href="glossary/index.html#term-TLS"><strong>TLS</strong></a>
+</li>
+      <li><a href="installation/index.html#index-1">Tools</a>, <a href="tools/boot-image.html#index-0">[1]</a>, <a href="tools/bsp-builder.html#index-0">[2]</a>, <a href="tools/exeinfo.html#index-0">[3]</a>, <a href="tools/linker.html#index-0">[4]</a>, <a href="tools/symbols.html#index-0">[5]</a>, <a href="tools/tester.html#index-0">[6]</a>, <a href="tools/tftp-proxy.html#index-0">[7]</a>
+</li>
+      <li><a href="tracing/index.html#index-0">Tracing Framework</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/tftp.html#index-0">U-Boot</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/configuration.html#index-0">User configuration</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-Waf"><strong>Waf</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="testing/configuration.html#index-23">Wait</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="glossary/index.html#term-YAFFS2"><strong>YAFFS2</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

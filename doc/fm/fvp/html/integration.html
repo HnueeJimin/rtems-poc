@@ -1,0 +1,496 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>5. INTEGRATION &mdash; RTEMS-SMP Task 3 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. PLANNING" href="planning.html" />
+    <link rel="prev" title="4. ALGORITHMS" href="algorithms.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS-SMP Task 3
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">2. OVERVIEW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">3. METHODS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">4. ALGORITHMS</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. INTEGRATION</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#integrating-with-toolchain-datapack">5.1. Integrating with Toolchain/DataPack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rtems-community-integration">5.2. RTEMS Community Integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#code-annotation">5.2.1. Code Annotation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#frama-c-annotations">5.2.1.1. Frama-C Annotations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#annotation-schemes">5.2.1.2. Annotation Schemes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#community-feedback">5.2.1.3. Community Feedback</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#docker">5.2.2. Docker</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#using-docker">5.2.2.1. Using Docker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#future-ci-issues">5.2.3. Future CI Issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="planning.html">6. PLANNING</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">7. APPENDIX</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS-SMP Task 3</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">5. </span>INTEGRATION</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/integration.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="integration">
+<span id="section-integration"></span><h1><span class="section-number">5. </span>INTEGRATION<a class="headerlink" href="#integration" title="Permalink to this headline">¶</a></h1>
+<p>There are two aspects to integration:
+the technical issue of how the formal tools join the toolchain
+and how their results enter the datapack;
+and the socio-technical issue of how the RTEMS community takes
+to the changes that might result to RTEMS coding practices.</p>
+<section id="integrating-with-toolchain-datapack">
+<h2><span class="section-number">5.1. </span>Integrating with Toolchain/DataPack<a class="headerlink" href="#integrating-with-toolchain-datapack" title="Permalink to this headline">¶</a></h2>
+<p>The key deliverable from Tasks 1&amp;2 for Task 3
+that has been identified is the one that defines the qualification target <a class="bibtex reference internal" href="zreferences.html#rqt-r1" id="id1">[eb19a]</a>.
+In particular a section in the “Work Items” chapter
+regarding requirements for build configurations,
+that states:</p>
+<blockquote>
+<div><p>“Build configuration requirements define what needs to be built (libraries,
+object files, test executables, etc.) and how (configuration option header
+files, compiler flags, linker flags, etc.).  The goal is to generate build
+files (Makefile or waf) and content for the Software Configuration File (SCF)
+from it.  A YAML scheme needs to be defined for this purpose.””</p>
+</div></blockquote>
+<p>This probably needs to spelled out in more detail,
+but in any case we plan to to comply with these requirements.
+There is no obvious reason why we could not do so.</p>
+<p>It has been suggested that the best way to achieve integration
+between Task 3 deliverables and those of Tasks 1 and 2
+is to work iteratively with the agile process to be followed after
+the PDR, which will be fleshing out how the qualification toolchain
+will be build,
+and how the resulting data will be formatted for the datapack.</p>
+<p>Another relevant part of the qualification target <a class="bibtex reference internal" href="zreferences.html#rqt-r1" id="id2">[eb19a]</a>
+is Section 6.5 “Work Packages”.
+This starts with a diagram showing these mapped to sprints,
+from Sprint 0 to Sprint 20, summarised below.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Sprint 0 : Build System; Software User Manual (SUM)
+Sprint 1 : Application Configuration ; SUITP ; SVS for TS
+Sprint 2 Object Support ; Partition Manager
+Sprint 3 : Barrier Manager
+Sprint 4 : Event Manager
+Sprint 5 : Timer Manager
+Sprint 6 : Message Queue Manager
+Sprint 7 : Extension Manager
+Sprint 8 : Semaphore Manager
+Sprint 9 : Task Manager
+Sprint 10 : Scheduler Manager
+Sprint 11 : Clock Manager
+Sprint 12 : Rate Monotonic Manager
+Sprint 13 : C Standard Support
+Sprint 14 : System Initialization
+Sprint 15 : System Termination
+Sprint 16 : Software Configuration File (SCF) ; Software Reuse File (SRF)
+Sprint 17 : Board Support Package ; SPARC Support
+Sprint 18 : UART Driver ; GPIO Driver
+Sprint 19 : SpaceWire Driver
+Sprint 20 : MIL-STD-1553 Driver
+</pre></div>
+</div>
+<p>Initially these deal with basic infrastructure such as the Build System
+and Application Configuration (Sprints 0-1).
+We can see Task 3.2 keeping in close contact at this stage,
+ensuring that we can fit into whatever is being developed and deployed.
+Of interest here is what Task 3.2 should contribute to the SUM, SUITP and SVS.</p>
+<p>From Sprint 2 onwards,
+we find that Task 3.2 will diverge simply because we only consider a subset
+of algorithms.
+Additionally, the optimal order for us to address algorithms
+may not match that for Tasks 1.2 and 2.2 because our criteria differ.
+We would prefer to start with algorithms that are easy
+from a formal verification perspective,
+in order to get the tooling working properly within the toolchain,
+and ensure that reports so generated are of the correct form for the datapack.</p>
+<p>We propose that once the algorithms and tools for the first phase,
+up to the DDR are agreed,
+that we see how our activities can mesh with the sprints.</p>
+</section>
+<section id="rtems-community-integration">
+<h2><span class="section-number">5.2. </span>RTEMS Community Integration<a class="headerlink" href="#rtems-community-integration" title="Permalink to this headline">¶</a></h2>
+<p>A series of queries were put to the RTEMS community
+during Task 3.1.
+The relevant email threads are archived
+and can be accessed as follows:</p>
+<p><strong>Code annotations:</strong></p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/devel/2019-September/027656.html">https://lists.rtems.org/pipermail/devel/2019-September/027656.html</a></p>
+</div></blockquote>
+<p><strong>Algorithms to be verified:</strong></p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/devel/2019-August/027536.html">https://lists.rtems.org/pipermail/devel/2019-August/027536.html</a></p>
+</div></blockquote>
+<p><strong>Installing Doorstop on OS X:</strong></p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/users/2019-October/067199.html">https://lists.rtems.org/pipermail/users/2019-October/067199.html</a></p>
+</div></blockquote>
+<p><strong>Use of docker:</strong></p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/users/2019-October/067236.html">https://lists.rtems.org/pipermail/users/2019-October/067236.html</a></p>
+</div></blockquote>
+<p>Since these discussions, subsequent experience with Doorstop
+has led to its use being discontinued,
+in favour of a custom solution developed within the consortium.
+We discuss code annotations and Docker below,
+while the issue of which algorithms to verify is handled
+in Section <a class="reference internal" href="algorithms.html#section-algorithms"><span class="std std-numref">4</span></a>.</p>
+<section id="code-annotation">
+<h3><span class="section-number">5.2.1. </span>Code Annotation<a class="headerlink" href="#code-annotation" title="Permalink to this headline">¶</a></h3>
+<p>Some tools will require C-code with formal annotations on specific lines.
+Typical annotations include pre- and post-conditions,
+and loop invariants.
+They are usually implemented as specialised C comments.
+An exception to this is that the <cite>modex</cite> tool used to convert C code
+to Promela will convert C <code class="docutils literal notranslate"><span class="pre">assert()</span></code> statements
+into corresponding Promela assertions.</p>
+<section id="frama-c-annotations">
+<h4><span class="section-number">5.2.1.1. </span>Frama-C Annotations<a class="headerlink" href="#frama-c-annotations" title="Permalink to this headline">¶</a></h4>
+<p>The format of a Frama-C ACSL annotation is</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*@ ...... */</span>
+</pre></div>
+</div>
+<p>Frama-C can obtain pre/post-conditions
+from either the .h or .c files.
+That is because it always runs a preprocessor first
+before doing any analysis.
+Loop invariants need to be placed in-situ,
+but we also note that quite a lot of RTEMS code
+is in .h files, as well as .c ones.</p>
+</section>
+<section id="annotation-schemes">
+<h4><span class="section-number">5.2.1.2. </span>Annotation Schemes<a class="headerlink" href="#annotation-schemes" title="Permalink to this headline">¶</a></h4>
+<p>In the proposal we identified three different ways
+to handle annotations:</p>
+<p>FULL</p>
+<blockquote>
+<div><p>Full code annotation simply means that annotations required by
+tools are inserted directly into the code at appropriate points.</p>
+</div></blockquote>
+<p>TAG</p>
+<blockquote>
+<div><p>The locations in code that need annotations are marked
+with a small discrete tag
+(specialised comment, or specialised part of existing comment)
+that uniquely identifies that code location.
+These tags are keys into some form of repository
+that associates annotations (one from each tool) with that location.
+Using a tool means injecting the relevant annotations into the C-code
+that is then passed to the tool for analysis.</p>
+</div></blockquote>
+<p>GHOST</p>
+<blockquote>
+<div><p>No annotation is added to the C sources.
+Instead, a separate copy of the code with annotations is kept
+for use by tools.
+For this to be practical,
+there needs to be an automated way of mapping changes in
+the main C sources back into the ghost copy.</p>
+</div></blockquote>
+<p>It became very clear that the GHOST proposal is unworkable.
+It seemed that TAG might be a good compromise
+regarding the level of intrusion posed by some annotations.</p>
+</section>
+<section id="community-feedback">
+<h4><span class="section-number">5.2.1.3. </span>Community Feedback<a class="headerlink" href="#community-feedback" title="Permalink to this headline">¶</a></h4>
+<p>An email,
+reproduced in Appendix <a class="reference internal" href="appendix.html#subsection-codeannoteapp"><span class="std std-numref">7.4</span></a>
+was sent to the <a class="reference external" href="mailto:devel&#37;&#52;&#48;rtems&#46;org">devel<span>&#64;</span>rtems<span>&#46;</span>org</a> mailing list.
+It assumed that the FULL scheme would meet resistance,
+and so proposed the TAG scheme, using Frama-C as an example.</p>
+<p>The first community response focused on Frama-C
+and reported on issues installing it,
+citing in particular the large number of packages that
+would be required.
+It also asked about the provenance of the Frama-C tool.</p>
+<p>The second community response was a high-level overview of issues
+in adding in new qualification tools in general.
+Many of these should ideally be addressed at the consortium level.
+However,
+a strong opinion was expressed that the FULL scheme is
+preferable to the TAG scheme,
+as the latter has more moving parts to go wrong,
+and the annotation contents require looking up
+a different file.
+However it was acknowledged that the FULL scheme could be problematic
+if it was decided,
+in the future perhaps,
+to use a number of tools that required code annotations,
+but which had different syntaxes.
+In this case, having a common TAG for a code location,
+which could then be used to access the appropriate annotation syntax.</p>
+<p>In a telephone call with Florent Kirchner and Loic Sorrenson of CEA,
+who maintain Frama-C,
+they talked about using the Frama-C plugin facility to support
+the linking of annotations from a specification written in ACSL
+into the relevant parts of the source code for analysis.
+This raises the interesting question of whether it is possible
+to use the traceability features of the qualification toolchain
+to support annotation management.</p>
+<p>Our current position, having considered and replied to the above,
+is to point that these annotations are most likely to only be
+applied to stable, critical code,
+and should be applied in the first instance using the FULL scheme,
+in a limited setting, before deciding if in fact TAG is better.</p>
+<p>The current state of this email thread can be viewed at</p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/devel/2019-September/027656.html">https://lists.rtems.org/pipermail/devel/2019-September/027656.html</a></p>
+</div></blockquote>
+</section>
+</section>
+<section id="docker">
+<h3><span class="section-number">5.2.2. </span>Docker<a class="headerlink" href="#docker" title="Permalink to this headline">¶</a></h3>
+<section id="using-docker">
+<h4><span class="section-number">5.2.2.1. </span>Using Docker<a class="headerlink" href="#using-docker" title="Permalink to this headline">¶</a></h4>
+<p>It has been agreed that the consortium will use Docker containers
+(<a class="reference external" href="https://docker.com/">https://docker.com/</a>)
+to distribute all tools.
+The issue then naturally arises is if Docker is acceptable
+to the RTEMS user community.
+The simple answer is, it is not.</p>
+<p>An email regarding this matter to <code class="docutils literal notranslate"><span class="pre">users&#64;rtems.org</span></code>
+elicited a response that containerisation is fine for third-party material,
+but is not OK for mainstream RTEMS software and tools.
+A key principles are those of “host independence” and “reproducible builds”.
+Some discussion also took place on the RTEMS-SMP Technical mailing list.</p>
+<p>The current state of</p>
+<p>The email thread is archived at</p>
+<p><a class="reference external" href="https://lists.rtems.org/pipermail/users/2019-October/067236.html">https://lists.rtems.org/pipermail/users/2019-October/067236.html</a></p>
+<p>and</p>
+<p><a class="reference external" href="https://lists.rtems.org/pipermail/users/2019-November/067269.html">https://lists.rtems.org/pipermail/users/2019-November/067269.html</a></p>
+<p>The latter link is my round-up of the discussion for RTEMS users.</p>
+</section>
+</section>
+<section id="future-ci-issues">
+<span id="subsubsection-futureci"></span><h3><span class="section-number">5.2.3. </span>Future CI Issues<a class="headerlink" href="#future-ci-issues" title="Permalink to this headline">¶</a></h3>
+<p>One way to handle the issue of divergence between code
+and annotations if the TAG scheme is used,
+would be simply that the standard CI process of RTEMS,
+expanded to re-run formal verification checks,
+would flag any divergences.
+However, this presents a long term issue for RTEMS community.
+This issue was flagged  during the consultation with the community
+regarding code annotations.
+For example, using Frama-C requires the OCaml compiler
+and the <code class="docutils literal notranslate"><span class="pre">opam</span></code> package manager,
+which will then install over a hundred packages.
+The following two long-term issues arise.</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Keeping annotations and code aligned requires a maintainer
+with formal expertise.
+Who will play this role once the RTEMS-SMP-Q activity is complete?</p></li>
+<li><p>Some of the tools we might want to use can be quite
+costly in terms of storage and computation power.
+The resources available for CI at <code class="docutils literal notranslate"><span class="pre">rtems.org</span></code> are limited.
+Is there a long-term solution to ensure that sufficient CI
+computing power can be made available?</p></li>
+</ol>
+</div></blockquote>
+<p>Does it make sense for there to be a separate CI platform that
+does the heavier qualification re-runs?</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="planning.html" class="btn btn-neutral float-right" title="6. PLANNING" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="algorithms.html" class="btn btn-neutral float-left" title="4. ALGORITHMS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, Trinity College Dublin.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

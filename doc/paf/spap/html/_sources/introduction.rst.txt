@@ -1,0 +1,29 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+Introduction
+************
+
+On May 4th 2018, ESA has published an invitation to tender, RFQ/3-15402/ 18/NL/FE/as, with the subject “Qualification of RTEMS Symmetric Multiprocessing (SMP)”.
+
+EDISOFT, Embedded Brains, TCD and Jena-Optronik submitted a proposal in response to the European Space Agency (ESA) Invitation to Tender related with the qualification RTEMS Symmetric Multiprocessing hereafter called RTEMS SMP.
+
+On 13th February 2019 the Qualification RTEMS SMP contract, :cite:`Contract`, was signed and the activity was initiated.
+
+This document presents the Software Product Assurance Plan, one of the required outputs of Task 5 - Management, Configuration & Quality, as defined in the Software Development Plan :cite:`SDP`.
+
+The aim of the RTEMS SMP project is to pre-qualify RTEMS of the community (rtems.org) and to decrease the manual work required for future pre-qualifications.
+For this purpose the project is split into two main tasks:
+
+* RTEMS pre-qualification
+* Qualification toolchain
+
+The qualification toolchain consists of a new tool (produced in the scope of this project) that will automate some work required for the RTEMS pre-qualification.
+The following sub-sections describe these two tasks.
+The scope of the project plan is the entire project deliverables.
+
+
+.. comment-closed
+.. (Andrew Butterfield) Is the qualification toolchain in fact a single tool?
+.. (Manuel Coutinho) It is a single tool that will have more than one component and most likely will run in different computers. But it is a single tool.

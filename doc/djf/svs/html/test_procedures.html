@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Software validation test procedures &mdash; RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="9. Software validation analysis, inspection, review of design" href="validation_analysis.html" />
+    <link rel="prev" title="7. Software validation test case specification" href="test_case_specification.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="task_identification.html">5. Software validation specification task identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">6. Software validation testing specification design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">7. Software validation test case specification</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. Software validation test procedures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-extra-board">8.1. spec:/qdp/steps/test-extra-board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#purpose">8.1.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#procedure-steps">8.1.2. Procedure steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-extra-simulator">8.2. spec:/qdp/steps/test-extra-simulator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">8.2.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">8.2.2. Procedure steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-qual-only-board">8.3. spec:/qdp/steps/test-qual-only-board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">8.3.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">8.3.2. Procedure steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-qual-only-coverage-board">8.4. spec:/qdp/steps/test-qual-only-coverage-board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">8.4.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">8.4.2. Procedure steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-qual-only-coverage-simulator">8.5. spec:/qdp/steps/test-qual-only-coverage-simulator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">8.5.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">8.5.2. Procedure steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-qdp-steps-test-qual-only-simulator">8.6. spec:/qdp/steps/test-qual-only-simulator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">8.6.1. Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">8.6.2. Procedure steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation_analysis.html">9. Software validation analysis, inspection, review of design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform_requirements.html">10. Validation test platform requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software validation specification additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>Software validation test procedures</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/test_procedures.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-validation-test-procedures">
+<span id="testprocedures"></span><h1><span class="section-number">8. </span>Software validation test procedures<a class="headerlink" href="#software-validation-test-procedures" title="Permalink to this heading"></a></h1>
+<section id="spec-qdp-steps-test-extra-board">
+<span id="qdpstepstestextraboard"></span><h2><span class="section-number">8.1. </span>spec:/qdp/steps/test-extra-board<a class="headerlink" href="#spec-qdp-steps-test-extra-board" title="Permalink to this heading"></a></h2>
+<section id="purpose">
+<h3><span class="section-number">8.1.1. </span>Purpose<a class="headerlink" href="#purpose" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the extra BSP configuration on the board.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="procedure-steps">
+<h3><span class="section-number">8.1.2. </span>Procedure steps<a class="headerlink" href="#procedure-steps" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+<section id="spec-qdp-steps-test-extra-simulator">
+<span id="qdpstepstestextrasimulator"></span><h2><span class="section-number">8.2. </span>spec:/qdp/steps/test-extra-simulator<a class="headerlink" href="#spec-qdp-steps-test-extra-simulator" title="Permalink to this heading"></a></h2>
+<section id="id1">
+<h3><span class="section-number">8.2.1. </span>Purpose<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the extra BSP configuration on the simulator.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="id2">
+<h3><span class="section-number">8.2.2. </span>Procedure steps<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+<section id="spec-qdp-steps-test-qual-only-board">
+<span id="qdpstepstestqualonlyboard"></span><h2><span class="section-number">8.3. </span>spec:/qdp/steps/test-qual-only-board<a class="headerlink" href="#spec-qdp-steps-test-qual-only-board" title="Permalink to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">8.3.1. </span>Purpose<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the qual-only BSP configuration on the board.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">8.3.2. </span>Procedure steps<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+<section id="spec-qdp-steps-test-qual-only-coverage-board">
+<span id="qdpstepstestqualonlycoverageboard"></span><h2><span class="section-number">8.4. </span>spec:/qdp/steps/test-qual-only-coverage-board<a class="headerlink" href="#spec-qdp-steps-test-qual-only-coverage-board" title="Permalink to this heading"></a></h2>
+<section id="id5">
+<h3><span class="section-number">8.4.1. </span>Purpose<a class="headerlink" href="#id5" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the qual-only/coverage BSP configuration on the board.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">8.4.2. </span>Procedure steps<a class="headerlink" href="#id6" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+<section id="spec-qdp-steps-test-qual-only-coverage-simulator">
+<span id="qdpstepstestqualonlycoveragesimulator"></span><h2><span class="section-number">8.5. </span>spec:/qdp/steps/test-qual-only-coverage-simulator<a class="headerlink" href="#spec-qdp-steps-test-qual-only-coverage-simulator" title="Permalink to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">8.5.1. </span>Purpose<a class="headerlink" href="#id7" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the qual-only/coverage BSP configuration on the simulator.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">8.5.2. </span>Procedure steps<a class="headerlink" href="#id8" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+<section id="spec-qdp-steps-test-qual-only-simulator">
+<span id="qdpstepstestqualonlysimulator"></span><h2><span class="section-number">8.6. </span>spec:/qdp/steps/test-qual-only-simulator<a class="headerlink" href="#spec-qdp-steps-test-qual-only-simulator" title="Permalink to this heading"></a></h2>
+<section id="id9">
+<h3><span class="section-number">8.6.1. </span>Purpose<a class="headerlink" href="#id9" title="Permalink to this heading"></a></h3>
+<p>Run the tests for the qual-only BSP configuration on the simulator.</p>
+<p>This test procedure is used by the test cases which trace to it.</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">8.6.2. </span>Procedure steps<a class="headerlink" href="#id10" title="Permalink to this heading"></a></h3>
+<p>The procedure steps are automatically executed by this build step in the Qualification Toolchain, which is the program (script) under which all the testsuite execution is managed (i.e: set up the platform, run the tests, and log the output).</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="test_case_specification.html" class="btn btn-neutral float-left" title="7. Software validation test case specification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="validation_analysis.html" class="btn btn-neutral float-right" title="9. Software validation analysis, inspection, review of design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2019 EDISOFT
+
+Information/documentation management
+************************************
+
+Information identification
+==========================
+
+The deliverables of the Qualification RTEMS SMP will be split in the following categories:
+
+ * Management (SDP, SCMP, SPAP, SPAMR, Final Report, Abstract, Brochure, Progress Report and SCF)
+ * Engineering (Qualification Toolchain, Qualification Datapackage, Formal Verification and Application Porting documents)
+
+The deliverables identification is provided in :cite:`SDP`, Strategy to the software development. No specific company code will be used in the document identification, although the company acronyms will be used:
+
+ * EDI - EDISOFT
+ * EB - embedded brains GmbH
+ * TCD - Trinity College of Dublin
+ * JOP - Jena-Optronik GmbH
+ * ISEP/CISTER - CISTER centre inside ISEP
+
+Contributors for the deliverables are easily found using Git.
+
+No metadata structures are expected to be used in the project.
+
+Data formats
+============
+
+The documents in the project are built using sphinx tool in Restructured Text (RST) format (text format). The documents are delivered in PDF format generated from the RST files. Each document identifies the license information, the originator, the release of the document (hash), date, status and a description of the changes. Additionally, information of the author(s) and approvers are included in the document.
+
+The documents could be converted using the pdftk tool to guarantee the compatibility with Adobe Acrobat.
+
+The source code and the documents is provided in open source in the ESA repository and future transferred to the RTEMS Repository.
+
+Processes
+=========
+
+Configuration Management (CM) is a management discipline applicable to all Products conceived, designed, produced, integrated, procured, maintained and supported, at any stage of the Project life cycle. All activities are to be performed in a recursive manner where required.
+Where appropriate the Quality Assurance Manager may support the CM activities.
+The performance of Configuration Management activities must:
+
+ * Ensure the effective and appropriate planning and provision of Configuration Management process and resources appropriate to the project (Configuration Management Planning and Management Process)
+ * Ensure clear identification of product’s items and defining data with supporting status information (Configuration Identification Process)
+ * Ensure alignment and structure of product defining data, providing reliable and verified reproducible (Configuration Control Process and Verification and Audit Process)
+ * Ensure the effective management and communication of changes (Configuration Status Accounting process)
+
+The document form the RTEMS community will be used in the development of the Qualification RTEMS SMP project. The documentation will be analysed as part of the Task 2.
+
+The deliverables will be kept in the GiTLab and its retention is defined by ESA for the GiTLab.
+
+Information systems
+===================
+
+The creation, reviewing, storing, delivering and archiving of the deliverables will be performed in the GitLab.
+
+Delivery methods
+================
+
+The Technical Data Package will be delivered using the `RTEMS SMP QDP website <https://rtems-qual.io.esa.int/>`_. The documentation shall be delivered in PDF format with a tag with reference to document type identifier and version number.
+
+Digital signature
+=================
+
+Digital signatures, multiple if needed, shall be used in the PDF files (for deliverables, progress reports and minutes of the meeting). The signature shall have a timestamp included.
+
+Information status reporting
+============================
+
+All the deliverables shall be considered in draft state if the deliverable is not tagged with the tagging defined in (section :numref:`%s <section_tagging_policy_item>`).
+
+

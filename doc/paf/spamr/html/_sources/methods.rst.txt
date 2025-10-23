@@ -1,0 +1,112 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Methods_and_tools:
+
+Methods and tools
+*****************
+
+Suitability of the Methods and Tools Report
+===========================================
+
+.. _ListOfDevelopmentTools:
+
+The :term:`SDP` :cite:`SDP_R5` lists in section 5.4 the used tools:
+
+* Git >= 2.11.0
+* Doxygen >= 1.8.13
+* Sphinx
+* GCC > 6.0
+* Python (>= 3.6)
+* GCOV (coverage for C)
+* Coverity Tool (source code standard verification for RTEMS C source code)
+* Coverity static analyser (MISRA-C 2004 and 2012) provided in ESA
+  facility and accessible by this project.
+* Coverity.py (coverage for python)
+* Flake8 (source code standard verification for Qualification Toolchain
+  Python source code)
+* Pylint and Mypy
+
+Rational for the use of these tools (see |Q80| :cite:`ECSS_Q_ST_80C_R1`
+section 5.6.1.2.):
+
+1. *Experience of Development Team*
+
+   :term:`RTEMS` is an |OSS| project with its origins in the
+   1980s. The development team has chosen these tools and is using them
+   since many years. Thus, the team has much experience with applying these
+   tools.
+
+2. *Appropriateness of Tools*
+
+   These tools and methods are used for many years in :term:`RTEMS`. They
+   have been proven appropriate for the product. Tools which
+   have not passed the test of time or which out-dated -- such
+   as autotools, for example, -- have already been replaced by the above
+   ones.
+
+3. *Availablility of Tools*
+
+   With the exception of Coverity, all the above tools are |OSS|.
+   This ensures that these tools are long term available and can
+   be used and adapted even after the end of this qualification project.
+   Coverity is a proprietary software from Synopsys, Inc. --
+   a NASDAQ-100 and S&P 500 component.
+   Access to Coverity are provided by ESA for this project till its planed end
+   in 2021.
+
+Correct use of Methods and Tools Report
+=======================================
+
+The :ref:`list of tools <ListOfDevelopmentTools>` has already been provided
+above. The verification is executed according to |Q80| :cite:`ECSS_Q_ST_80C_R1`
+section 5.6.1.3.
+
+.. _InspectCorrectToolUsage:
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-16
+* **Input Item:**
+    + ``devel@rtems.org`` mailing list :cite:`RTEMS:devel` as of 2020-12-16
+
+    + Repository: ``rtems-smp-qualification-qual``,
+
+      commit: c04fc990728731cb8bff34b9f3929bb411a8e6f6
+
+    + Repository: ``rtems-docs``,
+
+      commit: d716c79070901195912526c6e49d43defad00bdd
+
+    + Repository: ``rtems``, commit: 0deeb02527f2a31c3c11657a1962373e07ec69e3
+
+* **Compliant:** Yes
+* **Verification:**
+
+    + Observation of team member Sebastian Huber on using
+      and programming with ``git``, ``doxygen``, ``sphinx``, ``gcc``
+      and Python. His command of this tools is excellent.
+
+    + Inspection of the content of the ``devel@rtems.org`` mailing list.
+      There is no significant amount of emails seeking help with tools or
+      complaining about them.
+
+    + Inspection of the following files (representing a random sample):
+
+        - ``rtemsspec/spamrmanager.py`` in ``rtems-smp-qualification-qual``
+          repository
+        - ``common/conf.py`` in ``rtems-docs`` repository
+        - ``eng/doc-guide.rst`` in ``rtems-docs`` repository
+        - ``cpukit/rtems/src/timercreate.c`` in ``rtems`` repository
+
+      There is no sign of typical beginner mistakes.
+      These files demonstrate proficiency in the languages and tools used.
+
+    + Inspection of the results of the static code checkers in section
+      :ref:`Adherence to Design and Coding Standards
+      <Adherence_to_design_and_coding_standards>`. The number of issues
+      found by the checkers is small which indicates good mastering
+      of the languages.
+

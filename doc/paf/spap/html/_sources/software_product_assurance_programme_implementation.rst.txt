@@ -1,0 +1,386 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+Software Product Assurance Programme implementation
+***************************************************
+
+.. comment-open
+   (Sebastian Huber) The ECSS-Q-ST-80C Rev.1 Clause 6.2.4.9a is not covered in this document.
+
+Organization
+============
+
+This section describes the organisation of the Qualification RTEMS SMP project team regarding responsibilities for Product Assurance (PA).
+
+This project will be carried out within the Space Business Area at EDISOFT and the project's organisation and external interfaces are presented below.
+
+.. figure:: images/project_organisation_structure.pdf
+    :width: 600
+    :align: center
+
+    Project Organisation Structure
+
+For EDISOFT, the Quality Manager is responsible for the overall quality of the project and is also the major responsible for EDISOFT's quality management.
+The Product Assurance Manager will be responsible for assuring that all activities within the project are executed according to ESA and EDISOFT quality standards where applicable, and that the methods stated in the Software Plans are applied or otherwise reported.
+The Product Assurance Manager has an unimpeded access to EDISOFT higher management by reporting to the Quality Manager.
+He makes decisions at his own level independently of the development group in order to guarantee successful quality control and the required quality of the product.
+The Product Assurance Manager and the Quality Manager have a direct link with the Project Manager.
+
+The EDISOFT Project Manager will coordinate with the Project Managers from the remaining consortium in order to progress the activities.
+
+Due to the limitation of team sizes. The PA Manager in TCD is the PM Manager. In EB, a SME company, the PA structure is not present and the PA role is vested in the same person as the Project Manager. JOP, being the end user for the project, does not have any dedicated PA person. The communication is made directly between ESA PA and all the PAs representatives of all the companies.
+
+With Agile, the engineering team intends to test often to establish confidence and integrate as early as possible to receive feedback form the quality team and customer. The Agile QA activities will be:
+
+* Assure that the test and verification strategy is implemented
+* Assure quality of the customer requirement management
+* Assure that all evidences gathered by the Agile team throughout each Sprint or release
+* Assure coordination between work packages (different Teams and QAMs)
+* Assure the reporting activity
+* Assure that the formality of the project is adapted as relevant
+* Support check and participate
+
+EDISOFT adopts THALES Chorus 2 quality management system. Chorus 2 QMS is certified by LRQA with the scope “ « Management and Control of the centralized management System in order to ensure compliance of its processes to management system standards necessary for certifications and approvals of its entities, and their efficient and competitive operation. »”. Chorus 2.0 complies with the following international standards: ISO 9001, EN 9100 (Space, Aeronautic & Defence), AQAP 2110, ISO 14001, ISO 45001.
+
+Responsibilities
+================
+
+The project will be divided into tasks as shown in the following Figure:
+
+.. figure:: images/rtems_smp_main_activities.pdf
+    :width: 600
+    :align: center
+
+    RTEMS SMP Main Activities
+
+Detailed information for each task is given in the SDP.
+
+The Change Control Board (CCB) constitution is defined in :cite:`SCMP` .
+
+..  comment-closed
+    (Andrew Butterfield)
+    More acronym soup
+     --- above is suggested way to introduce an acronym for the first time.
+    (Helder Silva) We have introduced in the terms and definitions
+
+
+The tasks and responsibilities of PAM are the following:
+
+* Define the PA plan as to make it compatible with the overall program planning
+* Coordinate PA tasks
+* Participate in the overall activity planning and derive the PA planning details
+* Analyse and report PA data in a timely fashion, as to support planned events
+* Manage and control PA action items
+* Participate in Configuration Control Board (CCB) and Reviews , as applicable
+* Coordinate and provide PA inputs for Reviews
+* To assure that generic life cycles will be followed to implement SPRs [#f1]_
+* Assure that in case of Non Conformances, each is analysed and an answer is provided with a corrective solution
+* Raise and control any RFW if required
+* Guarantee maintenance of Quality Data Records at the applicable levels, such that items are correctly configured and traced during the activities and data are properly recorded
+* Assure that all accepted SCAR recommendations are implemented
+
+The EDISOFT PA Manager is responsible for interfacing with the ESA SPA Responsible through EDISOFT’s Project Manager.
+The PA Manager reports directly to the Quality Manager of EDISOFT.
+The PA Manager has access to all Project Team Members through the Project Manager.
+
+Resources
+=========
+
+The human resources dedicated to perform software assurance function are the EDISOFT QA team (Rute Mateus/Andre Ribeiro).
+This team has been working on QA for more than 10 years (each one), including ESA related projects.
+
+The PA activities shall be conducted by the personal laptop of the each of the QA team elements and the tools to be used are reported in the SDP, :cite:`SDP`, document.
+
+EDISOFT PA Manager and Quality Director is Andre Ribeiro, supported by Rute Mateus (deputy).
+
+The PA tools identified are:
+ 
+ * Git >= 2.11.0
+ * Doxygen >= 1.8.13
+ * Sphinx
+ * GCOV (coverage for C)
+ * Coverity Scan (source code standard verification for RTEMS C source code)
+ * Coverity static analyser (MISRA-C 2004 and 2012) provided in ESA facility and accessible by this project.
+ * Coverity.py (coverage for python)
+ * Flake8 (source code standard verification for Qualification Toolchain python source code)
+ * Pylint and possibly the Mypy
+ * MetrixPlusPlus
+
+Reporting
+=========
+
+The activities described in this document will be reported in the SPAMR document.
+
+..  comment-closed
+    (Andrew Butterfield) SPAR?
+    (Manuel Coutinho) We looked at the ECSS and there is no "SPAR", there is only a "SPAMR" which is basically the same thing.
+
+Quality models
+==============
+
+The quality model is described in sections :numref:`%s <section_Process_metrics>` and :numref:`%s <section_Software_product_quality_assurance>`.
+
+.. list-table:: Quality model
+    :header-rows: 1
+    :widths: 15, 15, 25, 10, 10
+
+    * - Main Characteristic
+      - Sub Characteristic
+      - Metrics 
+      - App to CAT-B-
+      - App to CAT-C
+
+    * - Functionality
+      - Completeness
+      - Requirements Allocation
+      - Y
+      - Y
+
+    * - Functionality
+      - Completeness
+      - Requirement implementation coverage
+      - Y
+      - Y
+
+    * - Functionality
+      - Completeness
+      - Requirements completeness
+      - Y
+      - Y
+
+    * - Functionality
+      - Completeness
+      - V&V coverage
+      - Y
+      - Y
+
+    * - Functionality
+      - Correctness
+      - Requirement clarity
+      - Y
+      - Y
+
+    * - Functionality
+      - Correctness
+      - Suitability of development documentation
+      - Y
+      - Y
+
+    * - Functionality
+      - Correctness
+      - Adherence to coding standards
+      - Y
+      - Y
+
+    * - Reliability
+      - Reliability Evidence
+      - Structural Coverage
+      - Y
+      - Y
+
+    * - Reliability
+      - Correctness
+      - See Functionality Correctness Above
+      - Y
+      - Y
+
+    * - Reliability
+      - Testability
+      - Requirement testability
+      - Y
+      - Y
+
+    * - Maintainability
+      - Complexity
+      - Cyclomatic Number
+      - Y
+      - Y
+
+    * - Maintainability
+      - Complexity
+      - Nesting Level
+      - Y
+      - Y
+
+    * - Maintainability
+      - Complexity
+      - Lines of Code
+      - Y
+      - Y
+ 
+    * - Maintainability
+      - Complexity
+      - Comment Frequency
+      - Y
+      - Y
+
+    * - Maintainability
+      - Testability
+      - Same as reliability above
+      - Y
+      - Y
+
+    * - Maintainability
+      - Correctness
+      - Same as correctness above
+      - Y
+      - Y
+
+    * - Maintainability
+      - User Doc. Quality
+      - User documentation clarity
+      - Y
+      - Y
+
+    * - Maintainability
+      - User Doc. Quality
+      - User Documentation Completeness
+      - Y
+      - Y
+
+    * - Maintainability
+      - User Doc. Quality
+      - User Manual Adequacy
+      - Y
+      - Y
+
+    * - Reusability
+      - Reuse Modification
+      - Reuse Modification Rate
+      - Y
+      - N
+
+    * - Suitability for Safety
+      - Reuse Modification
+      - Safety activities adequacy (Delta SWFMECA)
+      - Y
+      - N
+
+    * - Usability
+      - User Doc Quality
+      - See above Maintainability
+      - Y
+      - Y
+
+    * - Software Development Effectiveness
+      - Project Management Effectiveness
+      - Milestone Tracking
+      - Y
+      - Y
+
+    * - Software Development Effectiveness
+      - Project Management Effectiveness
+      - Action Status and code size
+      - Y
+      - Y
+
+.. list-table:: Metrics Target Value
+    :header-rows: 1
+    :widths: 20, 10, 10
+
+ 
+    * - Metric Name
+      - CAT B-
+      - CAT C
+
+    * - Requirements Allocation
+      - 1
+      - 1
+
+    * - Requirement implementation coverage
+      - 1
+      - 1
+
+    * - Requirements completeness
+      - 0
+      - 0
+
+    * - V&V coverage
+      - 1
+      - 1
+
+    * - Requirement clarity
+      - 0
+      - 0
+
+    * - Adherence to coding standards
+      - 1
+      - 1
+
+    * - SPR/NCR Status
+      - 1
+      - 1
+
+    * - Requirement testability
+      - 0,8
+      - 0,8
+
+    * - Cyclomatic Number
+      - 10
+      - 15
+
+    * - Nesting Level
+      - 5
+      - 7
+
+    * - Lines of Code
+      - 500
+      - 500
+
+    * - Comment Frequency 
+      - 0,3
+      - 0,3
+
+    * - User documentation clarity
+      - 0
+      - 0
+
+    * - User Documentation Completeness
+      - 0
+      - 0
+
+    * - Reuse Modification Rate
+      - 0,4
+      - NA
+
+    * - Safety activities adequacy
+      - 1
+      - NA
+
+    * - Milestone Tracking
+      - Not Specific
+      - Not Specific
+
+    * - Action Status and code size
+      - Not Specific
+      - Not Specific
+
+Risk management
+===============
+
+The EDISOFT QA Team follows regularly the risk management process of each project, through internal regular reviews to the project and through the preparation of the progress report.
+
+Supplier Selection and control
+==============================
+
+The consortium was selected during the preparation of the proposal and prior to the ITT. The interface from the EDISOFT QA team and the consortium participants is made through the Project Manager. No QA team was identified in the consortium participants.
+
+Methods and tools
+=================
+
+The tools to be used for PA and the corresponding methods to extract the desired metrics are described in section :numref:`%s <section_Process_metrics>`.
+
+Process assessment and improvement
+==================================
+
+Process assessment and improvement is evaluated during the internal reviews of the project and during the preparation of the Progress Report.
+
+Operations and maintenance
+==========================
+
+Operations and maintenance are outside the scope of the Qualification RTEMS SMP project.
+
+.. rubric:: Footnotes
+
+.. [#f1] It is the Configuration Manager that handles the configuration related to the SPR, NCR, RFD and RFW (described in the SCMP document), but the PAM is responsible for tracking them and assuring they are implemented properly.

@@ -1,0 +1,297 @@
+
+.. _simulatorstandardTestsuitesValidationOneCpu0:
+
+Test Suite - TestsuitesValidationOneCpu0
+========================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-one-cpu-0.exe
+
+executable-sha512
+    Fs3HLvpCWMR5YKCfEgkgzkpL0akf3tTKqktdiO2ll_vINwhaDJpZTVCjoHjtkDmS
+    pEN0S3YjP9613op4oJJT2g==
+
+execution-start
+    2023-12-05T18:51:40.489566
+
+execution-duration
+    3.149824292981066
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-one-cpu-0.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorstandardTestsuitesValidationOneCpu0ScoreValFatal:
+
+Test Case - ScoreValFatal
+-------------------------
+
+In this test case 32 test steps were executed.
+All steps passed.
+The test case execution time was 0.001443s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreValFatal
+    E:ScoreValFatal:N:32:F:0:D:0.001443
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsTaskReqWakeAfter:
+
+Test Case - RtemsTaskReqWakeAfter
+---------------------------------
+
+In this test case 22 test steps were executed.
+All steps passed.
+The test case execution time was 0.001012s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqWakeAfter
+    E:RtemsTaskReqWakeAfter:N:22:F:0:D:0.001012
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsTaskReqSetPriority:
+
+Test Case - RtemsTaskReqSetPriority
+-----------------------------------
+
+In this test case 544 test steps were executed.
+All steps passed.
+The test case execution time was 0.026137s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqSetPriority
+    E:RtemsTaskReqSetPriority:N:544:F:0:D:0.026137
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsTaskReqSetAffinity:
+
+Test Case - RtemsTaskReqSetAffinity
+-----------------------------------
+
+In this test case 204 test steps were executed.
+All steps passed.
+The test case execution time was 0.000936s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqSetAffinity
+    E:RtemsTaskReqSetAffinity:N:204:F:0:D:0.000936
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsTaskReqMode:
+
+Test Case - RtemsTaskReqMode
+----------------------------
+
+In this test case 139779 test steps were executed.
+All steps passed.
+The test case execution time was 0.592513s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqMode
+    E:RtemsTaskReqMode:N:139779:F:0:D:0.592513
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsTaskReqCreateErrors:
+
+Test Case - RtemsTaskReqCreateErrors
+------------------------------------
+
+In this test case 1460 test steps were executed.
+All steps passed.
+The test case execution time was 0.457730s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqCreateErrors
+    E:RtemsTaskReqCreateErrors:N:1460:F:0:D:0.457730
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsSignalReqSend:
+
+Test Case - RtemsSignalReqSend
+------------------------------
+
+In this test case 528 test steps were executed.
+All steps passed.
+The test case execution time was 0.006294s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSignalReqSend
+    E:RtemsSignalReqSend:N:528:F:0:D:0.006294
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsSignalReqCatch:
+
+Test Case - RtemsSignalReqCatch
+-------------------------------
+
+In this test case 576 test steps were executed.
+All steps passed.
+The test case execution time was 0.003258s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSignalReqCatch
+    E:RtemsSignalReqCatch:N:576:F:0:D:0.003258
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsSemValUni:
+
+Test Case - RtemsSemValUni
+--------------------------
+
+In this test case 12 test steps were executed.
+All steps passed.
+The test case execution time was 0.000686s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSemValUni
+    E:RtemsSemValUni:N:12:F:0:D:0.000686
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsSemReqDelete:
+
+Test Case - RtemsSemReqDelete
+-----------------------------
+
+In this test case 273 test steps were executed.
+All steps passed.
+The test case execution time was 0.005246s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSemReqDelete
+    E:RtemsSemReqDelete:N:273:F:0:D:0.005246
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsRatemonReqTimeout:
+
+Test Case - RtemsRatemonReqTimeout
+----------------------------------
+
+In this test case 208 test steps were executed.
+All steps passed.
+The test case execution time was 0.004240s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsRatemonReqTimeout
+    E:RtemsRatemonReqTimeout:N:208:F:0:D:0.004240
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsRatemonReqPeriod:
+
+Test Case - RtemsRatemonReqPeriod
+---------------------------------
+
+In this test case 3122 test steps were executed.
+All steps passed.
+The test case execution time was 0.095218s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsRatemonReqPeriod
+    E:RtemsRatemonReqPeriod:N:3122:F:0:D:0.095218
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsRatemonReqGetStatus:
+
+Test Case - RtemsRatemonReqGetStatus
+------------------------------------
+
+In this test case 277 test steps were executed.
+All steps passed.
+The test case execution time was 0.009321s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsRatemonReqGetStatus
+    E:RtemsRatemonReqGetStatus:N:277:F:0:D:0.009321
+
+.. _simulatorstandardTestsuitesValidationOneCpu0RtemsRatemonReqCancel:
+
+Test Case - RtemsRatemonReqCancel
+---------------------------------
+
+In this test case 215 test steps were executed.
+All steps passed.
+The test case execution time was 0.009155s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsRatemonReqCancel
+    E:RtemsRatemonReqCancel:N:215:F:0:D:0.009155
+
+.. _simulatorstandardTestsuitesValidationOneCpu0AcfgValOneCpu:
+
+Test Case - AcfgValOneCpu
+-------------------------
+
+In this test case 4 test steps were executed.
+All steps passed.
+The test case execution time was 0.000177s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:AcfgValOneCpu
+    E:AcfgValOneCpu:N:4:F:0:D:0.000177
+.. _simulatorstandardTestsuitesValidationOneCpu0ReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``oySAbi476L2sNBprLqR-20-60gbho0LshTYE2oAw6io=``

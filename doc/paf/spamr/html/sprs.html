@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. SPRs and SW NCRs &mdash; RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6] 8 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="11. References to Progress Reports" href="progress.html" />
+    <link rel="prev" title="9. Testing and Validation" href="validation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="summary.html">1. Executive Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">2. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">3. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">4. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">5. Verification Activities Performed</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">6. Methods and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">7. Adherence to Design and Coding Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">8. Product and Process Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">9. Testing and Validation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. SPRs and SW NCRs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#previous-qdp-release-4-analysis">10.1. Previous QDP release 4 Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="progress.html">11. References to Progress Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>SPRs and SW NCRs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/sprs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sprs-and-sw-ncrs">
+<span id="id1"></span><h1><span class="section-number">10. </span>SPRs and SW NCRs<a class="headerlink" href="#sprs-and-sw-ncrs" title="Permalink to this heading"></a></h1>
+<p>The list of non-ISVV <a class="reference internal" href="glossary.html#term-SPR"><span class="xref std std-term">SPR</span></a> and <a class="reference internal" href="glossary.html#term-NCR"><span class="xref std std-term">NCR</span></a> can be found in the Software Release Document (SRelD)
+<span id="id2">[<a class="reference internal" href="zreferences.html#id186" title="ISVV Team - Critical Software. RTEMS Qualification Software Release Document, Release 4. 2023.">Sof23</a>]</span> section <em>Open Issues</em>.
+This <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> contains the analysis of their status.</p>
+<p>There are no RIDs currently open.</p>
+<p>This <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> Qualification Data Package (QDP) release 5 has to be understood
+as an evolution of the previous one (QDP release 4). This previous QDP release
+4, acted as a baseline for the Independent Software Verification and Validation (ISVV) Findings corrections.</p>
+<p>In fact, all the changes to this QDP (as listed within Section 10 Change List
+on the Software Configuration File (SCF) <span id="id3">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>) were only to address ISVV Findings and no other
+unrelated changes were introduced. For instance, the other meanwhile changes
+that occurred within the RTEMS public mainline, have not been included,
+as that would compromise/jeopardise the preformed ISVV analysis
+representativeness.</p>
+<p>During the ISVV assessment, all identified Findings have been discussed
+with ESA, the actions to address these were defined, and priority was
+given to the ones that had functional impact.</p>
+<p>There were ISVV Findings that although confirmed as such, were not yet
+addressed. The table within section 12.1 of the SCF <span id="id4">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>,
+summarises the most relevant ones to the QDP user.</p>
+<p>While using the upcoming <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> Qualification Data Package (QDP) release 5,
+one shall be aware of these know issues, and assess the risk they impose to
+the scope/mission/application on which the <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> QDP is
+being used on.</p>
+<p>With this context, the previous <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> <span id="id5">[<a class="reference internal" href="zreferences.html#id198" title="RTEMS Qualification Software Product Assurance Milestone Report, Release 6. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Nov 2021.">embedded brains GmbH \&amp; Co. KG21</a>]</span>
+analysis still apply, and is still listed within the <a class="reference internal" href="#qdp-4-analysis"><span class="std std-ref">Previous QDP release 4 Analysis</span></a>
+subsection below.</p>
+<p>The following review compromises the analysis of the non-ISVV <a class="reference internal" href="glossary.html#term-SPR"><span class="xref std std-term">SPR</span></a>
+and <a class="reference internal" href="glossary.html#term-NCR"><span class="xref std std-term">NCR</span></a> with respect to the previous <a class="reference internal" href="#qdp-4-analysis"><span class="std std-ref">Previous QDP release 4 Analysis</span></a>:</p>
+<p><strong>Reviewer:</strong> Xavier Ferreira (ISVV Team / Critical Software)</p>
+<p><strong>Review Date:</strong> 2023-09-21</p>
+<p><strong>Input Items:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Software Release Document (SRelD) <span id="id6">[<a class="reference internal" href="zreferences.html#id186" title="ISVV Team - Critical Software. RTEMS Qualification Software Release Document, Release 4. 2023.">Sof23</a>]</span> section
+<em>5.2 Known problems or limitations</em>, namely the listed <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> GitLab
+issue (#742) and <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> tickets (#4805 to #4953) at 2023-09-21.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Assessment of Open ESA GitLab Issues</strong></p>
+<p>Only the following ESA GitLab issue is listed and it has no functional impact:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/742">Issue #742</a> <em>QDP and Coverity Results contain personal information</em></p></li>
+</ul>
+<p><strong>Assessment of Open RTEMS tickets</strong></p>
+<p>The first <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> tickets (#2986 to #3963) listed in the Software Release Document (SRelD)
+<span id="id7">[<a class="reference internal" href="zreferences.html#id186" title="ISVV Team - Critical Software. RTEMS Qualification Software Release Document, Release 4. 2023.">Sof23</a>]</span> section <em>Open Issues</em>, had already been analysed
+before, as in <a class="reference internal" href="#qdp-4-analysis"><span class="std std-ref">Previous QDP release 4 Analysis</span></a>.</p>
+<p>Most most of the other <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> tickets only affect the documentation or
+code formatting aspects. Other are also representations of the ISVV
+Findings that have also been reported to the RTEMS community. The
+most relevant ones of those are already highlighted to the QDP user in the
+table within section 12.1 of the SCF <span id="id8">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>, as already mentioned
+before.</p>
+<p>The ones that might have a functional impact and that the QDP user shall
+re-assess their evolution are:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4925">Ticket #4925</a> <em>Deal with GR740 errata: Level-2 Cache Issues H1 2023 (GRLIB-TN-0021)</em></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4932">Ticket #4932</a> <em>Monitor GCC Bug 108658</em></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4953">Ticket #4953</a> <em>Use of symbol addresses for arbitrary values may not work for some code models</em></p></li>
+</ul>
+<section id="previous-qdp-release-4-analysis">
+<span id="qdp-4-analysis"></span><h2><span class="section-number">10.1. </span>Previous QDP release 4 Analysis<a class="headerlink" href="#previous-qdp-release-4-analysis" title="Permalink to this heading"></a></h2>
+<p><strong>Reviewer:</strong> Frank Kühndel (<a class="reference internal" href="glossary.html#term-EB"><span class="xref std std-term">EB</span></a>)</p>
+<p><strong>Review Date:</strong> 2021-11-26, 2021-11-22, 2021-11-19, 2021-09-30</p>
+<p><strong>Input Items:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Software Release Document (SRelD) <span id="id9">[<a class="reference internal" href="zreferences.html#id185" title="embedded brains GmbH &amp; Co. KG. RTEMS Qualification Software Release Document, Release 1. 2021.">ebGCoK21a</a>]</span> section
+<em>5.2. Known problems or limitations</em>.</p></li>
+<li><p>Open <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> GitLab issues from #176 to #775 at 2021-11-19</p></li>
+<li><p>Open <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> tickets from from #2986 to #4546 at 2021-11-19</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Assessment of Open ESA GitLab Issues</strong></p>
+<p>All open <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> GitLab issues must be closed or explained. Yet, most
+of them affect documentation and are mainly relevant to successfully finish
+the formal qualification.</p>
+<p>The following issues may affect the source code and should be resolved
+to avoid possible undesired behavior of the software:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/638">Issue #638</a> <em>Finding: SPAMR: Missing validation test for some requirements</em></p></li>
+</ul>
+<p><strong>Assessment of Open RTEMS tickets</strong></p>
+<p>Most tickets from the RTEMS Ticket System only affect the documentation
+(such as <a class="reference external" href="https://devel.rtems.org/ticket/3717">Ticket #3717</a> <em>Add test guidelines chapter to RTEMS
+Software Engineering Handbook</em>) or are enhancements (e.g. <a class="reference external" href="https://devel.rtems.org/ticket/3700">Ticket #3700</a>
+<em>Add rtems_rate_monotonic_deadline()</em>). These tickets are not relevant
+for the qualification of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a>.</p>
+<p>The following tickets may affect the source code and should be resolved
+to avoid possible undesired behaviour of the software:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4459">Ticket #4459</a> <em>Handling of unexpected traps is unreliable on SPARC</em></p></li>
+</ul>
+<p>These tickets are currently open. Yet, patches for all these tickets have been
+integrated in the pre-qualified RTEMS source code. Hence all these tickets
+are fixed in this project.</p>
+<p>The tickets are open because the patches have
+not yet been applied to the public OSS RTEMS project code base. The
+review process there will likely last over the end of this RTEMS SMP
+pre-qualification project.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="validation.html" class="btn btn-neutral float-left" title="9. Testing and Validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="progress.html" class="btn btn-neutral float-right" title="11. References to Progress Reports" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

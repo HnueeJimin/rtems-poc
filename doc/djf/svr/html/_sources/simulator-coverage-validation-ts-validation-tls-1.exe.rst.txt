@@ -1,0 +1,102 @@
+
+.. _simulatorcoverageTestsuitesValidationTls1:
+
+Test Suite - TestsuitesValidationTls1
+=====================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-tls-1.exe
+
+executable-sha512
+    1rpIaJS4W5_TGC-jfnvR-rz4JrufCUTDPrpcXNOl3B4AbS4_zdnc7D2CUMFGsJCo
+    CCh6wlpijy-_LYZLFPFSzA==
+
+execution-start
+    2023-12-05T19:05:19.585663
+
+execution-duration
+    2.300597875000676
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-tls-1.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only/coverage``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorcoverageTestsuitesValidationTls1ScoreThreadValTlsMaxZero:
+
+Test Case - ScoreThreadValTlsMaxZero
+------------------------------------
+
+In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.000047s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreThreadValTlsMaxZero
+    E:ScoreThreadValTlsMaxZero:N:2:F:0:D:0.000047
+
+.. _simulatorcoverageTestsuitesValidationTls1ScoreThreadValTls:
+
+Test Case - ScoreThreadValTls
+-----------------------------
+
+In this test case 4 test steps were executed.
+All steps passed.
+The test case execution time was 0.000055s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreThreadValTls
+    E:ScoreThreadValTls:N:4:F:0:D:0.000055
+.. _simulatorcoverageTestsuitesValidationTls1ReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``uboJ9Pg6QcFI4hzj8gP9RyRaTZdjmPb4NfLxHnmf_QE=``

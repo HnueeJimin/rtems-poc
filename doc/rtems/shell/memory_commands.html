@@ -1,0 +1,827 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>5. Memory Commands &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. RTEMS Specific Commands" href="rtems_specific_commands.html" />
+    <link rel="prev" title="4. File and Directory Commands" href="file_and_directory.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">5. </span>Memory Commands</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="memory-commands">
+<h1><span class="section-number">5. </span>Memory Commands<a class="headerlink" href="#memory-commands" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">5.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS shell has the following memory commands:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mdump">mdump</a> - Display contents of memory</p></li>
+<li><p><a class="reference internal" href="#wdump">wdump</a> - Display contents of memory (word)</p></li>
+<li><p><a class="reference internal" href="#ldump">ldump</a> - Display contents of memory (longword)</p></li>
+<li><p><a class="reference internal" href="#medit">medit</a> - Modify contents of memory</p></li>
+<li><p><a class="reference internal" href="#mfill">mfill</a> - File memory with pattern</p></li>
+<li><p><a class="reference internal" href="#mmove">mmove</a> - Move contents of memory</p></li>
+<li><p><a class="reference internal" href="#malloc">malloc</a> - Obtain information on C Program Heap</p></li>
+</ul>
+</section>
+<section id="commands">
+<h2><span class="section-number">5.2. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section details the Memory Commands available.  A
+subsection is dedicated to each of the commands and
+describes the behavior and configuration of that
+command as well as providing an example usage.</p>
+<section id="mdump-display-contents-of-memory">
+<span id="mdump"></span><h3><span class="section-number">5.2.1. </span>mdump - display contents of memory<a class="headerlink" href="#mdump-display-contents-of-memory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-0">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mdump<span class="w"> </span><span class="o">[</span>address<span class="w"> </span><span class="o">[</span>length<span class="w"> </span><span class="o">[</span>size<span class="o">]]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the contents of memory at the <code class="docutils literal notranslate"><span class="pre">address</span></code> and
+<code class="docutils literal notranslate"><span class="pre">length</span></code> in <code class="docutils literal notranslate"><span class="pre">size</span></code> byte units specified on the command line.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">size</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code> byte units.  Values of
+<code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, and <code class="docutils literal notranslate"><span class="pre">4</span></code> are valid; all others will cause an error to be
+reported.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">length</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">320</span></code> which is twenty
+lines of output with sixteen bytes of output per line.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">address</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always returns 0 to indicate success.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Dumping memory from a non-existent address may result in an unrecoverable
+program fault.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">mdump</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x10000<span class="w"> </span><span class="m">32</span>
+0x0001000000<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span>-00<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>................
+0x0001001000<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span>-00<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>................
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x02000000<span class="w"> </span><span class="m">32</span>
+0x02000000A1<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="m">33</span>-81<span class="w"> </span>C5<span class="w"> </span><span class="m">22</span><span class="w"> </span>BC<span class="w"> </span>A6<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>.H..<span class="o">)</span>..3..<span class="s2">&quot;...!.</span>
+<span class="s2">0x02000010A1 48 00 00 29 00 80 33-81 C5 22 BC A6 10 21 01 .H..)..3..&quot;</span>...!.
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x02001000<span class="w"> </span><span class="m">32</span>
+0x0200100003<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">82</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="m">00</span>-81<span class="w"> </span><span class="m">98</span><span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">83</span><span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>......<span class="sb">`</span>.....H..
+0x0200101084<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">84</span><span class="w"> </span><span class="m">08</span><span class="w"> </span>A0<span class="w"> </span><span class="m">07</span>-86<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">87</span><span class="w"> </span><span class="m">28</span><span class="w"> </span>C0<span class="w"> </span><span class="m">02</span><span class="w"> </span>..<span class="sb">`</span>.......<span class="w"> </span>..<span class="o">(</span>..
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-1"></span><dl id="index-2">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MDUMP</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MDUMP</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-3">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mdump</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mdump</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mdump</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MDUMP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="wdump-display-contents-of-memory-word">
+<span id="wdump"></span><h3><span class="section-number">5.2.2. </span>wdump - display contents of memory (word)<a class="headerlink" href="#wdump-display-contents-of-memory-word" title="Permalink to this heading">¶</a></h3>
+<dl id="index-4">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wdump<span class="w"> </span><span class="o">[</span>address<span class="w"> </span><span class="o">[</span>length<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the contents of memory at the <code class="docutils literal notranslate"><span class="pre">address</span></code> and
+<code class="docutils literal notranslate"><span class="pre">length</span></code> in bytes specified on the command line.</p>
+<p>This command is equivalent to <code class="docutils literal notranslate"><span class="pre">mdump</span> <span class="pre">address</span> <span class="pre">length</span> <span class="pre">2</span></code>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">length</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">320</span></code> which is twenty
+lines of output with eight words of output per line.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">address</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always returns 0 to indicate success.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Dumping memory from a non-existent address may result in an unrecoverable
+program fault.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">wdump</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>wdump<span class="w"> </span>0x02010000<span class="w"> </span><span class="m">32</span>
+0x02010000<span class="w"> </span><span class="m">0201</span><span class="w"> </span>08D8<span class="w"> </span><span class="m">0201</span><span class="w"> </span>08C0-0201<span class="w"> </span>08AC<span class="w"> </span><span class="m">0201</span><span class="w"> </span><span class="m">0874</span><span class="w"> </span>...............t
+0x02010010<span class="w"> </span><span class="m">0201</span><span class="w"> </span><span class="m">0894</span><span class="w"> </span><span class="m">0201</span><span class="w"> </span><span class="m">0718</span>-0201<span class="w"> </span><span class="m">0640</span><span class="w"> </span><span class="m">0201</span><span class="w"> </span><span class="m">0798</span><span class="w"> </span>...............
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-5"></span><dl id="index-6">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_WDUMP</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_WDUMP</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-7">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">wdump</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_wdump</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">wdump</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_WDUMP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="ldump-display-contents-of-memory-longword">
+<span id="ldump"></span><h3><span class="section-number">5.2.3. </span>ldump - display contents of memory (longword)<a class="headerlink" href="#ldump-display-contents-of-memory-longword" title="Permalink to this heading">¶</a></h3>
+<dl id="index-8">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ldump<span class="w"> </span><span class="o">[</span>address<span class="w"> </span><span class="o">[</span>length<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the contents of memory at the <code class="docutils literal notranslate"><span class="pre">address</span></code> and
+<code class="docutils literal notranslate"><span class="pre">length</span></code> in bytes specified on the command line.</p>
+<p>This command is equivalent to <code class="docutils literal notranslate"><span class="pre">mdump</span> <span class="pre">address</span> <span class="pre">length</span> <span class="pre">4</span></code>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">length</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">320</span></code> which is twenty
+lines of output with four longwords of output per line.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">address</span></code> is not provided, it defaults to <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always returns 0 to indicate success.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Dumping memory from a non-existent address may result in an unrecoverable
+program fault.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">ldump</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>ldump<span class="w"> </span>0x02010000<span class="w"> </span><span class="m">32</span>
+0x02010000<span class="w"> </span>020108D8<span class="w"> </span>020108C0-020108AC<span class="w"> </span><span class="m">02010874</span><span class="w"> </span>...............t
+0x02010010<span class="w"> </span><span class="m">020</span><span class="w"> </span><span class="m">0894</span><span class="w"> </span><span class="m">02010718</span>-02010640<span class="w"> </span><span class="m">02010798</span><span class="w"> </span>...............
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-9"></span><dl id="index-10">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_LDUMP</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_LDUMP</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-11">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">ldump</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_ldump</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">ldump</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_LDUMP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="medit-modify-contents-of-memory">
+<span id="medit"></span><h3><span class="section-number">5.2.4. </span>medit - modify contents of memory<a class="headerlink" href="#medit-modify-contents-of-memory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-12">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>medit<span class="w"> </span>address<span class="w"> </span>value1<span class="w"> </span><span class="o">[</span>value2<span class="w"> </span>...<span class="w"> </span>valueN<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to modify the contents of the memory starting at
+<code class="docutils literal notranslate"><span class="pre">address</span></code> using the octets specified by the parameters``value1`` through
+<code class="docutils literal notranslate"><span class="pre">valueN</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Dumping memory from a non-existent address may result in an unrecoverable
+program fault.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">medit</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x02000000<span class="w"> </span><span class="m">32</span>
+0x02000000<span class="w"> </span>A1<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="m">33</span>-81<span class="w"> </span>C5<span class="w"> </span><span class="m">22</span><span class="w"> </span>BC<span class="w"> </span>A6<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>.H..<span class="o">)</span>..3..<span class="s2">&quot;...!.</span>
+<span class="s2">0x02000010 A1 48 00 00 29 00 80 33-81 C5 22 BC A6 10 21 01 .H..)..3..&quot;</span>...!.
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w">  </span>medit<span class="w"> </span>0x02000000<span class="w"> </span>0x01<span class="w"> </span>0x02<span class="w"> </span>0x03<span class="w"> </span>0x04<span class="w"> </span>0x05<span class="w"> </span>0x06<span class="w"> </span>0x07<span class="w"> </span>0x08<span class="w"> </span>0x09
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x02000000<span class="w"> </span><span class="m">32</span>
+0x02000000<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">02</span><span class="w"> </span><span class="m">03</span><span class="w"> </span><span class="m">04</span><span class="w"> </span><span class="m">05</span><span class="w"> </span><span class="m">06</span><span class="w"> </span><span class="m">07</span><span class="w"> </span><span class="m">08</span>-09<span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">22</span><span class="w"> </span>BC<span class="w"> </span>A6<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>..........<span class="s2">&quot;...!.</span>
+<span class="s2">0x02000010 A1 48 00 00 29 00 80 33-81 C5 22 BC A6 10 21 01 .H..)..3..&quot;</span>...!.
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-13"></span><dl id="index-14">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MEDIT</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MEDIT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-15">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">medit</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_medit</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">medit</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MEDIT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mfill-file-memory-with-pattern">
+<span id="mfill"></span><h3><span class="section-number">5.2.5. </span>mfill - file memory with pattern<a class="headerlink" href="#mfill-file-memory-with-pattern" title="Permalink to this heading">¶</a></h3>
+<dl id="index-16">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mfill<span class="w"> </span>address<span class="w"> </span>length<span class="w"> </span>value
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to fill the memory starting at <code class="docutils literal notranslate"><span class="pre">address</span></code> for the
+specified <code class="docutils literal notranslate"><span class="pre">length</span></code> in octets when the specified at``value``.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Filling a non-existent address range may result in an unrecoverable program
+fault.  Similarly overwriting interrupt vector tables, code space or
+critical data areas can be fatal as shown in the example.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>In this example, the address used (<code class="docutils literal notranslate"><span class="pre">0x23d89a0</span></code>) as the base address of
+the filled area is the end of the stack for the Idle thread.  This address
+was determined manually using gdb and is very specific to this application
+and BSP.  The first command in this example is an <code class="docutils literal notranslate"><span class="pre">mdump</span></code> to display the
+initial contents of this memory.  We see that the first 8 bytes are 0xA5
+which is the pattern used as a guard by the Stack Checker.  On the first
+context switch after the pattern is overwritten by the <code class="docutils literal notranslate"><span class="pre">mfill</span></code> command,
+the Stack Checker detect the pattern has been corrupted and generates a
+fatal error.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x23d89a0<span class="w"> </span><span class="m">16</span>
+0x023D89A0<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5-FE<span class="w"> </span>ED<span class="w"> </span>F0<span class="w"> </span>0D<span class="w"> </span>0B<span class="w"> </span>AD<span class="w"> </span>0D<span class="w"> </span><span class="m">06</span><span class="w"> </span>................
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mfill<span class="w"> </span>0x23d89a0<span class="w"> </span><span class="m">13</span><span class="w"> </span>0x5a
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>BLOWN<span class="w"> </span>STACK!!!<span class="w"> </span>Offending<span class="w"> </span>task<span class="o">(</span>0x23D4418<span class="o">)</span>:<span class="w"> </span><span class="nv">id</span><span class="o">=</span>0x09010001<span class="p">;</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>0x0203D908
+stack<span class="w"> </span>covers<span class="w"> </span>range<span class="w"> </span>0x23D89A0<span class="w"> </span>-<span class="w"> </span>0x23D99AF<span class="w"> </span><span class="o">(</span><span class="m">4112</span><span class="w"> </span>bytes<span class="o">)</span>
+Damaged<span class="w"> </span>pattern<span class="w"> </span>begins<span class="w"> </span>at<span class="w"> </span>0x023D89A8<span class="w"> </span>and<span class="w"> </span>is<span class="w"> </span><span class="m">16</span><span class="w"> </span>bytes<span class="w"> </span>long
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-17"></span><dl id="index-18">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MFILL</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MFILL</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-19">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mfill</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mfill</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mfill</span></code> has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MFILL_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mmove-move-contents-of-memory">
+<span id="mmove"></span><h3><span class="section-number">5.2.6. </span>mmove - move contents of memory<a class="headerlink" href="#mmove-move-contents-of-memory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-20">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mmove<span class="w"> </span>dst<span class="w"> </span>src<span class="w"> </span>length
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to copy the contents of the memory starting at <code class="docutils literal notranslate"><span class="pre">src</span></code>
+to the memory located at <code class="docutils literal notranslate"><span class="pre">dst</span></code> for the specified <code class="docutils literal notranslate"><span class="pre">length</span></code> in octets.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">mmove</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x023d99a0<span class="w"> </span><span class="m">16</span>
+0x023D99A0<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5-A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>A5<span class="w"> </span>................
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mdump<span class="w"> </span>0x02000000<span class="w"> </span><span class="m">16</span>
+0x02000000<span class="w"> </span>A1<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="m">33</span>-81<span class="w"> </span>C5<span class="w"> </span><span class="m">22</span><span class="w"> </span>BC<span class="w"> </span>A6<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="m">00</span><span class="w"> </span>.H..<span class="o">)</span>..3..<span class="s2">&quot;...!.</span>
+<span class="s2">SHLL [/] </span>$<span class="s2"> mmove 0x023d99a0 0x02000000 13</span>
+<span class="s2">SHLL [/] </span>$<span class="s2"> mdump 0x023d99a0 16</span>
+<span class="s2">0x023D99A0 A1 48 00 00 29 00 80 33-81 C5 22 BC A6 A5 A5 A5 .H..)..3..&quot;</span>.....
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-21"></span><dl id="index-22">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MMOVE</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MMOVE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-23">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mmove</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mmove</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mmove</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MMOVE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="malloc-obtain-information-on-c-program-heap">
+<span id="malloc"></span><h3><span class="section-number">5.2.7. </span>malloc - obtain information on C program heap<a class="headerlink" href="#malloc-obtain-information-on-c-program-heap" title="Permalink to this heading">¶</a></h3>
+<dl id="index-24">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>malloc<span class="w"> </span><span class="o">[</span>walk<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints information about the current state of the C Program
+Heap used by the <code class="docutils literal notranslate"><span class="pre">malloc()</span></code> family of calls if no or invalid options are
+passed to the command.  This includes the following information:</p>
+<ul class="simple">
+<li><p>Number of free blocks</p></li>
+<li><p>Largest free block</p></li>
+<li><p>Total bytes free</p></li>
+<li><p>Number of used blocks</p></li>
+<li><p>Largest used block</p></li>
+<li><p>Total bytes used</p></li>
+<li><p>Size of the allocatable area in bytes</p></li>
+<li><p>Minimum free size ever in bytes</p></li>
+<li><p>Maximum number of free blocks ever</p></li>
+<li><p>Maximum number of blocks searched ever</p></li>
+<li><p>Lifetime number of bytes allocated</p></li>
+<li><p>Lifetime number of bytes freed</p></li>
+<li><p>Total number of searches</p></li>
+<li><p>Total number of successful allocations</p></li>
+<li><p>Total number of failed allocations</p></li>
+<li><p>Total number of successful frees</p></li>
+<li><p>Total number of successful resizes</p></li>
+</ul>
+<p>When the subcommand <code class="docutils literal notranslate"><span class="pre">walk</span></code> is specified, then a heap walk will be
+performed and information about each block is printed out.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use the <code class="docutils literal notranslate"><span class="pre">malloc</span></code> command.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>malloc
+C<span class="w"> </span>Program<span class="w"> </span>Heap<span class="w"> </span>and<span class="w"> </span>RTEMS<span class="w"> </span>Workspace<span class="w"> </span>are<span class="w"> </span>the<span class="w"> </span>same.
+Number<span class="w"> </span>of<span class="w"> </span>free<span class="w"> </span>blocks:<span class="w">                               </span><span class="m">2</span>
+Largest<span class="w"> </span>free<span class="w"> </span>block:<span class="w">                          </span><span class="m">266207504</span>
+Total<span class="w"> </span>bytes<span class="w"> </span>free:<span class="w">                            </span><span class="m">266208392</span>
+Number<span class="w"> </span>of<span class="w"> </span>used<span class="w"> </span>blocks:<span class="w">                             </span><span class="m">167</span>
+Largest<span class="w"> </span>used<span class="w"> </span>block:<span class="w">                              </span><span class="m">16392</span>
+Total<span class="w"> </span>bytes<span class="w"> </span>used:<span class="w">                                </span><span class="m">83536</span>
+Size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>allocatable<span class="w"> </span>area<span class="w"> </span><span class="k">in</span><span class="w"> </span>bytes:<span class="w">       </span><span class="m">266291928</span>
+Minimum<span class="w"> </span>free<span class="w"> </span>size<span class="w"> </span>ever<span class="w"> </span><span class="k">in</span><span class="w"> </span>bytes:<span class="w">             </span><span class="m">266207360</span>
+Maximum<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>free<span class="w"> </span>blocks<span class="w"> </span>ever:<span class="w">                  </span><span class="m">6</span>
+Maximum<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>blocks<span class="w"> </span>searched<span class="w"> </span>ever:<span class="w">              </span><span class="m">5</span>
+Lifetime<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>bytes<span class="w"> </span>allocated:<span class="w">              </span><span class="m">91760</span>
+Lifetime<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>bytes<span class="w"> </span>freed:<span class="w">                   </span><span class="m">8224</span>
+Total<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>searches:<span class="w">                          </span><span class="m">234</span>
+Total<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>successful<span class="w"> </span>allocations:<span class="w">            </span><span class="m">186</span>
+Total<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>failed<span class="w"> </span>allocations:<span class="w">                  </span><span class="m">0</span>
+Total<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>successful<span class="w"> </span>frees:<span class="w">                   </span><span class="m">19</span>
+Total<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>successful<span class="w"> </span>resizes:<span class="w">                  </span><span class="m">0</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>malloc<span class="w"> </span>walk
+malloc<span class="w"> </span>walk
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>page<span class="w"> </span>size<span class="w"> </span><span class="m">8</span>,<span class="w"> </span>min<span class="w"> </span>block<span class="w"> </span>size<span class="w"> </span><span class="m">48</span>
+area<span class="w"> </span>begin<span class="w"> </span>0x00210210,<span class="w"> </span>area<span class="w"> </span>end<span class="w"> </span>0x0FFFC000
+first<span class="w"> </span>block<span class="w"> </span>0x00210214,<span class="w"> </span>last<span class="w"> </span>block<span class="w"> </span>0x0FFFBFDC
+first<span class="w"> </span>free<span class="w"> </span>0x00228084,<span class="w"> </span>last<span class="w"> </span>free<span class="w"> </span>0x00228354
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00210214:<span class="w"> </span>size<span class="w"> </span><span class="m">88</span>
+...
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00220154:<span class="w"> </span>size<span class="w"> </span><span class="m">144</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x002201E4:<span class="w"> </span>size<span class="w"> </span><span class="m">168</span>,<span class="w"> </span>prev<span class="w"> </span>0x002205BC,<span class="w"> </span>next<span class="w"> </span>0x00228354<span class="w"> </span><span class="o">(=</span><span class="w"> </span>last<span class="w"> </span>free<span class="o">)</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x0022028C:<span class="w"> </span>size<span class="w"> </span><span class="m">168</span>,<span class="w"> </span>prev_size<span class="w"> </span><span class="m">168</span>
+...
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00226E7C:<span class="w"> </span>size<span class="w"> </span><span class="m">4136</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00227EA4:<span class="w"> </span>size<span class="w"> </span><span class="m">408</span>,<span class="w"> </span>prev<span class="w"> </span>0x00228084<span class="w"> </span><span class="o">(=</span><span class="w"> </span>first<span class="w"> </span>free<span class="o">)</span>,<span class="w"> </span>next<span class="w"> </span>0x00226CE4
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x0022803C:<span class="w"> </span>size<span class="w"> </span><span class="m">72</span>,<span class="w"> </span>prev_size<span class="w"> </span><span class="m">408</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00228084:<span class="w"> </span>size<span class="w"> </span><span class="m">648</span>,<span class="w"> </span>prev<span class="w"> </span>0x0020F75C<span class="w"> </span><span class="o">(=</span><span class="w"> </span>head<span class="o">)</span>,<span class="w"> </span>next<span class="w"> </span>0x00227EA4
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x0022830C:<span class="w"> </span>size<span class="w"> </span><span class="m">72</span>,<span class="w"> </span>prev_size<span class="w"> </span><span class="m">648</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x00228354:<span class="w"> </span>size<span class="w"> </span><span class="m">266157192</span>,<span class="w"> </span>prev<span class="w"> </span>0x002201E4,<span class="w"> </span>next<span class="w"> </span>0x0020F75C<span class="w"> </span><span class="o">(=</span><span class="w"> </span>tail<span class="o">)</span>
+PASS<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>block<span class="w"> </span>0x0FFFBFDC:<span class="w"> </span>size<span class="w"> </span><span class="m">4028711480</span>,<span class="w"> </span>prev_size<span class="w"> </span><span class="m">266157192</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-25"></span><dl id="index-26">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MALLOC</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MALLOC</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-27">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">malloc</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_malloc</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">malloc</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MALLOC_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="rtems_specific_commands.html" class="btn btn-neutral float-right" title="6. RTEMS Specific Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="file_and_directory.html" class="btn btn-neutral float-left" title="4. File and Directory Commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

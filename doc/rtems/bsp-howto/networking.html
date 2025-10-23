@@ -1,0 +1,673 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>13. Networking Driver &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="14. Frame Buffer Driver" href="frame_buffer.html" />
+    <link rel="prev" title="12. Real-Time Clock Driver" href="real_time_clock.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="target_dependant_files.html">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linker_script.html">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="miscellanous_support.html">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-doxygen-bsp.html">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">13. </span>Networking Driver</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="networking-driver">
+<h1><span class="section-number">13. </span>Networking Driver<a class="headerlink" href="#networking-driver" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">13.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>This chapter is intended to provide an introduction to the procedure for
+writing RTEMS network device drivers.  The example code is taken from the
+‘Generic 68360’ network device driver.  The source code for this driver is
+located in the <code class="docutils literal notranslate"><span class="pre">bsps/m68k/gen68360/net</span></code> directory in the
+RTEMS source code distribution.  Having a copy of this driver at hand when
+reading the following notes will help significantly.</p>
+<aside class="sidebar">
+<p class="sidebar-title"><em>Legacy Networking Stack</em></p>
+<p>This docuemntation is for the legacy FreeBSD networking stack in the RTEMS
+source tree.</p>
+</aside>
+</section>
+<section id="learn-about-the-network-device">
+<h2><span class="section-number">13.2. </span>Learn about the network device<a class="headerlink" href="#learn-about-the-network-device" title="Permalink to this heading">¶</a></h2>
+<p>Before starting to write the network driver become completely familiar with the
+programmer’s view of the device.  The following points list some of the details
+of the device that must be understood before a driver can be written.</p>
+<ul class="simple">
+<li><p>Does the device use DMA to transfer packets to and from memory or does the
+processor have to copy packets to and from memory on the device?</p></li>
+<li><p>If the device uses DMA, is it capable of forming a single outgoing packet
+from multiple fragments scattered in separate memory buffers?</p></li>
+<li><p>If the device uses DMA, is it capable of chaining multiple outgoing packets,
+or does each outgoing packet require intervention by the driver?</p></li>
+<li><p>Does the device automatically pad short frames to the minimum 64 bytes or
+does the driver have to supply the padding?</p></li>
+<li><p>Does the device automatically retry a transmission on detection of a
+collision?</p></li>
+<li><p>If the device uses DMA, is it capable of buffering multiple packets to
+memory, or does the receiver have to be restarted after the arrival of each
+packet?</p></li>
+<li><p>How are packets that are too short, too long, or received with CRC errors
+handled?  Does the device automatically continue reception or does the driver
+have to intervene?</p></li>
+<li><p>How is the device Ethernet address set?  How is the device programmed to
+accept or reject broadcast and multicast packets?</p></li>
+<li><p>What interrupts does the device generate?  Does it generate an interrupt for
+each incoming packet, or only for packets received without error?  Does it
+generate an interrupt for each packet transmitted, or only when the transmit
+queue is empty?  What happens when a transmit error is detected?</p></li>
+</ul>
+<p>In addition, some controllers have specific questions regarding board specific
+configuration.  For example, the SONIC Ethernet controller has a very
+configurable data bus interface.  It can even be configured for sixteen and
+thirty-two bit data buses.  This type of information should be obtained from
+the board vendor.</p>
+</section>
+<section id="understand-the-network-scheduling-conventions">
+<h2><span class="section-number">13.3. </span>Understand the network scheduling conventions<a class="headerlink" href="#understand-the-network-scheduling-conventions" title="Permalink to this heading">¶</a></h2>
+<p>When writing code for the driver transmit and receive tasks, take care to
+follow the network scheduling conventions.  All tasks which are associated with
+networking share various data structures and resources.  To ensure the
+consistency of these structures the tasks execute only when they hold the
+network semaphore (<code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_semaphore</span></code>).  The transmit and receive tasks
+must abide by this protocol.  Be very careful to avoid ‘deadly embraces’ with
+the other network tasks.  A number of routines are provided to make it easier
+for the network driver code to conform to the network task scheduling
+conventions.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">rtems_bsdnet_semaphore_release(void)</span></code>
+This function releases the network semaphore.  The network driver tasks must
+call this function immediately before making any blocking RTEMS request.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">rtems_bsdnet_semaphore_obtain(void)</span></code>
+This function obtains the network semaphore.  If a network driver task has
+released the network semaphore to allow other network-related tasks to run
+while the task blocks, then this function must be called to reobtain the
+semaphore immediately after the return from the blocking RTEMS request.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_event_receive(rtems_event_set,</span> <span class="pre">rtems_option,</span> <span class="pre">rtems_interval,</span>
+<span class="pre">rtems_event_set</span> <span class="pre">*)</span></code>
+The network driver task should call this function when it wishes to wait for
+an event.  This function releases the network semaphore, calls
+<code class="docutils literal notranslate"><span class="pre">rtems_event_receive</span></code> to wait for the specified event or events and
+reobtains the semaphore.  The value returned is the value returned by the
+<code class="docutils literal notranslate"><span class="pre">rtems_event_receive</span></code>.</p></li>
+</ul>
+</section>
+<section id="network-driver-makefile">
+<h2><span class="section-number">13.4. </span>Network Driver Makefile<a class="headerlink" href="#network-driver-makefile" title="Permalink to this heading">¶</a></h2>
+<p>Network drivers are considered part of the BSD network package and as such are
+to be compiled with the appropriate flags.  This can be accomplished by adding
+<code class="docutils literal notranslate"><span class="pre">-D__INSIDE_RTEMS_BSD_TCPIP_STACK__</span></code> to the <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">line</span></code>.  If the driver
+is inside the RTEMS source tree or is built using the RTEMS application
+Makefiles, then adding the following line accomplishes this:</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">DEFINES</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-D__INSIDE_RTEMS_BSD_TCPIP_STACK__
+</pre></div>
+</div>
+<p>This is equivalent to the following list of definitions.  Early versions of the
+RTEMS BSD network stack required that all of these be defined.</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span>-D_COMPILING_BSD_KERNEL_ -DKERNEL -DINET -DNFS -DDIAGNOSTIC -DBOOTP_COMPAT
+</pre></div>
+</div>
+<p>Defining these macros tells the network header files that the driver is to be
+compiled with extended visibility into the network stack.  This is in sharp
+contrast to applications that simply use the network stack.  Applications do
+not require this level of visibility and should stick to the portable
+application level API.</p>
+<p>As a direct result of being logically internal to the network stack, network
+drivers use the BSD memory allocation routines This means, for example, that
+malloc takes three arguments.  See the SONIC device driver
+(<code class="docutils literal notranslate"><span class="pre">c/src/lib/libchip/network/sonic.c</span></code>) for an example of this.  Because of
+this, network drivers should not include <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code>.  Doing so will result
+in conflicting definitions of <code class="docutils literal notranslate"><span class="pre">malloc()</span></code>.</p>
+<p><em>Application level</em> code including network servers such as the FTP daemon are
+<em>not</em> part of the BSD kernel network code and should not be compiled with the
+BSD network flags.  They should include <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code> and not define the
+network stack visibility macros.</p>
+</section>
+<section id="write-the-driver-attach-function">
+<h2><span class="section-number">13.5. </span>Write the Driver Attach Function<a class="headerlink" href="#write-the-driver-attach-function" title="Permalink to this heading">¶</a></h2>
+<p>The driver attach function is responsible for configuring the driver and making
+the connection between the network stack and the driver.</p>
+<p>Driver attach functions take a pointer to an <code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_ifconfig</span></code>
+structure as their only argument.  and set the driver parameters based on the
+values in this structure.  If an entry in the configuration structure is zero
+the attach function chooses an appropriate default value for that parameter.</p>
+<p>The driver should then set up several fields in the ifnet structure in the
+device-dependent data structure supplied and maintained by the driver:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_softc</span></code></dt><dd><p>Pointer to the device-dependent data.  The first entry in the
+device-dependent data structure must be an <code class="docutils literal notranslate"><span class="pre">arpcom</span></code> structure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_name</span></code></dt><dd><p>The name of the device.  The network stack uses this string and the device
+number for device name lookups.  The device name should be obtained from
+the <code class="docutils literal notranslate"><span class="pre">name</span></code> entry in the configuration structure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_unit</span></code></dt><dd><p>The device number.  The network stack uses this number and the device name
+for device name lookups.  For example, if <code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_name</span></code> is <code class="docutils literal notranslate"><span class="pre">scc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_unit</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code>, the full device name would be <code class="docutils literal notranslate"><span class="pre">scc1</span></code>.  The
+unit number should be obtained from the <code class="docutils literal notranslate"><span class="pre">name</span></code> entry in the configuration
+structure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_mtu</span></code></dt><dd><p>The maximum transmission unit for the device.  For Ethernet devices this
+value should almost always be 1500.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_flags</span></code></dt><dd><p>The device flags.  Ethernet devices should set the flags to
+<code class="docutils literal notranslate"><span class="pre">IFF_BROADCAST|IFF_SIMPLEX</span></code>, indicating that the device can broadcast
+packets to multiple destinations and does not receive and transmit at the
+same time.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_snd.ifq_maxlen</span></code></dt><dd><p>The maximum length of the queue of packets waiting to be sent to the
+driver.  This is normally set to <code class="docutils literal notranslate"><span class="pre">ifqmaxlen</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_init</span></code></dt><dd><p>The address of the driver initialization function.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_start</span></code></dt><dd><p>The address of the driver start function.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_ioctl</span></code></dt><dd><p>The address of the driver ioctl function.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ifp-&gt;if_output</span></code></dt><dd><p>The address of the output function.  Ethernet devices should set this to
+<code class="docutils literal notranslate"><span class="pre">ether_output</span></code>.</p>
+</dd>
+</dl>
+<p>RTEMS provides a function to parse the driver name in the configuration
+structure into a device name and unit number.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_bsdnet_parse_driver_name</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_bsdnet_ifconfig</span><span class="w">  </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">char</span><span class="w">                               </span><span class="o">**</span><span class="n">namep</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The function takes two arguments; a pointer to the configuration structure and
+a pointer to a pointer to a character.  The function parses the configuration
+name entry, allocates memory for the driver name, places the driver name in
+this memory, sets the second argument to point to the name and returns the unit
+number.  On error, a message is printed and <code class="docutils literal notranslate"><span class="pre">-1</span></code> is returned.</p>
+<p>Once the attach function has set up the above entries it must link the driver
+data structure onto the list of devices by calling <code class="docutils literal notranslate"><span class="pre">if_attach</span></code>.  Ethernet
+devices should then call <code class="docutils literal notranslate"><span class="pre">ether_ifattach</span></code>.  Both functions take a pointer to
+the device’s <code class="docutils literal notranslate"><span class="pre">ifnet</span></code> structure as their only argument.</p>
+<p>The attach function should return a non-zero value to indicate that the driver
+has been successfully configured and attached.</p>
+</section>
+<section id="write-the-driver-start-function">
+<h2><span class="section-number">13.6. </span>Write the Driver Start Function.<a class="headerlink" href="#write-the-driver-start-function" title="Permalink to this heading">¶</a></h2>
+<p>This function is called each time the network stack wants to start the
+transmitter.  This occures whenever the network stack adds a packet to a
+device’s send queue and the <code class="docutils literal notranslate"><span class="pre">IFF_OACTIVE</span></code> bit in the device’s <code class="docutils literal notranslate"><span class="pre">if_flags</span></code> is
+not set.</p>
+<p>For many devices this function need only set the <code class="docutils literal notranslate"><span class="pre">IFF_OACTIVE</span></code> bit in the
+<code class="docutils literal notranslate"><span class="pre">if_flags</span></code> and send an event to the transmit task indicating that a packet is
+in the driver transmit queue.</p>
+</section>
+<section id="write-the-driver-initialization-function">
+<h2><span class="section-number">13.7. </span>Write the Driver Initialization Function.<a class="headerlink" href="#write-the-driver-initialization-function" title="Permalink to this heading">¶</a></h2>
+<p>This function should initialize the device, attach to interrupt handler, and
+start the driver transmit and receive tasks.  The function:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_id</span><span class="w"> </span><span class="nf">rtems_bsdnet_newproc</span><span class="p">(</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">int</span><span class="w">   </span><span class="n">stacksize</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">void</span><span class="w">  </span><span class="p">(</span><span class="o">*</span><span class="n">entry</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">),</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>should be used to start the driver tasks.</p>
+<p>Note that the network stack may call the driver initialization function more
+than once.  Make sure multiple versions of the receive and transmit tasks are
+not accidentally started.</p>
+</section>
+<section id="write-the-driver-transmit-task">
+<h2><span class="section-number">13.8. </span>Write the Driver Transmit Task<a class="headerlink" href="#write-the-driver-transmit-task" title="Permalink to this heading">¶</a></h2>
+<p>This task is reponsible for removing packets from the driver send queue and
+sending them to the device.  The task should block waiting for an event from
+the driver start function indicating that packets are waiting to be
+transmitted.  When the transmit task has drained the driver send queue the task
+should clear the <code class="docutils literal notranslate"><span class="pre">IFF_OACTIVE</span></code> bit in <code class="docutils literal notranslate"><span class="pre">if_flags</span></code> and block until another
+outgoing packet is queued.</p>
+</section>
+<section id="write-the-driver-receive-task">
+<h2><span class="section-number">13.9. </span>Write the Driver Receive Task<a class="headerlink" href="#write-the-driver-receive-task" title="Permalink to this heading">¶</a></h2>
+<p>This task should block until a packet arrives from the device.  If the device
+is an Ethernet interface the function <code class="docutils literal notranslate"><span class="pre">ether_input</span></code> should be called to
+forward the packet to the network stack.  The arguments to <code class="docutils literal notranslate"><span class="pre">ether_input</span></code> are
+a pointer to the interface data structure, a pointer to the ethernet header and
+a pointer to an mbuf containing the packet itself.</p>
+</section>
+<section id="write-the-driver-interrupt-handler">
+<h2><span class="section-number">13.10. </span>Write the Driver Interrupt Handler<a class="headerlink" href="#write-the-driver-interrupt-handler" title="Permalink to this heading">¶</a></h2>
+<p>A typical interrupt handler will do nothing more than the hardware manipulation
+required to acknowledge the interrupt and send an RTEMS event to wake up the
+driver receive or transmit task waiting for the event.  Network interface
+interrupt handlers must not make any calls to other network routines.</p>
+</section>
+<section id="write-the-driver-ioctl-function">
+<h2><span class="section-number">13.11. </span>Write the Driver IOCTL Function<a class="headerlink" href="#write-the-driver-ioctl-function" title="Permalink to this heading">¶</a></h2>
+<p>This function handles ioctl requests directed at the device.  The ioctl
+commands which must be handled are:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">SIOCGIFADDR</span></code>, <code class="docutils literal notranslate"><span class="pre">SIOCSIFADDR</span></code></dt><dd><p>If the device is an Ethernet interface these commands should be passed on
+to <code class="docutils literal notranslate"><span class="pre">ether_ioctl</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SIOCSIFFLAGS</span></code></dt><dd><p>This command should be used to start or stop the device, depending on the
+state of the interface <code class="docutils literal notranslate"><span class="pre">IFF_UP</span></code> and``IFF_RUNNING`` bits in <code class="docutils literal notranslate"><span class="pre">if_flags</span></code>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">IFF_RUNNING</span></code></dt><dd><p>Stop the device.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">IFF_UP</span></code></dt><dd><p>Start the device.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">IFF_UP|IFF_RUNNING</span></code></dt><dd><p>Stop then start the device.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">0</span></code></dt><dd><p>Do nothing.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="write-the-driver-statistic-printing-function">
+<h2><span class="section-number">13.12. </span>Write the Driver Statistic-Printing Function<a class="headerlink" href="#write-the-driver-statistic-printing-function" title="Permalink to this heading">¶</a></h2>
+<p>This function should print the values of any statistic/diagnostic counters the
+network driver may use.  The driver ioctl function should call the
+statistic-printing function when the ioctl command is <code class="docutils literal notranslate"><span class="pre">SIO_RTEMS_SHOW_STATS</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="frame_buffer.html" class="btn btn-neutral float-right" title="14. Frame Buffer Driver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="real_time_clock.html" class="btn btn-neutral float-left" title="12. Real-Time Clock Driver" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

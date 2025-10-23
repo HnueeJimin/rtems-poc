@@ -1,0 +1,642 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>4. Presentation of the software intended to be reused &mdash; Software Reuse File 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Compatibility of existing software with project requirements" href="compatibility.html" />
+    <link rel="prev" title="3. Terms, Definitions and Abbreviated Terms" href="terms.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Software Reuse File
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applicable.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="terms.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Presentation of the software intended to be reused</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#qualification-toolchain">4.1. Qualification Toolchain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-tester-description">4.1.1. RTEMS Tester description</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#software-item-name-context-in-the-qualification-toolchain-and-main-features">4.1.1.1. Software item name, context in the Qualification Toolchain and main features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#developer-name">4.1.1.2. Developer name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#considered-version-and-list-of-components">4.1.1.3. Considered version and list of components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#licensing-conditions">4.1.1.4. Licensing conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#industrial-property-and-exportability-constraints">4.1.1.5. Industrial property and exportability constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implementation-language-and-size-of-the-software">4.1.1.6. Implementation language and size of the software</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#development-and-execution-environment">4.1.1.7. Development and execution environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#applicable-dispositions-for-warranty-maintenance-installation-and-training">4.1.1.8. Applicable dispositions for warranty, maintenance, installation and training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#commercial-software-necessary-for-software-execution">4.1.1.9. Commercial software necessary for software execution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rtems">4.2. RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="compatibility.html">5. Compatibility of existing software with project requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusion.html">6. Software reuse analysis conclusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Detailed results of evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrective.html">8. Corrective actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">9. Configuration status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">10. Bibliography</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Software Reuse File</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">4. </span>Presentation of the software intended to be reused</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/presentation.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="presentation-of-the-software-intended-to-be-reused">
+<span id="section-presentation-of-the-software-intended-to-be-reused"></span><h1><span class="section-number">4. </span>Presentation of the software intended to be reused<a class="headerlink" href="#presentation-of-the-software-intended-to-be-reused" title="Permalink to this headline">¶</a></h1>
+<section id="qualification-toolchain">
+<h2><span class="section-number">4.1. </span>Qualification Toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline">¶</a></h2>
+<p>The reused software in the Qualification Toolchain falls into 3 categories:</p>
+<ul class="simple">
+<li><p>Software packages part of Debian 10, installed via <em>apt-get</em>. They are presented below, including the link for the correspondent debian package and, when existent, the official web page for the software. Note that the Debian packages version typically do not correspond to the most updated version, available in the package’s official website. The project will keep up to date to the latest Debian package as explained in section <a class="reference internal" href="configuration.html#section-configuration-status"><span class="std std-numref">9</span></a>.</p>
+<ul>
+<li><p>gcc: <a class="reference external" href="https://packages.debian.org/buster/gcc-8">debian package</a>, see also the <a class="reference external" href="https://gcc.gnu.org/">official web page</a></p></li>
+<li><p>python3-pip: <a class="reference external" href="https://packages.debian.org/buster/python3-pip">debian package</a>, see also the <a class="reference external" href="https://docs.python.org/3/installing/index.html/">official web page</a></p></li>
+<li><p>python3-sphinx: <a class="reference external" href="https://packages.debian.org/buster/python3-sphinx">debian package</a>, see also the <a class="reference external" href="https://www.sphinx-doc.org/en/master/">official web page</a></p></li>
+<li><p>texlive: <a class="reference external" href="https://packages.debian.org/buster/texlive">debian package</a>, see also the <a class="reference external" href="https://tug.org/texlive/">official web page</a></p></li>
+<li><p>texlive-latex-extra: <a class="reference external" href="https://packages.debian.org/buster/texlive-latex-extra">debian package</a></p></li>
+<li><p>texlive-fonts-extra: <a class="reference external" href="https://packages.debian.org/buster/texlive-fonts-extra">debian package</a></p></li>
+<li><p>pdftk: <a class="reference external" href="https://packages.debian.org/buster/pdftk">debian package</a>, see also the <a class="reference external" href="https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/">official web page</a></p></li>
+<li><p>doxygen: <a class="reference external" href="https://packages.debian.org/buster/doxygen">debian package</a>, see also the <a class="reference external" href="https://www.doxygen.nl/index.html">official web page</a></p></li>
+<li><p>python3-xlrd: <a class="reference external" href="https://packages.debian.org/buster/python3-xlrd">debian package</a>, see also the <a class="reference external" href="https://pypi.org/project/xlrd/">official web page</a></p></li>
+<li><p>git: <a class="reference external" href="https://packages.debian.org/buster/git">debian package</a>, see also the <a class="reference external" href="https://git-scm.com/">official web page</a></p></li>
+<li><p>pkg-config: <a class="reference external" href="https://packages.debian.org/buster/pkg-config">debian package</a>, see also the <a class="reference external" href="https://www.freedesktop.org/wiki/Software/pkg-config/">official web page</a></p></li>
+<li><p>git-lfs: <a class="reference external" href="https://packages.debian.org/buster/git-lfs">debian package</a>, see also the <a class="reference external" href="https://git-lfs.github.com/">official web page</a></p></li>
+<li><p>clang-tools: <a class="reference external" href="https://packages.debian.org/buster/clang-tools">debian package</a>, see also the <a class="reference external" href="https://clang.llvm.org/docs/ClangTools.html">official web page</a></p></li>
+<li><p>cppcheck: <a class="reference external" href="https://packages.debian.org/buster/cppcheck">debian package</a>, see also the <a class="reference external" href="http://cppcheck.sourceforge.net/">official web page</a></p></li>
+<li><p>python3-venv: <a class="reference external" href="https://packages.debian.org/buster/python3-venv">debian package</a>, see also the <a class="reference external" href="https://docs.python.org/3/library/venv.html">official web page</a></p></li>
+<li><p>libpython2.7-dev: <a class="reference external" href="https://packages.debian.org/buster/libpython2.7-dev">debian package</a></p></li>
+<li><p>latexmk: <a class="reference external" href="https://packages.debian.org/buster/libpython2.7-dev">debian package</a>, see also the <a class="reference external" href="https://www.ctan.org/pkg/latexmk/">official web page</a></p></li>
+<li><p>flex: <a class="reference external" href="https://packages.debian.org/buster/flex">debian package</a>, see also the <a class="reference external" href="https://github.com/westes/flex">official web page</a></p></li>
+<li><p>bison: <a class="reference external" href="https://packages.debian.org/buster/bison">debian package</a>, see also the <a class="reference external" href="https://www.gnu.org/software/bison/">official web page</a></p></li>
+<li><p>texinfo: <a class="reference external" href="https://packages.debian.org/buster/texinfo">debian package</a>, see also the <a class="reference external" href="https://www.gnu.org/software/texinfo/">official web page</a></p></li>
+<li><p>graphviz: <a class="reference external" href="https://packages.debian.org/buster/graphviz">debian package</a>, see also the <a class="reference external" href="https://graphviz.org/">official web page</a></p></li>
+<li><p>libncurses5: <a class="reference external" href="https://packages.debian.org/buster/libncurses5">debian package</a></p></li>
+<li><p>xz-utils: <a class="reference external" href="https://packages.debian.org/buster/xz-utils">debian package</a>, see also the <a class="reference external" href="https://tukaani.org/xz/">official web page</a></p></li>
+</ul>
+</li>
+<li><p>Software packages part of python3 pypi, installed in the pypi virtual environment, using a requirements.txt file, which has these packages listed.
+They are presented below, including the correspondent pypi link. When the version is not explicitly referred, indicates that the project shall use the latest version. See section <a class="reference internal" href="configuration.html#section-configuration-status"><span class="std std-numref">9</span></a> which explains how this version maintenance is made.</p>
+<ul>
+<li><p><a class="reference external" href="https://pypi.org/project/alabaster/">alabaster</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/appdirs/">appdirs</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/astroid/">astroid</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/astropy/">astropy==4.1</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/attrs/">attrs</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/Babel/">Babel</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/beautifulsoup4/">beautifulsoup4</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/certifi/">certifi</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/chardet/">chardet</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/colorama/">colorama</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/coverage/">coverage</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/cycler/">cycler</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/docutils/">docutils</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/entrypoints/">entrypoints</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/flake8/">flake8</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/flake8-polyfill/">flake8-polyfill</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/future/">future</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/gcovr/">gcovr</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/idna/">idna</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/imagesize/">imagesize</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/importlib-metadata/">importlib-metadata</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/iniconfig/">iniconfig</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/isort/">isort</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/Jinja2/">Jinja2</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/kiwisolver/">kiwisolver</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/latexcodec/">latexcodec</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/lazy-object-proxy/">lazy-object-proxy</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/lxml/">lxml</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/mando/">mando</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/MarkupSafe/">MarkupSafe</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/matplotlib/">matplotlib==3.3.4</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/mccabe/">mccabe</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/metrixpp/">metrixpp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/more-itertools/">more-itertools</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/mypy/">mypy</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/mypy-extensions/">mypy-extensions</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/numpy/">numpy==1.19.5</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/oset/">oset</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/packaging/">packaging</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/patch/">patch</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/Pillow/">Pillow</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pluggy/">pluggy</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/py/">py</a> - <strong>note:</strong> This package in pypi is marked as to be in maintenance mode and to be not used in new code. This package is only used by pytest (see section <a class="reference internal" href="configuration.html#section-pypi-configuration"><span class="std std-numref">9.1.2</span></a>). Once pytest drops this dependency, this package can be removed from the list.</p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pybtex/">pybtex</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pybtex-docutils/">pybtex-docutils</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pycodestyle/">pycodestyle</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pyerfa/">pyerfa</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pyflakes/">pyflakes</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/Pygments/">Pygments</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pylint/">pylint</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pyparsing/">pyparsing</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pytest/">pytest</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/python-dateutil/">python-dateutil</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pytz/">pytz</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/PyYAML/">PyYAML</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/radon/">radon</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/requests/">requests</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/six/">six</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/snowballstemmer/">snowballstemmer</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/Sphinx/">Sphinx</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-applehelp/">sphinxcontrib-applehelp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-bibtex/">sphinxcontrib-bibtex==1.0.0</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-devhelp/">sphinxcontrib-devhelp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-htmlhelp/">sphinxcontrib-htmlhelp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-jsmath/">sphinxcontrib-jsmath</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-qthelp/">sphinxcontrib-qthelp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/sphinxcontrib-serializinghtml/">sphinxcontrib-serializinghtml</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/toml/">toml</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/typed-ast/">typed-ast</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/typing-extensions/">typing-extensions</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/urllib3/">urllib3</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/wcwidth/">wcwidth</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/wrapt/">wrapt</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/yapf/">yapf</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/zipp/">zipp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/pipdeptree/">pipdeptree</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/wheel/">wheel</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/freeze-requirements/">freeze-requirements</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/coconut/">coconut==1.4.3</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/cPyparsing/">cPyparsing==2.4.5.0.1.1</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/decorator/">decorator==4.4.2</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/networkx/">networkx==2.5</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/parsec/">parsec==3.5</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/ply/">ply==3.10</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/prompt-toolkit/">prompt-toolkit==3.0.8</a></p></li>
+</ul>
+</li>
+<li><p>RTEMS Tester, see details in the next subsection.</p></li>
+</ul>
+<section id="rtems-tester-description">
+<h3><span class="section-number">4.1.1. </span>RTEMS Tester description<a class="headerlink" href="#rtems-tester-description" title="Permalink to this headline">¶</a></h3>
+<section id="software-item-name-context-in-the-qualification-toolchain-and-main-features">
+<h4><span class="section-number">4.1.1.1. </span>Software item name, context in the Qualification Toolchain and main features<a class="headerlink" href="#software-item-name-context-in-the-qualification-toolchain-and-main-features" title="Permalink to this headline">¶</a></h4>
+<p>The Qualification Toolchain has two possible ways for executing the RTEMS testsuite:</p>
+<ul>
+<li><p>using ESA Target: responsible for executing a given set of RTEMS tests on <a class="reference external" href="https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries">ESA’s infrastructure</a>.
+The test binaries are sent to this platform remotely, via git pushes, which when finishes the tests execution on the boards makes available the corresponding test reports which shall be fetched by git pulls.
+All the components that are used by this target were developed within RTEMS SMP project, either by the project partners or by ESA.
+This infrastructure is available as a courtesy to the project due to the consortium not have available the target hardware necessary to run the RTEMS testsuite.</p></li>
+<li><p>using RTEMS Tester: responsible for executing a given set of RTEMS tests in a given local (i.e: in the user premisses) target, which may be a hardware board (ex: gr712) or a simulator (ex: SIS).
+The Qualification Toolchain uses the features provided by RTEMS Tester to execute each test and, after its execution, to collect data related to the test execution.
+RTEMS Tester is part from <a class="reference external" href="https://git.rtems.org/rtems-tools/">rtems-tools</a> and has the following features:</p>
+<ul class="simple">
+<li><p>Command line tool (+rtems-test+)</p></li>
+<li><p>BSP Configuration scripts</p></li>
+<li><p>Back-end Configuration scripts</p></li>
+<li><p>Back-end Python classes</p></li>
+<li><p>Python based framework</p></li>
+</ul>
+<p>More information can be found in RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id1">[RTE]</a>, sections 10 and 13.5 and in rtems-tools/README and rtems-tools/doc/rtems-tester.txt.</p>
+</li>
+</ul>
+</section>
+<section id="developer-name">
+<h4><span class="section-number">4.1.1.2. </span>Developer name<a class="headerlink" href="#developer-name" title="Permalink to this headline">¶</a></h4>
+<p>RTEMS Tester is developed and maintained by RTEMS community.
+<a class="reference external" href="https://git.rtems.org/rtems-tools/stats/">Here</a> it can be found the list of contributors for the rtems-tools project.</p>
+</section>
+<section id="considered-version-and-list-of-components">
+<h4><span class="section-number">4.1.1.3. </span>Considered version and list of components<a class="headerlink" href="#considered-version-and-list-of-components" title="Permalink to this headline">¶</a></h4>
+<p>This project will take the latest version of the RTEMS Tester, see <a class="reference external" href="https://git.rtems.org/rtems-tools/">here</a>.
+The diagram below represents RTEMS Tester components, explaining the most relevant ones, focusing on the ones inside <strong>rt</strong> folder, which contains all the code for RTEMS Tester.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rtems-tools/tester/
+├── config - Configuration files
+│   ├── base.cfg
+│   └── checks.cfg
+├── covoar - COVOAR, coverage tool for RTEMS Tester - not used by
+│            this project, since it will use gcov. The whole
+│            tree is not represented
+├── __init__.py
+├── rt - RTEMS Tester core functionality
+│   ├── bsps.py - BSPs ini configuration files opening module
+│   ├── check.py - Module to perform BSP builds tests
+│   ├── config.py - Configures RTEMS Tester, based on user
+│   │               configuration
+│   ├── console.py - Manages RTEMS Tester console (stdout).
+│   │                Used for configurations which output
+│   │                test logs using the stdout.
+│   ├── coverage.py - Coverage functionality, invokes COVOAR,
+│   │                 not used for this project
+│   ├── exe.py - Module to execute the binaries on the targets
+│   ├── gdb.py - Module to manage binaries execution through GDB
+│   ├── __init__.py
+│   ├── options.py - Loads command line options
+│   │                into the RTEMS Tester
+│   ├── pygdb - Specific GDB Modules
+│   │   ├── __init__.py
+│   │   ├── mi_parser.py - Module for the GDB MI interface
+│   │   └── spark.py - Module for the GDB SPARK interface
+│   ├── report.py - Process and print testsuite report functionality.
+│   │               Note: RTEMS Tester outputs the test logs
+│   │               (produced by the tests themselves) and a
+│   │               testsuite report containing information
+│   │               such as test command executed, host machine,
+│   │               sha512 of the test and test status (number
+│   │               of tests passed, failed, etc). This module
+│   │               handles the testsuite report. The test logs
+│   │               is managed by the test output modules
+│   │               (console.py, stty.py and telnet.py).
+│   ├── run.py - Main module of the RTEMS Tester, minimal
+│   │            version, printing only the test logs without
+│   │            full RTEMS Tester report. This minimal version
+│   │            shall be executed with the command rtems-run.
+│   ├── stty.py - RTEMS Tester serial module. Used for configurations,
+│   │             which output test logs using the Serial.
+│   ├── telnet.py - RTEMS Tester telnet module. Used for configurations,
+│   │               which output test logs using the Serial-USB.
+│   │               The Serial-USB is connected to a module which
+│   │               coverts the serial output to telnet and then is
+│   │               read by this module. See RTEMS User Manual,
+│   │               section 10.6 for details.
+│   ├── test.py - Main module of the RTEMS Tester, which performs
+│   │             the RTEMS Tester complete functionality,
+│   │             including the testsuite full reports generation.
+│   ├── tftp.py - Implements the TFTP client functionality.
+│   └── tftpserver.py - Implements the TFTP server functionality.
+│                       See RTEMS User Manual, section 10.9 for details
+├── rtems - Configuration files (the tree is cut, the bsps available are
+│           listed in below section, presenting the supported BSPs).
+│   ├── testing
+│   │   ├── bsps
+│   │   ├── console.cfg
+│   │   ├── coverage
+│   │   │   ├── Categories.txt
+│   │   │   ├── Explanations.txt
+│   │   │   ├── score-symbols.ini
+│   │   │   ├── SPARC-Annul-Slot-Explanation.txt
+│   │   │   ├── style.css
+│   │   │   └── symbol-sets.ini
+│   │   ├── defaults.mc
+│   │   ├── gdb.cfg
+│   │   ├── qemu.cfg
+│   │   ├── run.cfg
+│   │   ├── spike.cfg
+│   │   ├── testing.mc
+│   │   └── tftp.cfg
+│   └── version.cfg
+├── rtems-bsp-builder -
+├── rtems-run - RTEMS Tester minimal version invoke script
+├── rtems-test - RTEMS Tester invoke script
+├── rtems-tftp-server - TFTP server invoke script
+└── wscript - Waf installation script
+</pre></div>
+</div>
+</section>
+<section id="licensing-conditions">
+<h4><span class="section-number">4.1.1.4. </span>Licensing conditions<a class="headerlink" href="#licensing-conditions" title="Permalink to this headline">¶</a></h4>
+<p>The license can be found here rtems-tools/doc/rtems-tester.txt and t is replicated below:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>The RTEMS Tester is part of the RTEMS Tools Project. The code is released under
+the OSI approved &quot;The BSD 2-Clause License&quot;. It is free to use and we encourage
+this, including on operating systems other than RTEMS.
+
+The code and command line tools must retain the same names and always reference
+the RTEMS Tools Project.
+</pre></div>
+</div>
+</section>
+<section id="industrial-property-and-exportability-constraints">
+<h4><span class="section-number">4.1.1.5. </span>Industrial property and exportability constraints<a class="headerlink" href="#industrial-property-and-exportability-constraints" title="Permalink to this headline">¶</a></h4>
+<p>RTEMS Tester has no industrial or exportability constraints.</p>
+</section>
+<section id="implementation-language-and-size-of-the-software">
+<h4><span class="section-number">4.1.1.6. </span>Implementation language and size of the software<a class="headerlink" href="#implementation-language-and-size-of-the-software" title="Permalink to this headline">¶</a></h4>
+<p>Running <em>sloccount</em> on <em>rtems-tools/tester</em>, the following information about implementation languages and, for each, the lines of code is available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Totals grouped by language <span class="o">(</span>dominant language first<span class="o">)</span>:
+cpp:           <span class="m">8093</span> <span class="o">(</span><span class="m">54</span>.52%<span class="o">)</span>
+python:        <span class="m">5879</span> <span class="o">(</span><span class="m">39</span>.61%<span class="o">)</span>
+javascript:       <span class="m">679</span> <span class="o">(</span><span class="m">4</span>.57%<span class="o">)</span>
+ansic:          <span class="m">138</span> <span class="o">(</span><span class="m">0</span>.93%<span class="o">)</span>
+sh:              <span class="m">54</span> <span class="o">(</span><span class="m">0</span>.36%<span class="o">)</span>
+</pre></div>
+</div>
+<p>The size of the <em>rtems-tester</em> executable is 1,889 bytes.</p>
+</section>
+<section id="development-and-execution-environment">
+<h4><span class="section-number">4.1.1.7. </span>Development and execution environment<a class="headerlink" href="#development-and-execution-environment" title="Permalink to this headline">¶</a></h4>
+<p>RTEMS Tester supports the following host operating systems (see RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id2">[RTE]</a>, section 4.2):</p>
+<ul class="simple">
+<li><p>Linux</p></li>
+<li><p>FreeBSD</p></li>
+<li><p>NetBSD</p></li>
+<li><p>Apple OS X</p></li>
+<li><p>Windows</p></li>
+<li><p>Solaris</p></li>
+</ul>
+<p>RTEMS Tester supports the following target BSPs for executing the tests (information obtained, by running <em>./rtems-test –list-bsps</em>):</p>
+<ul class="simple">
+<li><p>a53_ilp32_qemu</p></li>
+<li><p>a53_lp64_qemu</p></li>
+<li><p>beagleboardxm</p></li>
+<li><p>beagleboneblack</p></li>
+<li><p>bf537Stamp-run</p></li>
+<li><p>bf537Stamp</p></li>
+<li><p>erc32-sis</p></li>
+<li><p>erc32</p></li>
+<li><p>fvp_cortex_r52x1</p></li>
+<li><p>fvp_cortex_r52x2</p></li>
+<li><p>fvp_cortex_r52x4</p></li>
+<li><p>generic_or1k</p></li>
+<li><p>gr740-sis - <strong>Used by this project</strong></p></li>
+<li><p>griscv-sis-cov</p></li>
+<li><p>griscv-sis</p></li>
+<li><p>griscv</p></li>
+<li><p>h8sxsim-run</p></li>
+<li><p>h8sxsim</p></li>
+<li><p>imx7</p></li>
+<li><p>jmr3904-run</p></li>
+<li><p>jmr3904</p></li>
+<li><p>leon2-run</p></li>
+<li><p>leon2-sis</p></li>
+<li><p>leon2</p></li>
+<li><p>leon3-qemu-cov</p></li>
+<li><p>leon3-qemu</p></li>
+<li><p>leon3-run - <strong>Used by this project</strong></p></li>
+<li><p>leon3-sis-cov</p></li>
+<li><p>leon3-sis - <strong>Used by this project</strong></p></li>
+<li><p>leon3</p></li>
+<li><p>leon3_tsim-run</p></li>
+<li><p>leon3_tsim</p></li>
+<li><p>lm32_evr_gdbsim-run</p></li>
+<li><p>lm32_evr_gdbsim</p></li>
+<li><p>mcf5235</p></li>
+<li><p>pc-qemu</p></li>
+<li><p>pc</p></li>
+<li><p>psim-run</p></li>
+<li><p>psim</p></li>
+<li><p>qoriq_e500</p></li>
+<li><p>qoriq_e6500_32</p></li>
+<li><p>qoriq_e6500_64</p></li>
+<li><p>raspberrypi2</p></li>
+<li><p>realview_pbx_a9_qemu</p></li>
+<li><p>rv32i_spike</p></li>
+<li><p>rv32iac_spike</p></li>
+<li><p>rv32im_spike</p></li>
+<li><p>rv32imac_spike</p></li>
+<li><p>rv32imafc_spike</p></li>
+<li><p>rv32imafd_spike</p></li>
+<li><p>rv32imafdc_spike</p></li>
+<li><p>rv64imac_medany_spike</p></li>
+<li><p>rv64imac_spike</p></li>
+<li><p>rv64imafd_medany</p></li>
+<li><p>rv64imafd_medany_spike</p></li>
+<li><p>rv64imafd_spike</p></li>
+<li><p>rv64imafdc_medany</p></li>
+<li><p>rv64imafdc_medany_spike</p></li>
+<li><p>rv64imafdc_spike</p></li>
+<li><p>simsh1-run</p></li>
+<li><p>simsh1</p></li>
+<li><p>simsh2-run</p></li>
+<li><p>simsh2</p></li>
+<li><p>simsh2e-run</p></li>
+<li><p>simsh2e</p></li>
+<li><p>simsh4-run</p></li>
+<li><p>simsh4</p></li>
+<li><p>sis-run</p></li>
+<li><p>sis</p></li>
+<li><p>v850e1sim-run</p></li>
+<li><p>v850e1sim</p></li>
+<li><p>v850e2sim-run</p></li>
+<li><p>v850e2sim</p></li>
+<li><p>v850e2v3sim-run</p></li>
+<li><p>v850e2v3sim</p></li>
+<li><p>v850esim-run</p></li>
+<li><p>v850esim</p></li>
+<li><p>v850essim-run</p></li>
+<li><p>v850essim</p></li>
+<li><p>v850sim-run</p></li>
+<li><p>v850sim</p></li>
+<li><p>xilinx_zynq_a9_qemu</p></li>
+<li><p>xilinx_zynq_a9_qemu_smp</p></li>
+<li><p>xilinx_zynq_zc706</p></li>
+<li><p>xilinx_zynq_zc706_qemu</p></li>
+<li><p>xilinx_zynq_zedboard</p></li>
+<li><p>xilinx_zynqmp_ilp32</p></li>
+<li><p>xilinx_zynqmp_lp64</p></li>
+</ul>
+</section>
+<section id="applicable-dispositions-for-warranty-maintenance-installation-and-training">
+<span id="section-maintenance"></span><h4><span class="section-number">4.1.1.8. </span>Applicable dispositions for warranty, maintenance, installation and training<a class="headerlink" href="#applicable-dispositions-for-warranty-maintenance-installation-and-training" title="Permalink to this headline">¶</a></h4>
+<p>RTEMS Tester has no warranty.</p>
+<p>RTEMS Tester is maintained by RTEMS community, following the procedures described in RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id3">[RTE]</a>, chapter 3.
+In summary, it works as follows:</p>
+<ul class="simple">
+<li><p>The modifications/updates made on RTEMS, its tools or documentation, shall be made locally by the user and submitted to the RTEMS mailing list in a form of patch(es).</p></li>
+<li><p>After the patch being reviewed and accepted by one of the RTEMS project’s official reviewers, the patch functionality is added to the RTEMS tree, which is afterwards maintained by the community.</p></li>
+</ul>
+<p>RTEMS Tester (rtems-tools) installation instructions are available in RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id4">[RTE]</a>, chapter 5.
+This section describes the installation of rtems-tools as part of the RTEMS Source Builder (which installs all the tools for RTEMS).
+Standalone installation is also possible, see rtems-tools/README.</p>
+<p>Information about training is available in RTEMS User Manual <a class="bibtex reference internal" href="zreferences.html#rtems-user" id="id5">[RTE]</a>, chapter 3.
+As described, there are several service providers for RTEMS, although none of them is endorsed by the RTEMS community itself.</p>
+</section>
+<section id="commercial-software-necessary-for-software-execution">
+<h4><span class="section-number">4.1.1.9. </span>Commercial software necessary for software execution<a class="headerlink" href="#commercial-software-necessary-for-software-execution" title="Permalink to this headline">¶</a></h4>
+<p>RTEMS Tester by itself is not dependent of commercial software for execution.
+However, for executing certain BSPs, BSP specific software/tools may be needed.
+For this project, to execute the RTEMS Tester on the LEON boards, the user needs to have available the <a class="reference external" href="https://www.gaisler.com/index.php/products/debug-tools">grmon</a>, which is used to interact with the hardware.</p>
+</section>
+</section>
+</section>
+<section id="rtems">
+<h2><span class="section-number">4.2. </span>RTEMS<a class="headerlink" href="#rtems" title="Permalink to this headline">¶</a></h2>
+<p>RTEMS has no software reuse.
+The explanation can be found in <strong>4.4.15 Software Reuse File (SRF)</strong> section, in <a class="bibtex reference internal" href="zreferences.html#rqt" id="id6">[eb19]</a>.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="compatibility.html" class="btn btn-neutral float-right" title="5. Compatibility of existing software with project requirements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="terms.html" class="btn btn-neutral float-left" title="3. Terms, Definitions and Abbreviated Terms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, EDISOFT.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

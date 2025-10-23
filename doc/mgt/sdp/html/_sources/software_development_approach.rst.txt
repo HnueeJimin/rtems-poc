@@ -1,0 +1,390 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+.. include:: ../../common/abbreviations.rst
+
+.. |ZSPC|  unicode:: U+200B .. ZERO WIDTH SPACE
+
+Software development approach
+*****************************
+
+.. comment-closed
+.. (Sebastian Huber) The SDP does not describe how the feedback from task 2.1
+.. to the toolchain task 1.3 (bug reports, features to be added) should be made
+.. and processed.
+   (Manuel Coutinho) Added in section "Software development life cycle identification"
+
+.. _section_Strategy_to_the_software_development:
+
+Strategy to the software development
+====================================
+
+The pre-qualification of the RTEMS source code is to:
+
+1. use the current source code of the community and perform a pull of the community repository, thus creating a separate repository on which the team will work on
+2. Update the source code as bugs are found, new features (if any) added, etc
+3. Create a new test suite for the pre-qualification
+4. Use a project specific repository to place the remaining deliverables (technical notes, SRS, SDD, etc)
+5. Finally, create a merge request to update the community source code with the findings on the project (note: there could be several merge requests as the source code and other deliverables are being produced)
+
+In order to facilitate the RTEMS pre-qualification a qualification toolchain will be developed.
+This toolchain is described in section :numref:`%s <section_Introduction>`.
+
+.. comment-open
+.. (Sebastian Huber) The content of the QDP is not yet defined.  This should
+   be done by the RS-TN-QT which is to be delivered at PDR.  The RS-TN-QT has
+   a section with all documents required by ECSS-E-ST-40C with a Gitlab issue
+   associated with each document.  For each document we have to propose a
+   solution in the RS-TN-QT.  There is an overlap with this document.
+.. (Manuel Coutinho) We have to build the SDP as required in the ECSS.
+   What are you recommending?
+.. (Sebastian Huber) In the SOW Task 2.1 we should produce the following output:
+   
+       Identification of all work items to execute and artefacts to produce.
+    
+   You could refer in this SDP to the RS-TN-QT.
+.. (Sebastian Huber) Helder instructed me at the SRR workshop to make
+   comments to the SDP about my disagreement with respect to the definition
+   of QDP components.  I noticed that I made this comment already on
+   2019-06-26 (three days before the SRR handover of the documents to ESA).
+   Deliverables belonging to the QDP should be explicitly marked as QDP
+   content.  The QDP content definition should be made by the QT-109.  As
+   discussed at the workshop, there will be several instances of the QDP depending
+   on the configuration (GR712RC/GR740, SMP/uniprocessor).  The deliverable
+   list should reflect the variants.  QDP deliverable should not contain
+   project-specific numbers in their document identifiers.  This should be a
+   self-contained and internally consistent product.  QDP content is
+   available at PDR as an outcome of task 2.1.
+.. (Manuel Coutinho) Your recommendation of adding to Task 2.1 does not solve 
+   the problem of having to respect the ECSS. Unless ESA allows this 
+   change to the documentation flow (which I don't recommend), this information
+   will have to stay on the SDP. You can see in _table_Deliverables that the SDP is supposed to be
+   delivered again in the PDR. You can write what you want (as long as it makes
+   sense of course) in the RS-TN-QT (which is no longer the valid id, you have to 
+   change or suggest new ids for all deliverables, which should be difficult now 
+   since it involves quite a bit of work). But the information must be
+   placed on the "ECSS documentation" (e.g. SDP, SCMP, SPAP, etc). I will
+   close this comment since it no longer makes sense (at least for me).
+.. (Sebastian Huber) This is still a big issue for me. According to the SOW,
+   we have to deliver sequence of RS-DP-n which you renamed to SP-006-VS.
+   You added several deliverables which have no mapping to the SOW, e.g.
+   SreID-014-VS, FMECA-015-VS, TRACE-016-VS, SRS-100-VS, ICD-101-VS,
+   SDD-102-VS, RTEMS-103-V,S SUM-104-VS, SVS-105-VS, SVR-106-VS,
+   SITP-107-,VS SUTP-108-VS. They are all a potential content of the QDP.
+   We will have QDP variants based on the configuration.  I suggest to
+   remove the named items from the deliverables list.
+.. (Manuel Coutinho) How is the SRS-100, ICD-101, SDD-102, and most notably 
+   RTEMS-103 not mapped to the SOW??? In the SOC we clearly complied the 
+   requirements stating that these docs should be delivered! How is this 
+   still an issue? Are you stating that you don't want to deliver these 
+   documents?
+.. (Sebastian Huber) I just follow the SOW.  We have to deliver a sequence
+   of QDPs to ESA (RS-DP-n). The QDP content is defined by QT-109.  We will
+   of course deliver SRS, ICD, SDD, etc. documents to ESA, but they are all
+   will be a part of an QDP.
+
+The pre-qualification of RTEMS plus the qualification toolchain include the following deliverables:
+
+.. comment-open
+.. (Sebastian Huber) It would be good to have also the release number for the
+   deliverable on a particular milestone, e.g. SDP-000-02 at PDR -> 'R02'
+   instead of 'R'.
+
+.. comment-open
+.. (Sebastian Huber) The QDP tailoring mentions in the SOW version for the
+   ECSS-E-ST-40C Clause 5.8.2.1a "SVerP merged with SDP".  The SVerP is not
+   included in the SDP currently.
+
+.. raw:: latex
+
+    \clearpage
+    \begin{landscape}
+    \begin{footnotesize}
+
+.. _table_Deliverables:
+.. csv-table:: Deliverables R - Release, B - Baseline
+   :file: tables/Deliverables.csv
+   :widths: 30, 10, 10, 5, 5, 5, 5, 5, 5
+   :header-rows: 1
+
+.. raw:: latex
+
+    \end{footnotesize}
+    \end{landscape}
+    \clearpage
+
+.. comment-closed
+.. (Sebastian Huber) The acronyms are not unique, "SRS-100" vs. "SRS-300".
+   (Manuel Coutinho) SRS-100 and SRS-300 are not acronyms. They are ids. The number is unique.
+.. (Sebastian Huber) What do you mean with "unique acronym" in the content line above.
+   (Manuel Coutinho) OK, understood now. Rephrased the wording.
+
+.. comment-closed
+.. (Sebastian Huber) "TQT-107-VS" vs. "QT-109-VS", is there a difference?
+   (Manuel Coutinho) QT-109 will be deleted. At the time I though about 
+   placing "your" part of the work in TQT-017 and the QT-109 would have our
+   part. This was actually not well received here so I just deleted the 
+   QT-109 and there is only the TQT-017 now. By the way, the table did not
+   have the info of when the doc should be delivered. I placed as "R" in PDR.
+.. (Sebastian Huber) Do I have to rename the QT-109 again?
+   (Manuel Coutinho) OK, I left QT-109 and deleted TQT-107. 
+.. (Sebastian Huber) Thanks.
+
+
+.. comment-closed
+.. (Andrew Butterfield) this convention seems to have been broken already. According to the table, my first deliverable is called FV1-200-VS.
+.. But my folder and PDF name in the repo is RS-TN-FV1, which corresponds to its shortname in the SoW. Also SRS-100 in the table above is SRS-300 in the repo.
+.. Is there a reason for these discrepancies?
+.. (Manuel Coutinho) This is a problem that occurred by the fact that people are doing stuff before the SDP is released. As soon as this document is 
+.. agreed with ESA this table contains the definitions that MUST be followed through the project. That means that the folder/doc names must be coherent with this table.
+.. As to SRS-100, in the table there is an SRS-100 and an SRS-300, which correspond to different things so it is OK.
+.. (Sebastian Huber) Nobody explained the reason for this mapping. It is
+   probably the outcome of some EDISOFT internal process. A project identifier to
+   SOW identifier mapping is missing.
+   (Manuel Coutinho) Done.
+
+The RTEMS pre-qualification will be validated in the following platforms:
+
+* :term:`SIS`, emulating gr712rc
+* :term:`SIS`, emulating gr740
+* gr712rc board
+* gr740 board
+
+As explained in section :numref:`%s <section_Qualification_toolchain>`, the TestManager component will run the executables using either one of two optional environments:
+
+* `RemoteExecutionOfTestBinaries <https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries>`_ - This is an environment prepared by ESA, which allows remotely, via git commands, to send executables to either gr712rc or gr740 boards and receive the execution logs.
+  This environment is given to the consortium, due to unavailability of the boards at the consortium's own premises.
+* RTEMS Tester - This is the community test platform, which allows to run the RTEMS testsuite in any supported RTEMS platform, as long the user supports it. The rtems-tools contains the :term:`SIS` simulator, but the necessary boards shall be available to the user. This should be the default user-environment for running the testsuite.
+
+Software project development life cycle
+=======================================
+
+Software development life cycle identification
+----------------------------------------------
+
+.. comment-closed
+.. (Sebastian Huber) Standard V development process vs. agile process in tasks 1.3, 2.2 and 2.3?
+   (Manuel Coutinho) doc updated.
+
+The V development process will be followed both for the RTEMS pre-qualification and for the creation of the qualification toolchain.
+The RB and acceptance stages have been descoped due to the required effort, the low additional gain (RTEMS is a subsystem of a satellite, not the full satellite) and the satellite and requirements are not known currently.
+
+Due to the close nature of the Qualification Toolchain development and the RTEMS qualification process, it is expected that during the Agile stage of the project both teams will 
+work closely to solve minor issues that arise. Note that the SRS-300 (requirements for the Qualification Toolchain) is to be baselined at PDR so the major outline scope of the tool
+is defined at this stage and major changes to the tools (e.g. replace a tool, change requirements, etc) is subject to having to raise the appropriate SPR and go through the CCB process.
+
+Due to project difficulties and delay the usage of the foreseen Agile approach was abandoned and replaced by weekly meetings held to closely monitor the progress on the several tasks and to assure the coordination between the different teams.
+
+.. comment-open
+.. (Sebastian Huber) I do not agree with "solve minor issues that arise". This
+.. is not the spirit of an agile process. This is not in line with the SOW which
+.. states for task 2.2: "Provide feedback (e.g. submit bug reports, formulate
+.. features to be added) to the toolchain development team". Baselining the
+.. toolchain at PDR is contrary to an agile process. I can accept that we have
+.. to fix certain things at PDR, but the remaining process should be agile.
+.. Where can I find your agile process proposal?
+   (Manuel Coutinho) The agile process proposal is defined in the AP-005,
+   delivered at the PDR. Can we close this? Feel free to rephrase if you want to.
+.. (Sebastian Huber) We need enough time to review the AP-005.  This procedure
+   will be in effect for about one and a half years.  We have to make sure that
+   EB as a stakeholder of the Qualification Toolchain has enough influence to
+   set the sprint goals.
+
+Relationship with the system development cycle
+----------------------------------------------
+
+The RTEMS pre-qualification and the qualification toolchain are designed to be re-used as generic libraries by complex systems.
+As such, there is no integration activity envisaged during the system development (apart from the survey of the required RTEMS features).
+
+Reviews and milestones identification and associated documentation
+------------------------------------------------------------------
+
+Section :numref:`%s <section_Master_schedule>` describes the reviews and associated milestones. Section :numref:`%s <section_Strategy_to_the_software_development>` describes associated documentation.
+Documents can have three different states. The Replaced state when the document was replaced by a newer version of the same document. Draft state, when the document is under development and approved after being formally approved. All the documents approved shall be signed by the developer, verifier and by the approval. The release of the documents shall be made in the Git repository, deliverables folder and review (e.g. deliverables/PDR).
+The documents are passed to approved status after the formal review of the document. 
+
+Software engineering standards and techniques
+=============================================
+
+The RTEMS SMP project follows the ECSS standard with the Statement of Compliance (:term:`SOC`) as described in section :numref:`%s <section_This_Standard_s_tailoring_traceability>`.
+
+The qualification toolchain deliverables will be developed manually (traceabilities, content, etc) while the RTEMS pre-qualification data package will be developed using the qualification toolchain.
+Existing RTEMS source code and test suite will maintain the license notice (e.g. GPL).
+All new RTEMS code shall use the BSD-2-Clause license with the source code 
+header template of the RTEMS project: https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause. Newly created documentation shall use the CC-BY-SA-4.0 license.
+RTEMS requirements shall use a dual license BSD-2-Clause and CC-BY-SA-4.0 (rationale: generator programs may produce source files and documentation sources from it). RTEMS source code file can use an SPDX license identifier.
+
+The qualification toolchain will be developed with the following licensing notice as a header of the source code (and testsuite):
+
+.. comment-closed
+.. (Sebastian Huber) New RTEMS code should use a BSD-2-Clause license with the
+.. source code header template of the RTEMS project:
+.. https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause
+.. (Sebastian Huber) Documentation should use the CC-BY-SA-4.0 license.
+.. (Sebastian Huber) Requirements should probably use a dual license
+.. BSD-2-Clause and CC-BY-SA-4.0 since generator programs may produce source files
+.. and documentation sources from it.
+.. (Sebastian Huber) Why is this the Apache License 2.0? It should be discussed
+.. with the RTEMS community if this license is acceptable for the RTEMS tools.
+.. The source code template has no SPDX license identifier. The template does
+.. not follow the Apache recommendation in the cited link.
+   (Manuel Coutinho) I've merged all your comments into one. Could you write here
+   what you propose? I think it will be a lot faster than having to go back and forth
+   with this.
+.. (Sebastian Huber)
+   1. All new RTEMS code shall use the BSD-2-Clause license with the
+      source code header template of the RTEMS project:
+      https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause
+   2. Documentation shall use the CC-BY-SA-4.0 license.
+   3. Requirements and other items maintained by Doorstop shall use a
+      dual license BSD-2-Clause and CC-BY-SA-4.0. Rational: Generator programs
+      may produce source files and documentation sources from it.
+   4. Source code files shall use an SPDX license identifier.
+   (Manuel Coutinho) done.
+
+# $Copyright: Edisoft S.A. - All Rights Reserved$
+
+# $Company: Empresa de Servicos e Desenvolvimento de Software, Edisoft S.A,
+
+# registered under the number 502 035 447 at Conservatoria do Registo
+
+# Comercial de Almada, Portugal$
+
+#
+
+# $License: This file is part of the Qualification Toolchain, which is
+
+# distributed under the terms of the BSD-2-clause.
+
+# You may not use this file except in compliance with the License.
+
+# For more information refer to http://www.opensource.org/licenses/BSD-2-Clause$
+
+# $Project: RTEMS SMP - RFQ ref. XXXXXXXXXX $
+
+.. comment-open
+.. (Sebastian Huber) If you want to integrate your code easily in the
+   rtems-tools repository, then please use the license template of the RTEMS
+   project: https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause
+
+Following the licensing notice header of the source code file will be a description of the file contents.
+
+The qualification toolchain documentation shall be released under the same license as the qualification toolchain source code.
+For the definition of the requirements standards to be used in the development of the QDP, please refer to Technical Note: RTEMS SMP Qualification Target :cite:`RQT` 
+
+Doxygen will be used for the design of RTEMS. Doxygen is standard tool to generate documentation and models (static) from annotations in the C source code. It generates on-line documentation (HTML) of the annotated code and also offline files (e.g. PDF). The source code will need to be annotated and by running doxygen online and offline files are created. The online can be placed in the https://docs.rtems.org/doxygen/branches/master/ and in the ESA GitLab (public ally available). The offline will be annexed to the design documentation of the Qualification RTEMS SMP project. Doxygen model has the relationship between components, dependency graphs, inheritance diagrams and collaboration diagrams. Each source code file may be annotated with:
+
+ - @file, identification of the filename (e.g., @file types.h)
+ - @brief, brief description (e.g., @brief Obtain Pointer to BSP Boot Command String)
+ - @defgroup, to defined the group (e.g. @defgroup RTEMSScoreBarrier Barrier Handler), the first argument is a unique label to identify the group and the second the title that will appear in the documentation
+ - @ingroup, add element to the group (e.g. @ingroup RTEMSScoreBarrier)
+ - @addgroup, same as defgroup but not enforcing doxygen for unique labels.
+ - @name, to specify the header of the group (e.g., @name Interrupt Level Macros) `/**@{*/ ... /**@}*/` [#f1]_ 
+
+
+.. comment-open
+.. (Sebastian Huber) If you want to integrate your documentation easily in the
+   rtems-docs repository, then please use the CC-BY-SA-4.0 license for
+   documentation.
+
+.. rubric:: Footnotes
+.. [#f1] `/**@{*/ ... /**@}*/` should be preferable for groups instead of ///@{ ... ///@}
+
+.. _section_Software_development_and_software_testing_environment:
+
+Software development and software testing environment
+=====================================================
+
+The software development and testing environment for the RTEMS pre-qualification and Qualification toolchain is different.
+However, some of the tools used are the same. The tools envisaged to be used are:
+
+* Git >= 2.11.0
+* Doxygen >= 1.8.13
+* Sphinx
+* GCC > 6.0
+* Python (>= 3.6)
+* GCOV (coverage for C)
+* Coverity Tool (source code standard verification for RTEMS C source code)
+* Coverity static analyser (MISRA-C 2004 and 2012) provided in ESA facility and accessible by this project.
+* Coverity.py (coverage for python)
+* Flake8 (source code standard verification for Qualification Toolchain python source code)
+* Pylint and possibly the Mypy
+
+Each environment is further described on the following sections.
+
+RTEMS pre-qualification
+-----------------------
+
+The development environment of the RTEMS pre-qualification consists of a Linux PC/laptop able to run the Qualification toolchain (a dockerized solution is also possible) and the test environment consists of the environment described in section :numref:`%s <section_Strategy_to_the_software_development>`.
+
+Qualification toolchain
+-----------------------
+
+The development environment of the qualification toolchain will be on a regular computer with Linux Debian 10 (a dockerized solution is also possible) and python3 installed.
+
+.. comment-closed
+.. (Sebastian Huber) The remaining content of this section duplicates information.  It should make references.
+   (Manuel Coutinho) Do you mean the next three lines?
+.. (Sebastian Huber) Never mind, I am not in charge of the toolchain.
+
+The test environment of the Qualification toolchain requires the same environment  for the development.
+The test environment will use pytest framework, which will run the tests which exercise the several modules 
+of the Qualification toolchain.
+The mocking/simulation of inputs/outputs will be used to emulate the external tools which the Qualification toolchain depends on.
+
+Software documentation plan
+===========================
+
+General
+-------
+
+.. comment-closed
+.. (Sebastian Huber) "SoC" (System on Chip) vs. "SOC" (not included in the glossary)
+   (Manuel Coutinho) done.
+.. (Sebastian Huber) Search and replace and adding it to the glossary was to much work?
+   (Manuel Coutinho) This type of comment/question is not acceptable. 
+   Keep a professional language. I will try to do the same.
+.. (Sebastian Huber) Yes, sorry, you are right.
+
+All the deliverables, including the documentation deliverables, are described in :numref:`table_Deliverables`.
+The deliverables will be produced according to the ECSS standard, with the deviations described on the SOC (section :numref:`%s <section_This_Standard_s_tailoring_traceability>`).
+
+Software documentation identification
+-------------------------------------
+
+The identification of the documentation is described in :numref:`table_Deliverables`.
+
+Deliverable items
+-----------------
+
+The list of deliverables and their releases/baseline status is described in :numref:`table_Deliverables`.
+
+Software documentation standards
+--------------------------------
+
+The deliverables will be produced according to the ECSS standard, with the deviations described on the SOC (section :numref:`%s <section_This_Standard_s_tailoring_traceability>`).
+
+.. _section_This_Standard_s_tailoring_traceability:
+
+This Standard’s tailoring traceability
+======================================
+
+The following table contains the standard tailoring with respect to
+ECSS-E-ST-40C of three independent components.
+
+.. include:: ../../common/compliance_notation.rst
+
+.. raw:: latex
+
+    \clearpage
+    \begin{landscape}
+    \begin{tiny}
+
+.. include:: ../include/soc-ecss-e-st-40c.rst
+
+.. raw:: latex
+
+    \end{tiny}
+    \end{landscape}
+    \clearpage

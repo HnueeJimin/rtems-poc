@@ -1,0 +1,396 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>4. ALGORITHMS &mdash; RTEMS-SMP Task 3 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. INTEGRATION" href="integration.html" />
+    <link rel="prev" title="3. METHODS" href="methods.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS-SMP Task 3
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">2. OVERVIEW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">3. METHODS</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. ALGORITHMS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rtems-smp-code">4.1. RTEMS-SMP Code</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scheduling-algorithms">4.1.1. Scheduling Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#context-switching">4.1.2. Context Switching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronisation-primitives">4.1.3. Synchronisation primitives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-data-structures">4.1.4. Key data-structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-api-specifications">4.1.5. RTEMS API Specifications</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">5. INTEGRATION</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planning.html">6. PLANNING</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">7. APPENDIX</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS-SMP Task 3</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">4. </span>ALGORITHMS</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/algorithms.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="algorithms">
+<span id="section-algorithms"></span><h1><span class="section-number">4. </span>ALGORITHMS<a class="headerlink" href="#algorithms" title="Permalink to this headline">¶</a></h1>
+<section id="rtems-smp-code">
+<h2><span class="section-number">4.1. </span>RTEMS-SMP Code<a class="headerlink" href="#rtems-smp-code" title="Permalink to this headline">¶</a></h2>
+<p>At present there are the following suggestions for the “code coverage”
+of the formal verification:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Scheduling algorithms</p></li>
+<li><p>Context switching</p></li>
+<li><p>Synchronisation primitives</p></li>
+<li><p>RTEMS API Specifications</p></li>
+<li><p>Key data-structures</p></li>
+</ol>
+</div></blockquote>
+<p>Some of these came from the initial proposal,
+while others emerged after consultation
+with the RTEMS community.
+That email thread is accessible at</p>
+<blockquote>
+<div><p><a class="reference external" href="https://lists.rtems.org/pipermail/devel/2019-August/027536.html">https://lists.rtems.org/pipermail/devel/2019-August/027536.html</a></p>
+</div></blockquote>
+<p>We discuss each of these suggestions in more detail below.</p>
+<section id="scheduling-algorithms">
+<h3><span class="section-number">4.1.1. </span>Scheduling Algorithms<a class="headerlink" href="#scheduling-algorithms" title="Permalink to this headline">¶</a></h3>
+<p>The scheduler in RTEMS-SMP includes aspects of both
+MrsP <a class="bibtex reference internal" href="zreferences.html#burns-2013-mrsp" id="id1">[BW13]</a>
+and
+OMIP <a class="bibtex reference internal" href="zreferences.html#brandenburg-2013-omip" id="id2">[Bra13]</a>.
+Neither paper gives a clear specification of the relevant algorithm,
+consisting instead of a general description,
+with requirements and theorems mainly about
+the new/improved features of the algorithms,
+most notably aspects such as their schedulability.
+An early task will be to try and tease out requirements and/or specifications
+for what is actually implemented in RTEMS-SMP.
+In addition, we need to consider the appropriate level of abstract
+for modelling the behaviour of the target platform.
+This will provide a series of (formalised) assumptions that
+will be the basis for reasoning about code behaviour.
+In particular,
+we need to know about aspects specific to the move to multicore:
+cache behaviour, weak memory models.
+What guarantees does the LEON platform give?</p>
+<p>At present, some relevant source-code files have been identified:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/threadqops.c">https://git.rtems.org/rtems/tree/cpukit/score/src/threadqops.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/threadqenqueue.c">https://git.rtems.org/rtems/tree/cpukit/score/src/threadqenqueue.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/scheduleredfsmp.c">https://git.rtems.org/rtems/tree/cpukit/score/src/scheduleredfsmp.c</a></p>
+</section>
+<section id="context-switching">
+<h3><span class="section-number">4.1.2. </span>Context Switching<a class="headerlink" href="#context-switching" title="Permalink to this headline">¶</a></h3>
+<p>The key issue with context switches is that key parts
+are implemented with assembler rather than C.
+It is difficult to automate the code coverage analysis for
+tests of this code.
+The SPARC assembler source files that are involved are listed in
+Appendix <a class="reference internal" href="appendix.html#subsection-csasm"><span class="std std-numref">7.2</span></a>.</p>
+<blockquote>
+<div><p>“I am not sure what you want to do with them. You need a model of the SPARC processor, instruction set architecture and the application binary interface (ABI) to do anything with it. The SPARC architecture is quite complicated with the windowed registers.” (SH)</p>
+<p>“The reason is simple, the GCOV, if we will use the GCOV, does not provide assembly coverage only C code.
+Or we get an automatic way to verify the coverage (statement and decision) (formal methods/debugging/gcov/whatever), or we will have to make it manually every time we make a release.
+Believe me … making manual verification of the coverage is quite annoying.” (HS)</p>
+</div></blockquote>
+<p>There has been work on formalising processors at or around
+the ISA level,
+most notably by
+Magnus Myreen <a class="bibtex reference internal" href="zreferences.html#myreen-2012-decompilation" id="id3">[MGS12]</a>
+and
+Anthony Fox <a class="bibtex reference internal" href="zreferences.html#fox-2015-decompilation" id="id4">[Fox15]</a>.
+Their work involves a neutral ISA/HW description language
+called L3, and covers ARM, x86 and PowerPC architectures,
+with some recent work on RISC-V.
+Their work is mainly done using HOL4 and Hoare triples
+specialised for assembler.
+There is no indication that a L3 model might exist for SPARC architectures.</p>
+<p>David Sanan, who worked for me on the MTOBSE project,
+has, with colleagues in Singapore, developed a formal model of SPARCv8
+in Isabelle/HOL <a class="bibtex reference internal" href="zreferences.html#hou-2016-fm-sparcv8" id="id5">[HSananTL16]</a>, <a class="bibtex reference internal" href="zreferences.html#hou-2016-exefm-of-leon3" id="id6">[HSananT+16]</a>, which is now in the Archive of Formal Proofs
+(<a class="reference external" href="https://www.isa-afp.org/entries/SPARCv8.html">https://www.isa-afp.org/entries/SPARCv8.html</a>).
+They have also formalised the TSO memory model for SPARCv8,
+which is available from <a class="reference external" href="http://securify.sce.ntu.edu.sg">http://securify.sce.ntu.edu.sg</a> .</p>
+</section>
+<section id="synchronisation-primitives">
+<h3><span class="section-number">4.1.3. </span>Synchronisation primitives<a class="headerlink" href="#synchronisation-primitives" title="Permalink to this headline">¶</a></h3>
+<p>Includes modelling C11 Atomics
+and may require probabilistic methods.</p>
+<p>The Atomic API calls used in RTEMS are:</p>
+<blockquote>
+<div><p>_Atomic_Compare_exchange_uint/uintptr/ulong _Atomic_Exchange_uintptr/ulong</p>
+<p>_Atomic_Fence _Atomic_Fetch_add_uint _Atomic_Fetch_and_uint</p>
+<p>_Atomic_Fetch_or_uint/ulong _Atomic_Fetch_sub_uint _Atomic_Flag_clear</p>
+<p>_Atomic_Flag_test_and_set _Atomic_Init_uint/uintptr/ulong</p>
+<p>_Atomic_Load_uint/uintptr/ulong _Atomic_Store_uint/uintptr/ulong</p>
+</div></blockquote>
+<p>The source files that use Atomics are listed in
+Appendix <a class="reference internal" href="appendix.html#subsection-atomicuse"><span class="std std-numref">7.3</span></a>.</p>
+<p>An example of easy use of atomics can be found in the following source file:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockticket.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockticket.h</a></p>
+<p>An advanced usage of atomic operations is found in:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadqimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadqimpl.h</a></p>
+<p>Given a focus on using model-checking to drive test generation,
+the formalism/tool most likely to deliver useful results
+will be Promela/SPIN.
+Each C11 Atomic function can be modelled as atomic in Promela,
+while code that uses them is modelled as non-atomic.
+The issue that might arise is how to get deterministic tests.</p>
+<p>There has been work on doing formal modelling of C11 concurrency
+that should be explored. A brief overview of the literature follows:</p>
+<p>Mark Batty’s PhD <a class="bibtex reference internal" href="zreferences.html#batty-2015-c11atomics" id="id7">[Bat15]</a> used the specification language
+Lem to formalise atomics, with HOL4 for proofs.
+He also co-developed the <code class="docutils literal notranslate"><span class="pre">cppmem</span></code> tool and worked closely with the C11 committee.
+He also had a POPL paper <a class="bibtex reference internal" href="zreferences.html#batty-2016-c11atomics" id="id8">[BDW16]</a>
+in which the axioms of the C11 concurrency model are simplified,
+and which is also extended to cover OpenCL.</p>
+<p>Viktor Vafeiadis describes a “relaxed” separation logic <a class="bibtex reference internal" href="zreferences.html#vafeiadis-2013-c11atomics" id="id9">[VN13]</a>
+to reason about programs running in the relaxed memory model.
+Ori Lahav and Viktor Vafeiadis
+<a class="bibtex reference internal" href="zreferences.html#lahav-2016-c11atomics" id="id10">[LV16]</a>
+explain weak memory behaviour in terms of re-orderings and program transformations.</p>
+<p>Norris and Demksy <a class="bibtex reference internal" href="zreferences.html#norrisd-2013-c11atomics" id="id11">[ND13]</a> developed a tool called
+CDSChecker that exhaustively explores concurrent code under the C/C++ concurrency model.</p>
+<p>Robin Morisset’s PhD <a class="bibtex reference internal" href="zreferences.html#morisset-2017-c11atomics" id="id12">[Mor17]</a>
+looks at compiler optimisations that can be used with C/C++ concurrency.
+He used random testing to find bugs in GCC’s implementation of atomics.</p>
+<p>Finally there is a report by Zixian Cai,
+a research assistant at ANU in Australia,
+that uses TLAplus to verify concurrent data structures.
+It can be downloaded from:</p>
+<p><a class="reference external" href="https://openresearch-repository.anu.edu.au/bitstream/1885/151830/1/20181109-SCNC2102-Zixian.pdf">https://openresearch-repository.anu.edu.au/bitstream/1885/151830/1/20181109-SCNC2102-Zixian.pdf</a></p>
+</section>
+<section id="key-data-structures">
+<h3><span class="section-number">4.1.4. </span>Key data-structures<a class="headerlink" href="#key-data-structures" title="Permalink to this headline">¶</a></h3>
+<p>Two key data-structures used in RTEMS are chains,
+and red-black trees.
+Chains are used to manages sets of things,
+while red-black trees are a way of keeping binary search trees balanced.</p>
+<p>A possible first exercise might be to consider a usage of these datastructures
+in a context involving C11 atomics.</p>
+<p>Code for chains can be found in:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/chain.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/chain.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/chain.c">https://git.rtems.org/rtems/tree/cpukit/score/src/chain.c</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/chainimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/chainimpl.h</a></p>
+<p>while red-black trees are implemented in:</p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/rbtree.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/rbtree.h</a></p>
+<p><a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/rbtreeimpl.h">https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/rbtreeimpl.h</a></p>
+<p>There are also implementations of the form  <code class="docutils literal notranslate"><span class="pre">rbtreeXXX.c</span></code> in
+<a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/score/src/">https://git.rtems.org/rtems/tree/cpukit/score/src/</a>
+for the above
+where <code class="docutils literal notranslate"><span class="pre">XXX</span></code> ranges over { <code class="docutils literal notranslate"><span class="pre">extract</span></code>, <code class="docutils literal notranslate"><span class="pre">insert</span></code>, <code class="docutils literal notranslate"><span class="pre">iterate</span></code>, <code class="docutils literal notranslate"><span class="pre">next</span></code>, <code class="docutils literal notranslate"><span class="pre">postorder</span></code>, <code class="docutils literal notranslate"><span class="pre">replace</span></code> }.</p>
+<p>The red-black tree implementation also depends
+on <code class="docutils literal notranslate"><span class="pre">&lt;sys.tree.h&gt;</span></code> that defines macros for types it uses.
+It is not part of the RTEMS sources and is obtained from:</p>
+<p><a class="reference external" href="https://sourceware.org/git/gitweb.cgi?p=newlib-cygwin.git;a=blob;f=newlib/libc/include/sys/tree.h;h=fd66ceba1cefe37699e37b49b2c84d654031fd3b;hb=HEAD">https://sourceware.org/git/gitweb.cgi?p=newlib-cygwin.git;a=blob;f=newlib/libc/include/sys/tree.h;h=fd66ceba1cefe37699e37b49b2c84d654031fd3b;hb=HEAD</a></p>
+</section>
+<section id="rtems-api-specifications">
+<h3><span class="section-number">4.1.5. </span>RTEMS API Specifications<a class="headerlink" href="#rtems-api-specifications" title="Permalink to this headline">¶</a></h3>
+<p>It should be noted that only the Classic API is in the agreed space profile <a class="bibtex reference internal" href="zreferences.html#tnsp-r2" id="id13">[eb19b]</a>.
+The official definition of the Classic API can be found at:</p>
+<blockquote>
+<div><p><a class="reference external" href="https://docs.rtems.org/branches/master/c-user/index.html">https://docs.rtems.org/branches/master/c-user/index.html</a></p>
+</div></blockquote>
+<p>It would be useful to see where the code sources listed
+in Appendix <a class="reference internal" href="appendix.html#section-appendix"><span class="std std-numref">7</span></a> are to be found
+in the above API documentation.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="integration.html" class="btn btn-neutral float-right" title="5. INTEGRATION" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="methods.html" class="btn btn-neutral float-left" title="3. METHODS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, Trinity College Dublin.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

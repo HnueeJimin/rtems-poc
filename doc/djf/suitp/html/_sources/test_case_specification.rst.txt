@@ -1,0 +1,1767 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _TestSpecification:
+
+Software unit and integration test case specification
+*****************************************************
+
+.. _SpecCompilerUnitBuiltins:
+
+spec:/compiler/unit/builtins
+============================
+
+These unit tests check compiler builtins.
+
+Description:
+    Explicitly test the 64-bit integer division and modulo operations.  They are
+    essential for the timekeeping services.  On most 32-bit targets, they need a
+    software implementation.
+
+Associated test target:
+    testsuites/unit/tc-compiler-builtins.c
+
+Inputs/Outputs
+--------------
+
+action:
+    .. code-block:: c
+
+        volatile unsigned int n;
+
+
+        n = 1U;
+
+        T_eq_int( __builtin_clz( n ), 31 );
+
+
+        n = 1U << 31;
+
+        T_eq_int( __builtin_clz( n ), 0 );
+
+
+        n = ~0U;
+
+        T_eq_int( __builtin_clz( n ), 0 );
+
+Check the return value of __builtin_clz() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned long long n;
+
+
+        n = 1ULL;
+
+        T_eq_int( __builtin_clzll( n ), 63 );
+
+
+        n = 1ULL << 31;
+
+        T_eq_int( __builtin_clzll( n ), 32 );
+
+
+        n = 1ULL << 32;
+
+        T_eq_int( __builtin_clzll( n ), 31 );
+
+
+        n = 1ULL << 63;
+
+        T_eq_int( __builtin_clzll( n ), 0 );
+
+
+        n = ~0ULL;
+
+        T_eq_int( __builtin_clzll( n ), 0 );
+
+Check the return value of __builtin_clzll() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned int n;
+
+
+        n = 1U;
+
+        T_eq_int( __builtin_ctz( n ), 0 );
+
+
+        n = 1U << 31;
+
+        T_eq_int( __builtin_ctz( n ), 31 );
+
+
+        n = ~0U;
+
+        T_eq_int( __builtin_ctz( n ), 0 );
+
+Check the return value of __builtin_ctz() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned long long n;
+
+
+        n = 1ULL;
+
+        T_eq_int( __builtin_ctzll( n ), 0 );
+
+
+        n = 1ULL << 31;
+
+        T_eq_int( __builtin_ctzll( n ), 31 );
+
+
+        n = 1ULL << 32;
+
+        T_eq_int( __builtin_ctzll( n ), 32 );
+
+
+        n = 1ULL << 63;
+
+        T_eq_int( __builtin_ctzll( n ), 63 );
+
+
+        n = ~0ULL;
+
+        T_eq_int( __builtin_ctzll( n ), 0 );
+
+Check the return value of __builtin_ctzll() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned int n;
+
+
+        n = 1U;
+
+        T_eq_int( __builtin_ffs( n ), 1 );
+
+
+        n = 1U << 31;
+
+        T_eq_int( __builtin_ffs( n ), 32 );
+
+
+        n = 0U;
+
+        T_eq_int( __builtin_ffs( n ), 0 );
+
+Check the return value of __builtin_ffs() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned long long n;
+
+
+        n = 1ULL;
+
+        T_eq_int( __builtin_ffsll( n ), 1 );
+
+
+        n = 1ULL << 31;
+
+        T_eq_int( __builtin_ffsll( n ), 32 );
+
+
+        n = 1ULL << 32;
+
+        T_eq_int( __builtin_ffsll( n ), 33 );
+
+
+        n = 1ULL << 63;
+
+        T_eq_int( __builtin_ffsll( n ), 64 );
+
+
+        n = 0ULL;
+
+        T_eq_int( __builtin_ffsll( n ), 0 );
+
+Check the return value of __builtin_ffsll() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned int n;
+
+
+        n = 1U;
+
+        T_eq_int( __builtin_parity( n ), 1 );
+
+
+        n = ~0U;
+
+        T_eq_int( __builtin_parity( n ), 0 );
+
+Check the return value of __builtin_parity() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned long long n;
+
+
+        n = 1ULL;
+
+        T_eq_int( __builtin_parityll( n ), 1 );
+
+
+        n = ~0ULL;
+
+        T_eq_int( __builtin_parityll( n ), 0 );
+
+Check the return value of __builtin_parityll() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned int n;
+
+
+        n = 0U;
+
+        T_eq_int( __builtin_popcount( n ), 0 );
+
+
+        n = 1U;
+
+        T_eq_int( __builtin_popcount( n ), 1 );
+
+
+        n = ~0U;
+
+        T_eq_int( __builtin_popcount( n ), 32 );
+
+Check the return value of __builtin_popcount() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile unsigned long long n;
+
+
+        n = 0ULL;
+
+        T_eq_int( __builtin_popcountll( n ), 0 );
+
+
+        n = 1ULL;
+
+        T_eq_int( __builtin_popcountll( n ), 1 );
+
+
+        n = ~0ULL;
+
+        T_eq_int( __builtin_popcountll( n ), 64 );
+
+Check the return value of __builtin_popcountll() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile uint32_t n;
+
+
+        n = UINT32_C( 0 );
+
+        T_eq_u32( __builtin_bswap32( n ), n );
+
+
+        n = UINT32_C( 1 );
+
+        T_eq_u32( __builtin_bswap32( n ), n << 24 );
+
+
+        n = UINT32_C( 0x12345678 );
+
+        T_eq_u32( __builtin_bswap32( n ), UINT32_C( 0x78563412 ) );
+
+
+        n = ~UINT32_C( 0 );
+
+        T_eq_u32( __builtin_bswap32( n ), n );
+
+Check the return value of __builtin_bswap32() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile uint64_t n;
+
+
+        n = UINT64_C( 0 );
+
+        T_eq_u64( __builtin_bswap64( n ), n );
+
+
+        n = UINT64_C( 1 );
+
+        T_eq_u64( __builtin_bswap64( n ), n << 56 );
+
+
+        n = UINT64_C( 0x123456789abcdef0 );
+
+        T_eq_u64( __builtin_bswap64( n ), UINT64_C( 0xf0debc9a78563412 ) );
+
+
+        n = ~UINT64_C( 0 );
+
+        T_eq_u64( __builtin_bswap64( n ), n );
+
+Check the return value of __builtin_bswap64() for a sample set of inputs.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t a;
+
+        volatile int64_t b;
+
+
+        a = INT64_C( 0 );
+
+        b = INT64_C( 0 );
+
+        T_false( a < b );
+
+
+        a = INT64_C( 0 );
+
+        b = INT64_C( 1 );
+
+        T_true( a < b );
+
+
+        a = INT64_C( 0x123456789abcdef0 );
+
+        b = INT64_C( 0xf0debc9a78563412 );
+
+        T_false( a < b );
+
+
+        a = INT64_C( 0xf0debc9a78563412 );
+
+        b = INT64_C( 0x123456789abcdef0 );
+
+        T_true( a < b );
+
+Check signed 64-bit comparisons for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile uint64_t a;
+
+        volatile uint64_t b;
+
+
+        a = UINT64_C( 0 );
+
+        b = UINT64_C( 0 );
+
+        T_false( a < b );
+
+
+        a = UINT64_C( 0 );
+
+        b = UINT64_C( 1 );
+
+        T_true( a < b );
+
+
+        a = UINT64_C( 0x123456789abcdef0 );
+
+        b = UINT64_C( 0xf0debc9a78563412 );
+
+        T_true( a < b );
+
+
+        a = UINT64_C( 0xf0debc9a78563412 );
+
+        b = UINT64_C( 0x123456789abcdef0 );
+
+        T_false( a < b );
+
+Check unsigned 64-bit comparisons for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t i;
+
+        volatile int s;
+
+
+        i = INT64_C( 1 );
+
+        s = 0;
+
+        T_eq_i64( i << s, INT64_C( 1 ) );
+
+
+        i = -INT64_C( 1 );
+
+        s = 0;
+
+        T_eq_i64( i << s, -INT64_C( 1 ) );
+
+
+        i = INT64_C( 1 );
+
+        s = 1;
+
+        T_eq_i64( i << s, INT64_C( 2 ) );
+
+
+        i = -INT64_C( 1 );
+
+        s = 1;
+
+        T_eq_i64( i << s, -INT64_C( 2 ) );
+
+Check signed 64-bit arithmetic left shift for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t i;
+
+        volatile int s;
+
+
+        i = INT64_C( 1 );
+
+        s = 0;
+
+        T_eq_i64( i >> s, INT64_C( 1 ) );
+
+
+        i = -INT64_C( 1 );
+
+        s = 0;
+
+        T_eq_i64( i >> s, -INT64_C( 1 ) );
+
+
+        i = INT64_C( 2 );
+
+        s = 1;
+
+        T_eq_i64( i >> s, INT64_C( 1 ) );
+
+
+        i = -INT64_C( 2 );
+
+        s = 1;
+
+        T_eq_i64( i >> s, -INT64_C( 1 ) );
+
+Check signed 64-bit arithmetic right shift for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile uint64_t i;
+
+        volatile int s;
+
+
+        i = UINT64_C( 1 );
+
+        s = 0;
+
+        T_eq_u64( i >> s, UINT64_C( 1 ) );
+
+
+        i = -UINT64_C( 1 );
+
+        s = 0;
+
+        T_eq_u64( i >> s, UINT64_C( 0xffffffffffffffff ) );
+
+
+        i = UINT64_C( 2 );
+
+        s = 1;
+
+        T_eq_u64( i >> s, UINT64_C( 1 ) );
+
+
+        i = -UINT64_C( 2 );
+
+        s = 1;
+
+        T_eq_u64( i >> s, UINT64_C( 0x7fffffffffffffff ) );
+
+Check unsigned 64-bit logical right shift for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t a;
+
+        volatile int64_t b;
+
+
+        a = INT64_C( 1 );
+
+        b = INT64_C( 1 );
+
+        T_eq_i64( a * b, INT64_C( 1 ) );
+
+
+        a = INT64_C( 1 );
+
+        b = INT64_C( 0 );
+
+        T_eq_i64( a * b, INT64_C( 0 ) );
+
+
+        a = INT64_C( 0 );
+
+        b = INT64_C( 1 );
+
+        T_eq_i64( a * b, INT64_C( 0 ) );
+
+Check signed 64-bit multiplication for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t i;
+
+
+        i = INT64_C( 1 );
+
+        T_eq_i64( -i, -INT64_C( 1 ) );
+
+
+        i = -INT64_C( 1 );
+
+        T_eq_i64( -i, INT64_C( 1 ) );
+
+Check signed 64-bit negation for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t n;
+
+        volatile int64_t d;
+
+
+        n = INT64_C( 0 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = INT64_C( 0x7fffffff00000000 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = INT64_C( 0 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n / d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n / d, INT64_C( 9223372036854775807 ) );
+
+
+        n = INT64_C( 2 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n / d, INT64_C( 2 ) );
+
+
+        n = INT64_C( 2 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n / d, INT64_C( 2 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0x7fffffffffffffff );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x7fffffffffffffff );
+
+        T_eq_i64( n / d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x7fffffff00000000 );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n / d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n / d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x8000000000000000 );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x0000000080000000 );
+
+        T_eq_i64( n / d, INT64_C( 0xffffffff ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x00000000f0000000 );
+
+        T_eq_i64( n / d, INT64_C( 2290649224 ) );
+
+
+        n = INT64_C( 0x00000001ffffffff );
+
+        d = INT64_C( 0x00000000f0000000 );
+
+        T_eq_i64( n / d, INT64_C( 2 ) );
+
+
+        n = INT64_C( 0x0000000fffffffff );
+
+        d = INT64_C( 0x000000000000000f );
+
+        T_eq_i64( n / d, INT64_C( 4581298449 ) );
+
+
+        n = INT64_C( 0x0000000100000001 );
+
+        d = INT64_C( 0x0000000f00000000 );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x0000000f0000000f );
+
+        d = INT64_C( 0x000000ff0000000f );
+
+        T_eq_i64( n / d, INT64_C( 0 ) );
+
+Check signed 64-bit divisions for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile uint64_t n;
+
+        volatile uint64_t d;
+
+
+        n = UINT64_C( 0 );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = UINT64_C( 0x7fffffffffffffff );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = UINT64_C( 0x7fffffff00000000 );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n / d;
+
+        }
+
+        n = UINT64_C( 0 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n / d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n / d, UINT64_C( 1 ) );
+
+
+        n = UINT64_C( 0xffffffffffffffff );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n / d, UINT64_C( 0xffffffffffffffff ) );
+
+
+        n = UINT64_C( 2 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n / d, UINT64_C( 2 ) );
+
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 0xffffffffffffffff );
+
+        T_eq_u64( n / d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 0xffffffffffffffff );
+
+        d = UINT64_C( 0xffffffffffffffff );
+
+        T_eq_u64( n / d, UINT64_C( 1 ) );
+
+
+        n = UINT64_C( 0xffffffffffffffff );
+
+        d = UINT64_C( 0x8000000000000000 );
+
+        T_eq_u64( n / d, UINT64_C( 1 ) );
+
+
+        n = UINT64_C( 0x0000000100000001 );
+
+        d = UINT64_C( 0x0000000f00000000 );
+
+        T_eq_u64( n / d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 0xffffffff0000000f );
+
+        d = UINT64_C( 0x000000010000000f );
+
+        T_eq_u64( n / d, UINT64_C( 4294967280 ) );
+
+Check unsigned 64-bit divisions for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile int64_t n;
+
+        volatile int64_t d;
+
+
+        n = INT64_C( 0 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = INT64_C( 0x7fffffff00000000 );
+
+        d = INT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = INT64_C( 0 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 2 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 2 );
+
+        d = INT64_C( 1 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0x7fffffffffffffff );
+
+        T_eq_i64( n % d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x7fffffffffffffff );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 1 );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n % d, INT64_C( 1 ) );
+
+
+        n = INT64_C( 0x7fffffff00000000 );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x7fffffff00000000 );
+
+        T_eq_i64( n % d, INT64_C( 0xffffffff ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x8000000000000000 );
+
+        T_eq_i64( n % d, INT64_C( 0x7fffffffffffffff ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x0000000080000000 );
+
+        T_eq_i64( n % d, INT64_C( 2147483647 ) );
+
+
+        n = INT64_C( 0x7fffffffffffffff );
+
+        d = INT64_C( 0x00000000f0000000 );
+
+        T_eq_i64( n % d, INT64_C( 2147483647 ) );
+
+
+        n = INT64_C( 0x00000001ffffffff );
+
+        d = INT64_C( 0x00000000f0000000 );
+
+        T_eq_i64( n % d, INT64_C( 536870911 ) );
+
+
+        n = INT64_C( 0x0000000fffffffff );
+
+        d = INT64_C( 0x000000000000000f );
+
+        T_eq_i64( n % d, INT64_C( 0 ) );
+
+
+        n = INT64_C( 0x0000000100000001 );
+
+        d = INT64_C( 0x0000000f00000000 );
+
+        T_eq_i64( n % d, INT64_C( 4294967297 ) );
+
+
+        n = INT64_C( 0x0000000f0000000f );
+
+        d = INT64_C( 0x000000ff0000000f );
+
+        T_eq_i64( n % d, INT64_C( 64424509455 ) );
+
+
+        #if defined(TEST_UDIVMODDI4)
+        /*
+         * The above test cases may use __udivmoddi4().  However, the below
+         * parameter values for __udivmoddi4() cannot be obtained through the
+         * signed modulo or division operations.  On some targets, calls to
+         * __udivmoddi4() may result from complex optimizations.
+         */
+        n = INT64_C( 0xffffffff0000000f );
+
+        d = INT64_C( 0x000000010000000f );
+
+        T_eq_u64( __udivmoddi4( n, d, NULL ), INT64_C( 4294967280 ) );
+
+        #endif
+
+Check signed 64-bit modulo operations for a sample set of values.
+
+action:
+    .. code-block:: c
+
+        volatile uint64_t n;
+
+        volatile uint64_t d;
+
+
+        n = UINT64_C( 0 );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 0 );
+
+        do_longjmp = true;
+
+
+        if ( setjmp( exception_return_context ) == 0 ) {
+          n = n % d;
+
+        }
+
+        n = UINT64_C( 0 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n % d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n % d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 0xffffffffffffffff );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n % d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 2 );
+
+        d = UINT64_C( 1 );
+
+        T_eq_u64( n % d, UINT64_C( 0 ) );
+
+
+        n = UINT64_C( 1 );
+
+        d = UINT64_C( 0xffffffffffffffff );
+
+        T_eq_u64( n % d, UINT64_C( 1 ) );
+
+
+        n = UINT64_C( 0xffffffffffffffff );
+
+        d = UINT64_C( 0xffffffffffffffff );
+
+        T_eq_u64( n % d, UINT64_C( 0 ) );
+
+Check unsigned 64-bit modulo operations for a sample set of values.
+
+Test pass-fail criteria
+-----------------------
+
+All steps output is the same as the expected output
+
+Environmental needs
+-------------------
+
+This test shall run in a gr740 target.
+
+Special procedural constraints
+------------------------------
+
+Not applicable
+
+Interface dependencies
+----------------------
+
+Not applicable
+
+Test procedures
+---------------
+
+This test case uses the following test procedure(s):
+
+* :ref:`spec:/qdp/steps/test-extra-board <QdpStepsTestExtraBoard>`
+
+* :ref:`spec:/qdp/steps/test-extra-simulator <QdpStepsTestExtraSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-board <QdpStepsTestQualOnlyBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-board
+  <QdpStepsTestQualOnlyCoverageBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-simulator
+  <QdpStepsTestQualOnlyCoverageSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-simulator
+  <QdpStepsTestQualOnlySimulator>`
+
+Test items
+----------
+
+Traced design component(s):
+
+Test script
+-----------
+
+The test case was executed by the following test script(s):
+
+* testsuites/unit/ts-unit-no-clock-0.exe
+
+Associated test designs
+-----------------------
+
+* :ref:`spec:/testsuites/unit-no-clock-0 <SpecTestsuitesUnitNoClock0>`
+
+.. _SpecRtemsConfigUnitConfig:
+
+spec:/rtems/config/unit/config
+==============================
+
+Unit tests for the configuration manager.
+
+Description:
+    Parts of the file ``cpukit/sapi/src/getconfigmax.c``
+    are only executed when unlimited objects are configured.  The
+    space qualified code subset does not support this feature.  This test
+    exercises the code parts otherwise not reached in order to achieve full
+    code coverage.
+
+Associated test target:
+    testsuites/unit/tc-config.c
+
+Inputs/Outputs
+--------------
+
+action:
+    .. code-block:: c
+
+        uint32_t max = rtems_configuration_get_maximum_semaphores();
+
+Call get_config_max() indirectly through
+rtems_configuration_get_maximum_semaphores() with a specially manipulated
+argument to enter an if-branch only accessed when unlimited objects
+are configured.
+
+step 1:
+    .. code-block:: c
+
+        T_eq_u32( max, SEMAPHORES_PER_BLOCK | RTEMS_UNLIMITED_OBJECTS );
+
+The value returned by the function call must be the one artificially
+injected by this test.
+
+Test pass-fail criteria
+-----------------------
+
+All steps output is the same as the expected output
+
+Environmental needs
+-------------------
+
+This test shall run in a gr740 target.
+
+Special procedural constraints
+------------------------------
+
+Not applicable
+
+Interface dependencies
+----------------------
+
+Not applicable
+
+Test procedures
+---------------
+
+This test case uses the following test procedure(s):
+
+* :ref:`spec:/qdp/steps/test-extra-board <QdpStepsTestExtraBoard>`
+
+* :ref:`spec:/qdp/steps/test-extra-simulator <QdpStepsTestExtraSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-board <QdpStepsTestQualOnlyBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-board
+  <QdpStepsTestQualOnlyCoverageBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-simulator
+  <QdpStepsTestQualOnlyCoverageSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-simulator
+  <QdpStepsTestQualOnlySimulator>`
+
+Test items
+----------
+
+Traced design component(s):
+
+* `getconfigmax_8c - get_config_max
+  <file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/getconfigmax_8c.html#a6de86572d4c0c959f94fc8659aa1e250>`_
+
+Test script
+-----------
+
+The test case was executed by the following test script(s):
+
+* testsuites/unit/ts-unit-no-clock-0.exe
+
+Associated test designs
+-----------------------
+
+* :ref:`spec:/testsuites/unit-no-clock-0 <SpecTestsuitesUnitNoClock0>`
+
+.. _SpecScoreMsgqUnitMsgq:
+
+spec:/score/msgq/unit/msgq
+==========================
+
+Unit tests for the Message Queue Handler.
+
+Description:
+    Parts of the files ``cpukit/score/src/coremsginsert.c``,
+    ``cpukit/score/src/coremsgseize.c``, and ``cpukit/score/src/coremsgsubmit.c``
+    are only executed by the POSIX API.  Currently, the pre-qualified subset of
+    RTEMS does not contain the POSIX API.  This test exercises the code parts
+    otherwise only reached by the POSIX API to achieve full code coverage.
+
+Associated test target:
+    testsuites/unit/tc-score-msgq.c
+
+Inputs/Outputs
+--------------
+
+action:
+    .. code-block:: c
+
+        rtems_status_code status_submit_low;
+
+        rtems_status_code status_submit_high;
+
+        rtems_status_code status_receive_low;
+
+        rtems_status_code status_receive_high;
+
+        uint8_t message_low[] = MESSAGE_CONTENT_LOW;
+
+        uint8_t message_high[] = MESSAGE_CONTENT_HIGH;
+
+        uint8_t message_buffer_low[ MAXIMUM_MESSAGE_SIZE ];
+
+        uint8_t message_buffer_high[ MAXIMUM_MESSAGE_SIZE ];
+
+        size_t message_size_low;
+
+        size_t message_size_high;
+
+
+        status_submit_low = SubmitMessage(
+          ctx->message_queue_id,
+          message_low,
+          sizeof( message_low ),
+          MESSAGE_PRIORITY_LOW
+        );
+
+
+        status_submit_high = SubmitMessage(
+          ctx->message_queue_id,
+          message_high,
+          sizeof( message_high ),
+          MESSAGE_PRIORITY_HIGH
+        );
+
+
+        status_receive_high = ReceiveMessage(
+          ctx->message_queue_id,
+          &message_buffer_high,
+          &message_size_high
+        );
+
+
+        status_receive_low = ReceiveMessage(
+          ctx->message_queue_id,
+          &message_buffer_low,
+          &message_size_low
+        );
+
+Use _CORE_message_queue_Insert_message() to insert two messages into
+a message queue and use the POSIX message priority
+to define their order in the queue.
+
+step 1:
+    .. code-block:: c
+
+        T_rsc_success( status_submit_low );
+
+        T_rsc_success( status_submit_high );
+
+Check that _CORE_message_queue_Submit() was executed successfully.
+
+step 2:
+    .. code-block:: c
+
+        T_rsc_success( status_receive_high );
+
+        T_eq_sz( message_size_high, sizeof( message_high ) );
+
+        T_eq_mem( message_buffer_high, message_high, message_size_high );
+
+
+        T_rsc_success( status_receive_low );
+
+        T_eq_sz( message_size_low, sizeof( message_low ) );
+
+        T_eq_mem( message_buffer_low, message_low, message_size_low );
+
+Check that the messages are in the right order in the
+message queue.
+
+action:
+    .. code-block:: c
+
+        bool is_worker_blocked_after_third_send;
+
+        bool is_worker_blocked_after_first_receive;
+
+
+        WorkerSendMessage( ctx );
+
+        WorkerSendMessage( ctx );
+
+        WorkerSendMessage( ctx );
+
+        is_worker_blocked_after_third_send = ctx->is_worker_working;
+
+
+        T_rsc_success( ReceiveOneMessages( ctx ) );
+
+        is_worker_blocked_after_first_receive = ctx->is_worker_working;
+
+
+        T_rsc_success( ReceiveOneMessages( ctx ) );
+
+        T_rsc_success( ReceiveOneMessages( ctx ) );
+
+Submit three messages into a message queue which can
+only store two and have the third submit() blocked till a seize() occurs.
+
+step 3:
+    .. code-block:: c
+
+        T_true( is_worker_blocked_after_third_send );
+
+        T_true( !is_worker_blocked_after_first_receive );
+
+Check that the third _CORE_message_queue_Submit() did actually block
+till there was room for the message in the
+message queue.
+
+action:
+    .. code-block:: c
+
+        rtems_status_code status_send_first_message;
+
+        rtems_status_code status_send_second_message;
+
+        rtems_status_code status_send_third_message;
+
+
+        CallWithinISR( ( void (*)(void*) ) SendMessage, ctx );
+
+        status_send_first_message = ctx->send_status;
+
+        CallWithinISR( ( void (*)(void*) ) SendMessage, ctx );
+
+        status_send_second_message = ctx->send_status;
+
+        CallWithinISR( ( void (*)(void*) ) SendMessage, ctx );
+
+        status_send_third_message = ctx->send_status;
+
+
+        T_rsc_success( ReceiveOneMessages( ctx ) );
+
+        T_rsc_success( ReceiveOneMessages( ctx ) );
+
+Submit messages in the queue from within an ISR.
+
+step 4:
+    .. code-block:: c
+
+        T_assert_rsc_success( status_send_first_message );
+
+        T_assert_rsc_success( status_send_second_message );
+
+Check that the first two messages were successfully send.
+
+step 5:
+    .. code-block:: c
+
+        T_rsc( status_send_third_message, STATUS_CLASSIC_INTERNAL_ERROR );
+
+Check that trying to send the third message from ISR when the
+message queue was full was rejected.
+
+Test pass-fail criteria
+-----------------------
+
+All steps output is the same as the expected output
+
+Environmental needs
+-------------------
+
+This test shall run in a gr740 target.
+
+Special procedural constraints
+------------------------------
+
+Not applicable
+
+Interface dependencies
+----------------------
+
+Not applicable
+
+Test procedures
+---------------
+
+This test case uses the following test procedure(s):
+
+* :ref:`spec:/qdp/steps/test-extra-board <QdpStepsTestExtraBoard>`
+
+* :ref:`spec:/qdp/steps/test-extra-simulator <QdpStepsTestExtraSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-board <QdpStepsTestQualOnlyBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-board
+  <QdpStepsTestQualOnlyCoverageBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-simulator
+  <QdpStepsTestQualOnlyCoverageSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-simulator
+  <QdpStepsTestQualOnlySimulator>`
+
+Test items
+----------
+
+Traced design component(s):
+
+* `RTEMSScoreMessageQueue - _CORE_message_queue_Insert_message
+  <file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/group__RTEMSScoreMessageQueue.html#ga21d41409ac30931f90043fe02a53a411>`_
+
+Test script
+-----------
+
+The test case was executed by the following test script(s):
+
+* testsuites/unit/ts-unit-no-clock-0.exe
+
+Associated test designs
+-----------------------
+
+* :ref:`spec:/testsuites/unit-no-clock-0 <SpecTestsuitesUnitNoClock0>`
+
+.. _SpecScoreRbtreeUnitRbtree:
+
+spec:/score/rbtree/unit/rbtree
+==============================
+
+Unit tests for the red-black tree implementation.
+
+Description:
+    The red-black trees are used by various handlers for priority queues and the
+    timers.
+
+Associated test target:
+    testsuites/unit/tc-score-rbtree.c
+
+Inputs/Outputs
+--------------
+
+action:
+    .. code-block:: c
+
+        RBTree_Control tree;
+
+        RBTree_Node    node;
+
+
+        _RBTree_Initialize_node( &node );
+
+        _RBTree_Initialize_one( &tree, &node );
+
+Call _RBTree_Initialize_one() and check the tree properties.
+
+step 1:
+    .. code-block:: c
+
+        T_false( _RBTree_Is_empty( &tree ) );
+
+Check that the tree is not emtpy.
+
+step 2:
+    .. code-block:: c
+
+        T_true( _RBTree_Is_root( &node ) );
+
+Check that the tree root is is the only node.
+
+step 3:
+    .. code-block:: c
+
+        T_false( _RBTree_Is_node_off_tree( &node ) );
+
+Check that the node is not off the tree.
+
+step 4:
+    .. code-block:: c
+
+        T_null( _RBTree_Left( &node ) );
+
+Check that the node has no left child.
+
+step 5:
+    .. code-block:: c
+
+        T_null( _RBTree_Right( &node ) );
+
+Check that the node has no right child.
+
+step 6:
+    .. code-block:: c
+
+        T_null( _RBTree_Parent( &node ) );
+
+Check that the node has no parent.
+
+step 7:
+    .. code-block:: c
+
+        T_null( _RBTree_Successor( &node ) );
+
+Check that the node has no successor.
+
+step 8:
+    .. code-block:: c
+
+        T_null( _RBTree_Predecessor( &node ) );
+
+Check that the node has no predecessor.
+
+step 9:
+    .. code-block:: c
+
+        T_eq_ptr( _RBTree_Minimum( &tree ), &node );
+
+Check that the minimum node is the node.
+
+step 10:
+    .. code-block:: c
+
+        T_eq_ptr( _RBTree_Maximum( &tree ), &node );
+
+Check that the maximum node is the node.
+
+step 11:
+    .. code-block:: c
+
+        _RBTree_Extract( &tree, &node );
+
+        T_true( _RBTree_Is_empty( &tree ) );
+
+Check that the tree is emtpy after extraction of the node.
+
+action:
+    .. code-block:: c
+
+        RBTree_Control tree;
+
+        TestNode       a;
+
+        TestNode       b;
+
+        TestNode       c;
+
+        bool           is_new_minimum;
+
+
+        _RBTree_Initialize_empty( &tree );
+
+Call _RBTree_Insert_inline() and check the return status for a sample set
+of nodes.
+
+step 12:
+    .. code-block:: c
+
+        _RBTree_Initialize_node( &b.Node );
+
+        b.key = 2;
+
+        is_new_minimum = _RBTree_Insert_inline( &tree, &b.Node, &b.key, Less );
+
+        T_true( is_new_minimum );
+
+Insert the first node.  Check that it is the new minimum node.
+
+step 13:
+    .. code-block:: c
+
+        _RBTree_Initialize_node( &c.Node );
+
+        c.key = 3;
+
+        is_new_minimum = _RBTree_Insert_inline( &tree, &c.Node, &c.key, Less );
+
+        T_false( is_new_minimum );
+
+Insert the second node.  Check that it is not the new minimum node.
+
+step 14:
+    .. code-block:: c
+
+        _RBTree_Initialize_node( &a.Node );
+
+        a.key = 1;
+
+        is_new_minimum = _RBTree_Insert_inline( &tree, &a.Node, &a.key, Less );
+
+        T_true( is_new_minimum );
+
+Insert the third node.  Check that it is the new minimum node.
+
+action:
+    .. code-block:: c
+
+        size_t n;
+
+
+        for ( n = 0; n < RTEMS_ARRAY_SIZE( random_ops_trees ); ++n ) {
+          RandomOps( n + 1, true );
+
+          RandomOps( n + 1, false );
+
+        }
+
+Call _RBTree_Insert_inline() and _RBTree_Extract() for a sample set of
+trees.
+
+Test pass-fail criteria
+-----------------------
+
+All steps output is the same as the expected output
+
+Environmental needs
+-------------------
+
+This test shall run in a gr740 target.
+
+Special procedural constraints
+------------------------------
+
+Not applicable
+
+Interface dependencies
+----------------------
+
+Not applicable
+
+Test procedures
+---------------
+
+This test case uses the following test procedure(s):
+
+* :ref:`spec:/qdp/steps/test-extra-board <QdpStepsTestExtraBoard>`
+
+* :ref:`spec:/qdp/steps/test-extra-simulator <QdpStepsTestExtraSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-board <QdpStepsTestQualOnlyBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-board
+  <QdpStepsTestQualOnlyCoverageBoard>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-coverage-simulator
+  <QdpStepsTestQualOnlyCoverageSimulator>`
+
+* :ref:`spec:/qdp/steps/test-qual-only-simulator
+  <QdpStepsTestQualOnlySimulator>`
+
+Test items
+----------
+
+Traced design component(s):
+
+* `RTEMSScoreRBTree - _RBTree_Is_empty
+  <file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/group__RTEMSScoreRBTree.html#ga9876a0e3c409691fa1bc3df5017675a7>`_
+
+Test script
+-----------
+
+The test case was executed by the following test script(s):
+
+* testsuites/unit/ts-unit-no-clock-0.exe
+
+Associated test designs
+-----------------------
+
+* :ref:`spec:/testsuites/unit-no-clock-0 <SpecTestsuitesUnitNoClock0>`

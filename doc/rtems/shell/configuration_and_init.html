@@ -1,0 +1,695 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>2. Configuration and Initialization &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. General Commands" href="general_commands.html" />
+    <link rel="prev" title="1. Preface" href="preface.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">2. </span>Configuration and Initialization</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="configuration-and-initialization">
+<h1><span class="section-number">2. </span>Configuration and Initialization<a class="headerlink" href="#configuration-and-initialization" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">2.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>This chapter provides information on how the application configures and
+initializes the RTEMS shell.</p>
+</section>
+<section id="configuration">
+<h2><span class="section-number">2.2. </span>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading">¶</a></h2>
+<p>The command set available to the application is user configurable.  It is
+configured using a mechanism similar to the <code class="docutils literal notranslate"><span class="pre">confdefs.h</span></code> mechanism used to
+specify application configuration.</p>
+<p>In the simplest case, if the user wishes to configure a command set with all
+commands available that are neither filesystem management (e.g. mounting,
+formating, etc.) or network related, then the following is all that is
+required:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CONFIGURE_SHELL_COMMANDS_INIT</span>
+<span class="cp">#define CONFIGURE_SHELL_COMMANDS_ALL</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shellconfig.h&gt;</span>
+</pre></div>
+</div>
+<p>In a slightly more complex example, if the user wishes to include all
+networking commands as well as support for mounting MS-DOS and NFS filesystems,
+then the following is all that is required:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CONFIGURE_SHELL_COMMANDS_INIT</span>
+<span class="cp">#define CONFIGURE_SHELL_COMMANDS_ALL</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_MSDOS</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_NFS</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shellconfig.h&gt;</span>
+</pre></div>
+</div>
+<p>The shell uses a POSIX key to reference the shell’s per thread environment. A
+user’s application needs to account for this key. If the application has a
+configuration for POSIX keys add one extra for the shell. If there is no
+entry add to the configuration:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CONFIGURE_MAXIMUM_POSIX_KEYS (5)</span>
+</pre></div>
+</div>
+<section id="customizing-the-command-set">
+<h3><span class="section-number">2.2.1. </span>Customizing the Command Set<a class="headerlink" href="#customizing-the-command-set" title="Permalink to this heading">¶</a></h3>
+<p>The user can configure specific command sets by either building up the set from
+individual commands or starting with a complete set and disabling individual
+commands.  Each command has two configuration macros associated with it.</p>
+<dl class="simple">
+<dt><em>CONFIGURE_SHELL_COMMAND_XXX</em></dt><dd><p>Each command has a constant of this form which is defined when
+building a command set by individually enabling specific
+commands.</p>
+</dd>
+<dt><em>CONFIGURE_SHELL_NO_COMMAND_XXX</em></dt><dd><p>In contrast, each command has a similar command which is
+defined when the application is configuring a command set
+by disabling specific commands in the set.</p>
+</dd>
+</dl>
+</section>
+<section id="adding-custom-commands">
+<h3><span class="section-number">2.2.2. </span>Adding Custom Commands<a class="headerlink" href="#adding-custom-commands" title="Permalink to this heading">¶</a></h3>
+<p>One of the design goals of the RTEMS Shell was to make it easy for a user to
+add custom commands specific to their application.  We believe this design goal
+was accomplished.  In order to add a custom command, the user is required to do
+the following:</p>
+<ul class="simple">
+<li><p>Provide a <em>main-style</em> function which implements the command.  If that
+command function uses a <code class="docutils literal notranslate"><span class="pre">getopt</span></code> related function to parse arguments, it
+<em>MUST</em> use the reentrant form.</p></li>
+<li><p>Provide a command definition structure of type <code class="docutils literal notranslate"><span class="pre">rtems_shell_cmd_t</span></code>.</p></li>
+<li><p>Configure that command using the <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_USER_COMMANDS</span></code> macro.</p></li>
+</ul>
+<p>Custom aliases are configured similarly but the user only provides an alias
+definition structure of type <code class="docutils literal notranslate"><span class="pre">rtems_shell_alias_t</span></code> and configures the alias
+via the <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_USER_ALIASES</span></code> macro.</p>
+<p>In the following example, we have implemented a custom command named
+<code class="docutils literal notranslate"><span class="pre">usercmd</span></code> which simply prints the arguments it was passed. We have also
+provided an alias for <code class="docutils literal notranslate"><span class="pre">usercmd</span></code> named <code class="docutils literal notranslate"><span class="pre">userecho</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shell.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main_usercmd</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;UserCommand: argc=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argc</span><span class="w"> </span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">argc</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;argv[%d]= %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">Shell_USERCMD_Command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">&quot;usercmd&quot;</span><span class="p">,</span><span class="w">                                                   </span><span class="cm">/* name */</span>
+<span class="w">    </span><span class="s">&quot;usercmd n1 [n2 [n3...]]&quot;</span><span class="p">,</span><span class="w">                                   </span><span class="cm">/* usage */</span>
+<span class="w">    </span><span class="s">&quot;user&quot;</span><span class="p">,</span><span class="w">                                                      </span><span class="cm">/* topic */</span>
+<span class="w">    </span><span class="n">main_usercmd</span><span class="p">,</span><span class="w">                                                </span><span class="cm">/* command */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">                                                        </span><span class="cm">/* alias */</span>
+<span class="w">    </span><span class="nb">NULL</span><span class="p">,</span><span class="w">                                                        </span><span class="cm">/* next */</span>
+<span class="w">    </span><span class="n">S_IRUSR</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">S_IWUSR</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">S_IRGRP</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">S_IWGRP</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">S_IROTH</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">S_IWOTH</span><span class="p">,</span><span class="w">   </span><span class="cm">/* mode */</span>
+<span class="w">    </span><span class="mi">0</span><span class="p">,</span><span class="w">                                                           </span><span class="cm">/* uid */</span>
+<span class="w">    </span><span class="mi">0</span><span class="w">                                                            </span><span class="cm">/* gid */</span>
+<span class="p">};</span>
+<span class="n">rtems_shell_alias_t</span><span class="w"> </span><span class="n">Shell_USERECHO_Alias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">&quot;usercmd&quot;</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* command */</span>
+<span class="w">    </span><span class="s">&quot;userecho&quot;</span><span class="w">                   </span><span class="cm">/* alias */</span>
+<span class="p">};</span>
+<span class="cp">#define CONFIGURE_SHELL_USER_COMMANDS &amp;Shell_USERCMD_Command</span>
+<span class="cp">#define CONFIGURE_SHELL_USER_ALIASES &amp;Shell_USERECHO_Alias</span>
+<span class="cp">#define CONFIGURE_SHELL_COMMANDS_INIT</span>
+<span class="cp">#define CONFIGURE_SHELL_COMMANDS_ALL</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_MSDOS</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shellconfig.h&gt;</span>
+</pre></div>
+</div>
+<p>Notice in the above example, that the user wrote the <em>main</em> for their command
+(e.g. <code class="docutils literal notranslate"><span class="pre">main_usercmd</span></code>) which looks much like any other <code class="docutils literal notranslate"><span class="pre">main()</span></code>.  They then
+defined a <code class="docutils literal notranslate"><span class="pre">rtems_shell_cmd_t</span></code> structure named <code class="docutils literal notranslate"><span class="pre">Shell_USERCMD_Command</span></code> which
+describes that command.  This command definition structure is registered into
+the static command set by defining <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_USER_COMMANDS</span></code>
+to <code class="docutils literal notranslate"><span class="pre">&amp;Shell_USERCMD_Command</span></code>.</p>
+<p>Similarly, to add the <code class="docutils literal notranslate"><span class="pre">userecho</span></code> alias, the user provides the alias
+definition structure named <code class="docutils literal notranslate"><span class="pre">Shell_USERECHO_Alias</span></code> and defines
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_USER_ALIASES</span></code> to configure the alias.</p>
+<p>The user can configure any number of commands and aliases in this manner.</p>
+</section>
+</section>
+<section id="initialization">
+<h2><span class="section-number">2.3. </span>Initialization<a class="headerlink" href="#initialization" title="Permalink to this heading">¶</a></h2>
+<p>The shell may be easily attached to a serial port or to the <code class="docutils literal notranslate"><span class="pre">telnetd</span></code> server.
+This section describes how that is accomplished.</p>
+<section id="attached-to-a-serial-port">
+<h3><span class="section-number">2.3.1. </span>Attached to a Serial Port<a class="headerlink" href="#attached-to-a-serial-port" title="Permalink to this heading">¶</a></h3>
+<p>Starting the shell attached to the console or a serial port is very simple. The
+user invokes <code class="docutils literal notranslate"><span class="pre">rtems_shell_init</span></code> with parameters to indicate the
+characteristics of the task that will be executing the shell including name,
+stack size, and priority.  The user also specifies the device that the shell is
+to be attached to.</p>
+<p>This example is taken from the <code class="docutils literal notranslate"><span class="pre">fileio</span></code> sample test.  This shell portion of
+this test can be run on any target which provides a console with input and
+output capabilities.  It does not include any commands which cannot be
+supported on all BSPs.  The source code for this test is in
+<code class="docutils literal notranslate"><span class="pre">testsuites/samples/fileio</span></code> with the shell configuration in the <code class="docutils literal notranslate"><span class="pre">init.c</span></code>
+file.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/shell.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">start_shell</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot; =========================</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot; starting shell</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot; =========================</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rtems_shell_init</span><span class="p">(</span>
+<span class="w">        </span><span class="s">&quot;SHLL&quot;</span><span class="p">,</span><span class="w">                       </span><span class="cm">/* task name */</span>
+<span class="w">        </span><span class="n">RTEMS_MINIMUM_STACK_SIZE</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="cm">/* task stack size */</span>
+<span class="w">        </span><span class="mi">100</span><span class="p">,</span><span class="w">                          </span><span class="cm">/* task priority */</span>
+<span class="w">        </span><span class="s">&quot;/dev/console&quot;</span><span class="p">,</span><span class="w">               </span><span class="cm">/* device name */</span>
+<span class="w">        </span><span class="nb">false</span><span class="p">,</span><span class="w">                        </span><span class="cm">/* run forever */</span>
+<span class="w">        </span><span class="nb">true</span><span class="p">,</span><span class="w">                         </span><span class="cm">/* wait for shell to terminate */</span>
+<span class="w">        </span><span class="n">rtems_shell_login_check</span><span class="w">       </span><span class="cm">/* login check function,</span>
+<span class="cm">        use NULL to disable a login check */</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In the above example, the call to <code class="docutils literal notranslate"><span class="pre">rtems_shell_init</span></code> spawns a task to run the
+RTEMS Shell attached to <code class="docutils literal notranslate"><span class="pre">/dev/console</span></code> and executing at priority 100.  The
+caller suspends itself and lets the shell take over the console device.  When
+the shell is exited by the user, then control returns to the caller.</p>
+</section>
+<section id="attached-to-a-socket">
+<h3><span class="section-number">2.3.2. </span>Attached to a Socket<a class="headerlink" href="#attached-to-a-socket" title="Permalink to this heading">¶</a></h3>
+<p>TBD</p>
+</section>
+</section>
+<section id="access-control">
+<h2><span class="section-number">2.4. </span>Access Control<a class="headerlink" href="#access-control" title="Permalink to this heading">¶</a></h2>
+<section id="login-checks">
+<h3><span class="section-number">2.4.1. </span>Login Checks<a class="headerlink" href="#login-checks" title="Permalink to this heading">¶</a></h3>
+<p>Login checks are optional for the RTEMS shell and can be configured via a login
+check handler passed to <code class="docutils literal notranslate"><span class="pre">rtems_shell_init()</span></code>.  One login check handler
+is <code class="docutils literal notranslate"><span class="pre">rtems_shell_login_check()</span></code>.</p>
+</section>
+<section id="configuration-files">
+<h3><span class="section-number">2.4.2. </span>Configuration Files<a class="headerlink" href="#configuration-files" title="Permalink to this heading">¶</a></h3>
+<p>The following files are used by the login check handler
+<code class="docutils literal notranslate"><span class="pre">rtems_shell_login_check()</span></code> to validate a passphrase for a user and to set up
+the user environment for the shell command execution.</p>
+<dl>
+<dt><code class="file docutils literal notranslate"><span class="pre">/etc/passwd</span></code></dt><dd><p>The format for each line is</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">user_name</span><span class="p">:</span><span class="n">password</span><span class="o">:</span><span class="n">UID</span><span class="o">:</span><span class="n">GID</span><span class="o">:</span><span class="n">GECOS</span><span class="o">:</span><span class="n">directory</span><span class="o">:</span><span class="n">shell</span>
+</pre></div>
+</div>
+<p>with colon separated fields.  For more information refer to the Linux
+PASSWD(5) man page.  Use a <code class="docutils literal notranslate"><span class="pre">password</span></code> of <code class="docutils literal notranslate"><span class="pre">*</span></code> to disable the login of the
+user.  An empty password allows login without a password for this user.  In
+contrast to standard UNIX systems, this file is only readable and writeable
+for the user with an UID of zero by default.  The <code class="docutils literal notranslate"><span class="pre">directory</span></code> is used to
+perform a filesystem change root operation in <code class="docutils literal notranslate"><span class="pre">rtems_shell_login_check()</span></code>
+in contrast to a normal usage as the HOME directory of the user.
+The <em>default</em> content is:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">root</span><span class="o">::</span><span class="mi">0</span><span class="o">:</span><span class="mi">0</span><span class="o">::::</span>
+</pre></div>
+</div>
+<p>so there is <em>no password required</em> for the <code class="docutils literal notranslate"><span class="pre">root</span></code> user.</p>
+</dd>
+<dt><code class="file docutils literal notranslate"><span class="pre">/etc/group</span></code></dt><dd><p>The format for each line is:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">group_name</span><span class="p">:</span><span class="n">password</span><span class="o">:</span><span class="n">GID</span><span class="o">:</span><span class="n">user_list</span>
+</pre></div>
+</div>
+<p>with colon separated fields.  The <code class="docutils literal notranslate"><span class="pre">user_list</span></code> is comma separated.  For
+more information refer to the Linux GROUP(5) man page.  In contrast to
+standard UNIX systems, this file is only readable and writeable for the
+user with an UID of zero by default.  The default content is</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">root</span><span class="o">::</span><span class="mi">0</span><span class="o">:</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="command-visibility-and-execution-permission">
+<h3><span class="section-number">2.4.3. </span>Command Visibility and Execution Permission<a class="headerlink" href="#command-visibility-and-execution-permission" title="Permalink to this heading">¶</a></h3>
+<p>Each command has:</p>
+<ul class="simple">
+<li><p>an owner,</p></li>
+<li><p>a group, and</p></li>
+<li><p>a read permission flag for the owner, the group and all other users, and</p></li>
+<li><p>an execution permission flag for the owner, the group and all other
+users.</p></li>
+</ul>
+<p>The read and write permission flags are stored in the command mode.  The read
+permission flags determine the visibility of the command for the current user.
+The execution permission flags determine the ability to execute a command for
+the current user.  These command properties can be displayed and changed with
+the:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cmdls</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmdchown</span></code>, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmdchmod</span></code></p></li>
+</ul>
+<p>commands.  The access is determined by the effective UID, the effective GID and
+the supplementary group IDs of the current user and follows the standard
+filesystem access procedure.</p>
+</section>
+<section id="add-crypt-3-formats">
+<h3><span class="section-number">2.4.4. </span>Add CRYPT(3) Formats<a class="headerlink" href="#add-crypt-3-formats" title="Permalink to this heading">¶</a></h3>
+<p>By default the <code class="docutils literal notranslate"><span class="pre">crypt_r()</span></code> function used by <code class="docutils literal notranslate"><span class="pre">rtems_shell_login_check()</span></code>
+supports only plain text passphrases.  Use <code class="docutils literal notranslate"><span class="pre">crypt_add_format()</span></code> to add more
+formats.  The following formats are available out of the box:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crypt_md5_format</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crypt_sha256_format</span></code>, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crypt_sha512_format</span></code>.</p></li>
+</ul>
+<p>An example follows:</p>
+<div class="highlight-c notranslate" id="index-0"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;crypt.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_formats</span><span class="p">(</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">crypt_add_format</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">crypt_md5_format</span><span class="w"> </span><span class="p">);</span>
+<span class="w">    </span><span class="n">crypt_add_format</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">crypt_sha512_format</span><span class="w"> </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="functions">
+<h2><span class="section-number">2.5. </span>Functions<a class="headerlink" href="#functions" title="Permalink to this heading">¶</a></h2>
+<p>This section describes the Shell related C functions which are publicly
+available related to initialization and configuration.</p>
+<section id="rtems-shell-init-initialize-the-shell">
+<h3><span class="section-number">2.5.1. </span>rtems_shell_init - Initialize the shell<a class="headerlink" href="#rtems-shell-init-initialize-the-shell" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-1"></span><dl id="index-2">
+<dt>CALLING SEQUENCE:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="nf">rtems_shell_init</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">          </span><span class="o">*</span><span class="n">task_name</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w">               </span><span class="n">task_stacksize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rtems_task_priority</span><span class="w">  </span><span class="n">task_priority</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">          </span><span class="o">*</span><span class="n">devname</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">                 </span><span class="n">forever</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">                 </span><span class="n">wait</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rtems_login_check</span><span class="w">    </span><span class="n">login_check</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+<dt>DIRECTIVE STATUS CODES:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SUCCESSFUL</span></code> - Shell task spawned successfully
+<em>others</em> - to indicate a failure condition</p>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This service creates a task with the specified characteristics to run the RTEMS
+Shell attached to the specified <code class="docutils literal notranslate"><span class="pre">devname</span></code>.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This method invokes the <code class="docutils literal notranslate"><span class="pre">rtems_task_create</span></code> and <code class="docutils literal notranslate"><span class="pre">rtems_task_start</span></code>
+directives and as such may return any status code that those directives may
+return.</p>
+<p>There is one POSIX key necessary for all shell instances together and one
+POSIX key value pair per instance. You should make sure that your RTEMS
+configuration accounts for these resources.</p>
+</dd>
+</dl>
+</section>
+<section id="rtems-shell-login-check-default-login-check-handler">
+<h3><span class="section-number">2.5.2. </span>rtems_shell_login_check - Default login check handler<a class="headerlink" href="#rtems-shell-login-check-default-login-check-handler" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-3"></span><dl id="index-4">
+<dt>CALLING SEQUENCE:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="nf">rtems_shell_login_check</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">passphrase</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+<dt>DIRECTIVE STATUS CODES:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> - login is allowed, and
+<code class="docutils literal notranslate"><span class="pre">false</span></code> - otherwise.</p>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This function checks if the specified passphrase is valid for the specified
+user.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>As a side-effect if the specified passphrase is valid for the specified
+user, this function:</p>
+<ul class="simple">
+<li><p>performs a filesystem change root operation to the directory of the
+specified user if the directory path is non-empty,</p></li>
+<li><p>changes the owner of the current shell device to the UID of the specified
+user,</p></li>
+<li><p>sets the real and effective UID of the current user environment to the
+UID of the specified user,</p></li>
+<li><p>sets the real and effective GID of the current user environment to the
+GID of the specified user, and</p></li>
+<li><p>sets the supplementary group IDs of the current user environment to the
+supplementary group IDs of the specified user.</p></li>
+</ul>
+<p>In case the filesystem change root operation fails, then the environment
+setup is aborted and <code class="docutils literal notranslate"><span class="pre">false</span></code> is returned.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="general_commands.html" class="btn btn-neutral float-right" title="3. General Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="preface.html" class="btn btn-neutral float-left" title="1. Preface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

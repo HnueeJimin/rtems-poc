@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Executive Summary &mdash; RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6] 8 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Introduction" href="introduction.html" />
+    <link rel="prev" title="RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Executive Summary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pre-qualification-overview">1.1. Pre-qualification Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#about-this-document">1.2. About this document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">1.3. Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#outlook">1.4. Outlook</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">2. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">3. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">4. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">5. Verification Activities Performed</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">6. Methods and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">7. Adherence to Design and Coding Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">8. Product and Process Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">9. Testing and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprs.html">10. SPRs and SW NCRs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="progress.html">11. References to Progress Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Executive Summary</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/summary.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="executive-summary">
+<span id="id1"></span><h1><span class="section-number">1. </span>Executive Summary<a class="headerlink" href="#executive-summary" title="Permalink to this heading"></a></h1>
+<section id="pre-qualification-overview">
+<h2><span class="section-number">1.1. </span>Pre-qualification Overview<a class="headerlink" href="#pre-qualification-overview" title="Permalink to this heading"></a></h2>
+<p>At a first stage, the scope has been to pre-qualify the open-source multicore
+Real-Time <a class="reference internal" href="glossary.html#term-OS"><span class="xref std std-term">OS</span></a> <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> for use (with software
+applications) in space missions according to <a class="reference internal" href="glossary.html#term-ECSS"><span class="xref std std-term">ECSS</span></a> cat. C,
+and then towards cat. B, by performing Independent Software Verification and Validation (ISVV) activities. In contrast to
+many other qualifications, the outcome is not a proprietary package
+licensed to be purchased, but a publicly available set of documents and test
+software, like the <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> code itself.</p>
+<p>As an additional outcome, a toolchain allowing to automatize parts of
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> pre-qualification is provided. It is supplemented by formal
+verification, which is required due to the probabilistic nature of task and
+core allocation in <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> systems. Therefore, Promela/SPIN is used to
+generate tests for critical parts of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> e.g. thread queue.
+An application case from Jena Optronics provides a reality-check of the
+qualification toolbox.</p>
+<p>The code basis used for the pre-qualification is identical to the public
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> 6.0/6.1 <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> version, but (for now) with a reduced set of
+supported controllers, namely Gaisler GR712RC and GR740, and a subset of
+interfaces of the RTEMS Classic API Guide, according to the most relevant needs of the space
+industry <span id="id2">[<a class="reference internal" href="zreferences.html#id208" title="Marcel Verhoef Sebastian Huber, José Valdez. Technical Note: Space Profile, Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jan 2021.">SH21</a>]</span>. The project is, however, designed to allow later
+extensions for other controllers and further interfaces (e.g. using ARM and
+RISC-V architectures) based on the automated testing infrastructure developed in
+this project.</p>
+<p><a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> has initially been developed in the 1980s for military systems and
+then continued as an open source community owned/driven project since more than
+25 years. A major step has been the recent introduction of the
+Symmetrical-Multiprocessing (<a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a>)-version <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> 5 which allows
+the efficient used of multicore processors. For the single-core version of
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> some recent proprietary and commercial qualification packages were
+created.</p>
+</section>
+<section id="about-this-document">
+<h2><span class="section-number">1.2. </span>About this document<a class="headerlink" href="#about-this-document" title="Permalink to this heading"></a></h2>
+<p>This document is the Software Product Assurance Milestone Report (SPAMR) for <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a>. It reviews and
+verifies that all project activities, documents, source code and binaries meet
+the rules of <a class="reference internal" href="glossary.html#term-ECSS"><span class="xref std std-term">ECSS</span></a> and adhere to project plans. The Qualification Data Package (QDP) includes the
+project results, all source code, documents, binaries, test-suites ready to
+build applications, re-run tests and work with qualification documentation, such
+as</p>
+<ul class="simple">
+<li><p>the verification activities performed</p></li>
+<li><p>the static code checker results form Coverity, CLANG, and CppCheck</p></li>
+<li><p>the product and process metrics</p></li>
+<li><p>the assessment of testing and validation activities and</p></li>
+<li><p>the software problem and none-conformance reports</p></li>
+</ul>
+<p>Please be aware that there exists two separate <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> documents, one for
+the qualification toolchain of this project (<code class="docutils literal notranslate"><span class="pre">SPAMR-013.pdf</span></code>) and one for
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> (<code class="docutils literal notranslate"><span class="pre">spamr.pdf</span></code>, the one you are reading). This is also the case
+for similar documents, e.g. the <a class="reference internal" href="glossary.html#term-SVR"><span class="xref std std-term">SVR</span></a> (<code class="docutils literal notranslate"><span class="pre">svr.pdf</span></code> for <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> and
+<code class="docutils literal notranslate"><span class="pre">SVR-307.pdf</span></code> for the toolchain). Parts of the documents are automatically
+generated by tools from the qualification toolchain.</p>
+<p>This project delivers four QDPs, two for Cobham Gaisler System-On-Chip GR712RC
+(LEON3 dual core) and two for the GR740 (LEON4 quad core), with a uni-processor
+and an <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> package compiled for each SoC (<code class="docutils literal notranslate"><span class="pre">sparc-gr712rc-smp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sparc-gr712rc-uni</span></code>, <code class="docutils literal notranslate"><span class="pre">sparc-gr740-smp</span></code>, and <code class="docutils literal notranslate"><span class="pre">sparc-gr740-uni</span></code>). Similarly,
+each Qualification Data Package (QDP) for <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> contains two parts: (1) the pre-qualified part of
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> according to the Space Profile <span id="id3">[<a class="reference internal" href="zreferences.html#id208" title="Marcel Verhoef Sebastian Huber, José Valdez. Technical Note: Space Profile, Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jan 2021.">SH21</a>]</span>, and (2) the not-qualified
+part of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a>. This permits to run certified and not qualified
+applications on the same system.</p>
+</section>
+<section id="results">
+<h2><span class="section-number">1.3. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading"></a></h2>
+<p>During the runtime of this pre-qualification, the Space Profile <span id="id4">[<a class="reference internal" href="zreferences.html#id210" title="Sebastian Huber and José Valdez. Technical Note: Space Profile, Release 6. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, Jun 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/technical-notes/tn-sp/tn-space-profile.pdf.">HV21</a>]</span> has
+been extended compared to its original version, and now contains some more
+frequently used features.</p>
+<p>All documents are completed (incl. <a class="reference internal" href="glossary.html#term-SUITR"><span class="xref std std-term">SUITR</span></a> and <a class="reference internal" href="glossary.html#term-SValR"><span class="xref std std-term">SValR</span></a> and the final
+reports). Specifications and tests are completed as well. Code coverage reached
+100% for the SMP mode.</p>
+<p>During the tests, a number of bugs in <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> – most in the scheduler –
+were identified and fixed. The patches for bugs and verification test have
+already been applied to the code base of the QDPs. Integrating those patches
+into the public <a class="reference internal" href="glossary.html#term-OSS"><span class="xref std std-term">OSS</span></a> <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> project (<a class="reference external" href="https://www.rtems.org/">https://www.rtems.org/</a>) is
+currently ongoing and will continue after the end of this pre-qualification.</p>
+<p>The tool-chain is completed, QDPs are regularly built on <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> hardware.
+All four <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> variants can be regularly and automatically build and
+tested.</p>
+<p>Fixes for Gaisler notes/”errata” have been integrated into the <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a>
+code and checked for completeness.
+Formal methods have been employed to model critical software parts and generate
+validation tests from those models. This work provides the ground to extend the
+formal models to further <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> core parts and ascertain their
+correctness with this approach in the future. More precisely, a test generation
+for <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> from Promela models has been developed. Modelling of Chains
+<a class="reference internal" href="glossary.html#term-API"><span class="xref std std-term">API</span></a> has been done as proof-of-concept, as well as the comprehensive
+modelling of Events Manager. The Modelling of the Thread Queues will be
+continued beyond the project finalisation.</p>
+<p>The application on a use-case software running on LEON3 2-core processor
+demonstrated a significant performance improvement compared to single-core
+operation of this software.</p>
+<p>One as also added the feature to run all tests on the user’s hardware and
+produce an <a class="reference internal" href="glossary.html#term-SVR"><span class="xref std std-term">SVR</span></a> document from that run to ease qualification of the
+user’s application.</p>
+<p>Lately, Independent Software Verification and Validation (ISVV) activities have been conducted on top of the previous
+pre-qualification efforts. The most impacting ISVV Findings have been
+addressed already, as listed in section 10.5 of the Software Configuration File (SCF) <span id="id5">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.
+Nevertheless, there are still ISVV Findings to be addressed, as listed in
+section 12 of the same document.</p>
+</section>
+<section id="outlook">
+<h2><span class="section-number">1.4. </span>Outlook<a class="headerlink" href="#outlook" title="Permalink to this heading"></a></h2>
+<p>The four pre-qualified QDPs will be made public available at
+<a class="reference external" href="https://rtems-qual.io.esa.int/">https://rtems-qual.io.esa.int/</a> as soon as
+ready.</p>
+<p>One started the process to set up a repository to make the qualification tool
+chain public available and also to set up a ticket system/bug tracker to permit
+users to report and track software problems which may be found after the end of
+this project. The corresponding links will be published via
+<a class="reference external" href="https://rtems-qual.io.esa.int/">https://rtems-qual.io.esa.int/</a>.</p>
+<p>While the QDPs provide a rather basic coverage with respect to different
+controllers and interfaces, they shall very much facilitate the setup of
+individual qualifications. On this basis, additional interfaces, drivers or BSPs
+for other controllers can be added. This can either be achieved with own effort
+or with the support of external experts and their experience in coding and
+testing. This shall allow a most effective and efficient qualification process.</p>
+<p>The consortium members are happy to answer questions on the QDPs and provide
+assistance and support.</p>
+<p>Finally, we like to thank all consortium members, to <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> and the
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> community for their support on this pre-qualification.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="introduction.html" class="btn btn-neutral float-right" title="2. Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

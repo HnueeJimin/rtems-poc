@@ -1,0 +1,140 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _SoftwareOverview:
+
+Software Overview
+*****************
+
+Function and Purpose
+====================
+
+The Real-Time Executive for Multiprocessor Systems (:term:`RTEMS`)
+is a multi-threaded, single address-space, real-time operating system with no
+kernel-space/user-space separation.  RTEMS is a reusable software component.
+Its purpose is to provide an :term:`API` to make services of an
+real-time operating system available to application developers.  The
+pre-qualified feature set of RTEMS provided by the :term:`QDP` is
+only a subset of features provided by mainline RTEMS.
+
+The pre-qualified feature set of RTEMS provided by the QDP is mostly limited to
+services of the Classic API, see RTEMS Classic API Guide
+:cite:`QDP:RTEMS:Classic`.  The programming languages :term:`C11`
+and :term:`C++14` are supported, however, not all functions of the
+corresponding standard libraries are available.  In general, third-party
+libraries are not covered by the pre-qualification activity.
+
+The following features are provided by the pre-qualified RTEMS of the QDP:
+
+- Thread synchronization and communication
+
+    - Mutexes with and without locking protocols
+
+    - Counting semaphores
+
+    - Binary semaphores
+
+    - Events
+
+    - Message queues
+
+    - Barriers
+
+    - :term:`Futex` (used by :term:`OpenMP` barriers)
+
+- Locking protocols
+
+    - Transitive Priority Inheritance
+
+    - :term:`OMIP` (SMP feature)
+
+    - Priority Ceiling
+
+    - :term:`MrsP` (SMP feature)
+
+- Scalable timer and timeout support
+
+- Lock-free timestamps (FreeBSD timecounters)
+
+- Responsive interrupt management
+
+- C11/C++11 :term:`TLS`
+
+- Link-time configurable schedulers
+
+    - Fixed-priority
+
+    - Job-level fixed-priority (:term:`EDF`)
+
+- Clustered scheduling (SMP feature)
+
+    - Flexible link-time configuration
+
+    - Job-level fixed-priority scheduler (:term:`EDF`) with support
+      for one-to-one and one-to-all thread to processor affinities (default SMP
+      scheduler)
+
+    - Fixed-priority scheduler
+
+- Focus on link-time application-specific configuration
+
+- Linker-set based initialization (similar to global C++ constructors)
+
+- Operating system uses fine-grained locking (SMP feature)
+
+- Thread pinning (SMP feature)
+
+- Dynamic memory allocator
+
+    - First-fit allocation, **no deallocation**
+
+- Clock driver
+
+- Serial input/output driver for test programs
+
+- Application runs in kernel-space and can access hardware directly
+
+Environmental Considerations
+============================
+
+The execution environment is defined by the :term:`target` and the
+boot loader which started the executable.  The executable consists of the
+application and the RTEMS services used by the application.
+
+Relation to Other Systems
+=========================
+
+In the Technical Specification the relation of RTEMS components to other
+systems is defined by interfaces in interface domains.  The main interface
+domain is the Application Programming Interface.  It contains all interfaces
+which an application developer may use to access services provided by RTEMS.
+Other interface domains are used by the API (implementation, devices, compiler
+extensions) or alter the API (user-provided defines, build options).  RTEMS
+implements interfaces specified externally, for example :term:`C11`
+and :term:`POSIX`.  The interface domains are specified in the
+Interface Control Document.
+
+.. _Constraints:
+
+Constraints
+===========
+
+The constraints in using RTEMS belong to roughly four categories.  Firstly, the
+application developer using RTEMS needs a host computer to run the software
+development tools.  It is recommended to do the software development on a
+modern Linux distribution.  For the details, see the Software Configuration
+File :cite:`QDP:SCF`.  Secondly, the executable consisting of the application
+and the used RTEMS services must fit into the memory provided by the
+:term:`target` system, for example the GR712RC
+:cite:`GR712RC:2020:UM` or the GR740 :cite:`GR740:2020:UM`.  For an overview of
+the memory usage of RTEMS components, see the Software Configuration File
+:cite:`QDP:SCF`.  Thirdly, the runtime performance of the RTMES services used
+by the application must meet the application performance requirements.  For an
+overview of performance characteristics of RTEMS services, see the Software
+Verification Report :cite:`QDP:SVR`.  Fourthly, the application developer must
+meet the usage constraints of the API.
+
+.. include:: ../include/constraints.rst

@@ -1,0 +1,384 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Software Project Management Approach
+************************************
+
+Management objectives and priorities
+====================================
+
+.. comment-closed
+.. (Sebastian Huber) Is an ordering in primary and secondary here really
+.. appropriate. The objectives are equally important.  What does "in the first
+.. place" mean?
+   (Manuel Coutinho) I think it is pretty clear the "one" goal of the project
+   is to pre-qualify RTEMS. The QT tool is to help to do that (among other 
+   possible uses in not-yet-know projects)
+
+The primary objective of the project is to produce a pre-qualified version of RTEMS with SMP multicore capabilities.
+The secondary objective is to produce a qualification toolchain that will help the current (and future) pre-qualifications.
+
+.. _section_Master_schedule:
+
+Master schedule
+===============
+
+.. _fig_gd:
+.. figure:: images/240900028-20210621-01.png
+    :width: 600
+    :align: center
+
+    Gantt diagram
+
+.. comment-closed
+.. (Andrew Butterfield) SRR/PDR dates need updating (SRR at least)
+.. (Manuel Coutinho) SRR and PDR dates were already updated in the table below. Also, the SDP only contains the initial plan. The progress reports will contain an updated schedule, otherwise we would have to continuously update the SDP. Can we close this?
+.. (Sebastian Huber) The diagram is just confusing if it has an out of date schedule.  PlantUML supports Gantt diagrams.  It would be easy to update it.
+   (Manuel Coutinho) ESA accepted the diagram (don't think there were RIDs about this).
+
+.. comment-closed
+.. (Sebastian Huber) Could we please use an ISO date format.
+.. (Manuel Coutinho) Feel free to change the format if you want.
+
+.. list-table:: Reviews and Milestones
+   :header-rows: 1
+
+   * - Review
+     - Milestone
+     - Date
+   * - KO
+     - \-
+     - 2019-02-13
+   * - SRR/SwRR
+     - \-
+     - 2020-05-29
+   * - PDR
+     - MS1
+     - 2020-05-29
+   * - DDR#1
+     - \-
+     - 2020-07-09
+   * - DDR#2
+     - MS2
+     - 2020-10-16
+   * - CDR
+     - MS3
+     - 2021-01-21
+   * - QR#1
+     - \-
+     - 2021-06-18
+   * - QR#2
+     - \-
+     - 2021-08-15
+   * - FR/AR
+     - MS4
+     - 2021-12-03
+
+Assumptions, dependencies and constraints
+=========================================
+
+Assumptions
+-----------
+
+**Assumption\-1**
+
+.. comment-closed
+.. (Sebastian Huber) "Level" vs. "criticality"
+.. (Manuel Coutinho) done.
+
+In the development of the Qualification of RTEMS SMP activities, following the ECSS E40/Q80 for criticality B, the ISVV activities are not foreseen.
+
+**Assumption\-2**
+
+Qualification RTEMS SMP has the objective of facilitating the qualification of the current RTEMS version. It shall support qualification of software using RTEMS-SMP as much as possible, but it may not provide a complete out-of-the shelf qualification for RTEMS
+
+**Assumption\-3**
+
+No software licenses are foreseen to be acquired in the development of this activity.
+The qualification environment shall be implemented using open and free software.
+
+**Assumption\-4**
+
+The automatic verifications are limited to:
+
+* Verify that the traceability tables are complete
+* Verify that inspections/analysis were done
+* Verify that the inspections/analysis are more recent than the items being verified
+* Verify that ECSS requirements were verified for the current version
+* Verify that SRS requirements were verified for the current version
+* Verify that the requirement standards reported violations have been justified
+* Verify that the design standards reported violations have been justified
+* Verify that the coding standards tool reported violations have been justified
+* Verify that the C code coverage report is inline with the expected 100% statement and decision coverage and if not there is a corresponding justification
+* Verify that the Assembly code coverage report (generated manually or by external tool) is inline with the expected 100% statement and decision coverage
+
+Other automatic verifications are defined in the Qualification Toolchain Software Requirements Specification, :cite:`QTSRS`.
+
+.. comment-closed
+.. (Andrew Butterfield) If we can automatically verify that an assembly code coverage report is inline with expected coverage, don't we have an automatic coverage
+.. detector for assembly, so we don't have to generate the report manually? Basically I don't know what it means to automatically verify
+.. a code coverage report if we cannot automatically generate code coverage? Or is checking a code coverage report way easier than generating one?
+.. (Manuel Coutinho) Am not sure I know what you are suggesting...We are not suggesting that you (Andrew) will verify the that the assembly coverage report is complete.
+.. This should be done by the tool (is more or less trivial to do so, just check that every line of code was executed and that every branch was taken
+.. with "true" or "false". The work (Action Item) for Lero is to check if it is possible to generate a code coverage stating that the lines are "executed"
+.. and the decision is also "executed". That is, give a sort of GCOV report but for assembly. Can we close this issue?
+.. (Andrew Butterfield)
+   I just thought that the ability to automatically check a report has the
+   correct coverage means you have the ability to automatically check
+   the correct coverage.
+   Given the tool you describe, why then is there a mention that the assembly
+   code coverage may be done manually?
+   Or is all you are doing is checking that the report says the coverage is 100%
+   Feel free to close in any case.
+   (Manuel Coutinho) If there is no tool that gives assembly code coverage then, as a last resort, it could be done manually. Hence the note.
+
+**Assumption\-5**
+
+Editing feature shall be performed outside qualification toolchain in order to not jeopardize the consistency of the results of the qualification
+
+.. comment-closed
+.. (Andrew Butterfield) what is an "editing feature" - editing what? how?
+.. (Manuel Coutinho) All of these assumptions are copy-paste from the proposal, so there shouldn't be anything new here. Editing means creating an editor
+.. (example, Netbeans, doorstop) from scratch inside the context of this project. Can we close this issue?
+.. (Sebastian Huber) Should this be added to the constraints of the toolchain SRS?
+   (Manuel Coutinho) How is this a constraint?
+.. (Sebastian Huber) Marcel asked for an editing feature for the toolchain
+.. inputs in the workshop. In this assumption you rule this out, so from my
+.. point of view this is a toolchain constraint. Not having an editing feature
+.. is all right from my point of view. We just have to make sure that all
+.. inputs can be done with standard editing tools.
+   (Manuel Coutinho) But this is already stated here as an assumption (instead
+   of a constraint). So I think it is already highlighted here that editing tools
+   are not inside the scope of the qualification toolchain.
+
+**Assumption\-6**
+
+ESA GRMON will be used in RTEMS SMP remotely
+
+**Assumption\-7**
+
+At most 2 static analysis tools will be integrated in the Qualification Toolchain.
+
+.. comment-closed
+.. (Andrew Butterfield) does this include anything that Task 3 might suggest?
+.. (Manuel Coutinho) The static analysis tools refer to Software Coding Standard tools and possibly also to code metrics tools. Can we close this issue?
+
+.. comment-closed
+.. (Andrew Butterfield) I believe that this may no longer be a true assumption?
+.. (Manuel Coutinho) Yes...java is sadly removed. I deleted assumption 8. Can we close this issue?
+
+Dependencies
+------------
+
+RTEMS has the following dependencies:
+
+* libgcc (at least for 64-bit multiplication and division)
+* mkprom (for starting up the board)
+
+Qualification toolchain has the following dependencies (not an exhaustive list):
+
+* Python >= 3
+
+Constraints
+-----------
+
+NA
+
+Work breakdown structure
+========================
+
+The figure below presents the Work Breakdown Structure of the work to be performed in the project.
+
+.. _fig_rswbs:
+.. figure:: images/rtems_smp_work_breakdown_structure.pdf
+    :width: 600
+    :align: center
+
+    RTEMS SMP Work Breakdown Structure
+
+After the contract is awarded all the tasks of the project are initialized in parallel.
+The task 1 (Qualification Toolchain) is made of three sub-tasks, task 1.1 (Specification of the Qualification Toolchain), task 1.2 (Architecture and Preliminary Implementation) and task 1.3 (Qualification Toolchain Development).
+The task 2 (RTEMS SMP Qualification Data Package) is made of three sub-task, task 2.1 (Analysis of RTEMS SMP), task 2.2 (RTEMS SMP Qualification) and task 2.3 (RTEMS SMP Qualification Documentation).
+The task 3 (RTEMS SMP Formal Verification) is formed by three sub-tasks, task 3.1 (Algorithm Selection), task 3.2 (Formal Verification Execution) and task 3.3 (Verification Report).
+The task 4 (RTEMS SMP Application Porting) is designed with three sub-tasks, task 4.1 (Application Description & Architecture), task 4.2 (Application Porting) and task 4.3 (Application Porting Report).
+The task 5 (Management, Configuration & Quality) is planned to have also three sub-tasks, task 5.1 (Management), task 5.2 (Configuration Management) and task 5.3 (Quality Management).
+
+In task 1 a qualification toolchain will be developed (mainly by EDISOFT) with the purpose of receiving as input a set of qualification artifacts (e.g. source code, ticket system, Git repository, sphinx documents) and creating a corresponding set of deliverables as required by the ECSS standard.
+Please refer to the figure above to the legends in the bottom left agenda for the task, sub-task and sub-sub-task consortium company attribution and responsibility.
+The task 1 will have an initial sub-task for the qualification tool specification, including a review of the state-of-the art tools, that could be included and adopted by the final qualification toolchain to be used in the qualification of RTEMS SMP, and the requirements specification of the final tool.
+The second phase will define the qualification toolchain architecture and will integrate all the tools in the framework to the support the development of the RTEMS SMP Qualification Data Package.
+
+Task 2 will develop the RTEMS SMP source code of the space profile and will produce the qualification data package.
+In the first subtask the consortium will produce the statement of compliance with the ECSS Q80/E40, defining the processes artifacts and tailoring to be taken into consideration in the qualification.
+It will analyse the impact of ECSS parallel standards, like, RTCA DO standards, IEC and ISO and it will study the impact of such standards in the development of the qualification.
+The RTEMS SMP current documentation and the RTEMS by EDISOFT documentation will be analysed. In this first sub-activity, the space profile will be defined in order to tailor the existing RTEMS by the community.
+The first sub-activity will have the participation of EDISOFT, embedded brains and Jena-Optronik.
+The second sub-activity will produce the tailored RTEMS source code, the correspondent test-suite and will provide the feedback to the qualification toolchain work package.
+It is led by embedded brains.
+The third sub-task will perform the space profile documentation and will execute the test-suite of the qualification toolchain.
+
+Task 3 will focus its activity in the definition of the RTEMS SMP algorithms to be used by the formal verification methods.
+It will execute the formal verification and will contribute to the final verification report within the formal verifications methods.
+This activity is led by Lero.
+
+Task 4 consists in performing the porting of the existing RVS3000 application to the RTEMS SMP, using all its capabilities, and trying to forecast and fulfill all the expected future technical specification requirements for an application in such a system.
+This activity will be led by Jena-Optronik.
+
+The final task is the task 5 for the management of the entire project, managing the configuration and to ensure the overall quality of the project.
+This activity is led by EDISOFT.
+
+It was initially foreseen that the tasks 1.3, 2.2 and 2.3 will be performed using Agile Methodology but due to project difficulties and delay this approach was abandoned and replaced by weekly meetings held to closely monitor the progress on the several tasks and to assure the coordination between the different teams.
+
+Risk management
+===============
+
+Risk management will be performed within the project.
+At a first step, the risk will be identified and assessed, then a decision and action will be defined (if applicable) and finally the risk is monitored, communicated and accepted.
+The communication of the risk will be provided to ESA through progress reports.
+
+Risks will be classified against the severity (Critical (C), Major (M) and Significant (S)) and probability (High (H), Medium (M) and Low (L)).
+The following table defines the meaning applied to the severity and probability:
+
+.. comment-closed
+.. (Sebastian Huber) Should this table use "Impact" instead of "Severity"?
+.. (Manuel Coutinho) Wikipedia "Once risks have been identified, they must 
+   then be assessed as to their potential severity of impact (generally a
+   negative impact, such as damage or loss) and to the probability of
+   occurrence." So I think both words are fine. Feel free to change if you 
+   want
+
+.. list-table:: Impact of consequence scoring scheme
+   :header-rows: 1
+
+   * - Score
+     - Severity
+     - Severity of consequence: impact on cost
+   * - C
+     - Critical
+     - Leads to termination of the project
+   * - M
+     - Major
+     - Project cost increase
+   * - S
+     - Significant
+     - Minimal or no impact
+
+.. list-table:: Probability of consequence scoring scheme
+   :header-rows: 1
+
+   * - Score
+     - Probability
+     - Probability of occurrence
+   * - H
+     - High
+     - Will occur frequently
+   * - M
+     - Medium
+     - Will occur sometimes
+   * - L
+     - Low
+     - Will almost never occur
+
+The risk index used is presented in the following table:
+
+.. list-table:: Risk index
+   :header-rows: 1
+   :stub-columns: 1
+
+   * - Probability / Impact
+     - S
+     - M
+     - C
+   * - H
+     - Low
+     - Medium
+     - High
+   * - M
+     - Low
+     - Medium
+     - High
+   * - L
+     - Low
+     - Low
+     - Medium
+
+The criteria to determine the actions to be taken based on the above matrix are:
+
+.. list-table:: Severity of consequence scoring scheme
+   :widths: 30, 20, 50
+   :header-rows: 1
+
+   * - Risk Impact / Probability
+     - Risk index
+     - Actions
+   * - CH, CM
+     - High
+     - Unacceptable risk: Implement new team process or change baseline – seek project management attention at appropriate high management level.
+   * - CL, MM, MH
+     - Medium
+     - Unacceptable risk: aggressively manage, consider alternative team process or baseline – seek attention at appropriate management level.
+   * - SH, SM, SL, ML
+     - Low
+     - Acceptable risk: control, monitor – seek responsible work package management attention.
+
+Within the step of decision and action on the risk, the process will be to decide if the risk is accepted, if not, reduction of risk strategy is applied and a recommendation for acceptance is provided.
+The risk is periodically monitored, communication is performed to ESA and finally, the risk is submitted for acceptance.
+
+Monitoring and controlling mechanisms
+=====================================
+
+RTEMS SMP project is monitored via progress reports, progress meetings and project reviews.
+
+Monthly progress reports are delivered to ESA to describe the status of the project.
+Progress meetings are held periodically to assess the status of the project.
+Project reviews are planned as described in section :numref:`%s <section_Master_schedule>`.
+
+As a result of meetings, actions items can be created and are stored and monitored as described in the SCMP :cite:`SCMP` deliverable.
+
+
+.. _section_staffing_plan:
+
+Staffing plan
+=============
+
+.. comment-closed
+.. (Sebastian Huber) Is the EDISOFT staff complete?
+   (Manuel Coutinho) At the moment yes.
+
+The following Figure illustrates the plan for the staff on the RTEMS SMP project.
+
+.. figure:: images/staff_plan.pdf
+    :width: 600
+    :align: center
+
+    Staff plan
+
+.. raw:: latex
+
+    \clearpage
+
+Software procurement process
+============================
+
+NA.
+
+Supplier management
+===================
+
+There are four suppliers in the project:
+
+.. comment-closed
+.. (Sebastian Huber) The company names are "embedded brains GmbH" and "Jena-Optronik GmbH".
+   (Manuel Coutinho) done.
+
+* embedded brains GmbH
+* Jena-Optronik GmbH
+* Lero
+* Cister
+
+EDISOFT is responsible for managing and coordinating the activities of the consortium.
+EDISOFT PM will coordinate the efforts with the respective PM of each supplier and monitor their progress.
+Phone calls are made as needed and on demand.
+
+All deliverables produced by the suppliers will be reviewed by EDISOFT team before being delivered to ESA.

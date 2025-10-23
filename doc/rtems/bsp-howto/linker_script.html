@@ -1,0 +1,783 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>3. Linker Script &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. Miscellaneous Support Files" href="miscellanous_support.html" />
+    <link rel="prev" title="2. Target Dependent Files" href="target_dependant_files.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="target_dependant_files.html">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="miscellanous_support.html">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-doxygen-bsp.html">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">3. </span>Linker Script</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="linker-script">
+<h1><span class="section-number">3. </span>Linker Script<a class="headerlink" href="#linker-script" title="Permalink to this heading">¶</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This chapter contains outdated and confusing information.</p>
+</div>
+<section id="what-is-a-linkcmds-file">
+<h2><span class="section-number">3.1. </span>What is a “linkcmds” file?<a class="headerlink" href="#what-is-a-linkcmds-file" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">linkcmds</span></code> file is a script which is passed to the linker at linking
+time.  This file describes the memory configuration of the board as needed to
+link the program.  Specifically it specifies where the code and data for the
+application will reside in memory.</p>
+<p>The format of the linker script is defined by the GNU Loader <code class="docutils literal notranslate"><span class="pre">ld</span></code> which is
+included as a component of the GNU Binary Utilities.  If you are using
+GNU/Linux, then you probably have the documentation installed already and are
+using these same tools configured for <em>native</em> use.  Please visit the Binutils
+project <a class="reference external" href="http://sourceware.org/binutils/">http://sourceware.org/binutils/</a> if you need more information.</p>
+</section>
+<section id="program-sections">
+<h2><span class="section-number">3.2. </span>Program Sections<a class="headerlink" href="#program-sections" title="Permalink to this heading">¶</a></h2>
+<p>An embedded systems programmer must be much more aware of the placement of
+their executable image in memory than the average applications programmer.  A
+program destined to be embedded as well as the target system have some specific
+properties that must be taken into account. Embedded machines often mean
+average performances and small memory usage.  It is the memory usage that
+concerns us when examining the linker command file.</p>
+<p>Two types of memories have to be distinguished:</p>
+<ul class="simple">
+<li><p>RAM - volatile offering read and write access</p></li>
+<li><p>ROM - non-volatile but read only</p></li>
+</ul>
+<p>Even though RAM and ROM can be found in every personal computer, one generally
+doesn’t care about them.  In a personal computer, a program is nearly always
+stored on disk and executed in RAM.  Things are a bit different for embedded
+targets: the target will execute the program each time it is rebooted or
+switched on.  The application program is stored in non-volatile memory such as
+ROM, PROM, EEPROM, or Flash. On the other hand, data processing occurs in RAM.</p>
+<p>This leads us to the structure of an embedded program.  In rough terms, an
+embedded program is made of sections.  It is the responsibility of the
+application programmer to place these sections in the appropriate place in
+target memory.  To make this clearer, if using the COFF object file format on
+the Motorola m68k family of microprocessors, the following sections will be
+present:</p>
+<ul class="simple">
+<li><p>code (<code class="docutils literal notranslate"><span class="pre">.text</span></code>) section:
+is the program’s code and it should not be modified.  This section may be
+placed in ROM.</p></li>
+<li><p>non-initialized data (<code class="docutils literal notranslate"><span class="pre">.bss</span></code>) section:
+holds uninitialized variables of the program. It can stay in RAM.</p></li>
+<li><p>initialized data (<code class="docutils literal notranslate"><span class="pre">.data</span></code>) section:
+holds the initialized program data which may be modified during the program’s
+life.  This means they have to be in RAM.  On the other hand, these variables
+must be set to predefined values, and those predefined values have to be
+stored in ROM.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Many programs and support libraries unknowingly assume that the <code class="docutils literal notranslate"><span class="pre">.bss</span></code>
+section and, possibly, the application heap are initialized to zero at
+program start.  This is not required by the ISO/ANSI C Standard but is such
+a common requirement that most BSPs do this.</p>
+</div>
+<p>That brings us up to the notion of the image of an executable: it consists of
+the set of the sections that together constitute the application.</p>
+</section>
+<section id="image-of-an-executable">
+<h2><span class="section-number">3.3. </span>Image of an Executable<a class="headerlink" href="#image-of-an-executable" title="Permalink to this heading">¶</a></h2>
+<p>As a program executable has many sections (note that the user can define their
+own, and that compilers define theirs without any notice), one has to specify
+the placement of each section as well as the type of memory (RAM or ROM) the
+sections will be placed into.  For instance, a program compiled for a Personal
+Computer will see all the sections to go to RAM, while a program destined to be
+embedded will see some of his sections going into the ROM.</p>
+<p>The connection between a section and where that section is loaded into memory
+is made at link time.  One has to let the linker know where the different
+sections are to be placed once they are in memory.</p>
+<p>The following example shows a simple layout of program sections.  With some
+object formats, there are many more sections but the basic layout is
+conceptually similar.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 52%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>.text</p></td>
+<td><p>RAM or ROM</p></td>
+</tr>
+<tr class="row-even"><td><p>.data</p></td>
+<td><p>RAM</p></td>
+</tr>
+<tr class="row-odd"><td><p>.bss</p></td>
+<td><p>RAM</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-linker-command-script">
+<h2><span class="section-number">3.4. </span>Example Linker Command Script<a class="headerlink" href="#example-linker-command-script" title="Permalink to this heading">¶</a></h2>
+<p>The GNU linker has a command language to specify the image format.  This
+command language can be quite complicated but most of what is required can be
+learned by careful examination of a well-documented example.  The following is
+a heavily commented version of the linker script used with the the <code class="docutils literal notranslate"><span class="pre">gen68340</span></code>
+BSP This file can be found at $BSP340_ROOT/startup/linkcmds.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*</span>
+<span class="cm"> *  Specify that the output is to be coff-m68k regardless of what the</span>
+<span class="cm"> *  native object format is.</span>
+<span class="cm"> */</span>
+<span class="n">OUTPUT_FORMAT</span><span class="p">(</span><span class="n">coff</span><span class="o">-</span><span class="n">m68k</span><span class="p">)</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Set the amount of RAM on the target board.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE: The default may be overridden by passing an argument to ld.</span>
+<span class="cm"> */</span>
+<span class="n">RamSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DEFINED</span><span class="p">(</span><span class="n">RamSize</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">RamSize</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="n">M</span><span class="p">;</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Set the amount of RAM to be used for the application heap.  Objects</span>
+<span class="cm"> *  allocated using malloc() come from this area.  Having a tight heap</span>
+<span class="cm"> *  size is somewhat difficult and multiple attempts to squeeze it may</span>
+<span class="cm"> *  be needed reducing memory usage is important.  If all objects are</span>
+<span class="cm"> *  allocated from the heap at system initialization time, this eases</span>
+<span class="cm"> *  the sizing of the application heap.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE 1: The default may be overridden by passing an argument to ld.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE 2: The TCP/IP stack requires additional memory in the Heap.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE 3: The GNAT/RTEMS run-time requires additional memory in</span>
+<span class="cm"> *  the Heap.</span>
+<span class="cm"> */</span>
+<span class="n">HeapSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DEFINED</span><span class="p">(</span><span class="n">HeapSize</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">HeapSize</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mh">0x10000</span><span class="p">;</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Set the size of the starting stack used during BSP initialization</span>
+<span class="cm"> *  until first task switch.  After that point, task stacks allocated</span>
+<span class="cm"> *  by RTEMS are used.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE: The default may be overridden by passing an argument to ld.</span>
+<span class="cm"> */</span>
+<span class="n">StackSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DEFINED</span><span class="p">(</span><span class="n">StackSize</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">StackSize</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mh">0x1000</span><span class="p">;</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Starting addresses and length of RAM and ROM.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  The addresses must be valid addresses on the board.  The</span>
+<span class="cm"> *  Chip Selects should be initialized such that the code addresses</span>
+<span class="cm"> *  are valid.</span>
+<span class="cm"> */</span>
+<span class="n">MEMORY</span><span class="w"> </span><span class="p">{</span>
+<span class="nl">ram</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ORIGIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x10000000</span><span class="p">,</span><span class="w"> </span><span class="n">LENGTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="n">M</span>
+<span class="nl">rom</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ORIGIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01000000</span><span class="p">,</span><span class="w"> </span><span class="n">LENGTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="n">M</span>
+<span class="p">}</span>
+<span class="cm">/*</span>
+<span class="cm"> *  This is for the network driver.  See the Networking documentation</span>
+<span class="cm"> *  for more details.</span>
+<span class="cm"> */</span>
+<span class="n">ETHERNET_ADDRESS</span><span class="w"> </span><span class="o">=</span>
+<span class="n">DEFINED</span><span class="p">(</span><span class="n">ETHERNET_ADDRESS</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">ETHERNET_ADDRESS</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mh">0xDEAD12</span><span class="p">;</span>
+<span class="cm">/*</span>
+<span class="cm"> *  The following defines the order in which the sections should go.</span>
+<span class="cm"> *  It also defines a number of variables which can be used by the</span>
+<span class="cm"> *  application program.</span>
+<span class="cm"> *</span>
+<span class="cm"> *  NOTE: Each variable appears with 1 or 2 leading underscores to</span>
+<span class="cm"> *        ensure that the variable is accessible from C code with a</span>
+<span class="cm"> *        single underscore.  Some object formats automatically add</span>
+<span class="cm"> *        a leading underscore to all C global symbols.</span>
+<span class="cm"> */</span>
+<span class="n">SECTIONS</span><span class="w"> </span><span class="p">{</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Make the RomBase variable available to the application.</span>
+<span class="cm"> */</span>
+<span class="n">_RamSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RamSize</span><span class="p">;</span>
+<span class="n">__RamSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RamSize</span><span class="p">;</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Boot PROM  - Set the RomBase variable to the start of the ROM.</span>
+<span class="cm"> */</span>
+<span class="nl">rom</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">_RomBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">__RomBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">rom</span>
+<span class="cm">/*</span>
+<span class="cm"> * Dynamic RAM - set the RamBase variable to the start of the RAM.</span>
+<span class="cm"> */</span>
+<span class="nl">ram</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">_RamBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">__RamBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Text (code) goes into ROM</span>
+<span class="cm"> */</span>
+<span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  Create a symbol for each object (.o).</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">CREATE_OBJECT_SYMBOLS</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  Put all the object files code sections here.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(.</span><span class="n">text</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span><span class="w">      </span><span class="cm">/*  go to a 16-byte boundary */</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  C++ constructors and destructors</span>
+<span class="cm">   *</span>
+<span class="cm">   *  NOTE:  See the CROSSGCC mailing-list FAQ for</span>
+<span class="cm">   *         more details about the &quot;\[......]&quot;.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">__CTOR_LIST__</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">   </span><span class="p">[......]</span>
+<span class="w">  </span><span class="n">__DTOR_END__</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  Declares where the .text section ends.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">etext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w"> </span><span class="n">_etext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">rom</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Exception Handler Frame section</span>
+<span class="cm"> */</span>
+<span class="p">.</span><span class="n">eh_fram</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(.</span><span class="n">eh_fram</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+<span class="cm">/*</span>
+<span class="cm"> *  GCC Exception section</span>
+<span class="cm"> */</span>
+<span class="p">.</span><span class="n">gcc_exc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(.</span><span class="n">gcc_exc</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Special variable to let application get to the dual-ported</span>
+<span class="cm"> *  memory.</span>
+<span class="cm"> */</span>
+<span class="nl">dpram</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">m340</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">_m340</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="mi">8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Initialized Data section goes in RAM</span>
+<span class="cm"> */</span>
+<span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">copy_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(.</span><span class="n">data</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">  </span><span class="n">_edata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">copy_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+<span class="cm">/*</span>
+<span class="cm"> *  Uninitialized Data section goes in ROM</span>
+<span class="cm"> */</span>
+<span class="p">.</span><span class="n">bss</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">  *  M68K specific: Reserve some room for the Vector Table</span>
+<span class="cm">  *  (256 vectors of 4 bytes).</span>
+<span class="cm">  */</span>
+<span class="w">  </span><span class="n">M68Kvec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">_M68Kvec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="mi">256</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">  *  Start of memory to zero out at initialization time.</span>
+<span class="cm">  */</span>
+<span class="w">  </span><span class="n">clear_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  Put all the object files uninitialized data sections</span>
+<span class="cm">   *  here.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(.</span><span class="n">bss</span><span class="p">)</span>
+<span class="w">  </span><span class="o">*</span><span class="p">(</span><span class="n">COMMON</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">  </span><span class="n">_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   *  Start of the Application Heap</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">_HeapStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">__HeapStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">HeapSize</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">  *  The Starting Stack goes after the Application Heap.</span>
+<span class="cm">  *  M68K stack grows down so start at high address.</span>
+<span class="cm">  */</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">StackSize</span><span class="p">;</span>
+<span class="w">  </span><span class="p">.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALIGN</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">  </span><span class="n">stack_init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">clear_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">  *  The RTEMS Executive Workspace goes here.  RTEMS</span>
+<span class="cm">  *  allocates tasks, stacks, semaphores, etc. from this</span>
+<span class="cm">  *  memory.</span>
+<span class="cm">  */</span>
+<span class="w">  </span><span class="n">_WorkspaceBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="w">  </span><span class="n">__WorkspaceBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.;</span>
+<span class="p">}</span><span class="w"> </span><span class="o">&gt;</span><span class="n">ram</span>
+</pre></div>
+</div>
+</section>
+<section id="initialized-data">
+<span id="id1"></span><h2><span class="section-number">3.5. </span>Initialized Data<a class="headerlink" href="#initialized-data" title="Permalink to this heading">¶</a></h2>
+<p>Now there’s a problem with the initialized data: the <code class="docutils literal notranslate"><span class="pre">.data</span></code> section has to
+be in RAM as this data may be modified during the program execution.  But how
+will the values be initialized at boot time?</p>
+<p>One approach is to place the entire program image in RAM and reload the image
+in its entirety each time the program is run.  This is fine for use in a debug
+environment where a high-speed connection is available between the development
+host computer and the target.  But even in this environment, it is cumbersome.</p>
+<p>The solution is to place a copy of the initialized data in a separate area of
+memory and copy it into the proper location each time the program is started.
+It is common practice to place a copy of the initialized <code class="docutils literal notranslate"><span class="pre">.data</span></code> section at
+the end of the code (<code class="docutils literal notranslate"><span class="pre">.text</span></code>) section in ROM when building a PROM image. The
+GNU tool <code class="docutils literal notranslate"><span class="pre">objcopy</span></code> can be used for this purpose.</p>
+<p>The following figure illustrates the steps a linked program goes through
+to become a downloadable image.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 8%" />
+<col style="width: 31%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>.data (RAM)</p></td>
+<td rowspan="3"></td>
+<td colspan="3"><p>.data (RAM)</p></td>
+<td rowspan="2"></td>
+</tr>
+<tr class="row-even"><td><p>.bss (RAM)</p></td>
+<td colspan="3"><p>.bss (RAM)</p></td>
+</tr>
+<tr class="row-odd"><td><p>.text (ROM)</p></td>
+<td colspan="3"><p>.text (ROM)</p></td>
+<td><p>.text</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>copy of .data (ROM)</p></td>
+<td></td>
+<td colspan="2"><p>copy of .data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Step 1</p></td>
+<td colspan="3"><p>Step 2</p></td>
+<td><p>Step 3</p></td>
+</tr>
+</tbody>
+</table>
+<p>In Step 1, the program is linked together using the BSP linker script.</p>
+<p>In Step 2, a copy is made of the <code class="docutils literal notranslate"><span class="pre">.data</span></code> section and placed after the
+<code class="docutils literal notranslate"><span class="pre">.text</span></code> section so it can be placed in PROM.  This step is done after the
+linking time.  There is an example of doing this in the file
+$RTEMS_ROOT/make/custom/gen68340.cfg:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># make a PROM image using objcopy</span>
+m68k-rtems-objcopy<span class="w"> </span>--adjust-section-vma<span class="w"> </span><span class="se">\</span>
+.data<span class="o">=</span><span class="sb">`</span>m68k-rtems-objdump<span class="w"> </span>--section-headers<span class="w"> </span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$@</span><span class="k">)</span>.exe<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;[...]&#39;</span><span class="sb">`</span><span class="w"> </span><span class="se">\</span>
+<span class="k">$(</span>basename<span class="w"> </span><span class="nv">$@</span><span class="k">)</span>.exe
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The address of the “copy of <code class="docutils literal notranslate"><span class="pre">.data</span></code> section” is created by extracting the
+last address in the <code class="docutils literal notranslate"><span class="pre">.text</span></code> section with an <code class="docutils literal notranslate"><span class="pre">awk</span></code> script.  The details
+of how this is done are not relevant.</p>
+</div>
+<p>Step 3 shows the final executable image as it logically appears in the target’s
+non-volatile program memory.  The board initialization code will copy the
+“”copy of <code class="docutils literal notranslate"><span class="pre">.data</span></code> section” (which are stored in ROM) to their reserved
+location in RAM.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="miscellanous_support.html" class="btn btn-neutral float-right" title="4. Miscellaneous Support Files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="target_dependant_files.html" class="btn btn-neutral float-left" title="2. Target Dependent Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

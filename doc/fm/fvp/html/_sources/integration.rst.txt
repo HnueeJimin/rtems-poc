@@ -1,0 +1,303 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 Trinity College Dublin
+
+.. _section_INTEGRATION:
+
+INTEGRATION
+***********
+
+There are two aspects to integration:
+the technical issue of how the formal tools join the toolchain
+and how their results enter the datapack;
+and the socio-technical issue of how the RTEMS community takes
+to the changes that might result to RTEMS coding practices.
+
+Integrating with Toolchain/DataPack
+===================================
+
+The key deliverable from Tasks 1&2 for Task 3
+that has been identified is the one that defines the qualification target :cite:`RQT_R1`.
+In particular a section in the "Work Items" chapter
+regarding requirements for build configurations,
+that states:
+
+    "Build configuration requirements define what needs to be built (libraries,
+    object files, test executables, etc.) and how (configuration option header
+    files, compiler flags, linker flags, etc.).  The goal is to generate build
+    files (Makefile or waf) and content for the Software Configuration File (SCF)
+    from it.  A YAML scheme needs to be defined for this purpose.""
+
+This probably needs to spelled out in more detail,
+but in any case we plan to to comply with these requirements.
+There is no obvious reason why we could not do so.
+
+It has been suggested that the best way to achieve integration
+between Task 3 deliverables and those of Tasks 1 and 2
+is to work iteratively with the agile process to be followed after
+the PDR, which will be fleshing out how the qualification toolchain
+will be build,
+and how the resulting data will be formatted for the datapack.
+
+Another relevant part of the qualification target :cite:`RQT_R1`
+is Section 6.5 "Work Packages".
+This starts with a diagram showing these mapped to sprints,
+from Sprint 0 to Sprint 20, summarised below.
+
+.. code-block:: none
+
+    Sprint 0 : Build System; Software User Manual (SUM)
+    Sprint 1 : Application Configuration ; SUITP ; SVS for TS
+    Sprint 2 Object Support ; Partition Manager
+    Sprint 3 : Barrier Manager
+    Sprint 4 : Event Manager
+    Sprint 5 : Timer Manager
+    Sprint 6 : Message Queue Manager
+    Sprint 7 : Extension Manager
+    Sprint 8 : Semaphore Manager
+    Sprint 9 : Task Manager
+    Sprint 10 : Scheduler Manager
+    Sprint 11 : Clock Manager
+    Sprint 12 : Rate Monotonic Manager
+    Sprint 13 : C Standard Support
+    Sprint 14 : System Initialization
+    Sprint 15 : System Termination
+    Sprint 16 : Software Configuration File (SCF) ; Software Reuse File (SRF)
+    Sprint 17 : Board Support Package ; SPARC Support
+    Sprint 18 : UART Driver ; GPIO Driver
+    Sprint 19 : SpaceWire Driver
+    Sprint 20 : MIL-STD-1553 Driver
+
+Initially these deal with basic infrastructure such as the Build System
+and Application Configuration (Sprints 0-1).
+We can see Task 3.2 keeping in close contact at this stage,
+ensuring that we can fit into whatever is being developed and deployed.
+Of interest here is what Task 3.2 should contribute to the SUM, SUITP and SVS.
+
+From Sprint 2 onwards,
+we find that Task 3.2 will diverge simply because we only consider a subset
+of algorithms.
+Additionally, the optimal order for us to address algorithms
+may not match that for Tasks 1.2 and 2.2 because our criteria differ.
+We would prefer to start with algorithms that are easy
+from a formal verification perspective,
+in order to get the tooling working properly within the toolchain,
+and ensure that reports so generated are of the correct form for the datapack.
+
+We propose that once the algorithms and tools for the first phase,
+up to the DDR are agreed,
+that we see how our activities can mesh with the sprints.
+
+
+RTEMS Community Integration
+===========================
+
+A series of queries were put to the RTEMS community
+during Task 3.1.
+The relevant email threads are archived
+and can be accessed as follows:
+
+**Code annotations:**
+
+    https://lists.rtems.org/pipermail/devel/2019-September/027656.html
+
+**Algorithms to be verified:**
+
+    https://lists.rtems.org/pipermail/devel/2019-August/027536.html
+
+**Installing Doorstop on OS X:**
+
+    https://lists.rtems.org/pipermail/users/2019-October/067199.html
+
+**Use of docker:**
+
+    https://lists.rtems.org/pipermail/users/2019-October/067236.html
+
+Since these discussions, subsequent experience with Doorstop
+has led to its use being discontinued,
+in favour of a custom solution developed within the consortium.
+We discuss code annotations and Docker below,
+while the issue of which algorithms to verify is handled
+in Section :numref:`%s <section_ALGORITHMS>`.
+
+Code Annotation
+---------------
+
+Some tools will require C-code with formal annotations on specific lines.
+Typical annotations include pre- and post-conditions,
+and loop invariants.
+They are usually implemented as specialised C comments.
+An exception to this is that the `modex` tool used to convert C code
+to Promela will convert C ``assert()`` statements
+into corresponding Promela assertions.
+
+Frama-C Annotations
+^^^^^^^^^^^^^^^^^^^
+
+The format of a Frama-C ACSL annotation is
+
+.. code-block:: c
+
+    /*@ ...... */
+
+
+Frama-C can obtain pre/post-conditions
+from either the .h or .c files.
+That is because it always runs a preprocessor first
+before doing any analysis.
+Loop invariants need to be placed in-situ,
+but we also note that quite a lot of RTEMS code
+is in .h files, as well as .c ones.
+
+Annotation Schemes
+^^^^^^^^^^^^^^^^^^
+
+In the proposal we identified three different ways
+to handle annotations:
+
+FULL
+
+    Full code annotation simply means that annotations required by
+    tools are inserted directly into the code at appropriate points.
+
+TAG
+
+    The locations in code that need annotations are marked
+    with a small discrete tag
+    (specialised comment, or specialised part of existing comment)
+    that uniquely identifies that code location.
+    These tags are keys into some form of repository
+    that associates annotations (one from each tool) with that location.
+    Using a tool means injecting the relevant annotations into the C-code
+    that is then passed to the tool for analysis.
+
+GHOST
+
+    No annotation is added to the C sources.
+    Instead, a separate copy of the code with annotations is kept
+    for use by tools.
+    For this to be practical,
+    there needs to be an automated way of mapping changes in
+    the main C sources back into the ghost copy.
+
+It became very clear that the GHOST proposal is unworkable.
+It seemed that TAG might be a good compromise
+regarding the level of intrusion posed by some annotations.
+
+
+Community Feedback
+^^^^^^^^^^^^^^^^^^
+
+An email,
+reproduced in Appendix :numref:`%s <subsection_CODEANNOTEAPP>`
+was sent to the devel@rtems.org mailing list.
+It assumed that the FULL scheme would meet resistance,
+and so proposed the TAG scheme, using Frama-C as an example.
+
+The first community response focused on Frama-C
+and reported on issues installing it,
+citing in particular the large number of packages that
+would be required.
+It also asked about the provenance of the Frama-C tool.
+
+The second community response was a high-level overview of issues
+in adding in new qualification tools in general.
+Many of these should ideally be addressed at the consortium level.
+However,
+a strong opinion was expressed that the FULL scheme is
+preferable to the TAG scheme,
+as the latter has more moving parts to go wrong,
+and the annotation contents require looking up
+a different file.
+However it was acknowledged that the FULL scheme could be problematic
+if it was decided,
+in the future perhaps,
+to use a number of tools that required code annotations,
+but which had different syntaxes.
+In this case, having a common TAG for a code location,
+which could then be used to access the appropriate annotation syntax.
+
+In a telephone call with Florent Kirchner and Loic Sorrenson of CEA,
+who maintain Frama-C,
+they talked about using the Frama-C plugin facility to support
+the linking of annotations from a specification written in ACSL
+into the relevant parts of the source code for analysis.
+This raises the interesting question of whether it is possible
+to use the traceability features of the qualification toolchain
+to support annotation management.
+
+Our current position, having considered and replied to the above,
+is to point that these annotations are most likely to only be
+applied to stable, critical code,
+and should be applied in the first instance using the FULL scheme,
+in a limited setting, before deciding if in fact TAG is better.
+
+The current state of this email thread can be viewed at
+
+    https://lists.rtems.org/pipermail/devel/2019-September/027656.html
+
+
+Docker
+------
+
+Using Docker
+^^^^^^^^^^^^
+
+It has been agreed that the consortium will use Docker containers
+(https://docker.com/)
+to distribute all tools.
+The issue then naturally arises is if Docker is acceptable
+to the RTEMS user community.
+The simple answer is, it is not.
+
+An email regarding this matter to ``users@rtems.org``
+elicited a response that containerisation is fine for third-party material,
+but is not OK for mainstream RTEMS software and tools.
+A key principles are those of "host independence" and "reproducible builds".
+Some discussion also took place on the RTEMS-SMP Technical mailing list.
+
+The current state of
+
+
+The email thread is archived at
+
+https://lists.rtems.org/pipermail/users/2019-October/067236.html
+
+and
+
+https://lists.rtems.org/pipermail/users/2019-November/067269.html
+
+The latter link is my round-up of the discussion for RTEMS users.
+
+
+
+.. _subsubsection_FutureCI:
+
+Future CI Issues
+----------------
+
+One way to handle the issue of divergence between code
+and annotations if the TAG scheme is used,
+would be simply that the standard CI process of RTEMS,
+expanded to re-run formal verification checks,
+would flag any divergences.
+However, this presents a long term issue for RTEMS community.
+This issue was flagged  during the consultation with the community
+regarding code annotations.
+For example, using Frama-C requires the OCaml compiler
+and the ``opam`` package manager,
+which will then install over a hundred packages.
+The following two long-term issues arise.
+
+    1. Keeping annotations and code aligned requires a maintainer
+       with formal expertise.
+       Who will play this role once the RTEMS-SMP-Q activity is complete?
+
+    2. Some of the tools we might want to use can be quite
+       costly in terms of storage and computation power.
+       The resources available for CI at ``rtems.org`` are limited.
+       Is there a long-term solution to ensure that sufficient CI
+       computing power can be made available?
+
+Does it make sense for there to be a separate CI platform that
+does the heavier qualification re-runs?

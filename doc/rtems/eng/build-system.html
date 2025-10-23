@@ -1,0 +1,1328 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>10. BSP Build System &mdash; RTEMS Software Engineering 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="11. Software Release Management" href="release-mgmt.html" />
+    <link rel="prev" title="9.6. Promela to C Refinement" href="fv/refinement.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Software Engineering
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mission.html">2. RTEMS Project Mission Statement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mission.html#free-software-project">2.1. Free Software Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission.html#design-and-development-goals">2.2. Design and Development Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission.html#open-development-environment">2.3. Open Development Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stakeholders.html">3. RTEMS Stakeholders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prequalification.html">4. Introduction to Pre-Qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="prequalification.html#stakeholder-involvement">4.1. Stakeholder Involvement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="req/index.html">5. Software Requirements Engineering</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="req/req-for-req.html">5.1. Requirements for Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#reqengident">5.1.1. Identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#level-of-requirements">5.1.2. Level of Requirements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/req-for-req.html#absolute-requirements">5.1.2.1. Absolute Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/req-for-req.html#absolute-prohibitions">5.1.2.2. Absolute Prohibitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/req-for-req.html#recommendations">5.1.2.3. Recommendations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/req-for-req.html#permissions">5.1.2.4. Permissions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/req-for-req.html#possibilities-and-capabilities">5.1.2.5. Possibilities and Capabilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#syntax">5.1.3. Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#wording-restrictions">5.1.4. Wording Restrictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#separate-requirements">5.1.5. Separate Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#conflict-free-requirements">5.1.6. Conflict Free Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#use-of-project-specific-terms-and-abbreviations">5.1.7. Use of Project-Specific Terms and Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#justification-of-requirements">5.1.8. Justification of Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#requirement-validation">5.1.9. Requirement Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/req-for-req.html#resources-and-performance">5.1.10. Resources and Performance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="req/items.html">5.2. Specification Items</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/items.html#specification-item-hierarchy">5.2.1. Specification Item Hierarchy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/items.html#specification-item-types">5.2.2. Specification Item Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#root-item-type">5.2.2.1. Root Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-item-type">5.2.2.2. Build Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-ada-test-program-item-type">5.2.2.3. Build Ada Test Program Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-bsp-item-type">5.2.2.4. Build BSP Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-configuration-file-item-type">5.2.2.5. Build Configuration File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-configuration-header-item-type">5.2.2.6. Build Configuration Header Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-group-item-type">5.2.2.7. Build Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-library-item-type">5.2.2.8. Build Library Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-objects-item-type">5.2.2.9. Build Objects Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-item-type">5.2.2.10. Build Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-script-item-type">5.2.2.11. Build Script Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-start-file-item-type">5.2.2.12. Build Start File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-test-program-item-type">5.2.2.13. Build Test Program Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#constraint-item-type">5.2.2.14. Constraint Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#glossary-item-type">5.2.2.15. Glossary Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#glossary-group-item-type">5.2.2.16. Glossary Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#glossary-term-item-type">5.2.2.17. Glossary Term Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-item-type">5.2.2.18. Interface Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-group-item-type">5.2.2.19. Application Configuration Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-option-item-type">5.2.2.20. Application Configuration Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-feature-enable-option-item-type">5.2.2.21. Application Configuration Feature Enable Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-feature-option-item-type">5.2.2.22. Application Configuration Feature Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-value-option-item-type">5.2.2.23. Application Configuration Value Option Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-item-type">5.2.2.24. Interface Compound Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-define-item-type">5.2.2.25. Interface Define Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-domain-item-type">5.2.2.26. Interface Domain Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-enum-item-type">5.2.2.27. Interface Enum Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-enumerator-item-type">5.2.2.28. Interface Enumerator Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-forward-declaration-item-type">5.2.2.29. Interface Forward Declaration Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-function-or-macro-item-type">5.2.2.30. Interface Function or Macro Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-group-item-type">5.2.2.31. Interface Group Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-header-file-item-type">5.2.2.32. Interface Header File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-typedef-item-type">5.2.2.33. Interface Typedef Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-unspecified-header-file-item-type">5.2.2.34. Interface Unspecified Header File Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-unspecified-item-type">5.2.2.35. Interface Unspecified Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-variable-item-type">5.2.2.36. Interface Variable Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-block-item-type">5.2.2.37. Register Block Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#proxy-item-types">5.2.2.38. Proxy Item Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-item-type">5.2.2.39. Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#functional-requirement-item-type">5.2.2.40. Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-item-type">5.2.2.41. Action Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#generic-functional-requirement-item-type">5.2.2.42. Generic Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#non-functional-requirement-item-type">5.2.2.43. Non-Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#design-group-requirement-item-type">5.2.2.44. Design Group Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#design-target-item-type">5.2.2.45. Design Target Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#generic-non-functional-requirement-item-type">5.2.2.46. Generic Non-Functional Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-environment-item-type">5.2.2.47. Runtime Measurement Environment Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-performance-requirement-item-type">5.2.2.48. Runtime Performance Requirement Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-validation-item-type">5.2.2.49. Requirement Validation Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-validation-method">5.2.2.50. Requirement Validation Method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-test-item-type">5.2.2.51. Runtime Measurement Test Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-item-type">5.2.2.52. Specification Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-case-item-type">5.2.2.53. Test Case Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-platform-item-type">5.2.2.54. Test Platform Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-procedure-item-type">5.2.2.55. Test Procedure Item Type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-suite-item-type">5.2.2.56. Test Suite Item Type</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req/items.html#specification-attribute-sets-and-value-types">5.2.3. Specification Attribute Sets and Value Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-boolean-expression">5.2.3.1. Action Requirement Boolean Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-condition">5.2.3.2. Action Requirement Condition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-expression">5.2.3.3. Action Requirement Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-expression-condition-set">5.2.3.4. Action Requirement Expression Condition Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-expression-state-name">5.2.3.5. Action Requirement Expression State Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-expression-state-set">5.2.3.6. Action Requirement Expression State Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-name">5.2.3.7. Action Requirement Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-skip-reasons">5.2.3.8. Action Requirement Skip Reasons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-state">5.2.3.9. Action Requirement State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-transition">5.2.3.10. Action Requirement Transition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-transition-post-condition-state">5.2.3.11. Action Requirement Transition Post-Condition State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-transition-post-conditions">5.2.3.12. Action Requirement Transition Post-Conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-transition-pre-condition-state-set">5.2.3.13. Action Requirement Transition Pre-Condition State Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#action-requirement-transition-pre-conditions">5.2.3.14. Action Requirement Transition Pre-Conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#application-configuration-option-name">5.2.3.15. Application Configuration Option Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#boolean-or-integer-or-string">5.2.3.16. Boolean or Integer or String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-assembler-option">5.2.3.17. Build Assembler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-c-compiler-option">5.2.3.18. Build C Compiler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-c-preprocessor-option">5.2.3.19. Build C Preprocessor Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#spectypebuildcxxcompileroption">5.2.3.20. Build C++ Compiler Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-dependency-conditional-link-role">5.2.3.21. Build Dependency Conditional Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-dependency-link-role">5.2.3.22. Build Dependency Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-include-path">5.2.3.23. Build Include Path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-install-directive">5.2.3.24. Build Install Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-install-path">5.2.3.25. Build Install Path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-link-static-library-directive">5.2.3.26. Build Link Static Library Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-linker-option">5.2.3.27. Build Linker Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-action">5.2.3.28. Build Option Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-c-compiler-check-action">5.2.3.29. Build Option C Compiler Check Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#spectypebuildoptioncxxcompilercheckaction">5.2.3.30. Build Option C++ Compiler Check Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-default-value">5.2.3.31. Build Option Default Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-name">5.2.3.32. Build Option Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-set-test-state-action">5.2.3.33. Build Option Set Test State Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-option-value">5.2.3.34. Build Option Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-source">5.2.3.35. Build Source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-target">5.2.3.36. Build Target</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-test-state">5.2.3.37. Build Test State</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-use-after-directive">5.2.3.38. Build Use After Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#build-use-before-directive">5.2.3.39. Build Use Before Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#constraint-link-role">5.2.3.40. Constraint Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#copyright">5.2.3.41. Copyright</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#enabled-by-expression">5.2.3.42. Enabled-By Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#external-document-reference">5.2.3.43. External Document Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#external-file-reference">5.2.3.44. External File Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#external-reference">5.2.3.45. External Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#function-implementation-link-role">5.2.3.46. Function Implementation Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#generic-external-reference">5.2.3.47. Generic External Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#glossary-membership-link-role">5.2.3.48. Glossary Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#integer-or-string">5.2.3.49. Integer or String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-brief-description">5.2.3.50. Interface Brief Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-definition-kind">5.2.3.51. Interface Compound Definition Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-member-compound">5.2.3.52. Interface Compound Member Compound</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-member-declaration">5.2.3.53. Interface Compound Member Declaration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-member-definition">5.2.3.54. Interface Compound Member Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-member-definition-directive">5.2.3.55. Interface Compound Member Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-compound-member-definition-variant">5.2.3.56. Interface Compound Member Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-definition">5.2.3.57. Interface Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-definition-directive">5.2.3.58. Interface Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-definition-variant">5.2.3.59. Interface Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-description">5.2.3.60. Interface Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-enabled-by-expression">5.2.3.61. Interface Enabled-By Expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-enum-definition-kind">5.2.3.62. Interface Enum Definition Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-enumerator-link-role">5.2.3.63. Interface Enumerator Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-function-link-role">5.2.3.64. Interface Function Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-function-or-macro-definition">5.2.3.65. Interface Function or Macro Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-function-or-macro-definition-directive">5.2.3.66. Interface Function or Macro Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-function-or-macro-definition-variant">5.2.3.67. Interface Function or Macro Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-group-identifier">5.2.3.68. Interface Group Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-group-membership-link-role">5.2.3.69. Interface Group Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-hidden-group-membership-link-role">5.2.3.70. Interface Hidden Group Membership Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-include-link-role">5.2.3.71. Interface Include Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-notes">5.2.3.72. Interface Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-parameter">5.2.3.73. Interface Parameter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-parameter-direction">5.2.3.74. Interface Parameter Direction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-placement-link-role">5.2.3.75. Interface Placement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-return-directive">5.2.3.76. Interface Return Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-return-value">5.2.3.77. Interface Return Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#interface-target-link-role">5.2.3.78. Interface Target Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#link">5.2.3.79. Link</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#name">5.2.3.80. Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#optional-floating-point-number">5.2.3.81. Optional Floating-Point Number</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#optional-integer">5.2.3.82. Optional Integer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#optional-string">5.2.3.83. Optional String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#performance-runtime-limits-link-role">5.2.3.84. Performance Runtime Limits Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#placement-order-link-role">5.2.3.85. Placement Order Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#proxy-member-link-role">5.2.3.86. Proxy Member Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-bits-definition">5.2.3.87. Register Bits Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-bits-definition-directive">5.2.3.88. Register Bits Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-bits-definition-variant">5.2.3.89. Register Bits Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-block-include-role">5.2.3.90. Register Block Include Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-block-member-definition">5.2.3.91. Register Block Member Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-block-member-definition-directive">5.2.3.92. Register Block Member Definition Directive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-block-member-definition-variant">5.2.3.93. Register Block Member Definition Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-definition">5.2.3.94. Register Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#register-name">5.2.3.95. Register Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-design-group-identifier">5.2.3.96. Requirement Design Group Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-refinement-link-role">5.2.3.97. Requirement Refinement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-text">5.2.3.98. Requirement Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#requirement-validation-link-role">5.2.3.99. Requirement Validation Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-environment-name">5.2.3.100. Runtime Measurement Environment Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-environment-table">5.2.3.101. Runtime Measurement Environment Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-parameter-set">5.2.3.102. Runtime Measurement Parameter Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-request-link-role">5.2.3.103. Runtime Measurement Request Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-value-kind">5.2.3.104. Runtime Measurement Value Kind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-measurement-value-table">5.2.3.105. Runtime Measurement Value Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#runtime-performance-parameter-set">5.2.3.106. Runtime Performance Parameter Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#sha256-hash-value">5.2.3.107. SHA256 Hash Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#spdx-license-identifier">5.2.3.108. SPDX License Identifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-attribute-set">5.2.3.109. Specification Attribute Set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-attribute-value">5.2.3.110. Specification Attribute Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-boolean-value">5.2.3.111. Specification Boolean Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-explicit-attributes">5.2.3.112. Specification Explicit Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-floating-point-assert">5.2.3.113. Specification Floating-Point Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-floating-point-value">5.2.3.114. Specification Floating-Point Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-generic-attributes">5.2.3.115. Specification Generic Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-information">5.2.3.116. Specification Information</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-integer-assert">5.2.3.117. Specification Integer Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-integer-value">5.2.3.118. Specification Integer Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-list">5.2.3.119. Specification List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-mandatory-attributes">5.2.3.120. Specification Mandatory Attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-member-link-role">5.2.3.121. Specification Member Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-refinement-link-role">5.2.3.122. Specification Refinement Link Role</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-string-assert">5.2.3.123. Specification String Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#specification-string-value">5.2.3.124. Specification String Value</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-case-action">5.2.3.125. Test Case Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-case-check">5.2.3.126. Test Case Check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-context-member">5.2.3.127. Test Context Member</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-header">5.2.3.128. Test Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-run-parameter">5.2.3.129. Test Run Parameter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#test-support-method">5.2.3.130. Test Support Method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#uid">5.2.3.131. UID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/items.html#unit-test-link-role">5.2.3.132. Unit Test Link Role</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="req/traceability.html">5.3. Traceability of Specification Items</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/traceability.html#history-of-specification-items">5.3.1. History of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/traceability.html#backward-traceability-of-specification-items">5.3.2. Backward Traceability of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/traceability.html#forward-traceability-of-specification-items">5.3.3. Forward Traceability of Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/traceability.html#traceability-between-software-requirements-architecture-and-design">5.3.4. Traceability between Software Requirements, Architecture and Design</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="req/management.html">5.4. Requirement Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/management.html#change-control-board">5.4.1. Change Control Board</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/management.html#add-a-requirement">5.4.2. Add a Requirement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/management.html#modify-a-requirement">5.4.3. Modify a Requirement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/management.html#mark-a-requirement-as-obsolete">5.4.4. Mark a Requirement as Obsolete</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="req/tooling.html">5.5. Tooling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/tooling.html#tool-requirements">5.5.1. Tool Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/tooling.html#tool-evaluation">5.5.2. Tool Evaluation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/tooling.html#best-available-tool-doorstop">5.5.3. Best Available Tool - Doorstop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/tooling.html#custom-requirements-management-tool">5.5.4. Custom Requirements Management Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="req/howto.html">5.6. How-To</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#getting-started">5.6.1. Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#view-the-specification-graph">5.6.2. View the Specification Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#generate-files-from-specification-items">5.6.3. Generate Files from Specification Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#application-configuration-options">5.6.4. Application Configuration Options</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#modify-an-existing-group">5.6.4.1. Modify an Existing Group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#modify-an-existing-option">5.6.4.2. Modify an Existing Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#add-a-new-group">5.6.4.3. Add a New Group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#add-a-new-option">5.6.4.4. Add a New Option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#generate-content-after-changes">5.6.4.5. Generate Content after Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#glossary-specification">5.6.5. Glossary Specification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#interface-specification">5.6.6. Interface Specification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#specify-an-api-header-file">5.6.6.1. Specify an API Header File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#specify-an-api-element">5.6.6.2. Specify an API Element</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#requirements-depending-on-build-configuration-options">5.6.7. Requirements Depending on Build Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#requirements-depending-on-application-configuration-options">5.6.8. Requirements Depending on Application Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#action-requirements">5.6.9. Action Requirements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#example">5.6.9.1. Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#pre-condition-templates">5.6.9.2. Pre-Condition Templates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="req/howto.html#post-condition-templates">5.6.9.3. Post-Condition Templates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#validation-test-guidelines">5.6.10. Validation Test Guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="req/howto.html#verify-the-specification-items">5.6.11. Verify the Specification Items</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="management.html">6. Software Development Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vc-users.html">6.1. Software Development (Git Users)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#browse-the-git-repository-online">6.1.1. Browse the Git Repository Online</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#using-the-git-repository">6.1.2. Using the Git Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#making-changes">6.1.3. Making Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#working-with-branches">6.1.4. Working with Branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#viewing-changes">6.1.5. Viewing Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#reverting-changes">6.1.6. Reverting Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#git-reset">6.1.7. git reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#git-revert">6.1.8. git revert</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#merging-changes">6.1.9. Merging Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#rebasing">6.1.10. Rebasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#accessing-a-developer-s-repository">6.1.11. Accessing a Developer’s Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#commit-message-guidance">6.1.12. Commit Message Guidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#creating-a-patch">6.1.13. Creating a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#submitting-a-patch">6.1.14. Submitting a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#configuring-git-send-email-to-use-gmail">6.1.15. Configuring git send-email to use Gmail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#sending-email">6.1.16. Sending Email</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#troubleshooting">6.1.17. Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#manage-your-code">6.1.18. Manage Your Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#private-servers">6.1.19. Private Servers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-users.html#learn-more-about-git">6.1.20. Learn more about Git</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="vc-authors.html">6.2. Software Development (Git Writers)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#ssh-access">6.2.1. SSH Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#personal-repository">6.2.2. Personal Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#create-a-personal-repository">6.2.3. Create a personal repository</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#check-your-setup">6.2.3.1. Check your setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#push-commits-to-personal-repo-master-from-local-master">6.2.3.2. Push commits to personal repo master from local master</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#push-a-branch-onto-personal-repo">6.2.3.3. Push a branch onto personal repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#update-from-upstream-master-rtems-head">6.2.3.4. Update from upstream master (RTEMS head)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#migrate-a-personal-repository-to-top-level">6.2.4. Migrate a Personal Repository to top-level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#git-push-configuration">6.2.5. GIT Push Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#pull-a-developer-s-repo">6.2.6. Pull a Developer’s Repo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#committing">6.2.7. Committing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#ticket-updates">6.2.7.1. Ticket Updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vc-authors.html#commands">6.2.7.2. Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#pushing-multiple-commits">6.2.8. Pushing Multiple Commits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vc-authors.html#ooops">6.2.9. Ooops!</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="coding.html">6.3. Coding Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="coding-conventions.html">6.3.1. Coding Conventions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#source-documentation">6.3.1.1. Source Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#licenses">6.3.1.2. Licenses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#language-and-compiler">6.3.1.3. Language and Compiler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#readability">6.3.1.4. Readability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#robustness">6.3.1.5. Robustness</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#portability">6.3.1.6. Portability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#maintainability">6.3.1.7. Maintainability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#performance">6.3.1.8. Performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#miscellaneous">6.3.1.9. Miscellaneous</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#header-files">6.3.1.10. Header Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#layering">6.3.1.11. Layering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#exceptions-to-the-rules">6.3.1.12. Exceptions to the Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-conventions.html#tools">6.3.1.13. Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="coding-formatting.html">6.3.2. Formatting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coding-formatting.html#rules">6.3.2.1. Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-formatting.html#eighty-character-line-limit">6.3.2.2. Eighty Character Line Limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-formatting.html#breaking-long-lines">6.3.2.3. Breaking Long Lines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="coding-deprecating.html">6.3.3. Deprectating Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-doxygen.html">6.3.4. Doxygen Guidelines</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#group-names">6.3.4.1. Group Names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#use-groups">6.3.4.2. Use Groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#files">6.3.4.3. Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#type-definitions">6.3.4.4. Type Definitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#function-declarations">6.3.4.5. Function Declarations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-doxygen.html#header-file-examples">6.3.4.6. Header File Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="coding-file-hdr.html">6.3.5. File Templates</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#copyright-and-license-block">6.3.5.1. Copyright and License Block</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#c-c-header-file-template">6.3.5.2. C/C++ Header File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#c-c-assembler-source-file-template">6.3.5.3. C/C++/Assembler Source File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#python-file-template">6.3.5.4. Python File Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#shell-scripts">6.3.5.5. Shell Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coding-file-hdr.html#restructuredtext-file-template">6.3.5.6. reStructuredText File Template</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="coding-naming.html">6.3.6. Naming Rules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coding-naming.html#general-rules">6.3.6.1. General Rules</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="doc-guide.html">6.4. Documentation Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="doc-guide.html#application-configuration-options">6.4.1. Application Configuration Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python-devel.html">6.5. Python Development Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#python-language-versions">6.5.1. Python Language Versions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#python-code-formatting">6.5.2. Python Code Formatting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#static-analysis-tools">6.5.3. Static Analysis Tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#type-annotations">6.5.4. Type Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#testing">6.5.5. Testing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python-devel.html#test-organization">6.5.5.1. Test Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#documentation">6.5.6. Documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#existing-code">6.5.7. Existing Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python-devel.html#third-party-code">6.5.8. Third-Party Code</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="change-management.html">6.6. Change Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="issue-tracking.html">6.7. Issue Tracking</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="test-plan.html">7. Software Test Plan Assurance and Procedures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="test-plan.html#testing-and-coverage">7.1. Testing and Coverage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="test-suites.html">7.1.1. Test Suites</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="test-suites.html#legacy-test-suites">7.1.1.1. Legacy Test Suites</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tester.html">7.1.2. RTEMS Tester</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="test-framework.html">8. Software Test Framework</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="test-framework.html#the-rtems-test-framework">8.1. The RTEMS Test Framework</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#nomenclature">8.1.1. Nomenclature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-cases">8.1.2. Test Cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-fixture">8.1.3. Test Fixture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-case-planning">8.1.4. Test Case Planning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-case-resource-accounting">8.1.5. Test Case Resource Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-case-scoped-dynamic-memory">8.1.6. Test Case Scoped Dynamic Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-case-destructors">8.1.7. Test Case Destructors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-checks">8.1.8. Test Checks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#test-check-variant-conventions">8.1.8.1. Test Check Variant Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#test-check-parameter-conventions">8.1.8.2. Test Check Parameter Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#test-check-condition-conventions">8.1.8.3. Test Check Condition Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#test-check-type-conventions">8.1.8.4. Test Check Type Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#integers">8.1.8.5. Integers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#boolean-expressions">8.1.8.6. Boolean Expressions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#generic-types">8.1.8.7. Generic Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#pointers">8.1.8.8. Pointers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#memory-areas">8.1.8.9. Memory Areas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#strings">8.1.8.10. Strings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#characters">8.1.8.11. Characters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#rtems-status-codes">8.1.8.12. RTEMS Status Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#posix-error-numbers">8.1.8.13. POSIX Error Numbers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="test-framework.html#posix-status-codes">8.1.8.14. POSIX Status Codes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#log-messages-and-formatted-output">8.1.9. Log Messages and Formatted Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#utility">8.1.10. Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#time-services">8.1.11. Time Services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#code-runtime-measurements">8.1.12. Code Runtime Measurements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#interrupt-tests">8.1.13. Interrupt Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-runner">8.1.14. Test Runner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-verbosity">8.1.15. Test Verbosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-reporting">8.1.16. Test Reporting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-report-validation">8.1.17. Test Report Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#supported-platforms">8.1.18. Supported Platforms</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="test-framework.html#test-framework-requirements-for-rtems">8.2. Test Framework Requirements for RTEMS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#license-requirements">8.2.1. License Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#portability-requirements">8.2.2. Portability Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#reporting-requirements">8.2.3. Reporting Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#environment-requirements">8.2.4. Environment Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#usability-requirements">8.2.5. Usability Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#performance-requirements">8.2.6. Performance Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="test-framework.html#off-the-shelf-test-frameworks">8.3. Off-the-shelf Test Frameworks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#bdd-for-c">8.3.1. bdd-for-c</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#cbdd">8.3.2. CBDD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#google-test">8.3.3. Google Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#unity">8.3.4. Unity</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="test-framework.html#standard-test-report-formats">8.4. Standard Test Report Formats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#junit-xml">8.4.1. JUnit XML</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test-framework.html#test-anything-protocol">8.4.2. Test Anything Protocol</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fv/index.html">9. Formal Verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fv/overview.html">9.1. Formal Verification Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fv/approaches.html">9.2. Formal Verification Approaches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/approaches.html#formal-methods-overview">9.2.1. Formal Methods Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/approaches.html#formal-methods-actively-considered">9.2.2. Formal Methods actively considered</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/approaches.html#frama-c">9.2.2.1. Frama-C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/approaches.html#isabelle-hol">9.2.2.2. Isabelle/HOL</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/approaches.html#formal-method-actually-used">9.2.3. Formal Method actually used</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/approaches.html#promela-spin">9.2.3.1. Promela/SPIN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/methodology.html">9.3. Test Generation Methodology</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/methodology.html#model-desired-behavior">9.3.1. Model desired behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/methodology.html#make-claims-about-undesired-behavior">9.3.2. Make claims about undesired behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/methodology.html#map-good-behavior-scenarios-to-tests">9.3.3. Map good behavior scenarios to tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/tool-setup.html">9.4. Formal Tools Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/tool-setup.html#installing-tools">9.4.1. Installing Tools</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/tool-setup.html#installing-promela-spin">9.4.1.1. Installing Promela/SPIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/tool-setup.html#installing-test-generation-tools">9.4.1.2. Installing Test Generation Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/tool-setup.html#tool-configuration">9.4.2. Tool Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/tool-setup.html#testsuite-setup">9.4.2.1. Testsuite Setup</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/tool-setup.html#running-test-generation">9.4.3. Running Test Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/promela.html">9.5. Modelling with Promela</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-execution">9.5.1. Promela Execution</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/promela.html#simulation-vs-verification">9.5.1.1. Simulation vs. Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-datatypes">9.5.2. Promela Datatypes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-declarations">9.5.3. Promela Declarations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/promela.html#special-identifiers">9.5.3.1. Special Identifiers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-atomic-statements">9.5.4. Promela Atomic Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-composite-statements">9.5.5. Promela Composite Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/promela.html#promela-top-level">9.5.6. Promela Top-Level</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/refinement.html">9.6. Promela to C Refinement</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#model-annotations">9.6.1. Model Annotations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#annotation-syntax">9.6.1.1. Annotation Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#annotation-lookup">9.6.2. Annotation Lookup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#specifying-refinement">9.6.3. Specifying Refinement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#lookup-example">9.6.3.1. Lookup Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#annotation-refinement-guide">9.6.4. Annotation Refinement Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#log">9.6.4.1. LOG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#name">9.6.4.2. NAME</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#init">9.6.4.3. INIT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#task">9.6.4.4. TASK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#signal">9.6.4.5. SIGNAL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#wait">9.6.4.6. WAIT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#def">9.6.4.7. DEF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#decl">9.6.4.8. DECL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#dclarray">9.6.4.9. DCLARRAY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#call">9.6.4.10. CALL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#state">9.6.4.11. STATE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#struct">9.6.4.12. STRUCT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#seq">9.6.4.13. SEQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#ptr">9.6.4.14. PTR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#scalar">9.6.4.15. SCALAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#end">9.6.4.16. END</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#suspend-and-wakeup">9.6.4.17. SUSPEND and WAKEUP</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#annotation-ordering">9.6.5. Annotation Ordering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#test-code-assembly">9.6.6. Test Code Assembly</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#scenario-generation">9.6.6.1. Scenario Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#test-code-generation">9.6.6.2. Test Code Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#test-code-deployment">9.6.6.3. Test Code Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/refinement.html#performing-tests">9.6.6.4. Performing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/refinement.html#traceability">9.6.7. Traceability</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. BSP Build System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#goals">10.1. Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">10.2. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">10.3. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#bsp-list">10.3.1. BSP List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bsp-defaults">10.3.2. BSP Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure">10.3.3. Configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-clean-and-install">10.3.4. Build, Clean, and Install</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#uid-naming-conventions">10.4. UID Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-specification-items">10.5. Build Specification Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to">10.6. How-To</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#find-the-right-item">10.6.1. Find the Right Item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-a-bsp-architecture">10.6.2. Create a BSP Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-a-bsp-family">10.6.3. Create a BSP Family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-a-base-bsp-to-a-bsp-family">10.6.4. Add a Base BSP to a BSP Family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-a-bsp-option">10.6.5. Add a BSP Option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extend-a-bsp-family-with-a-group">10.6.6. Extend a BSP Family with a Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-a-test-program">10.6.7. Add a Test Program</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-a-library">10.6.8. Add a Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-an-object">10.6.9. Add an Object</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release-mgmt.html">11. Software Release Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-process.html">11.1. Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#releases">11.1.1. Releases</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#release-layout">11.1.1.1. Release Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#release-version-numbering">11.1.1.2. Release Version Numbering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#release-scripts">11.1.1.3. Release Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#release-snapshots">11.1.1.4. Release Snapshots</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#release-repositories">11.1.2. Release Repositories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#pre-release-procedure">11.1.3. Pre-Release Procedure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#release-branching">11.1.4. Release Branching</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#libbsd-release-branch">11.1.4.1. LibBSD Release Branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#pre-branch-procedure">11.1.4.2. Pre-Branch Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#branch-procedure">11.1.4.3. Branch Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="release-process.html#post-branch-procedure">11.1.4.4. Post-Branch Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#release-procedure">11.1.5. Release Procedure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-process.html#post-release-procedure">11.1.6. Post-Release Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="change-reports.html">11.2. Software Change Report Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vdd-generation.html">11.3. Version Description Document (VDD) Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="users-manuals.html">12. User’s Manuals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="users-manuals.html#documentation-style-guidelines">12.1. Documentation Style Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license-requirements.html">13. Licensing Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="license-requirements.html#rationale">13.1. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="license-requirements.html#license-restrictions">13.2. License restrictions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix-a.html">14. Appendix: Core Qualification Artifacts/Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fv/appendix-fv.html">15. Appendix: RTEMS Formal Model Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#testing-chains">15.1. Testing Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#api-model">15.1.1. API Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#data-structures">15.1.1.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#function-calls">15.1.1.2. Function Calls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#behavior-patterns">15.1.2. Behavior patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#annotations">15.1.3. Annotations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#id1">15.1.3.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#id2">15.1.3.2. Function Calls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#refinement">15.1.4. Refinement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#id3">15.1.4.1. Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#id4">15.1.4.2. Function Calls</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#testing-concurrent-managers">15.2. Testing Concurrent Managers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#testing-strategy">15.2.1. Testing Strategy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#model-structure">15.2.2. Model Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#transforming-model-behavior-to-c-code">15.2.3. Transforming Model Behavior to C Code</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#testing-the-event-manager">15.3. Testing the Event Manager</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id6">15.3.1. API Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#event-send">15.3.1.1. Event Send</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#event-receive">15.3.1.2. Event Receive</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#behaviour-patterns">15.3.2. Behaviour Patterns</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#task-scheduling">15.3.2.1. Task Scheduling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#scenarios">15.3.2.2. Scenarios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#sender-process-worker-task">15.3.2.3. Sender Process (Worker Task)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#receiver-process-runner-task">15.3.2.4. Receiver Process (Runner Task)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#system-process">15.3.2.5. System Process</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#clock-process">15.3.2.6. Clock Process</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fv/appendix-fv.html#init-process">15.3.2.7. init Process</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id7">15.3.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id8">15.3.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#testing-the-barrier-mananger">15.4. Testing the Barrier Mananger</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id10">15.4.1. API Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id11">15.4.2. Behaviour Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id12">15.4.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id13">15.4.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#testing-the-message-manager">15.5. Testing the Message Manager</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id15">15.5.1. API Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id16">15.5.2. Behaviour Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id17">15.5.3. Annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#id18">15.5.4. Refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fv/appendix-fv.html#current-state-of-play">15.6. Current State of Play</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#model-state">15.6.1. Model State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#model-refactoring">15.6.2. Model Refactoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fv/appendix-fv.html#test-code-refactoring">15.6.3. Test Code Refactoring</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">16. Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">17. References</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Engineering</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">10. </span>BSP Build System</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="bsp-build-system">
+<span id="bspbuildsystem"></span><h1><span class="section-number">10. </span>BSP Build System<a class="headerlink" href="#bsp-build-system" title="Permalink to this heading">¶</a></h1>
+<p>The purpose of the build system is to produce and install artefacts from the
+RTEMS sources such as static libraries, start files, linker command files,
+configuration header files, header files, test programs, package description
+files, and third-party build system support files for a specific BSP in a user
+controlled configuration.</p>
+<section id="goals">
+<h2><span class="section-number">10.1. </span>Goals<a class="headerlink" href="#goals" title="Permalink to this heading">¶</a></h2>
+<p>The system should meet the following goals:</p>
+<ul class="simple">
+<li><p>The install location of artefacts should be the same as in previous build
+systems</p></li>
+<li><p>Easy build configuration of BSPs through configuration options</p></li>
+<li><p>Enable the BSP build configuration to be placed in a version control system
+(e.g. no local paths)</p></li>
+<li><p>Fast builds (also on Windows)</p></li>
+<li><p>Easy to maintain, e.g. add/remove a BSP, add/change/remove configuration
+options, add/remove a library, add/remove an object to/from a library,
+add/remove tests</p></li>
+<li><p>Reusable build specifications (e.g. generate documentation for BSP options for
+the user manual)</p></li>
+<li><p>Validation of built artefacts (e.g. ensure that the objects are built as
+specified using the DWARF debug information)</p></li>
+<li><p>Support building of BSPs external to the project</p></li>
+<li><p>Customization of the build (e.g. build only a subset of the RTEMS functions)</p></li>
+<li><p>Support alternative compilers such as clang instead of GCC</p></li>
+<li><p>Ability to unit test the build system</p></li>
+<li><p>Version control system friendly change sets (e.g. most changes are line based
+in text files)</p></li>
+</ul>
+<p>Configurable things which depend on the host computer environment such as paths
+to tools are intended to be passed as command line options to the <code class="docutils literal notranslate"><span class="pre">waf</span></code>
+command line tool.  Configurable things which define what is built and how the
+artefacts are configured are intended to be placed in configuration files that
+can be configuration controlled.  The <code class="docutils literal notranslate"><span class="pre">waf</span></code> build script file called
+<code class="docutils literal notranslate"><span class="pre">wscript</span></code> should know nothing about the layout of the sources.  What is built
+and how it is built should be completely defined by the user configuration and
+the build specification items.</p>
+</section>
+<section id="overview">
+<h2><span class="section-number">10.2. </span>Overview<a class="headerlink" href="#overview" title="Permalink to this heading">¶</a></h2>
+<p>For an overview of the build system, see the <em>BSP Build System</em> chapter of the
+<a class="reference external" href="https://docs.rtems.org/branches/master/user/bld/">RTEMS User Manual</a>.</p>
+</section>
+<section id="commands">
+<h2><span class="section-number">10.3. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section explains how the <a class="reference internal" href="req/items.html#spectypebuilditemtype"><span class="std std-ref">Build Item Type</span></a> items determine what
+the following <code class="docutils literal notranslate"><span class="pre">waf</span></code> commands do.</p>
+<section id="bsp-list">
+<h3><span class="section-number">10.3.1. </span>BSP List<a class="headerlink" href="#bsp-list" title="Permalink to this heading">¶</a></h3>
+<p>In the <code class="docutils literal notranslate"><span class="pre">./waf</span> <span class="pre">bsplist</span></code> command, the BSP list is generated from the
+<a class="reference internal" href="req/items.html#spectypebuildbspitemtype"><span class="std std-ref">Build BSP Item Type</span></a> items.</p>
+</section>
+<section id="bsp-defaults">
+<h3><span class="section-number">10.3.2. </span>BSP Defaults<a class="headerlink" href="#bsp-defaults" title="Permalink to this heading">¶</a></h3>
+<p>In the <code class="docutils literal notranslate"><span class="pre">./waf</span> <span class="pre">bspdefaults</span></code> command, the BSP defaults are generated from the
+<a class="reference internal" href="req/items.html#spectypebuildbspitemtype"><span class="std std-ref">Build BSP Item Type</span></a> and <a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a> items.
+Build specification items contribute to the command through the
+<code class="docutils literal notranslate"><span class="pre">do_defaults()</span></code> method in the <code class="docutils literal notranslate"><span class="pre">wscript</span></code>.</p>
+</section>
+<section id="configure">
+<h3><span class="section-number">10.3.3. </span>Configure<a class="headerlink" href="#configure" title="Permalink to this heading">¶</a></h3>
+<p>In the <code class="docutils literal notranslate"><span class="pre">./waf</span> <span class="pre">configure</span></code> command, the build specification items contribute to
+the command through the <code class="docutils literal notranslate"><span class="pre">prepare_configure()</span></code> and <code class="docutils literal notranslate"><span class="pre">do_configure()</span></code> methods
+in the <code class="docutils literal notranslate"><span class="pre">wscript</span></code>.</p>
+</section>
+<section id="build-clean-and-install">
+<h3><span class="section-number">10.3.4. </span>Build, Clean, and Install<a class="headerlink" href="#build-clean-and-install" title="Permalink to this heading">¶</a></h3>
+<p>In the <code class="docutils literal notranslate"><span class="pre">./waf</span></code>, <code class="docutils literal notranslate"><span class="pre">./waf</span> <span class="pre">clean</span></code>, and <code class="docutils literal notranslate"><span class="pre">./waf</span> <span class="pre">install</span></code> commands, the build
+specification items contribute to the commands through the <code class="docutils literal notranslate"><span class="pre">prepare_build()</span></code>
+and <code class="docutils literal notranslate"><span class="pre">do_build()</span></code> methods in the <code class="docutils literal notranslate"><span class="pre">wscript</span></code>.</p>
+</section>
+</section>
+<section id="uid-naming-conventions">
+<h2><span class="section-number">10.4. </span>UID Naming Conventions<a class="headerlink" href="#uid-naming-conventions" title="Permalink to this heading">¶</a></h2>
+<p>Use the following patterns for <a class="reference internal" href="req/req-for-req.html#reqengident"><span class="std std-ref">UID names</span></a>:</p>
+<dl class="simple">
+<dt>abi</dt><dd><p>Use the name <code class="docutils literal notranslate"><span class="pre">abi</span></code> for the GCC-specific ABI flags item of a BSP family.
+Each BSP family should have exactly one <a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a>
+item which defines the GCC-specific ABI flags for all base BSPs of the
+family.  For an architecture named <em>arch</em> and a BSP family named <em>family</em>,
+the file path is <code class="docutils literal notranslate"><span class="pre">spec/build/bsps/arch/family/abi.yml</span></code>.</p>
+</dd>
+<dt>abiclang</dt><dd><p>Use the name <code class="docutils literal notranslate"><span class="pre">abiclang</span></code> for the clang-specific ABI flags item of a BSP
+family.  Each BSP family may have at most one
+<a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a> item which defines the clang-specific
+ABI flags for all base BSPs of the family.  For an architecture named
+<em>arch</em> and a BSP family named <em>family</em>, the file path is
+<code class="docutils literal notranslate"><span class="pre">spec/build/bsps/arch/family/abiclang.yml</span></code>.</p>
+</dd>
+<dt>bsp*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">bsp</span></code> for base BSPs.</p>
+</dd>
+<dt>cfg*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">cfg</span></code> for <code class="docutils literal notranslate"><span class="pre">config.h</span></code> header options.</p>
+</dd>
+<dt>grp*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">grp</span></code> for groups.</p>
+</dd>
+<dt>lib*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">lib</span></code> for libraries.</p>
+</dd>
+<dt>linkcmds*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">linkcmds</span></code> for linker command files.</p>
+</dd>
+<dt>obj*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">obj</span></code> for objects.  Use</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">objmpci</span></code> for objects which are enabled by <code class="docutils literal notranslate"><span class="pre">RTEMS_MULTIPROCESSING</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objnet</span></code> for objects which are enabled by <code class="docutils literal notranslate"><span class="pre">RTEMS_NETWORKING</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objnetnosmp</span></code> for objects which are enabled by <code class="docutils literal notranslate"><span class="pre">RTEMS_NETWORKING</span></code> and
+not <code class="docutils literal notranslate"><span class="pre">RTEMS_SMP</span></code>, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objsmp</span></code> for objects which are enabled by <code class="docutils literal notranslate"><span class="pre">RTEMS_SMP</span></code>.</p></li>
+</ul>
+</dd>
+<dt>opt*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">opt</span></code> for options.  Use</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">optclock*</span></code> for options which have something to do with the clock
+driver,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optconsole*</span></code> for options which have something to do with the console
+driver,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optirq*</span></code> for options which have something to do with interrupt
+processing,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optmem*</span></code> for options which have something to do with the memory
+configuration, map, settings, etc., and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optosc*</span></code> for options which have something to do with oscillators.</p></li>
+</ul>
+</dd>
+<dt>start</dt><dd><p>Use the name <code class="docutils literal notranslate"><span class="pre">start</span></code> for BSP start file items.  Each architecture or BSP
+family should have a <a class="reference internal" href="req/items.html#spectypebuildstartfileitemtype"><span class="std std-ref">Build Start File Item Type</span></a> item which
+builds the start file of a BSP.  For an architecture named <em>arch</em> and a BSP
+family named <em>family</em>, the file path is <code class="docutils literal notranslate"><span class="pre">spec/build/bsps/arch/start.yml</span></code>
+or <code class="docutils literal notranslate"><span class="pre">spec/build/bsps/arch/family/start.yml</span></code>.  It is preferable to have a
+shared start file for the architecture instead of a start file for each BSP
+family.</p>
+</dd>
+<dt>tst*</dt><dd><p>Use the prefix <code class="docutils literal notranslate"><span class="pre">tst</span></code> for test states.</p>
+</dd>
+</dl>
+</section>
+<section id="build-specification-items">
+<span id="buildspecitems"></span><h2><span class="section-number">10.5. </span>Build Specification Items<a class="headerlink" href="#build-specification-items" title="Permalink to this heading">¶</a></h2>
+<p>Specification items of refinements of the <a class="reference internal" href="req/items.html#spectypebuilditemtype"><span class="std std-ref">Build Item Type</span></a> are used
+by the <code class="docutils literal notranslate"><span class="pre">wscript</span></code> to determine what it should do.  The <code class="docutils literal notranslate"><span class="pre">wscript</span></code> does not
+provide default values.  All values are defined by specification items.  The
+entry point to what is built are the <a class="reference internal" href="req/items.html#spectypebuildbspitemtype"><span class="std std-ref">Build BSP Item Type</span></a> items and
+the top-level <a class="reference internal" href="req/items.html#spectypebuildgroupitemtype"><span class="std std-ref">Build Group Item Type</span></a> item.  The user configuration
+defines which BSPs are built.  The top-level group defaults to <code class="docutils literal notranslate"><span class="pre">/grp</span></code> and can
+be changed by the <code class="docutils literal notranslate"><span class="pre">--rtems-top-level</span></code> command line option given to the <code class="docutils literal notranslate"><span class="pre">waf</span>
+<span class="pre">configure</span></code> command.</p>
+<p>The top-level group is a trade-off between the specification complexity and a
+strict dependency definition.  Dependencies are normally explicit though the
+item links.  However, using only explicit dependencies would make the
+specification quite complex, see <a class="reference internal" href="#buildexplicitdeps"><span class="std std-numref">Fig. 10.1</span></a>.  The top-level
+group and explicit <a class="reference internal" href="req/items.html#spectypebuildbspitemtype"><span class="std std-ref">Build BSP Item Type</span></a> items reduce the
+specification complexity since they use a priori knowledge of global build
+dependencies, see <a class="reference internal" href="#buildorderdeps"><span class="std std-numref">Fig. 10.2</span></a> for an example.  This approach makes
+the build system easier, but less general.</p>
+<figure class="align-default" id="id1">
+<span id="buildexplicitdeps"></span><a class="reference internal image-reference" href="_images/bld-deps.png"><img alt="_images/bld-deps.png" src="_images/bld-deps.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.1 </span><span class="caption-text">Example with Explicit Item Links</span><a class="headerlink" href="#id1" title="Permalink to this image">¶</a></p>
+<div class="legend">
+<p>This example shows how build item dependencies are specified explicitly
+by item links.  In this example, a user wants to build a group of tests.
+Each test program has a dependency on the standard RTEMS libraries.  The
+first issue is that the <code class="docutils literal notranslate"><span class="pre">librtemsbsp.a</span></code> needs dependencies to all base
+BSP variants (more than 100).  The dependencies are the values of the
+<code class="docutils literal notranslate"><span class="pre">links</span></code> attribute in the library item files.  External BSPs would have
+to modify the library item files.  This is quite undesirable.  The
+second issue is that the source files of the <code class="docutils literal notranslate"><span class="pre">librtemscpu.a</span></code> need a
+dependency to the ABI compiler flags specified by each BSP.  The third
+issue is that each BSP has to define its own <code class="docutils literal notranslate"><span class="pre">bspopts.h</span></code> configuration
+header item.</p>
+</div>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<span id="buildorderdeps"></span><a class="reference internal image-reference" href="_images/bld-deps2.png"><img alt="_images/bld-deps2.png" src="_images/bld-deps2.png" style="width: 50%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.2 </span><span class="caption-text">Example with Implicit Ordering Rules</span><a class="headerlink" href="#id2" title="Permalink to this image">¶</a></p>
+<div class="legend">
+<p>This example shows how build item dependencies are specified by dedicated
+BSP items, a top-level group, and ordered item links.  The BSP is
+configured after the top-level group item and built before the top-level
+group item (defined by <code class="docutils literal notranslate"><span class="pre">wscript</span></code> source code).  The library group is
+configured and built before the test group as specified by the item link
+order in the top-level group.  The BSP options are processed before the
+results are written to the configuration header <code class="docutils literal notranslate"><span class="pre">bspopts.h</span></code> as defined by
+the BSP item link order.</p>
+</div>
+</figcaption>
+</figure>
+</section>
+<section id="how-to">
+<span id="buildhowto"></span><h2><span class="section-number">10.6. </span>How-To<a class="headerlink" href="#how-to" title="Permalink to this heading">¶</a></h2>
+<p>This section presents how to do common maintenance tasks in the build system.</p>
+<section id="find-the-right-item">
+<h3><span class="section-number">10.6.1. </span>Find the Right Item<a class="headerlink" href="#find-the-right-item" title="Permalink to this heading">¶</a></h3>
+<p>You find all build specification items in the RTEMS sources under the
+<code class="docutils literal notranslate"><span class="pre">spec/build</span></code> directory.  You can use the <code class="docutils literal notranslate"><span class="pre">grep</span></code> command line tool to search
+in the build specification items.</p>
+</section>
+<section id="create-a-bsp-architecture">
+<h3><span class="section-number">10.6.2. </span>Create a BSP Architecture<a class="headerlink" href="#create-a-bsp-architecture" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>arch</em> be the name of the architecture.  You can add the new BSP
+architecture with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mkdir spec/build/bsps/arch
+</pre></div>
+</div>
+<p>For a new architecture try to use a shared start file which can be used by all
+BSPs of the architecture.  Add a <a class="reference internal" href="req/items.html#spectypebuildstartfileitemtype"><span class="std std-ref">Build Start File Item Type</span></a> item for
+it:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/start.yml
+</pre></div>
+</div>
+</section>
+<section id="create-a-bsp-family">
+<h3><span class="section-number">10.6.3. </span>Create a BSP Family<a class="headerlink" href="#create-a-bsp-family" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>family</em> be the BSP family name and <em>arch</em> the name of the architecture.
+You can add the new BSP family with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mkdir spec/build/bsps/arch/family
+</pre></div>
+</div>
+<p>Add a <a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a> item for the ABI flags of the BSP family:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/abi.yml
+</pre></div>
+</div>
+<p>Define the ABI flags for each base BSP of the family.  The <code class="docutils literal notranslate"><span class="pre">${ABI_FLAGS}</span></code> are
+used for the <code class="docutils literal notranslate"><span class="pre">${ASFLAGS}</span></code>, <code class="docutils literal notranslate"><span class="pre">${CFLAGS}</span></code>, <code class="docutils literal notranslate"><span class="pre">${CXXFLAGS}</span></code>, and <code class="docutils literal notranslate"><span class="pre">${LDFLAGS}</span></code>
+build environment variables.  Please have a look at the following example which
+shows the GCC-specific ABI flags item of the <code class="docutils literal notranslate"><span class="pre">sparc/leon3</span></code> BSP family:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">SPDX-License-Identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CC-BY-SA-4.0 OR BSD-2-Clause</span>
+<span class="nt">actions</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">get-string</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">env-append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">build-type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">option</span>
+<span class="nt">copyrights</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copyright (C) 2020 embedded brains GmbH &amp; Co. KG</span>
+<span class="nt">default</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mcpu=leon3</span>
+<span class="nt">default-by-variant</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mcpu=leon3</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mfix-ut700</span>
+<span class="w">  </span><span class="nt">variants</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sparc/ut700</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mcpu=leon</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mfix-ut699</span>
+<span class="w">  </span><span class="nt">variants</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sparc/ut699</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mcpu=leon3</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-mfix-gr712rc</span>
+<span class="w">  </span><span class="nt">variants</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sparc/gr712rc</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">ABI flags</span>
+<span class="nt">enabled-by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcc</span>
+<span class="nt">links</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ABI_FLAGS</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build</span>
+</pre></div>
+</div>
+<p>If the architecture has no shared start file, then add a
+<a class="reference internal" href="req/items.html#spectypebuildstartfileitemtype"><span class="std std-ref">Build Start File Item Type</span></a> item for the new BSP family:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/start.yml
+</pre></div>
+</div>
+</section>
+<section id="add-a-base-bsp-to-a-bsp-family">
+<h3><span class="section-number">10.6.4. </span>Add a Base BSP to a BSP Family<a class="headerlink" href="#add-a-base-bsp-to-a-bsp-family" title="Permalink to this heading">¶</a></h3>
+<figure class="align-center align-default" id="id3">
+<span id="buildbspfamilyonebsp"></span><a class="reference internal image-reference" href="_images/bld-bsp.png"><img alt="_images/bld-bsp.png" src="_images/bld-bsp.png" style="width: 40%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.3 </span><span class="caption-text">This example shows a BSP family named <em>family</em> in the architecture <em>arch</em>
+which consists of only one base BSP named <em>xyz</em>.  The BSP sources and
+installation information is contained in the
+<code class="docutils literal notranslate"><span class="pre">spec:/build/bsps/arch/family/bspxyz</span></code> BSP item.  The items linked by the
+BSP item are shown using relative UIDs.</span><a class="headerlink" href="#id3" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center align-default" id="id4">
+<span id="buildbspfamilymanybsps"></span><a class="reference internal image-reference" href="_images/bld-bsp2.png"><img alt="_images/bld-bsp2.png" src="_images/bld-bsp2.png" style="width: 50%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.4 </span><span class="caption-text">This example shows a BSP family named <em>family</em> in the architecture <em>arch</em>
+which consists of three base BSPs named <em>rst</em>, <em>uvw</em>, and <em>xyz</em>.  The BSP
+sources and installation information is contained in the <em>obj</em> objects
+item.  The group <em>grp</em> defines the main BSP constituents.  The base BSP
+items <code class="docutils literal notranslate"><span class="pre">spec:/build/bsps/arch/family/bsprst</span></code>,
+<code class="docutils literal notranslate"><span class="pre">spec:/build/bsps/arch/family/bspuvw</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">spec:/build/bsps/arch/family/bspxyz</span></code> just define the name of the base
+BSP and set a link to the group item.  The base BSP and BSP family names
+can be used for example in the <code class="docutils literal notranslate"><span class="pre">default-by-variant</span></code> attribute of
+<a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a> items.  The items linked by the BSP
+items are shown using relative UIDs.</span><a class="headerlink" href="#id4" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Let <em>family</em> be the BSP family name, <em>arch</em> the name of the architecture, and
+<em>new</em> the name of the new base BSP.  You can add the new base BSP with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/bspnew.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new base BSP according to
+<a class="reference internal" href="req/items.html#spectypebuildbspitemtype"><span class="std std-ref">Build BSP Item Type</span></a>.</p>
+<p>In case the BSP family has no group, then create a group if it is likely that
+the BSP family will contain more than one base BSP (see
+<a class="reference internal" href="#buildhowtobspfamilygroup"><span class="std std-ref">Extend a BSP Family with a Group</span></a>).</p>
+<p>If the BSP family has a group, then link the new base BSP to the group with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/familiy/grp.yml
+</pre></div>
+</div>
+<p>Add a link using a relative UID to the new base BSP item:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-dependency</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bspnew</span>
+</pre></div>
+</div>
+</section>
+<section id="add-a-bsp-option">
+<h3><span class="section-number">10.6.5. </span>Add a BSP Option<a class="headerlink" href="#add-a-bsp-option" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>family</em> be the BSP family name, <em>arch</em> the name of the architecture, and
+<em>new</em> the name of the new BSP option.  You can add the new BSP option with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/optnew.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new BSP option according to
+<a class="reference internal" href="req/items.html#spectypebuildoptionitemtype"><span class="std std-ref">Build Option Item Type</span></a>.  Link the option item to the corresponding
+group or BSP item using a relative UID:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-dependency</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optnew</span>
+</pre></div>
+</div>
+</section>
+<section id="extend-a-bsp-family-with-a-group">
+<span id="buildhowtobspfamilygroup"></span><h3><span class="section-number">10.6.6. </span>Extend a BSP Family with a Group<a class="headerlink" href="#extend-a-bsp-family-with-a-group" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>family</em> be the BSP family name and <em>arch</em> the name of the architecture.  If
+you want to have more than one base BSP in a BSP family, then you have to use a
+group item (see <a class="reference internal" href="req/items.html#spectypebuildgroupitemtype"><span class="std std-ref">Build Group Item Type</span></a>).  Add the group item named <em>grp</em> to the
+family with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/grp.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new group according to
+<a class="reference internal" href="req/items.html#spectypebuildgroupitemtype"><span class="std std-ref">Build Group Item Type</span></a> and move the links of the existing base BSP
+item to the group item.  Add a link to <em>obj</em>.</p>
+<p>Add an objects item named <em>obj</em> to the family with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/bsps/arch/family/obj.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new objects item according to
+<a class="reference internal" href="req/items.html#spectypebuildobjectsitemtype"><span class="std std-ref">Build Objects Item Type</span></a> and move the <code class="docutils literal notranslate"><span class="pre">cflags</span></code>, <code class="docutils literal notranslate"><span class="pre">cppflags</span></code>,
+<code class="docutils literal notranslate"><span class="pre">includes</span></code>, <code class="docutils literal notranslate"><span class="pre">install</span></code> and <code class="docutils literal notranslate"><span class="pre">source</span></code> attribute values of the
+existing base BSP item to the objects item.</p>
+</section>
+<section id="add-a-test-program">
+<h3><span class="section-number">10.6.7. </span>Add a Test Program<a class="headerlink" href="#add-a-test-program" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>collection</em> be the name of a test program collection and <em>new</em> the name of
+the new test program.  You can add the new test program with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/testsuites/collection/new.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new test program according to
+<a class="reference internal" href="req/items.html#spectypebuildtestprogramitemtype"><span class="std std-ref">Build Test Program Item Type</span></a>.</p>
+<p>Edit corresponding group item of the test program collection:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/testsuites/collection/grp.yml
+</pre></div>
+</div>
+<p>Add a link to the new test program item using a relative UID:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-dependency</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new</span>
+</pre></div>
+</div>
+</section>
+<section id="add-a-library">
+<h3><span class="section-number">10.6.8. </span>Add a Library<a class="headerlink" href="#add-a-library" title="Permalink to this heading">¶</a></h3>
+<p>Let <em>new</em> be the name of the new library.  You can add the new library with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/cpukit/libnew.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new library according to
+<a class="reference internal" href="req/items.html#spectypebuildlibraryitemtype"><span class="std std-ref">Build Library Item Type</span></a>.</p>
+<p>Edit corresponding group item:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/cpukit/grp.yml
+</pre></div>
+</div>
+<p>Add a link to the new library item using a relative UID:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-dependency</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">libnew</span>
+</pre></div>
+</div>
+</section>
+<section id="add-an-object">
+<h3><span class="section-number">10.6.9. </span>Add an Object<a class="headerlink" href="#add-an-object" title="Permalink to this heading">¶</a></h3>
+<p>Build objects logically separate relatively independent segments of
+functionality (for example a device driver, an architecture-dependent feature,
+etc.). Let <em>new</em> be the name of the new object.  You can add the new object
+with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/cpukit/objnew.yml
+</pre></div>
+</div>
+<p>Define the attributes of your new object according to
+<a class="reference internal" href="req/items.html#spectypebuildobjectsitemtype"><span class="std std-ref">Build Objects Item Type</span></a>.</p>
+<p>Edit corresponding group item:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ vi spec/build/cpukit/grp.yml
+</pre></div>
+</div>
+<p>Add a link to the new objects item using a relative UID:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-dependency</span>
+<span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objnew</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="release-mgmt.html" class="btn btn-neutral float-right" title="11. Software Release Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="fv/refinement.html" class="btn btn-neutral float-left" title="9.6. Promela to C Refinement" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

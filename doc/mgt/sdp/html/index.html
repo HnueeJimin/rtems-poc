@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Development Plan &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="1. Introduction" href="introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="#" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home"></a> &raquo;</li>
+      <li>Software Development Plan</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-development-plan">
+<h1>Software Development Plan<a class="headerlink" href="#software-development-plan" title="Permalink to this headline"></a></h1>
+<div class="topic">
+<p class="topic-title">Identification, Copyrights and License</p>
+<div class="line-block">
+<div class="line">© 2021 EDISOFT</div>
+</div>
+<p>The copyright holders listed above grant that this document may be
+reproduced in whole or in part, or stored in a retrieval system, or
+transmitted in any form, or by any means electronic, mechanical,
+photocopying or otherwise, under the <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">Creative Commons
+Attribution-ShareAlike 4.0 International Public License</a>.</p>
+</div>
+<table class="colwidths-given longtable docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Release</p></th>
+<th class="head"><p>Git hash</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Changes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>01</p></td>
+<td><p>82dd6d9</p></td>
+<td><p>Jul 29, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Initial version of the RTEMS Software Development Plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>02</p></td>
+<td><p>b2d86d4</p></td>
+<td><p>Sep 23, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of SRR RIDs: 27, 28, 29, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63 and 65. Reviewed to incorporate the Technical Note about Agile implementation. New ECSS-E40 compliance matrix from the Task 2 Technical Note.</p></td>
+</tr>
+<tr class="row-even"><td><p>03</p></td>
+<td><p>b24fff0b</p></td>
+<td><p>Mar 23, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of PDR RIDs: PDR-MF-32, PDR-MF-20, PDR-MF-24, PDR-MF-01, PDR-MF-08, PDR-TT-03, PDR-TT-05, PDR-MV-18, PDR-MV-03, PDR-MV-02, PDR-MF-19</p></td>
+</tr>
+<tr class="row-odd"><td><p>04</p></td>
+<td><p>f78440bf</p></td>
+<td><p>Jun 23, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of RIDs:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>SRR-MF-28 #455</p></li>
+<li><p>PDR-MF-26 #241</p></li>
+<li><p>SRR-MF-32 #456</p></li>
+<li><p>Task 1: Adjust documentation due to the removal of Doorstop #477</p></li>
+<li><p>PDR-MF-06: #225</p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-even"><td><p>05</p></td>
+<td><p>b622afa0</p></td>
+<td><p>Oct 19, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Implementation of RIDs:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>To be hired staff not updated #501</p></li>
+<li><p>Verification of software unit testing is not in scope of Cat C. / Cat D #506</p></li>
+<li><p>Comment not adequate #505</p></li>
+<li><p>ISVV is not in scope of Cat C / Cat. D #504</p></li>
+<li><p>Comment not adequate #503</p></li>
+<li><p>Comment from ESA not understood? #502</p></li>
+<li><p>Update document to be inline with the new updates of the project (including planning)</p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-odd"><td><p>06</p></td>
+<td><p>1bb2526d</p></td>
+<td><p>Jan 07, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Applied the following changes:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Update license according with issue
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/572">#572</a></p></li>
+<li><p>Add clarification in Annex E about the verification activities, according with issue
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/225">#225</a></p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-even"><td><p>07</p></td>
+<td><p>d322b133</p></td>
+<td><p>Jun 24, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Applied the following changes:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Updates due to project changes</p></li>
+<li><p>RID CDR-MV-08:
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/653">#653</a></p></li>
+<li><p>Correct finding
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/671">#671</a></p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+<tr class="row-odd"><td><p>08</p></td>
+<td><p>264c5375</p></td>
+<td><p>Oct 01, 2021</p></td>
+<td><p>Approved</p></td>
+<td><p>Applied the following changes:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>RID CDR-MV-08: Section “9.3 Reviews Synchronisation” removed. Added explanation for changes on life cycle software process.
+<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/653">#653</a></p></li>
+<li><p>Fig. 4.1: Gantt diagram updated</p></li>
+<li><p>Table 4.1: Reviews and Milestones updated</p></li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Company</p></th>
+<th class="head"><p>Signature</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Written by</p></td>
+<td><p>Helder Silva</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Verified by</p></td>
+<td><p>Rute Mateus</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Approved by</p></td>
+<td><p>Nuno Ramos</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Signature (if necessary)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Approved by customer (if necessary)</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#rtems-pre-qualification">1.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#qualification-toolchain">1.2. Qualification toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#applicable-documents">2.1. Applicable Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#reference-documents">2.2. Reference Documents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#management-objectives-and-priorities">4.1. Management objectives and priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#master-schedule">4.2. Master schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#assumptions-dependencies-and-constraints">4.3. Assumptions, dependencies and constraints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_management_approach.html#assumptions">4.3.1. Assumptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_management_approach.html#dependencies">4.3.2. Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_management_approach.html#constraints">4.3.3. Constraints</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#work-breakdown-structure">4.4. Work breakdown structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#risk-management">4.5. Risk management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#monitoring-and-controlling-mechanisms">4.6. Monitoring and controlling mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#staffing-plan">4.7. Staffing plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#software-procurement-process">4.8. Software procurement process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_management_approach.html#supplier-management">4.9. Supplier management</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#strategy-to-the-software-development">5.1. Strategy to the software development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#software-project-development-life-cycle">5.2. Software project development life cycle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#software-development-life-cycle-identification">5.2.1. Software development life cycle identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#relationship-with-the-system-development-cycle">5.2.2. Relationship with the system development cycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#reviews-and-milestones-identification-and-associated-documentation">5.2.3. Reviews and milestones identification and associated documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#software-engineering-standards-and-techniques">5.3. Software engineering standards and techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#software-development-and-software-testing-environment">5.4. Software development and software testing environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#rtems-pre-qualification">5.4.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#qualification-toolchain">5.4.2. Qualification toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#software-documentation-plan">5.5. Software documentation plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#general">5.5.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#software-documentation-identification">5.5.2. Software documentation identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#deliverable-items">5.5.3. Deliverable items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#software-documentation-standards">5.5.4. Software documentation standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="software_development_approach.html#this-standards-tailoring-traceability">5.6. This Standard’s tailoring traceability</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="software_development_approach.html#statement-of-compliance-ecss-e-st-40c">5.6.1. Statement of Compliance ECSS-E-ST-40C</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#software-validation-process-planning">6.1. Software validation process planning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#general">6.1.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#organization">6.1.2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#schedule">6.1.3. Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#resource-summary">6.1.4. Resource summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#responsibilities">6.1.5. Responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#tools-techniques-and-methods">6.1.6. Tools, techniques and methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#personnel-requirements">6.1.7. Personnel requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#risks">6.1.8. Risks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#software-validation-tasks-identification">6.2. Software validation tasks identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#software-validation-approach">6.3. Software validation approach</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#rtems-pre-qualification">6.3.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_a.html#qualification-toolchain">6.3.2. Qualification Toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#software-validation-testing-facilities">6.4. Software validation testing facilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#control-procedures-for-software-validation-process">6.5. Control procedures for software validation process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex_a.html#complement-of-validation-at-system-level">6.6. Complement of validation at system level</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex_b.html#rtems-source-code">7.1. RTEMS source code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex_b.html#qualification-toolchain-source-code">7.2. Qualification toolchain source code</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex_d.html#principles">9.1. Principles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#stick-to-the-vision-strive-for-autonomy">9.1.1. Stick to the Vision, Strive for Autonomy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#learn-first-then-decide-with-confidence">9.1.2. Learn First Then Decide with Confidence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#pull-the-flow-focusing-on-value-up-to-delivery">9.1.3. Pull the flow, focusing on Value up to delivery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#synchronize-regularly-respecting-different-tempos">9.1.4. Synchronize Regularly, respecting different Tempos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#quality-in">9.1.5. Quality in</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#make-the-work-visible">9.1.6. Make the work Visible</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#continuously-improve-at-regular-intervals">9.1.7. Continuously Improve at Regular intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="annex_d.html#agile-development-strategy">9.2. Agile Development Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#life-cycle-in-qualification-rtems-smp">9.2.1. Life Cycle in Qualification RTEMS SMP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="annex_d.html#task-1-qualification-toolchain">9.2.1.1. Task 1 - Qualification Toolchain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="annex_d.html#task-2-rtems-smp-qualification-datapackage">9.2.1.2. Task 2 - RTEMS SMP Qualification Datapackage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#qualification-rtems-smp-development-releases">9.2.2. Qualification RTEMS SMP Development Releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#agile-method-selection">9.2.3. Agile Method Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#releases-cadence">9.2.4. Releases Cadence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_d.html#release-contents">9.2.5. Release Contents</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="annex_d.html#id1">9.2.5.1. Task 1 - Qualification Toolchain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="annex_d.html#id2">9.2.5.2. Task 2 - RTEMS SMP Qualification Datapackage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex_e.html#software-verification-process-overview">10.1. Software verification process overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#general">10.1.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#organization">10.1.2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#master-schedule">10.1.3. Master Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#resource-summary">10.1.4. Resource Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#responsibilities">10.1.5. Responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#identification-of-risks-and-level-of-independence">10.1.6. Identification of risks and level of independence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#tools-techniques-and-methods">10.1.7. Tools, techniques and methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="annex_e.html#control-procedures-for-verification-process">10.2. Control Procedures for verification process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex_e.html#verification-activities">10.3. Verification activities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#id1">10.3.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#software-process-verification">10.3.2. Software process verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="annex_e.html#software-quality-requirements-verification">10.3.3. Software quality requirements verification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="annex_e.html#activities">10.3.3.1. Activities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="annex_e.html#inputs">10.3.3.2. Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="annex_e.html#outputs">10.3.3.3. Outputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="annex_e.html#methodology-tools-and-facilities">10.3.3.4. Methodology, tools and facilities</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="introduction.html" class="btn btn-neutral float-right" title="1. Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

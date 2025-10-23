@@ -1,0 +1,712 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>3. METHODS &mdash; RTEMS-SMP Task 3 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. ALGORITHMS" href="algorithms.html" />
+    <link rel="prev" title="2. OVERVIEW" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS-SMP Task 3
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">2. OVERVIEW</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. METHODS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#formal-methods-and-testing">3.1. Formal Methods and Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#formalisms-and-tools">3.2. Formalisms and Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#promela-spin">3.2.1. Promela/SPIN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#automation">3.2.1.1. Automation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-generation">3.2.1.2. Test Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code-handling">3.2.1.3. Code Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#tla-pluscal">3.2.2. TLA+/PlusCal</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id7">3.2.2.1. Automation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">3.2.2.2. Test Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">3.2.2.3. Code Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#frama-c">3.2.3. Frama-C</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10">3.2.3.1. Automation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">3.2.3.2. Test Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15">3.2.3.3. Code Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#isabelle-hol">3.2.4. Isabelle/HOL</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id16">3.2.4.1. Automation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17">3.2.4.2. Test Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18">3.2.4.3. Code Handling</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#probabilistic-methods">3.3. Probabilistic Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#handling-assembler">3.4. Handling Assembler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#conclusions">3.5. Conclusions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">4. ALGORITHMS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">5. INTEGRATION</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planning.html">6. PLANNING</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">7. APPENDIX</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS-SMP Task 3</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">3. </span>METHODS</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/methods.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="methods">
+<span id="section-methods"></span><h1><span class="section-number">3. </span>METHODS<a class="headerlink" href="#methods" title="Permalink to this headline">¶</a></h1>
+<p>We present here an overview of a range of formal methods and tools
+that look feasible for use in Task 3.2.</p>
+<p>A key criterion for any proposed tool is the ability to deploy it
+in a highly automated manner.
+This amounts to the tool having a command-line interface that covers
+all the features we require.
+One such feature is that the tool generates output that can be
+easily transformed into the formats
+used as part of the qualification datapack reports.
+Tools with GUI interfaces can be very helpful while developing
+and deploying formal models, as long as the models/tests/proofs
+can be re-run automatically via the command-line.</p>
+<p>Other important criteria concern the support available
+for for test generation support,
+and how close we can connect the formalism to actual C code.</p>
+<p>Apart from the above,
+there is one criteria that is a definite show-stopper:
+any tool we add to the tool-chain needs to be open-source,
+in order to be acceptable to the RTEMS community.</p>
+<p>We start with a general overview of formal methods and testing,
+and discuss a number of formalisms and tools against the criteria above.</p>
+<section id="formal-methods-and-testing">
+<h2><span class="section-number">3.1. </span>Formal Methods and Testing<a class="headerlink" href="#formal-methods-and-testing" title="Permalink to this headline">¶</a></h2>
+<p>A good survey of formal techniques and testing
+is found in a 2009 ACM survey paper <a class="bibtex reference internal" href="zreferences.html#hierons-2009-fmt" id="id1">[HBB+09]</a>.
+They idea is that a formal specification of some form
+may be able to support testing in a variety of ways.
+They divide formal specification languages into the following groups:</p>
+<blockquote>
+<div><p>Model-based:  e.g., Z, VDM, B</p>
+<p>Finite State-based: e.g., finite-state machines (FSMs), SDL, Statecharts, X-machines</p>
+<p>Process Algebras: e.g., CSP, CCS, LOTOS</p>
+<p>Hybrid:</p>
+<blockquote>
+<div><p>mixing continuous and discrete descriptions, e.g., CHARON,
+here considered out of scope.</p>
+</div></blockquote>
+<p>Algebraic: e.g., OBJ, CASL</p>
+</div></blockquote>
+<p>In terms of how to use formal methods and tests,
+they suggest that automation can be provided by either:
+using formal specifications to generate test cases;
+or deriving provably correct oracles for test result checking.
+They also point out that executable formal models
+can be tested themselves by model-checking.</p>
+<p>In terms of the formal foundations of the relationship
+between specification and tests, they give this some discussion,
+citing Marie-Claude Gaudel <a class="bibtex reference internal" href="zreferences.html#gaudel-1995-fmt" id="id2">[Gau95]</a> as a key article.
+In it she identified how certain key assumptions,
+called <em>test selection hypotheses</em>, are important.</p>
+<p>For each language group above,
+they describe test-generation techniques associated with that group.</p>
+<blockquote>
+<div><p>Model-based:</p>
+<blockquote>
+<div><p>Input-domain partitioning methods,
+usually relying on a uniformity hypothesis;
+Automation often uses disjunctive normal forms of predicates.
+Also used are domain propagation techniques that look at boundaries
+on the behaviour of basic operators and functions.
+Various other techniques including formal refinement, mutation, have also been
+proposed. They conclude that these formalisms are good for test oracles,
+but can be hard to use for test generation, often requiring theorem proving support.</p>
+</div></blockquote>
+<p>Finite State-based:</p>
+<blockquote>
+<div><p>Based on definitions of <em>conformance</em> defined in terms of the language
+of the corresponding formal automaton.
+Usually involves a test hypothesis or fault-model,
+that bounds the number of states that need to be used.
+There are a number of techniques for test generation,
+and they start with complete deterministic FSMs,
+then consider those that are partial,
+and finally those that are non-deterministic.
+Deterministic FSMs are conceptually straightforward,
+while partiality has a number of differing semantic interpretations
+when transitions are missing.
+A  common issue is often how to minimize the resulting test suite.
+An interesting sub-class is when a system is modelled as a number of
+smaller FSMs connected together, rather than one big one.
+The main message here is that test generation is relatively easy,
+with the main problem being how to avoid combinatorial explosions.</p>
+</div></blockquote>
+<p>Process Algebras:</p>
+<blockquote>
+<div><p>They have labelled transistion-systems (LTS) as semantics,
+although these can often be infinite,
+so some form of space reduction is needed.
+In many respects the testing has similar advantages and disadvantages
+as is found for FSMs.</p>
+</div></blockquote>
+<p>Algebraic:</p>
+<blockquote>
+<div><p>These are described as being very suitable for OO testing.
+Test are either generated on the basis of operation syntax,
+or from the axioms.
+Tests based on syntax simply produce larger and larger terms
+built from that syntax and check that they execute correctly.
+Tests based on axioms replace axiom variables by larger and larger terms,
+and then test that evaluating the many axiom instances so produced
+always results in a true result.</p>
+</div></blockquote>
+</div></blockquote>
+<p>A discussion of the automated reasoning tools
+indicates that these can indeed support testing.
+Model checkers produce counterexample witnesses,
+and these can be converted into tests.
+Temporal logics describe properties
+that can again be converted into test sequences.
+In <a class="bibtex reference internal" href="zreferences.html#hierons-2009-fmt" id="id3">[HBB+09]</a> they clearly state:</p>
+<blockquote>
+<div><p>“The most important role for formal verification in testing
+is in the automated generation of test cases.
+In this context,
+model checking is the formal verification technology of choice;
+this is due to the ability of model checkers
+to produce counterexamples
+in case a temporal property does not hold for a system model.”</p>
+</div></blockquote>
+</section>
+<section id="formalisms-and-tools">
+<h2><span class="section-number">3.2. </span>Formalisms and Tools<a class="headerlink" href="#formalisms-and-tools" title="Permalink to this headline">¶</a></h2>
+<section id="promela-spin">
+<h3><span class="section-number">3.2.1. </span>Promela/SPIN<a class="headerlink" href="#promela-spin" title="Permalink to this headline">¶</a></h3>
+<p>A technique mentioned based on the SPIN model checker, with its
+modelling language called Promela (spinroot.com). Promela is quite a low-level
+modelling language that makes it easy to get close to code level, and is
+specifically targeted to modelling software. It is one of the most widely used
+model-checkers, both in industry and education. It also has a tool called modex
+that will automatically generate a Promela model from C code. It uses
+linear-time temporal logic (LTL) to express properties of interest.</p>
+<p>It is open-source, and very easy to install, needing only cc and lex/yacc.</p>
+<section id="automation">
+<h4><span class="section-number">3.2.1.1. </span>Automation<a class="headerlink" href="#automation" title="Permalink to this headline">¶</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">spin</span></code> program is command-line driven,
+so it can be easily automated.
+It’s output is plain text reporting
+with some structure.
+We would need to decide how these get transformed
+into a form suitable for the datapack.</p>
+<p>It has a GUI interface as well which may assist in developing
+Promela models.
+These can always be subsequently exercised from the command-line.</p>
+</section>
+<section id="test-generation">
+<h4><span class="section-number">3.2.1.2. </span>Test Generation<a class="headerlink" href="#test-generation" title="Permalink to this headline">¶</a></h4>
+<p>Given a Promela model that checks successfully,
+we can generated tests for a property P by asking
+Spin to check its negation.
+There are ways to get Spin to generate multiple counterexamples,
+as well as getting it to find the shortest.
+A tool called TorX was developed by the University of Twente
+to produce tests <a class="bibtex reference internal" href="zreferences.html#devries-2000-fmt" id="id4">[dVT00]</a>, released under the Apache License,
+but no longer seems to be downloadable.
+Another system, <em>ScenTest</em> uses Promela to model and analyse test <em>scenarios</em>
+which are then translated into tests for a Java implementation <a class="bibtex reference internal" href="zreferences.html#ulrich-2010-fmt" id="id5">[UAHB10]</a>.
+The tool requires Sparx Enterprise Architect, which is commercial.
+Promela/SPIN along with LTL has been used to model/test a multi-core RTOS
+called AUTOSAR <a class="bibtex reference internal" href="zreferences.html#fang-2012-fmt" id="id6">[FKDO12]</a>. Key there is keeping the Promela
+models close to the actual run-time environment.</p>
+</section>
+<section id="code-handling">
+<h4><span class="section-number">3.2.1.3. </span>Code Handling<a class="headerlink" href="#code-handling" title="Permalink to this headline">¶</a></h4>
+<p>There is a program called <code class="docutils literal notranslate"><span class="pre">modex</span></code> that extracts Promela models
+from C code.
+It assumes that the programmer is using a well-known thread library
+such as pthreads,
+so may not suit our needs.
+Modex will take <code class="docutils literal notranslate"><span class="pre">assert()</span></code> statements in C code and bring those
+into the Promela model, making it possible to have code annotations
+that are available for interpretation by Spin.</p>
+<p>However in a test using <code class="docutils literal notranslate"><span class="pre">rtems/cpukit/score/src/chain.c</span></code>
+we observe the following:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span> <span class="n">verify</span> <span class="n">chain</span><span class="p">.</span><span class="n">c</span>
+
+    <span class="n">Extract</span> <span class="nl">Model</span><span class="p">:</span>
+    <span class="o">==============</span>
+<span class="n">modex</span> <span class="n">chain</span><span class="p">.</span><span class="n">c</span>
+<span class="n">MODEX</span> <span class="n">Version</span> <span class="mf">2.11</span> <span class="o">-</span> <span class="mi">3</span> <span class="n">November</span> <span class="mi">2017</span>
+<span class="n">chain</span><span class="p">.</span><span class="nl">c</span><span class="p">:</span><span class="mi">27</span><span class="o">:</span> <span class="n">Error</span> <span class="p">(</span><span class="n">syntax</span> <span class="n">error</span><span class="p">,</span> <span class="n">unexpected</span> <span class="n">STAR</span><span class="p">,</span> <span class="n">expecting</span> <span class="n">RPAREN</span> <span class="n">or</span> <span class="n">COMMA</span><span class="p">)</span> <span class="n">before</span> <span class="sc">&#39;*&#39;</span>
+  <span class="n">Chain_Control</span> <span class="o">*</span><span class="n">the_chain</span><span class="p">,</span>
+                <span class="o">^</span>
+<span class="mi">1</span> <span class="n">errors</span>
+<span class="nl">modex</span><span class="p">:</span> <span class="n">cannot</span> <span class="n">happen</span> <span class="n">fct</span> <span class="n">decl1</span>
+</pre></div>
+</div>
+<p>Some of the tools like modex above, and Frama-C later,
+report syntax errors on RTEMS code.
+This may be due to differences in the syntax allowed between C99 and C11.
+Whether or not RTEMS code should be, or can be,
+modified to use a conservative coding style that satisfies both C99, C11,
+where possible, is something that should be discussed.
+This is related to the view in the SoW that we should adopt
+the NASA/JPL approach to code that fails static analysis, even
+if shown to be a false positive.
+This is because these indicate some form of “code smell”
+and the code should be re-written so that the tool no longer reports an error.</p>
+</section>
+</section>
+<section id="tla-pluscal">
+<h3><span class="section-number">3.2.2. </span>TLA+/PlusCal<a class="headerlink" href="#tla-pluscal" title="Permalink to this headline">¶</a></h3>
+<p>The formalism Temporal Logic of Actions (TLA), is comprised of the specification
+language TLA+, an algorithmic language called PlusCal, and various tools
+(tlaplus.net). The specification language uses simple mathematics to specify
+concurrent systems. The PlusCal language looks like pseudo-code, but has a direct
+translation into TLA+, so lowering the barrier to be able to produce
+specifications. Tools include both a model-checker and a theorem prover.</p>
+<p>It is open-source, easy to install,
+but does require the Java Runtime Environment (JRE1.8+)</p>
+<section id="id7">
+<h4><span class="section-number">3.2.2.1. </span>Automation<a class="headerlink" href="#id7" title="Permalink to this headline">¶</a></h4>
+<p>The TLA+ model checked (<code class="docutils literal notranslate"><span class="pre">tlc</span></code>) has a command-line interface.
+It is not clear if such a thing is available for the prover.
+The documentation for it says it should be used from the TLA+ Toolbox IDE.</p>
+</section>
+<section id="id8">
+<h4><span class="section-number">3.2.2.2. </span>Test Generation<a class="headerlink" href="#id8" title="Permalink to this headline">¶</a></h4>
+<p>Again, should be possible using <code class="docutils literal notranslate"><span class="pre">tlc</span></code>
+as it is a model checker.
+However, the output when a failure is found is
+a sequence of predicates describing states,
+commented with code line number and name of function.
+It is not clear how this could be turned into a test.</p>
+</section>
+<section id="id9">
+<h4><span class="section-number">3.2.2.3. </span>Code Handling<a class="headerlink" href="#id9" title="Permalink to this headline">¶</a></h4>
+<p>There is no automatic extraction of TLA+ from C.
+There is a modelling language called PlusCal
+that helps building models close to the level of a C program,
+but this must be built by hand.
+Another tool translates PlusCal into TLA+.</p>
+</section>
+</section>
+<section id="frama-c">
+<h3><span class="section-number">3.2.3. </span>Frama-C<a class="headerlink" href="#frama-c" title="Permalink to this headline">¶</a></h3>
+<p>Frama-C (frama-c.com) is a platform supporting a range of tools for analysing C
+code, including static analysers, support for functional specifications (ANSI-C
+Specification Language – ACSL), and links to theorem provers. Some of its
+analyses require code annotations, while other can extract useful information
+from un-annotated code. It has a plug-in architecture, which makes it easy to
+extend.</p>
+<p>Frama-C, and its plugins, are implemented in OCaml,
+and it is installed using the <code class="docutils literal notranslate"><span class="pre">opam</span></code> package manager.</p>
+<p>A tele-conference call was held on 18th September with two members
+of the Frama-C team, Florent Kirchner and Loic Sorrenson.
+Notes of what was discussed are in
+Appendix <a class="reference internal" href="appendix.html#subsection-ceatelecon"><span class="std std-numref">7.1</span></a>.
+A follow-up email interchange asked about the use of the WP plug-in
+by Airbus as part of their CI flow.
+We shall refer to some of what was said below,
+citing the “Frama-C team”.</p>
+<section id="id10">
+<h4><span class="section-number">3.2.3.1. </span>Automation<a class="headerlink" href="#id10" title="Permalink to this headline">¶</a></h4>
+<p>Frama-C has a very comprehensive command-line interface,
+and it has clearly been designed to fit
+into an automated test/verification environment.
+It also has a GUI which is not only a wrapper around the command-line program,
+but also takes any proof you build through the GUI
+and outputs it in a form that allows it to be replayed
+via the command-line.</p>
+<p>In <a class="bibtex reference internal" href="zreferences.html#brahmi-2018-fm" id="id11">[BDE+18]</a> there is a discussion of how Frama-C is used
+as part of the Airbus development process.
+Airbus have spent a decade now at a project to formalise most if not all
+of their software development process, by describing all engineering
+artifacts using notations with formal semantics, and building interoperable
+tools that use these notations.
+In particular, they can perform verification of any system with a mix
+of testing and proof, an approach they call “hybrid verification”.
+In particular they have a design language DCSL that can automatically
+produce ACSL annotations for C programs, which themselves are produced
+from templates generated by their toolset.
+The WP plugin is used to prove the correctness of the code,
+typically handling 95% of the proofs automatically.
+Proof engineers supply loop invariants and use
+tactics to prove the remaining 5% of proofs.
+These tactics become part of the automated proof checking.
+As far as test design is concerned, a lot of automation handles
+the test boilerplate, leaving the test developer to focus on test scenarios.</p>
+<p>An extended version of this paper can be found at
+<a class="reference external" href="http://www.di.ens.fr/~delmas/erts18/">http://www.di.ens.fr/~delmas/erts18/</a>.</p>
+<p>There is an issue about integrating tools like
+Frama-C into the current systems used by <code class="docutils literal notranslate"><span class="pre">rtems.org</span></code>
+for CI, see Section <a class="reference internal" href="integration.html#subsubsection-futureci"><span class="std std-numref">5.2.3</span></a>.</p>
+</section>
+<section id="id12">
+<h4><span class="section-number">3.2.3.2. </span>Test Generation<a class="headerlink" href="#id12" title="Permalink to this headline">¶</a></h4>
+<p>There is a Frama-C plugin called <code class="docutils literal notranslate"><span class="pre">pathcrawler</span></code> that does test generation,
+but is only available by email request for research/evaluation purposes.
+An online demo version of it is available at</p>
+<blockquote>
+<div><p><a class="reference external" href="http://pathcrawler-online.com:8080">http://pathcrawler-online.com:8080</a></p>
+</div></blockquote>
+<p>When asked, the Frama-C team replied that
+they don’t make it available as, in their opinion at least,
+using higher-level design artefacts (e.g. an ACSL specification)
+to automatically derive tests for a lower level design artifact
+(e.g., C code) is forbidden by DO178C.
+Hence, they have not released it formally,
+nor has much work gone into maintaining it.
+There is an analysis of other standards, including DO178C,
+in deliverable QT-109 <a class="bibtex reference internal" href="zreferences.html#rqt-r1" id="id13">[eb19a]</a>
+but the issue of automatic <em>test</em> generation does not seem to be discussed.</p>
+<p>A recent study looked at how to add model-checking to Frama-C
+based on counterexample guided-refinement (CEGAR) <a class="bibtex reference internal" href="zreferences.html#shankar-2016-mc" id="id14">[SP16]</a>.
+It developed a Frama-C plugin called <cite>cegarmc</cite>, which takes C annotated
+with ACSL and converts it to a form that can be passed to CEGAR tools (e.g. SATAB, Blast). All are freely available.
+However it is not clear how to get to tests from there.</p>
+</section>
+<section id="id15">
+<h4><span class="section-number">3.2.3.3. </span>Code Handling<a class="headerlink" href="#id15" title="Permalink to this headline">¶</a></h4>
+<p>Frama-C is designed to handle C99 from the very beginning.
+However, the RTEMS sources also use C11, and so there may be
+issues with certain parts of the code.</p>
+<p>For example,
+having run the following:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span> <span class="n">sparc</span><span class="o">-</span><span class="n">rtems5</span><span class="o">-</span><span class="n">gcc</span> <span class="o">-</span><span class="n">E</span> <span class="o">-</span><span class="n">C</span> <span class="o">-</span><span class="n">Iinclude</span> <span class="o">-</span><span class="n">Iscore</span><span class="o">/</span><span class="n">cpu</span><span class="o">/</span><span class="n">sparc</span><span class="o">/</span><span class="n">include</span> <span class="n">score</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">threadqenqueue</span><span class="p">.</span><span class="n">c</span>
+</pre></div>
+</div>
+<p>to obtain <cite>threadqenqueue.i</cite> to pass to Frama-C, we get a syntax error:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span> <span class="n">frama</span><span class="o">-</span><span class="n">c</span> <span class="n">threadqenqueue</span><span class="p">.</span><span class="n">i</span>
+
+<span class="p">[</span><span class="n">kernel</span><span class="p">]</span> <span class="n">Parsing</span> <span class="n">threadqenqueue</span><span class="p">.</span><span class="n">i</span> <span class="p">(</span><span class="n">no</span> <span class="n">preprocessing</span><span class="p">)</span>
+<span class="p">[</span><span class="n">kernel</span><span class="p">]</span> <span class="o">/</span><span class="n">users</span><span class="o">/</span><span class="n">staff</span><span class="o">/</span><span class="n">butrfeld</span><span class="o">/</span><span class="n">rtemsSMP</span><span class="o">/</span><span class="n">rtems</span><span class="o">/</span><span class="mi">5</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">gcc</span><span class="o">/</span><span class="n">sparc</span><span class="o">-</span><span class="n">rtems5</span><span class="o">/</span><span class="mf">7.4.1</span><span class="o">/</span><span class="n">include</span><span class="o">/</span><span class="n">stdatomic</span><span class="p">.</span><span class="nl">h</span><span class="p">:</span><span class="mi">40</span><span class="o">:</span>
+  <span class="n">syntax</span> <span class="nl">error</span><span class="p">:</span>
+  <span class="nl">Location</span><span class="p">:</span> <span class="n">line</span> <span class="mi">40</span><span class="p">,</span> <span class="n">between</span> <span class="n">columns</span> <span class="mi">8</span> <span class="n">and</span> <span class="mi">16</span><span class="p">,</span> <span class="n">before</span> <span class="n">or</span> <span class="n">at</span> <span class="nl">token</span><span class="p">:</span> <span class="kt">_Bool</span>
+  <span class="mi">38</span>
+  <span class="mi">39</span>
+  <span class="mi">40</span>    <span class="k">typedef</span> <span class="kt">_Atomic</span> <span class="kt">_Bool</span> <span class="kt">atomic_bool</span><span class="p">;</span>
+        <span class="o">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  <span class="mi">41</span>    <span class="k">typedef</span> <span class="kt">_Atomic</span> <span class="kt">char</span> <span class="kt">atomic_char</span><span class="p">;</span>
+  <span class="mi">42</span>    <span class="k">typedef</span> <span class="kt">_Atomic</span> <span class="kt">signed</span> <span class="kt">char</span> <span class="kt">atomic_schar</span><span class="p">;</span>
+<span class="p">[</span><span class="n">kernel</span><span class="p">]</span> <span class="n">Frama</span><span class="o">-</span><span class="n">C</span> <span class="nl">aborted</span><span class="p">:</span> <span class="n">invalid</span> <span class="n">user</span> <span class="n">input</span><span class="p">.</span>
+</pre></div>
+</div>
+<p>Again, this is an issue where we may need consider if we can make this code
+more C99 compliant.
+This was discussed with the Frama-C team,
+and they said that the syntax issues are easy to fix,
+but the real challenge is how to use ACSL to model atomic behaviour
+and the underlying semantics that will drive the WP logic.</p>
+<p><strong>Stop Press</strong></p>
+<p>As of September 13th 2019, Frama-C has a release Frama-Clang 0.0.7
+which supports C++. It’s a prototype right now.</p>
+</section>
+</section>
+<section id="isabelle-hol">
+<h3><span class="section-number">3.2.4. </span>Isabelle/HOL<a class="headerlink" href="#isabelle-hol" title="Permalink to this headline">¶</a></h3>
+<p>Isabelle/HOL is a wide-spectrum theorem-prover, implemented as an embedding of
+Higher-Order Logic (HOL) into the Isabelle generic proof assistant
+(isabelle.in.tum.de). It has a high degree of automation, including an ability
+to link to third-party verification tools, and a very large library of verified
+mathematical theorems, covering number and set theory, algebra, analysis. It is
+based on the idea of a small trusted code kernel that defines an encapsulated
+datatype representing a theorem, which can only be constructed using methods in
+the kernel for that datatype, but which also scales effectively regardless of
+how many  theorems are proven.
+It is implemented using <cite>polyml</cite>, with the IDE implemented using Scala,
+is open-source, and is easy to install.</p>
+<section id="id16">
+<h4><span class="section-number">3.2.4.1. </span>Automation<a class="headerlink" href="#id16" title="Permalink to this headline">¶</a></h4>
+<p>Proof development in Isabelle/HOL is best done using their IDE.
+However, all proofs can be replayed from the command-line.</p>
+<p>There is an issue about integrating tools like
+Isabell/HOL into the current systems used by <code class="docutils literal notranslate"><span class="pre">rtems.org</span></code>
+for CI, see Section <a class="reference internal" href="integration.html#subsubsection-futureci"><span class="std std-numref">5.2.3</span></a>.</p>
+</section>
+<section id="id17">
+<h4><span class="section-number">3.2.4.2. </span>Test Generation<a class="headerlink" href="#id17" title="Permalink to this headline">¶</a></h4>
+<p>Currently not aware of work in this space.</p>
+</section>
+<section id="id18">
+<h4><span class="section-number">3.2.4.3. </span>Code Handling<a class="headerlink" href="#id18" title="Permalink to this headline">¶</a></h4>
+<p>There are encodings of the semantics of C in Isabelle/HOL,
+most notably that developed by NICTA/Data61 for their verification of
+the sel4 kernel <a class="bibtex reference internal" href="zreferences.html#klein-2009-fvos" id="id19">[KEH+09]</a>.
+However, that semantics is highly tailored towards their kernel code,
+and both were developed in tandem to ensure interoperability.</p>
+</section>
+</section>
+</section>
+<section id="probabilistic-methods">
+<h2><span class="section-number">3.3. </span>Probabilistic Methods<a class="headerlink" href="#probabilistic-methods" title="Permalink to this headline">¶</a></h2>
+<p>There is quite a lot of activity in the field of
+<cite>probabilistic model-checking</cite> (PMC)
+<a class="bibtex reference internal" href="zreferences.html#kwiatkowska-2002-pmc" id="id20">[KNP02]</a>
+<a class="bibtex reference internal" href="zreferences.html#herault-2004-pmc" id="id21">[HeraultLMP04]</a>
+<a class="bibtex reference internal" href="zreferences.html#filieri-2011-pmc" id="id22">[FGT11]</a>
+with a good survey in <a class="bibtex reference internal" href="zreferences.html#agha-2018-pmc" id="id23">[AP18]</a>
+of <cite>statistical model-checking</cite> (SMC).</p>
+<p>PMC is exhaustive, with probabilities on edges,
+while SMC does sampling (simulations)
+and uses statistical inference to estimate the answer
+that PMC would give.</p>
+<p>A good overview is available at <a class="reference external" href="https://project.inria.fr/plasma-lab/statistical-model-checking/">https://project.inria.fr/plasma-lab/statistical-model-checking/</a></p>
+<p>At this point we have not done much more investigation
+of these tools.
+At the very least,
+they need at least as much modelling
+as is required to use more “functional” model checking,
+such as provided by Promela/SPIN.
+This is because probabilistic models are basically
+functional ones where transitions are annotated with probabilities.
+We can envisage experiment and exploration with these tools being
+built on top of more functional prior
+modelling done with classic model checkers.</p>
+</section>
+<section id="handling-assembler">
+<h2><span class="section-number">3.4. </span>Handling Assembler<a class="headerlink" href="#handling-assembler" title="Permalink to this headline">¶</a></h2>
+<p>One issue that has been raised is that of using formal methods
+to assist in determining test coverage for assembly language.
+The idea is we can take an assembler test-suite,
+and produce a tool,
+driven by a formal instruction-set architecture (ISA) model
+that computes code coverage.
+Magnus Myreen <a class="bibtex reference internal" href="zreferences.html#myreen-2012-decompilation" id="id24">[MGS12]</a>
+and Anthony Fox <a class="bibtex reference internal" href="zreferences.html#fox-2015-decompilation" id="id25">[Fox15]</a>
+have developed ISA models that cover a wide range of
+processor designs, such as x86 and ARM.
+They describe a process called “decompilation” that
+converts machine-code into Hoare triples over the hardware state,
+expressed in HOL4.
+Fox also introduced the L3 domain specific language
+to specify ISAs.
+However the one architecture they don’t treat is that of SPARC processors.
+A treatment of the SPARCv8 architecture has been done in Isabelle/HOL
+by Zhe Hou and colleagues <a class="bibtex reference internal" href="zreferences.html#hou-2016-exefm-of-leon3" id="id26">[HSananT+16]</a>
+which uses the LEON3 architecture as a concrete example.
+This provides an executable formalisation of the integer unit
+along with the register windowing,
+and various aspects of memory access,
+along with simple caching and trap models.
+Not covered are hardware signals and interrupts,
+or the modelling of concurrent behaviours at the ISA level.
+They can export to OCaml for execution,
+but the non-determinism induced by concurrency
+makes it difficult to write HOL models (functions)
+that satisfy the limitations on code generation.
+The resulting work has also been submitted to
+the Archive of Formal Proofs (AFP) <a class="bibtex reference internal" href="zreferences.html#hou-2016-fm-sparcv8" id="id27">[HSananTL16]</a>.</p>
+<p>All of the above artefacts are freely available.</p>
+<p>If we were to look at assembler coverage in Task 3.2,
+then the Isabelle/HOL SPARCv8 model would be a starting point.
+This would not be cheap in terms of effort,
+and raises the question:
+would it not be easier to get coverage data from a SPARCv8/LEON4
+simulator?</p>
+</section>
+<section id="conclusions">
+<h2><span class="section-number">3.5. </span>Conclusions<a class="headerlink" href="#conclusions" title="Permalink to this headline">¶</a></h2>
+<p>We have surveyed a number of formal techniques to
+assess their ability to support testing,
+and to capture the behaviour of the actual C code.
+What is clear is that there is no one formalism/tool
+that covers everything.
+We may need to carefully tailor the tools, and abstraction level used,
+for any given algorithm that we choose for formal verification or testing.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="algorithms.html" class="btn btn-neutral float-right" title="4. ALGORITHMS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="overview.html" class="btn btn-neutral float-left" title="2. OVERVIEW" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, Trinity College Dublin.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

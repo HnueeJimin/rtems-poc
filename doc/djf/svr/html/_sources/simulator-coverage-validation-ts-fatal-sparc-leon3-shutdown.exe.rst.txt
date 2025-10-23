@@ -1,0 +1,102 @@
+
+.. _simulatorcoverageTestsuitesBspsFatalSparcLeon3Shutdown:
+
+Test Suite - TestsuitesBspsFatalSparcLeon3Shutdown
+==================================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.exe
+
+executable-sha512
+    QSZeElYQW1ff8u_JxQZPEH2d8PSPw-bbe8aHW51nrqZUQ9XgsVeIz9ZfqO7u_3ZA
+    YoFDmLxYjuLMf7uTTMTRfw==
+
+execution-start
+    2023-12-05T19:05:09.770325
+
+execution-duration
+    3.0473569850146305
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only/coverage``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorcoverageTestsuitesBspsFatalSparcLeon3ShutdownBspSparcLeon3ValFatalShutdownRequest:
+
+Test Case - BspSparcLeon3ValFatalShutdownRequest
+------------------------------------------------
+
+In this test case 3 test steps were executed.
+All steps passed.
+The test case execution time was 0.000051s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:BspSparcLeon3ValFatalShutdownRequest
+    E:BspSparcLeon3ValFatalShutdownRequest:N:3:F:0:D:0.000051
+
+.. _simulatorcoverageTestsuitesBspsFatalSparcLeon3ShutdownBspSparcLeon3ValFatalShutdownHalt:
+
+Test Case - BspSparcLeon3ValFatalShutdownHalt
+---------------------------------------------
+
+In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.000051s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:BspSparcLeon3ValFatalShutdownHalt
+    E:BspSparcLeon3ValFatalShutdownHalt:N:2:F:0:D:0.000051
+.. _simulatorcoverageTestsuitesBspsFatalSparcLeon3ShutdownReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``bIhxTEirtir69gyNyclylunknZpWoH3MRs0a05qvsC0=``

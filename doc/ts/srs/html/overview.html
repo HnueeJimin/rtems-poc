@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Software Overview &mdash; RTEMS Qualification Software Requirement Specification [sparc/gr740/smp/6] 5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Requirements" href="requirements.html" />
+    <link rel="prev" title="3. Terms, definitions and abbreviated terms" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Requirement Specification [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                5
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Software Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#function-and-purpose">4.1. Function and Purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#environmental-considerations">4.2. Environmental Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relation-to-other-systems">4.3. Relation to Other Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#constraints">4.4. Constraints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-clock-ticks-per-second">4.4.1. spec:/acfg/constraint/clock-ticks-per-second</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-idle-task-min-stack-size">4.4.2. spec:/acfg/constraint/idle-task-min-stack-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-imfs-memfile-bytes-per-block">4.4.3. spec:/acfg/constraint/imfs-memfile-bytes-per-block</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-driver-table">4.4.4. spec:/acfg/constraint/init-driver-table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-idle-task-body">4.4.5. spec:/acfg/constraint/init-idle-task-body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-mpci-table">4.4.6. spec:/acfg/constraint/init-mpci-table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-posix-thread-entry-point">4.4.7. spec:/acfg/constraint/init-posix-thread-entry-point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-task-entry-point">4.4.8. spec:/acfg/constraint/init-task-entry-point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-task-stack-allocator">4.4.9. spec:/acfg/constraint/init-task-stack-allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-task-stack-allocator-for-idle">4.4.10. spec:/acfg/constraint/init-task-stack-allocator-for-idle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-task-stack-allocator-init">4.4.11. spec:/acfg/constraint/init-task-stack-allocator-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-task-stack-deallocator">4.4.12. spec:/acfg/constraint/init-task-stack-deallocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-init-userext-table">4.4.13. spec:/acfg/constraint/init-userext-table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-clock-ticks">4.4.14. spec:/acfg/constraint/max-clock-ticks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-drivers">4.4.15. spec:/acfg/constraint/max-drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-obj">4.4.16. spec:/acfg/constraint/max-obj</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-priority">4.4.17. spec:/acfg/constraint/max-priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-processors">4.4.18. spec:/acfg/constraint/max-processors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-size">4.4.19. spec:/acfg/constraint/max-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-tasks">4.4.20. spec:/acfg/constraint/max-tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-uint32">4.4.21. spec:/acfg/constraint/max-uint32</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-max-uintptr">4.4.22. spec:/acfg/constraint/max-uintptr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-memory-size">4.4.23. spec:/acfg/constraint/memory-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-16">4.4.24. spec:/acfg/constraint/min-16</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-bsp-app">4.4.25. spec:/acfg/constraint/min-bsp-app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-clock-ticks">4.4.26. spec:/acfg/constraint/min-clock-ticks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-one">4.4.27. spec:/acfg/constraint/min-one</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-task-stack-size">4.4.28. spec:/acfg/constraint/min-task-stack-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-min-zero">4.4.29. spec:/acfg/constraint/min-zero</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-mpci-receive-server-stack">4.4.30. spec:/acfg/constraint/mpci-receive-server-stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-multiple-of-bdbuf-buffer-min-size">4.4.31. spec:/acfg/constraint/multiple-of-bdbuf-buffer-min-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-multiple-of-task-storage-alignment">4.4.32. spec:/acfg/constraint/multiple-of-task-storage-alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-option-not-pre-qualified">4.4.33. spec:/acfg/constraint/option-not-pre-qualified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-option-pre-qualified-mandatory">4.4.34. spec:/acfg/constraint/option-pre-qualified-mandatory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-option-pre-qualified-zero">4.4.35. spec:/acfg/constraint/option-pre-qualified-zero</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-posix-api">4.4.36. spec:/acfg/constraint/posix-api</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-power-of-two">4.4.37. spec:/acfg/constraint/power-of-two</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-scheduler-assignments-count">4.4.38. spec:/acfg/constraint/scheduler-assignments-count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-scheduler-assignments-macros">4.4.39. spec:/acfg/constraint/scheduler-assignments-macros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-scheduler-table-entry-count">4.4.40. spec:/acfg/constraint/scheduler-table-entry-count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-scheduler-table-entry-macros">4.4.41. spec:/acfg/constraint/scheduler-table-entry-macros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-stack-space">4.4.42. spec:/acfg/constraint/stack-space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-task-stack-allocator-for-idle-do-or-die">4.4.43. spec:/acfg/constraint/task-stack-allocator-for-idle-do-or-die</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-task-stack-allocator-for-idle-increase-size">4.4.44. spec:/acfg/constraint/task-stack-allocator-for-idle-increase-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-task-stack-from-alloc">4.4.45. spec:/acfg/constraint/task-stack-from-alloc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-type-rtems-name">4.4.46. spec:/acfg/constraint/type-rtems-name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-type-task-argument">4.4.47. spec:/acfg/constraint/type-task-argument</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-unlimited">4.4.48. spec:/acfg/constraint/unlimited</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-unlimited-allocation-size">4.4.49. spec:/acfg/constraint/unlimited-allocation-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-use-task-storage-size">4.4.50. spec:/acfg/constraint/use-task-storage-size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-idle-stack-area">4.4.51. spec:/acfg/constraint/valid-idle-stack-area</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-isr-stack-alignment">4.4.52. spec:/acfg/constraint/valid-isr-stack-alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-isr-stack-area">4.4.53. spec:/acfg/constraint/valid-isr-stack-area</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-task-attributes">4.4.54. spec:/acfg/constraint/valid-task-attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-task-modes">4.4.55. spec:/acfg/constraint/valid-task-modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-valid-task-priority">4.4.56. spec:/acfg/constraint/valid-task-priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-acfg-constraint-wkspace">4.4.57. spec:/acfg/constraint/wkspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-affinity-may-preempt">4.4.58. spec:/constraint/affinity-may-preempt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-api-only">4.4.59. spec:/constraint/api-only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-clock-driver">4.4.60. spec:/constraint/clock-driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-clock-tick">4.4.61. spec:/constraint/clock-tick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-constant-not-pre-qualified">4.4.62. spec:/constraint/constant-not-pre-qualified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-cpu-simple-vectored-interrupts">4.4.63. spec:/constraint/cpu-simple-vectored-interrupts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-creator-only">4.4.64. spec:/constraint/directive-creator-only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-any">4.4.65. spec:/constraint/directive-ctx-any</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-const">4.4.66. spec:/constraint/directive-ctx-const</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-devinit">4.4.67. spec:/constraint/directive-ctx-devinit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-fatal">4.4.68. spec:/constraint/directive-ctx-fatal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-isr">4.4.69. spec:/constraint/directive-ctx-isr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-isr-local">4.4.70. spec:/constraint/directive-ctx-isr-local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-ctx-task">4.4.71. spec:/constraint/directive-ctx-task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-no-preempt">4.4.72. spec:/constraint/directive-no-preempt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-no-preempt-local">4.4.73. spec:/constraint/directive-no-preempt-local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-no-return">4.4.74. spec:/constraint/directive-no-return</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-not-pre-qualified">4.4.75. spec:/constraint/directive-not-pre-qualified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-directive-remote">4.4.76. spec:/constraint/directive-remote</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-extensions-fatal">4.4.77. spec:/constraint/extensions-fatal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-fatal-bad-thread-dispatch-disable-level">4.4.78. spec:/constraint/fatal-bad-thread-dispatch-disable-level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-fatal-bad-thread-dispatch-environment">4.4.79. spec:/constraint/fatal-bad-thread-dispatch-environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-interrupt-enable">4.4.80. spec:/constraint/interrupt-enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-interrupts-disabled-smp">4.4.81. spec:/constraint/interrupts-disabled-smp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-mp-send">4.4.82. spec:/constraint/mp-send</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-no-atexit">4.4.83. spec:/constraint/no-atexit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-no-impl">4.4.84. spec:/constraint/no-impl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-no-underscore-interfaces">4.4.85. spec:/constraint/no-underscore-interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-obj-unlimited-alloc">4.4.86. spec:/constraint/obj-unlimited-alloc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-obj-unlimited-free">4.4.87. spec:/constraint/obj-unlimited-free</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-object-allocator">4.4.88. spec:/constraint/object-allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-object-allocator-not-owner">4.4.89. spec:/constraint/object-allocator-not-owner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-object-allocator-owner">4.4.90. spec:/constraint/object-allocator-owner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-priority-may-preempt">4.4.91. spec:/constraint/priority-may-preempt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-request-response">4.4.92. spec:/constraint/request-response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-terminate">4.4.93. spec:/constraint/terminate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-thread-dispatching-disabled">4.4.94. spec:/constraint/thread-dispatching-disabled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-thread-dispatching-disabled-init">4.4.95. spec:/constraint/thread-dispatching-disabled-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-thread-dispatching-enabled">4.4.96. spec:/constraint/thread-dispatching-enabled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-thread-dispatching-enabled-multitasking">4.4.97. spec:/constraint/thread-dispatching-enabled-multitasking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-thread-life-protected">4.4.98. spec:/constraint/thread-life-protected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-tls-alignment-power-of-2">4.4.99. spec:/constraint/tls-alignment-power-of-2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-type-opaque">4.4.100. spec:/constraint/type-opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-constraint-unblock-may-preempt">4.4.101. spec:/constraint/unblock-may-preempt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-barrier-constraint-max">4.4.102. spec:/rtems/barrier/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-clock-constraint-tod-begin">4.4.103. spec:/rtems/clock/constraint/tod-begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-clock-constraint-tod-end">4.4.104. spec:/rtems/clock/constraint/tod-end</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-constraint-delete-by-any-task">4.4.105. spec:/rtems/constraint/delete-by-any-task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-constraint-directive-ctx-isr-no-wait">4.4.106. spec:/rtems/constraint/directive-ctx-isr-no-wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-constraint-mp-max-global-objects">4.4.107. spec:/rtems/constraint/mp-max-global-objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-constraint-request-may-block">4.4.108. spec:/rtems/constraint/request-may-block</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-dpmem-constraint-max">4.4.109. spec:/rtems/dpmem/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-init-constraint-directive-ctx-boot">4.4.110. spec:/rtems/init/constraint/directive-ctx-boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-entry-initialized">4.4.111. spec:/rtems/intr/constraint/entry-initialized</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-entry-installed">4.4.112. spec:/rtems/intr/constraint/entry-installed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-no-smp">4.4.113. spec:/rtems/intr/constraint/no-smp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-not-within-server">4.4.114. spec:/rtems/intr/constraint/not-within-server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-entry-initialized">4.4.115. spec:/rtems/intr/constraint/server-entry-initialized</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-entry-not-while-action-prepend">4.4.116. spec:/rtems/intr/constraint/server-entry-not-while-action-prepend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-entry-not-while-move">4.4.117. spec:/rtems/intr/constraint/server-entry-not-while-move</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-entry-not-while-pending">4.4.118. spec:/rtems/intr/constraint/server-entry-not-while-pending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-entry-not-while-submit">4.4.119. spec:/rtems/intr/constraint/server-entry-not-while-submit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-request-initialized">4.4.120. spec:/rtems/intr/constraint/server-request-initialized</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-request-not-while-set-vector">4.4.121. spec:/rtems/intr/constraint/server-request-not-while-set-vector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-intr-constraint-server-request-not-while-submit">4.4.122. spec:/rtems/intr/constraint/server-request-not-while-submit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-io-constraint-no-floating-point">4.4.123. spec:/rtems/io/constraint/no-floating-point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-message-constraint-max">4.4.124. spec:/rtems/message/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-message-constraint-receive-isr">4.4.125. spec:/rtems/message/constraint/receive-isr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-part-constraint-max">4.4.126. spec:/rtems/part/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-ratemon-constraint-max">4.4.127. spec:/rtems/ratemon/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-region-constraint-max">4.4.128. spec:/rtems/region/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-sem-constraint-max">4.4.129. spec:/rtems/sem/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-sem-constraint-obtain-devinit">4.4.130. spec:/rtems/sem/constraint/obtain-devinit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-sem-constraint-obtain-isr">4.4.131. spec:/rtems/sem/constraint/obtain-isr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-sem-constraint-release-devinit">4.4.132. spec:/rtems/sem/constraint/release-devinit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-sem-constraint-release-isr">4.4.133. spec:/rtems/sem/constraint/release-isr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-task-constraint-max">4.4.134. spec:/rtems/task/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-task-constraint-preempt-enable">4.4.135. spec:/rtems/task/constraint/preempt-enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-timer-constraint-max">4.4.136. spec:/rtems/timer/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-userext-constraint-max">4.4.137. spec:/rtems/userext/constraint/max</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-userext-constraint-object-allocator-pthread-create">4.4.138. spec:/rtems/userext/constraint/object-allocator-pthread-create</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-userext-constraint-object-allocator-system">4.4.139. spec:/rtems/userext/constraint/object-allocator-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-userext-constraint-object-allocator-task-construct">4.4.140. spec:/rtems/userext/constraint/object-allocator-task-construct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spec-rtems-userext-constraint-object-allocator-task-create">4.4.141. spec:/rtems/userext/constraint/object-allocator-task-create</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">5. Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_requirements.html">6. Validation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="traceability.html">7. Traceability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logical-model.html">8. Logical Model Description</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">9. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Requirement Specification [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Software Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-overview">
+<span id="softwareoverview"></span><h1><span class="section-number">4. </span>Software Overview<a class="headerlink" href="#software-overview" title="Permalink to this heading"></a></h1>
+<section id="function-and-purpose">
+<h2><span class="section-number">4.1. </span>Function and Purpose<a class="headerlink" href="#function-and-purpose" title="Permalink to this heading"></a></h2>
+<p>The Real-Time Executive for Multiprocessor Systems (<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a>)
+is a multi-threaded, single address-space, real-time operating system with no
+kernel-space/user-space separation.  RTEMS is a reusable software component.
+Its purpose is to provide an <a class="reference internal" href="glossary.html#term-API"><span class="xref std std-term">API</span></a> to make services of an
+real-time operating system available to application developers.  The
+pre-qualified feature set of RTEMS provided by the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> is
+only a subset of features provided by mainline RTEMS.</p>
+<p>The pre-qualified feature set of RTEMS provided by the QDP is mostly limited to
+services of the Classic API, see RTEMS Classic API Guide
+<span id="id1">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>.  The programming languages <a class="reference internal" href="glossary.html#term-C11"><span class="xref std std-term">C11</span></a>
+and <a class="reference internal" href="glossary.html#term-C-14"><span class="xref std std-term">C++14</span></a> are supported, however, not all functions of the
+corresponding standard libraries are available.  In general, third-party
+libraries are not covered by the pre-qualification activity.</p>
+<p>The following features are provided by the pre-qualified RTEMS of the QDP:</p>
+<ul>
+<li><p>Thread synchronization and communication</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Mutexes with and without locking protocols</p></li>
+<li><p>Counting semaphores</p></li>
+<li><p>Binary semaphores</p></li>
+<li><p>Events</p></li>
+<li><p>Message queues</p></li>
+<li><p>Barriers</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-Futex"><span class="xref std std-term">Futex</span></a> (used by <a class="reference internal" href="glossary.html#term-OpenMP"><span class="xref std std-term">OpenMP</span></a> barriers)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Locking protocols</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Transitive Priority Inheritance</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-OMIP"><span class="xref std std-term">OMIP</span></a> (SMP feature)</p></li>
+<li><p>Priority Ceiling</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-MrsP"><span class="xref std std-term">MrsP</span></a> (SMP feature)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Scalable timer and timeout support</p></li>
+<li><p>Lock-free timestamps (FreeBSD timecounters)</p></li>
+<li><p>Responsive interrupt management</p></li>
+<li><p>C11/C++11 <a class="reference internal" href="glossary.html#term-TLS"><span class="xref std std-term">TLS</span></a></p></li>
+<li><p>Link-time configurable schedulers</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Fixed-priority</p></li>
+<li><p>Job-level fixed-priority (<a class="reference internal" href="glossary.html#term-EDF"><span class="xref std std-term">EDF</span></a>)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Clustered scheduling (SMP feature)</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Flexible link-time configuration</p></li>
+<li><p>Job-level fixed-priority scheduler (<a class="reference internal" href="glossary.html#term-EDF"><span class="xref std std-term">EDF</span></a>) with support
+for one-to-one and one-to-all thread to processor affinities (default SMP
+scheduler)</p></li>
+<li><p>Fixed-priority scheduler</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Focus on link-time application-specific configuration</p></li>
+<li><p>Linker-set based initialization (similar to global C++ constructors)</p></li>
+<li><p>Operating system uses fine-grained locking (SMP feature)</p></li>
+<li><p>Thread pinning (SMP feature)</p></li>
+<li><p>Dynamic memory allocator</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>First-fit allocation, <strong>no deallocation</strong></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Clock driver</p></li>
+<li><p>Serial input/output driver for test programs</p></li>
+<li><p>Application runs in kernel-space and can access hardware directly</p></li>
+</ul>
+</section>
+<section id="environmental-considerations">
+<h2><span class="section-number">4.2. </span>Environmental Considerations<a class="headerlink" href="#environmental-considerations" title="Permalink to this heading"></a></h2>
+<p>The execution environment is defined by the <a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a> and the
+boot loader which started the executable.  The executable consists of the
+application and the RTEMS services used by the application.</p>
+</section>
+<section id="relation-to-other-systems">
+<h2><span class="section-number">4.3. </span>Relation to Other Systems<a class="headerlink" href="#relation-to-other-systems" title="Permalink to this heading"></a></h2>
+<p>In the Technical Specification the relation of RTEMS components to other
+systems is defined by interfaces in interface domains.  The main interface
+domain is the Application Programming Interface.  It contains all interfaces
+which an application developer may use to access services provided by RTEMS.
+Other interface domains are used by the API (implementation, devices, compiler
+extensions) or alter the API (user-provided defines, build options).  RTEMS
+implements interfaces specified externally, for example <a class="reference internal" href="glossary.html#term-C11"><span class="xref std std-term">C11</span></a>
+and <a class="reference internal" href="glossary.html#term-POSIX"><span class="xref std std-term">POSIX</span></a>.  The interface domains are specified in the
+Interface Control Document.</p>
+</section>
+<section id="constraints">
+<span id="id2"></span><h2><span class="section-number">4.4. </span>Constraints<a class="headerlink" href="#constraints" title="Permalink to this heading"></a></h2>
+<p>The constraints in using RTEMS belong to roughly four categories.  Firstly, the
+application developer using RTEMS needs a host computer to run the software
+development tools.  It is recommended to do the software development on a
+modern Linux distribution.  For the details, see the Software Configuration
+File <span id="id3">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  Secondly, the executable consisting of the application
+and the used RTEMS services must fit into the memory provided by the
+<a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a> system, for example the GR712RC
+<span id="id4">[<a class="reference internal" href="zreferences.html#id89" title="Cobham Gaisler AB. GR712RC, User's Manual, Version 2.13. Cobham Gaisler AB, 2020. URL: https://www.gaisler.com/doc/gr712rc-usermanual.pdf.">AB20a</a>]</span> or the GR740 <span id="id5">[<a class="reference internal" href="zreferences.html#id92" title="Cobham Gaisler AB. GR740, Data Sheet and User's Manual, Version 2.4. Cobham Gaisler AB, 2020. URL: https://www.gaisler.com/doc/gr740/GR740-UM-DS-2-4.pdf.">AB20b</a>]</span>.  For an overview of
+the memory usage of RTEMS components, see the Software Configuration File
+<span id="id6">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  Thirdly, the runtime performance of the RTMES services used
+by the application must meet the application performance requirements.  For an
+overview of performance characteristics of RTEMS services, see the Software
+Verification Report <span id="id7">[<a class="reference internal" href="zreferences.html#id224" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Software Verification Report [sparc/gr740/smp/6], Release 8. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/djf/svr/svr.pdf.">HK+23b</a>]</span>.  Fourthly, the application developer must
+meet the usage constraints of the API.</p>
+<p>The usage constraints of the API are documented in the RTEMS Classic API Guide
+<span id="id8">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>, referenced by the interfaces specified by the Interface Control Document (ICD)
+<span id="id9">[<a class="reference internal" href="zreferences.html#id217" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Interface Control Document [sparc/gr740/smp/6], Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/icd/icd.pdf.">HK+23a</a>]</span>, and listed below.</p>
+<section id="spec-acfg-constraint-clock-ticks-per-second">
+<span id="specacfgconstraintclocktickspersecond"></span><h3><span class="section-number">4.4.1. </span>spec:/acfg/constraint/clock-ticks-per-second<a class="headerlink" href="#spec-acfg-constraint-clock-ticks-per-second" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/clock-ticks-per-second</p>
+<p>The resulting clock ticks per second should be an integer.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-idle-task-min-stack-size">
+<span id="specacfgconstraintidletaskminstacksize"></span><h3><span class="section-number">4.4.2. </span>spec:/acfg/constraint/idle-task-min-stack-size<a class="headerlink" href="#spec-acfg-constraint-idle-task-min-stack-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/idle-task-min-stack-size</p>
+<p>The value of the application configuration option shall be greater than or
+equal to CONFIGURE_IDLE_TASK_STACK_SIZE.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-imfs-memfile-bytes-per-block">
+<span id="specacfgconstraintimfsmemfilebytesperblock"></span><h3><span class="section-number">4.4.3. </span>spec:/acfg/constraint/imfs-memfile-bytes-per-block<a class="headerlink" href="#spec-acfg-constraint-imfs-memfile-bytes-per-block" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/imfs-memfile-bytes-per-block</p>
+<p>The value of the application configuration option shall be equal to 16, 32,
+64, 128, 256, or 512.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-driver-table">
+<span id="specacfgconstraintinitdrivertable"></span><h3><span class="section-number">4.4.4. </span>spec:/acfg/constraint/init-driver-table<a class="headerlink" href="#spec-acfg-constraint-init-driver-table" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-driver-table</p>
+<p>The value of the application configuration option shall be a list of
+initializers for structures of type
+rtems_driver_address_table.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-idle-task-body">
+<span id="specacfgconstraintinitidletaskbody"></span><h3><span class="section-number">4.4.5. </span>spec:/acfg/constraint/init-idle-task-body<a class="headerlink" href="#spec-acfg-constraint-init-idle-task-body" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-idle-task-body</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*(</span> <span class="pre">*idle_body</span> <span class="pre">)(</span> <span class="pre">uintptr_t</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-mpci-table">
+<span id="specacfgconstraintinitmpcitable"></span><h3><span class="section-number">4.4.6. </span>spec:/acfg/constraint/init-mpci-table<a class="headerlink" href="#spec-acfg-constraint-init-mpci-table" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-mpci-table</p>
+<p>The value of the application configuration option shall be a pointer to
+rtems_mpci_table.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-posix-thread-entry-point">
+<span id="specacfgconstraintinitposixthreadentrypoint"></span><h3><span class="section-number">4.4.7. </span>spec:/acfg/constraint/init-posix-thread-entry-point<a class="headerlink" href="#spec-acfg-constraint-init-posix-thread-entry-point" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-posix-thread-entry-point</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*(</span> <span class="pre">*entry_point</span> <span class="pre">)(</span> <span class="pre">void</span> <span class="pre">*</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-task-entry-point">
+<span id="specacfgconstraintinittaskentrypoint"></span><h3><span class="section-number">4.4.8. </span>spec:/acfg/constraint/init-task-entry-point<a class="headerlink" href="#spec-acfg-constraint-init-task-entry-point" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-task-entry-point</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type
+<code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">(</span> <span class="pre">*entry_point</span> <span class="pre">)(</span> <span class="pre">rtems_task_argument</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-task-stack-allocator">
+<span id="specacfgconstraintinittaskstackallocator"></span><h3><span class="section-number">4.4.9. </span>spec:/acfg/constraint/init-task-stack-allocator<a class="headerlink" href="#spec-acfg-constraint-init-task-stack-allocator" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-task-stack-allocator</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*(</span> <span class="pre">*allocate</span> <span class="pre">)(</span> <span class="pre">size_t</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-task-stack-allocator-for-idle">
+<span id="specacfgconstraintinittaskstackallocatorforidle"></span><h3><span class="section-number">4.4.10. </span>spec:/acfg/constraint/init-task-stack-allocator-for-idle<a class="headerlink" href="#spec-acfg-constraint-init-task-stack-allocator-for-idle" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-task-stack-allocator-for-idle</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*(</span> <span class="pre">*allocate</span> <span class="pre">)(</span> <span class="pre">uint32_t,</span> <span class="pre">size_t</span> <span class="pre">*</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-task-stack-allocator-init">
+<span id="specacfgconstraintinittaskstackallocatorinit"></span><h3><span class="section-number">4.4.11. </span>spec:/acfg/constraint/init-task-stack-allocator-init<a class="headerlink" href="#spec-acfg-constraint-init-task-stack-allocator-init" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-task-stack-allocator-init</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">(</span> <span class="pre">*initialize</span> <span class="pre">)(</span> <span class="pre">size_t</span> <span class="pre">)</span></code> or to
+NULL.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-task-stack-deallocator">
+<span id="specacfgconstraintinittaskstackdeallocator"></span><h3><span class="section-number">4.4.12. </span>spec:/acfg/constraint/init-task-stack-deallocator<a class="headerlink" href="#spec-acfg-constraint-init-task-stack-deallocator" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-task-stack-deallocator</p>
+<p>The value of the application configuration option shall be defined to a valid
+function pointer of the type <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">(</span> <span class="pre">*deallocate</span> <span class="pre">)(</span> <span class="pre">void</span> <span class="pre">*</span> <span class="pre">)</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-init-userext-table">
+<span id="specacfgconstraintinituserexttable"></span><h3><span class="section-number">4.4.13. </span>spec:/acfg/constraint/init-userext-table<a class="headerlink" href="#spec-acfg-constraint-init-userext-table" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/init-userext-table</p>
+<p>The value of the application configuration option shall be a list of
+initializers for structures of type rtems_extensions_table.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-clock-ticks">
+<span id="specacfgconstraintmaxclockticks"></span><h3><span class="section-number">4.4.14. </span>spec:/acfg/constraint/max-clock-ticks<a class="headerlink" href="#spec-acfg-constraint-max-clock-ticks" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-clock-ticks</p>
+<p>The value of the application configuration option shall be less than or equal
+to a value defined by the Clock Driver.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-drivers">
+<span id="specacfgconstraintmaxdrivers"></span><h3><span class="section-number">4.4.15. </span>spec:/acfg/constraint/max-drivers<a class="headerlink" href="#spec-acfg-constraint-max-drivers" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-drivers</p>
+<p>The value of the application configuration option shall be greater than or
+equal than the number of statically configured device drivers.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-obj">
+<span id="specacfgconstraintmaxobj"></span><h3><span class="section-number">4.4.16. </span>spec:/acfg/constraint/max-obj<a class="headerlink" href="#spec-acfg-constraint-max-obj" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-obj</p>
+<p>The value of the application configuration option shall be less than or equal
+to 65535.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-priority">
+<span id="specacfgconstraintmaxpriority"></span><h3><span class="section-number">4.4.17. </span>spec:/acfg/constraint/max-priority<a class="headerlink" href="#spec-acfg-constraint-max-priority" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-priority</p>
+<p>The value of the application configuration option shall be equal to 3, 7, 31,
+63, 127, or 255.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-processors">
+<span id="specacfgconstraintmaxprocessors"></span><h3><span class="section-number">4.4.18. </span>spec:/acfg/constraint/max-processors<a class="headerlink" href="#spec-acfg-constraint-max-processors" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-processors</p>
+<p>The value of the application configuration option shall be less than or
+equal to CPU_MAXIMUM_PROCESSORS.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-size">
+<span id="specacfgconstraintmaxsize"></span><h3><span class="section-number">4.4.19. </span>spec:/acfg/constraint/max-size<a class="headerlink" href="#spec-acfg-constraint-max-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-size</p>
+<p>The value of the application configuration option shall be less than or
+equal to SIZE_MAX.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-tasks">
+<span id="specacfgconstraintmaxtasks"></span><h3><span class="section-number">4.4.20. </span>spec:/acfg/constraint/max-tasks<a class="headerlink" href="#spec-acfg-constraint-max-tasks" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-tasks</p>
+<p>The value of the application configuration option shall be less than or
+equal to CONFIGURE_MAXIMUM_TASKS.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-uint32">
+<span id="specacfgconstraintmaxuint32"></span><h3><span class="section-number">4.4.21. </span>spec:/acfg/constraint/max-uint32<a class="headerlink" href="#spec-acfg-constraint-max-uint32" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-uint32</p>
+<p>The value of the application configuration option shall be less than or
+equal to UINT32_MAX.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-max-uintptr">
+<span id="specacfgconstraintmaxuintptr"></span><h3><span class="section-number">4.4.22. </span>spec:/acfg/constraint/max-uintptr<a class="headerlink" href="#spec-acfg-constraint-max-uintptr" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/max-uintptr</p>
+<p>The value of the application configuration option shall be less than or
+equal to UINTPTR_MAX.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-memory-size">
+<span id="specacfgconstraintmemorysize"></span><h3><span class="section-number">4.4.23. </span>spec:/acfg/constraint/memory-size<a class="headerlink" href="#spec-acfg-constraint-memory-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/memory-size</p>
+<p>The value of the application configuration option shall be less than or equal
+to a BSP-specific and application-specific value which depends on the size of
+the memory available to the application.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-16">
+<span id="specacfgconstraintmin16"></span><h3><span class="section-number">4.4.24. </span>spec:/acfg/constraint/min-16<a class="headerlink" href="#spec-acfg-constraint-min-16" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-16</p>
+<p>The value of the application configuration option shall be greater than or
+equal to 16.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-bsp-app">
+<span id="specacfgconstraintminbspapp"></span><h3><span class="section-number">4.4.25. </span>spec:/acfg/constraint/min-bsp-app<a class="headerlink" href="#spec-acfg-constraint-min-bsp-app" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-bsp-app</p>
+<p>The value of the application configuration option shall be greater than or
+equal to a BSP-specific and application-specific minimum value.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-clock-ticks">
+<span id="specacfgconstraintminclockticks"></span><h3><span class="section-number">4.4.26. </span>spec:/acfg/constraint/min-clock-ticks<a class="headerlink" href="#spec-acfg-constraint-min-clock-ticks" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-clock-ticks</p>
+<p>The value of the application configuration option shall be greater than or
+equal to a value defined by the Clock Driver.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-one">
+<span id="specacfgconstraintminone"></span><h3><span class="section-number">4.4.27. </span>spec:/acfg/constraint/min-one<a class="headerlink" href="#spec-acfg-constraint-min-one" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-one</p>
+<p>The value of the application configuration option shall be greater than or
+equal to one.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-task-stack-size">
+<span id="specacfgconstraintmintaskstacksize"></span><h3><span class="section-number">4.4.28. </span>spec:/acfg/constraint/min-task-stack-size<a class="headerlink" href="#spec-acfg-constraint-min-task-stack-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-task-stack-size</p>
+<p>The value of the application configuration option shall be greater than or
+equal to CONFIGURE_MINIMUM_TASK_STACK_SIZE.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-min-zero">
+<span id="specacfgconstraintminzero"></span><h3><span class="section-number">4.4.29. </span>spec:/acfg/constraint/min-zero<a class="headerlink" href="#spec-acfg-constraint-min-zero" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/min-zero</p>
+<p>The value of the application configuration option shall be greater than or
+equal to zero.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-mpci-receive-server-stack">
+<span id="specacfgconstraintmpcireceiveserverstack"></span><h3><span class="section-number">4.4.30. </span>spec:/acfg/constraint/mpci-receive-server-stack<a class="headerlink" href="#spec-acfg-constraint-mpci-receive-server-stack" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/mpci-receive-server-stack</p>
+<p>The value of the application configuration option shall be small enough so
+that the MPCI receive server stack area calculation carried out by
+<code class="docutils literal notranslate"><span class="pre">&lt;rtems/confdefs.h&gt;</span></code> does not overflow an integer of type
+size_t.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-multiple-of-bdbuf-buffer-min-size">
+<span id="specacfgconstraintmultipleofbdbufbufferminsize"></span><h3><span class="section-number">4.4.31. </span>spec:/acfg/constraint/multiple-of-bdbuf-buffer-min-size<a class="headerlink" href="#spec-acfg-constraint-multiple-of-bdbuf-buffer-min-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/multiple-of-bdbuf-buffer-min-size</p>
+<p>The value of the application configuration option shall be an integral
+multiple of CONFIGURE_BDBUF_BUFFER_MIN_SIZE.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-multiple-of-task-storage-alignment">
+<span id="specacfgconstraintmultipleoftaskstoragealignment"></span><h3><span class="section-number">4.4.32. </span>spec:/acfg/constraint/multiple-of-task-storage-alignment<a class="headerlink" href="#spec-acfg-constraint-multiple-of-task-storage-alignment" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/multiple-of-task-storage-alignment</p>
+<p>The value of the application configuration option shall be an integral
+multiple of RTEMS_TASK_STORAGE_ALIGNMENT.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-option-not-pre-qualified">
+<span id="specacfgconstraintoptionnotprequalified"></span><h3><span class="section-number">4.4.33. </span>spec:/acfg/constraint/option-not-pre-qualified<a class="headerlink" href="#spec-acfg-constraint-option-not-pre-qualified" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/option-not-pre-qualified</p>
+<p>The application configuration option is not included in the pre-qualified
+feature set of RTEMS.  Applications which are restricted to only use
+interfaces of the pre-qualified feature set of RTEMS shall not use the
+application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-option-pre-qualified-mandatory">
+<span id="specacfgconstraintoptionprequalifiedmandatory"></span><h3><span class="section-number">4.4.34. </span>spec:/acfg/constraint/option-pre-qualified-mandatory<a class="headerlink" href="#spec-acfg-constraint-option-pre-qualified-mandatory" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/option-pre-qualified-mandatory</p>
+<p>The application configuration option is mandatory for the pre-qualified
+feature set of RTEMS.  Applications which are restricted to only use
+interfaces of the pre-qualified feature set of RTEMS shall define the
+application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-option-pre-qualified-zero">
+<span id="specacfgconstraintoptionprequalifiedzero"></span><h3><span class="section-number">4.4.35. </span>spec:/acfg/constraint/option-pre-qualified-zero<a class="headerlink" href="#spec-acfg-constraint-option-pre-qualified-zero" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/option-pre-qualified-zero</p>
+<p>A value of zero for the application configuration option is mandatory for the
+pre-qualified feature set of RTEMS.  Applications which are restricted to
+only use interfaces of the pre-qualified feature set of RTEMS shall define
+the application configuration option to zero.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-posix-api">
+<span id="specacfgconstraintposixapi"></span><h3><span class="section-number">4.4.36. </span>spec:/acfg/constraint/posix-api<a class="headerlink" href="#spec-acfg-constraint-posix-api" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/posix-api</p>
+<p>The value of the application configuration option shall be zero if the POSIX
+API is not enabled (e.g. RTEMS was built without the
+<code class="docutils literal notranslate"><span class="pre">RTEMS_POSIX_API</span> <span class="pre">=</span> <span class="pre">True</span></code> build configuration option).  Otherwise a compile
+time error in the configuration file will occur.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-power-of-two">
+<span id="specacfgconstraintpoweroftwo"></span><h3><span class="section-number">4.4.37. </span>spec:/acfg/constraint/power-of-two<a class="headerlink" href="#spec-acfg-constraint-power-of-two" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/power-of-two</p>
+<p>The value of the application configuration option shall be a power of two.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-scheduler-assignments-count">
+<span id="specacfgconstraintschedulerassignmentscount"></span><h3><span class="section-number">4.4.38. </span>spec:/acfg/constraint/scheduler-assignments-count<a class="headerlink" href="#spec-acfg-constraint-scheduler-assignments-count" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/scheduler-assignments-count</p>
+<p>The value of the application configuration option shall be a list of exactly
+CONFIGURE_MAXIMUM_PROCESSORS elements.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-scheduler-assignments-macros">
+<span id="specacfgconstraintschedulerassignmentsmacros"></span><h3><span class="section-number">4.4.39. </span>spec:/acfg/constraint/scheduler-assignments-macros<a class="headerlink" href="#spec-acfg-constraint-scheduler-assignments-macros" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/scheduler-assignments-macros</p>
+<p>The value of the application configuration option shall be a list of the
+following macros:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_ASSIGN(</span> <span class="pre">scheduler_index,</span> <span class="pre">attributes</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_ASSIGN_NO_SCHEDULER</span></code></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">scheduler_index</span></code> macro parameter shall be a valid index of the
+scheduler table defined by the CONFIGURE_SCHEDULER_TABLE_ENTRIES
+application configuration option.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">attributes</span></code> macro parameter shall be set to exactly one of the
+following constants:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL</span></code></p></li>
+</ul>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-scheduler-table-entry-count">
+<span id="specacfgconstraintschedulertableentrycount"></span><h3><span class="section-number">4.4.40. </span>spec:/acfg/constraint/scheduler-table-entry-count<a class="headerlink" href="#spec-acfg-constraint-scheduler-table-entry-count" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/scheduler-table-entry-count</p>
+<p>Where the system was build with SMP support enabled, the table shall have one
+or more entries, otherwise it shall have exactly one entry.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-scheduler-table-entry-macros">
+<span id="specacfgconstraintschedulertableentrymacros"></span><h3><span class="section-number">4.4.41. </span>spec:/acfg/constraint/scheduler-table-entry-macros<a class="headerlink" href="#spec-acfg-constraint-scheduler-table-entry-macros" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/scheduler-table-entry-macros</p>
+<p>The value of the application configuration option shall be a list of the
+following macros:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_CBS(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_EDF(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_EDF_SMP(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_PRIORITY_AFFINITY_SMP(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_PRIORITY(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_PRIORITY_SMP(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_SIMPLE(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_SIMPLE_SMP(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTEMS_SCHEDULER_TABLE_STRONG_APA(</span> <span class="pre">name,</span> <span class="pre">obj_name</span> <span class="pre">)</span></code></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">name</span></code> macro parameter shall be the name associated with the scheduler
+data structures, see Clustered Scheduler Configuration.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">obj_name</span></code> macro parameter shall be the scheduler object name.  It is
+recommended to define the scheduler object name through
+rtems_build_name.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-stack-space">
+<span id="specacfgconstraintstackspace"></span><h3><span class="section-number">4.4.42. </span>spec:/acfg/constraint/stack-space<a class="headerlink" href="#spec-acfg-constraint-stack-space" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/stack-space</p>
+<p>The value of the application configuration option shall be small enough so
+that the task stack space calculation carried out by
+<code class="docutils literal notranslate"><span class="pre">&lt;rtems/confdefs.h&gt;</span></code> does not overflow an integer of type
+uintptr_t.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-task-stack-allocator-for-idle-do-or-die">
+<span id="specacfgconstrainttaskstackallocatorforidledoordie"></span><h3><span class="section-number">4.4.43. </span>spec:/acfg/constraint/task-stack-allocator-for-idle-do-or-die<a class="headerlink" href="#spec-acfg-constraint-task-stack-allocator-for-idle-do-or-die" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/task-stack-allocator-for-idle-do-or-die</p>
+<p>The IDLE task stack allocator shall return a pointer to the allocated memory
+area or terminate the system with a fatal error if the allocation request
+cannot be satisfied.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-task-stack-allocator-for-idle-increase-size">
+<span id="specacfgconstrainttaskstackallocatorforidleincreasesize"></span><h3><span class="section-number">4.4.44. </span>spec:/acfg/constraint/task-stack-allocator-for-idle-increase-size<a class="headerlink" href="#spec-acfg-constraint-task-stack-allocator-for-idle-increase-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/task-stack-allocator-for-idle-increase-size</p>
+<p>The IDLE task stack allocator may increase the size of the allocated memory
+area.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-task-stack-from-alloc">
+<span id="specacfgconstrainttaskstackfromalloc"></span><h3><span class="section-number">4.4.45. </span>spec:/acfg/constraint/task-stack-from-alloc<a class="headerlink" href="#spec-acfg-constraint-task-stack-from-alloc" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/task-stack-from-alloc</p>
+<p>The value of the application configuration option shall be defined to a macro
+which accepts exactly one parameter and returns an unsigned integer.  The
+parameter will be an allocation size and the macro shall return this size
+plus the overhead of the allocator to manage an allocation request for this
+size.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-type-rtems-name">
+<span id="specacfgconstrainttypertemsname"></span><h3><span class="section-number">4.4.46. </span>spec:/acfg/constraint/type-rtems-name<a class="headerlink" href="#spec-acfg-constraint-type-rtems-name" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/type-rtems-name</p>
+<p>The value of the application configuration option shall be convertible to an
+integer of type rtems_name.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-type-task-argument">
+<span id="specacfgconstrainttypetaskargument"></span><h3><span class="section-number">4.4.47. </span>spec:/acfg/constraint/type-task-argument<a class="headerlink" href="#spec-acfg-constraint-type-task-argument" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/type-task-argument</p>
+<p>The value of the application configuration option shall be convertible to an
+integer of type rtems_task_argument.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-unlimited">
+<span id="specacfgconstraintunlimited"></span><h3><span class="section-number">4.4.48. </span>spec:/acfg/constraint/unlimited<a class="headerlink" href="#spec-acfg-constraint-unlimited" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/unlimited</p>
+<p>The value of the application configuration option may be defined through
+rtems_resource_unlimited the enable unlimited objects for
+the object class, if the value passed to
+rtems_resource_unlimited satisfies all other constraints
+of the configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-unlimited-allocation-size">
+<span id="specacfgconstraintunlimitedallocationsize"></span><h3><span class="section-number">4.4.49. </span>spec:/acfg/constraint/unlimited-allocation-size<a class="headerlink" href="#spec-acfg-constraint-unlimited-allocation-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/unlimited-allocation-size</p>
+<p>The value of the application configuration option shall meet the constraints
+of all object classes to which it is applied.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-use-task-storage-size">
+<span id="specacfgconstraintusetaskstoragesize"></span><h3><span class="section-number">4.4.50. </span>spec:/acfg/constraint/use-task-storage-size<a class="headerlink" href="#spec-acfg-constraint-use-task-storage-size" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/use-task-storage-size</p>
+<p>The value of the application configuration option shall be defined using
+RTEMS_TASK_STORAGE_SIZE.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-idle-stack-area">
+<span id="specacfgconstraintvalididlestackarea"></span><h3><span class="section-number">4.4.51. </span>spec:/acfg/constraint/valid-idle-stack-area<a class="headerlink" href="#spec-acfg-constraint-valid-idle-stack-area" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-idle-stack-area</p>
+<p>The value of the application configuration option shall be small enough so
+that the IDLE task stack area calculation carried out by
+<code class="docutils literal notranslate"><span class="pre">&lt;rtems/confdefs.h&gt;</span></code> does not overflow an integer of type
+size_t.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-isr-stack-alignment">
+<span id="specacfgconstraintvalidisrstackalignment"></span><h3><span class="section-number">4.4.52. </span>spec:/acfg/constraint/valid-isr-stack-alignment<a class="headerlink" href="#spec-acfg-constraint-valid-isr-stack-alignment" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-isr-stack-alignment</p>
+<p>The value of the application configuration option shall be aligned according
+to CPU_INTERRUPT_STACK_ALIGNMENT.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-isr-stack-area">
+<span id="specacfgconstraintvalidisrstackarea"></span><h3><span class="section-number">4.4.53. </span>spec:/acfg/constraint/valid-isr-stack-area<a class="headerlink" href="#spec-acfg-constraint-valid-isr-stack-area" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-isr-stack-area</p>
+<p>The value of the application configuration option shall be small enough so
+that the interrupt stack area calculation carried out by
+<code class="docutils literal notranslate"><span class="pre">&lt;rtems/confdefs.h&gt;</span></code> does not overflow an integer of type
+size_t.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-task-attributes">
+<span id="specacfgconstraintvalidtaskattributes"></span><h3><span class="section-number">4.4.54. </span>spec:/acfg/constraint/valid-task-attributes<a class="headerlink" href="#spec-acfg-constraint-valid-task-attributes" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-task-attributes</p>
+<p>The value of the application configuration option shall be a valid task
+attribute set.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-task-modes">
+<span id="specacfgconstraintvalidtaskmodes"></span><h3><span class="section-number">4.4.55. </span>spec:/acfg/constraint/valid-task-modes<a class="headerlink" href="#spec-acfg-constraint-valid-task-modes" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-task-modes</p>
+<p>The value of the application configuration option shall be a valid task
+mode set.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-valid-task-priority">
+<span id="specacfgconstraintvalidtaskpriority"></span><h3><span class="section-number">4.4.56. </span>spec:/acfg/constraint/valid-task-priority<a class="headerlink" href="#spec-acfg-constraint-valid-task-priority" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/valid-task-priority</p>
+<p>The value of the application configuration option shall be a valid Classic
+API task priority.  The set of valid task priorities depends on the scheduler
+configuration.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-acfg-constraint-wkspace">
+<span id="specacfgconstraintwkspace"></span><h3><span class="section-number">4.4.57. </span>spec:/acfg/constraint/wkspace<a class="headerlink" href="#spec-acfg-constraint-wkspace" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/acfg/constraint/wkspace</p>
+<p>The value of the application configuration option shall be small enough so
+that the RTEMS Workspace size calculation carried out by
+<code class="docutils literal notranslate"><span class="pre">&lt;rtems/confdefs.h&gt;</span></code> does not overflow an integer of type
+uintptr_t.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-affinity-may-preempt">
+<span id="specconstraintaffinitymaypreempt"></span><h3><span class="section-number">4.4.58. </span>spec:/constraint/affinity-may-preempt<a class="headerlink" href="#spec-constraint-affinity-may-preempt" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/affinity-may-preempt</p>
+<p>The directive may change the processor affinity of a task.  This may cause
+the calling task to be preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-api-only">
+<span id="specconstraintapionly"></span><h3><span class="section-number">4.4.59. </span>spec:/constraint/api-only<a class="headerlink" href="#spec-constraint-api-only" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/api-only</p>
+<p>The user of the software product shall only directly use interfaces of
+exactly the Application Configuration, C Language, and
+Application Programming Interface interface domains.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-clock-driver">
+<span id="specconstraintclockdriver"></span><h3><span class="section-number">4.4.60. </span>spec:/constraint/clock-driver<a class="headerlink" href="#spec-constraint-clock-driver" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/clock-driver</p>
+<p>The directive requires a Clock Driver.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-clock-tick">
+<span id="specconstraintclocktick"></span><h3><span class="section-number">4.4.61. </span>spec:/constraint/clock-tick<a class="headerlink" href="#spec-constraint-clock-tick" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/clock-tick</p>
+<p>The timeout functionality of the directive requires a
+clock tick.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-constant-not-pre-qualified">
+<span id="specconstraintconstantnotprequalified"></span><h3><span class="section-number">4.4.62. </span>spec:/constraint/constant-not-pre-qualified<a class="headerlink" href="#spec-constraint-constant-not-pre-qualified" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/constant-not-pre-qualified</p>
+<p>The constant is not included in the pre-qualified feature set of RTEMS.
+Applications which are restricted to only use interfaces of the pre-qualified
+feature set of RTEMS shall not use the constant.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-cpu-simple-vectored-interrupts">
+<span id="specconstraintcpusimplevectoredinterrupts"></span><h3><span class="section-number">4.4.63. </span>spec:/constraint/cpu-simple-vectored-interrupts<a class="headerlink" href="#spec-constraint-cpu-simple-vectored-interrupts" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/cpu-simple-vectored-interrupts</p>
+<p>The directive is only available where the target architecture
+support enabled simple vectored interrupts.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-creator-only">
+<span id="specconstraintdirectivecreatoronly"></span><h3><span class="section-number">4.4.64. </span>spec:/constraint/directive-creator-only<a class="headerlink" href="#spec-constraint-directive-creator-only" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-creator-only</p>
+<p>The directive may be used exclusively by the task which created the
+associated object.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-any">
+<span id="specconstraintdirectivectxany"></span><h3><span class="section-number">4.4.65. </span>spec:/constraint/directive-ctx-any<a class="headerlink" href="#spec-constraint-directive-ctx-any" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-any</p>
+<p>The directive may be called from within any runtime context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-const">
+<span id="specconstraintdirectivectxconst"></span><h3><span class="section-number">4.4.66. </span>spec:/constraint/directive-ctx-const<a class="headerlink" href="#spec-constraint-directive-ctx-const" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-const</p>
+<p>The directive is implemented by a macro and may be called from within C/C++
+constant expressions.  In addition, a function implementation of the
+directive exists for bindings to other programming languages.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-devinit">
+<span id="specconstraintdirectivectxdevinit"></span><h3><span class="section-number">4.4.67. </span>spec:/constraint/directive-ctx-devinit<a class="headerlink" href="#spec-constraint-directive-ctx-devinit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-devinit</p>
+<p>The directive may be called from within device driver initialization context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-fatal">
+<span id="specconstraintdirectivectxfatal"></span><h3><span class="section-number">4.4.68. </span>spec:/constraint/directive-ctx-fatal<a class="headerlink" href="#spec-constraint-directive-ctx-fatal" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-fatal</p>
+<p>The directive may be called from within fatal context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-isr">
+<span id="specconstraintdirectivectxisr"></span><h3><span class="section-number">4.4.69. </span>spec:/constraint/directive-ctx-isr<a class="headerlink" href="#spec-constraint-directive-ctx-isr" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-isr</p>
+<p>The directive may be called from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-isr-local">
+<span id="specconstraintdirectivectxisrlocal"></span><h3><span class="section-number">4.4.70. </span>spec:/constraint/directive-ctx-isr-local<a class="headerlink" href="#spec-constraint-directive-ctx-isr-local" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-isr-local</p>
+<p>When the directive operates on a local object, the directive may be called
+from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-ctx-task">
+<span id="specconstraintdirectivectxtask"></span><h3><span class="section-number">4.4.71. </span>spec:/constraint/directive-ctx-task<a class="headerlink" href="#spec-constraint-directive-ctx-task" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-ctx-task</p>
+<p>The directive may be called from within task context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-no-preempt">
+<span id="specconstraintdirectivenopreempt"></span><h3><span class="section-number">4.4.72. </span>spec:/constraint/directive-no-preempt<a class="headerlink" href="#spec-constraint-directive-no-preempt" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-no-preempt</p>
+<p>The directive will not cause the calling task to be preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-no-preempt-local">
+<span id="specconstraintdirectivenopreemptlocal"></span><h3><span class="section-number">4.4.73. </span>spec:/constraint/directive-no-preempt-local<a class="headerlink" href="#spec-constraint-directive-no-preempt-local" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-no-preempt-local</p>
+<p>When the directive operates on a local object, the directive will not cause
+the calling task to be preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-no-return">
+<span id="specconstraintdirectivenoreturn"></span><h3><span class="section-number">4.4.74. </span>spec:/constraint/directive-no-return<a class="headerlink" href="#spec-constraint-directive-no-return" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-no-return</p>
+<p>The directive will not return to the caller.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-not-pre-qualified">
+<span id="specconstraintdirectivenotprequalified"></span><h3><span class="section-number">4.4.75. </span>spec:/constraint/directive-not-pre-qualified<a class="headerlink" href="#spec-constraint-directive-not-pre-qualified" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-not-pre-qualified</p>
+<p>The directive is not included in the pre-qualified feature set of RTEMS.
+Applications which are restricted to only use interfaces of the pre-qualified
+feature set of RTEMS shall not use the directive.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-directive-remote">
+<span id="specconstraintdirectiveremote"></span><h3><span class="section-number">4.4.76. </span>spec:/constraint/directive-remote<a class="headerlink" href="#spec-constraint-directive-remote" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/directive-remote</p>
+<p>When the directive operates on a remote object, the directive sends a message
+to the remote node and waits for a reply.  This will preempt the calling
+task.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-extensions-fatal">
+<span id="specconstraintextensionsfatal"></span><h3><span class="section-number">4.4.77. </span>spec:/constraint/extensions-fatal<a class="headerlink" href="#spec-constraint-extensions-fatal" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/extensions-fatal</p>
+<p>The directive invokes the fatal error extensions in
+extension forward order.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-fatal-bad-thread-dispatch-disable-level">
+<span id="specconstraintfatalbadthreaddispatchdisablelevel"></span><h3><span class="section-number">4.4.78. </span>spec:/constraint/fatal-bad-thread-dispatch-disable-level<a class="headerlink" href="#spec-constraint-fatal-bad-thread-dispatch-disable-level" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/fatal-bad-thread-dispatch-disable-level</p>
+<p>While thread dispatching is disabled, if the directive performs a thread
+dispatch, then the fatal error with the fatal source
+INTERNAL_ERROR_CORE and the fatal code
+INTERNAL_ERROR_BAD_THREAD_DISPATCH_DISABLE_LEVEL will occur.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-fatal-bad-thread-dispatch-environment">
+<span id="specconstraintfatalbadthreaddispatchenvironment"></span><h3><span class="section-number">4.4.79. </span>spec:/constraint/fatal-bad-thread-dispatch-environment<a class="headerlink" href="#spec-constraint-fatal-bad-thread-dispatch-environment" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/fatal-bad-thread-dispatch-environment</p>
+<p>Where the target architecture enabled robust thread dispatching,
+or the system was built with SMP support enabled and inter-processor
+interrupts are necessary, while thread dispatching is enabled, while maskable
+interrupts are disabled, if the directive performs a thread dispatch, then
+the fatal error with the fatal source
+INTERNAL_ERROR_CORE and the fatal code
+INTERNAL_ERROR_BAD_THREAD_DISPATCH_ENVIRONMENT will occur.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-interrupt-enable">
+<span id="specconstraintinterruptenable"></span><h3><span class="section-number">4.4.80. </span>spec:/constraint/interrupt-enable<a class="headerlink" href="#spec-constraint-interrupt-enable" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/interrupt-enable</p>
+<p>While at least one maskable interrupt is pending, when the directive enables
+maskable interrupts, the pending interrupts are immediately serviced.  The
+interrupt service routines may unblock higher priority tasks which may
+preempt the calling task.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-interrupts-disabled-smp">
+<span id="specconstraintinterruptsdisabledsmp"></span><h3><span class="section-number">4.4.81. </span>spec:/constraint/interrupts-disabled-smp<a class="headerlink" href="#spec-constraint-interrupts-disabled-smp" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/interrupts-disabled-smp</p>
+<p>Where the system was built with SMP support enabled, maskable interrupts are
+disabled for the executing thread.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-mp-send">
+<span id="specconstraintmpsend"></span><h3><span class="section-number">4.4.82. </span>spec:/constraint/mp-send<a class="headerlink" href="#spec-constraint-mp-send" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/mp-send</p>
+<p>When the directive operates on a global object, the directive sends a message
+to remote nodes.  This may preempt the calling task.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-no-atexit">
+<span id="specconstraintnoatexit"></span><h3><span class="section-number">4.4.83. </span>spec:/constraint/no-atexit<a class="headerlink" href="#spec-constraint-no-atexit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/no-atexit</p>
+<p>The directive does not invoke handlers registered by atexit()
+or on_exit().</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-no-impl">
+<span id="specconstraintnoimpl"></span><h3><span class="section-number">4.4.84. </span>spec:/constraint/no-impl<a class="headerlink" href="#spec-constraint-no-impl" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/no-impl</p>
+<p>The directive is not implemented.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-no-underscore-interfaces">
+<span id="specconstraintnounderscoreinterfaces"></span><h3><span class="section-number">4.4.85. </span>spec:/constraint/no-underscore-interfaces<a class="headerlink" href="#spec-constraint-no-underscore-interfaces" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/no-underscore-interfaces</p>
+<p>The user of the software product shall not use interfaces provided by the
+software product those name starts with an underscore (<code class="docutils literal notranslate"><span class="pre">_</span></code>).</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-obj-unlimited-alloc">
+<span id="specconstraintobjunlimitedalloc"></span><h3><span class="section-number">4.4.86. </span>spec:/constraint/obj-unlimited-alloc<a class="headerlink" href="#spec-constraint-obj-unlimited-alloc" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/obj-unlimited-alloc</p>
+<p>Where the object class corresponding to the directive is configured to use
+unlimited objects, the directive may allocate memory from the RTEMS
+Workspace.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-obj-unlimited-free">
+<span id="specconstraintobjunlimitedfree"></span><h3><span class="section-number">4.4.87. </span>spec:/constraint/obj-unlimited-free<a class="headerlink" href="#spec-constraint-obj-unlimited-free" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/obj-unlimited-free</p>
+<p>Where the object class corresponding to the directive is configured to use
+unlimited objects, the directive may free memory to the RTEMS Workspace.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-object-allocator">
+<span id="specconstraintobjectallocator"></span><h3><span class="section-number">4.4.88. </span>spec:/constraint/object-allocator<a class="headerlink" href="#spec-constraint-object-allocator" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/object-allocator</p>
+<p>The directive may obtain and release the object allocator mutex.  This may
+cause the calling task to be preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-object-allocator-not-owner">
+<span id="specconstraintobjectallocatornotowner"></span><h3><span class="section-number">4.4.89. </span>spec:/constraint/object-allocator-not-owner<a class="headerlink" href="#spec-constraint-object-allocator-not-owner" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/object-allocator-not-owner</p>
+<p>The executing thread is not the owner of the object allocator mutex.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-object-allocator-owner">
+<span id="specconstraintobjectallocatorowner"></span><h3><span class="section-number">4.4.90. </span>spec:/constraint/object-allocator-owner<a class="headerlink" href="#spec-constraint-object-allocator-owner" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/object-allocator-owner</p>
+<p>The executing thread is the owner of the object allocator mutex.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-priority-may-preempt">
+<span id="specconstraintprioritymaypreempt"></span><h3><span class="section-number">4.4.91. </span>spec:/constraint/priority-may-preempt<a class="headerlink" href="#spec-constraint-priority-may-preempt" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/priority-may-preempt</p>
+<p>The directive may change the priority of a task.  This may cause the calling
+task to be preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-request-response">
+<span id="specconstraintrequestresponse"></span><h3><span class="section-number">4.4.92. </span>spec:/constraint/request-response<a class="headerlink" href="#spec-constraint-request-response" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/request-response</p>
+<p>The directive sends a request to another task and waits for a response.  This
+may cause the calling task to be blocked and unblocked.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-terminate">
+<span id="specconstraintterminate"></span><h3><span class="section-number">4.4.93. </span>spec:/constraint/terminate<a class="headerlink" href="#spec-constraint-terminate" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/terminate</p>
+<p>The directive may terminate the system.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-thread-dispatching-disabled">
+<span id="specconstraintthreaddispatchingdisabled"></span><h3><span class="section-number">4.4.94. </span>spec:/constraint/thread-dispatching-disabled<a class="headerlink" href="#spec-constraint-thread-dispatching-disabled" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/thread-dispatching-disabled</p>
+<p>Thread dispatching is disabled.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-thread-dispatching-disabled-init">
+<span id="specconstraintthreaddispatchingdisabledinit"></span><h3><span class="section-number">4.4.95. </span>spec:/constraint/thread-dispatching-disabled-init<a class="headerlink" href="#spec-constraint-thread-dispatching-disabled-init" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/thread-dispatching-disabled-init</p>
+<p>While the system is initialized, thread dispatching is disabled.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-thread-dispatching-enabled">
+<span id="specconstraintthreaddispatchingenabled"></span><h3><span class="section-number">4.4.96. </span>spec:/constraint/thread-dispatching-enabled<a class="headerlink" href="#spec-constraint-thread-dispatching-enabled" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/thread-dispatching-enabled</p>
+<p>Thread dispatching is enabled.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-thread-dispatching-enabled-multitasking">
+<span id="specconstraintthreaddispatchingenabledmultitasking"></span><h3><span class="section-number">4.4.97. </span>spec:/constraint/thread-dispatching-enabled-multitasking<a class="headerlink" href="#spec-constraint-thread-dispatching-enabled-multitasking" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/thread-dispatching-enabled-multitasking</p>
+<p>While the system is in the multitasking state, thread dispatching is enabled.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-thread-life-protected">
+<span id="specconstraintthreadlifeprotected"></span><h3><span class="section-number">4.4.98. </span>spec:/constraint/thread-life-protected<a class="headerlink" href="#spec-constraint-thread-life-protected" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/thread-life-protected</p>
+<p>Thread life is protected.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-tls-alignment-power-of-2">
+<span id="specconstrainttlsalignmentpowerof2"></span><h3><span class="section-number">4.4.99. </span>spec:/constraint/tls-alignment-power-of-2<a class="headerlink" href="#spec-constraint-tls-alignment-power-of-2" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/tls-alignment-power-of-2</p>
+<p>The alignment of thread-local storage objects shall be a power of two.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-type-opaque">
+<span id="specconstrainttypeopaque"></span><h3><span class="section-number">4.4.100. </span>spec:/constraint/type-opaque<a class="headerlink" href="#spec-constraint-type-opaque" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/type-opaque</p>
+<p>Members of the type shall not be accessed directly by the application.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-constraint-unblock-may-preempt">
+<span id="specconstraintunblockmaypreempt"></span><h3><span class="section-number">4.4.101. </span>spec:/constraint/unblock-may-preempt<a class="headerlink" href="#spec-constraint-unblock-may-preempt" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/constraint/unblock-may-preempt</p>
+<p>The directive may unblock a task.  This may cause the calling task to be
+preempted.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-barrier-constraint-max">
+<span id="specrtemsbarrierconstraintmax"></span><h3><span class="section-number">4.4.102. </span>spec:/rtems/barrier/constraint/max<a class="headerlink" href="#spec-rtems-barrier-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/barrier/constraint/max</p>
+<p>The number of barriers available to the application is configured through
+the CONFIGURE_MAXIMUM_BARRIERS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-clock-constraint-tod-begin">
+<span id="specrtemsclockconstrainttodbegin"></span><h3><span class="section-number">4.4.103. </span>spec:/rtems/clock/constraint/tod-begin<a class="headerlink" href="#spec-rtems-clock-constraint-tod-begin" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/clock/constraint/tod-begin</p>
+<p>The time of day set by the directive shall be 1988-01-01T00:00:00.000000000Z
+or later.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-clock-constraint-tod-end">
+<span id="specrtemsclockconstrainttodend"></span><h3><span class="section-number">4.4.104. </span>spec:/rtems/clock/constraint/tod-end<a class="headerlink" href="#spec-rtems-clock-constraint-tod-end" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/clock/constraint/tod-end</p>
+<p>The time of day set by the directive shall be before
+2100-01-01T00:00:00.000000000Z.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-constraint-delete-by-any-task">
+<span id="specrtemsconstraintdeletebyanytask"></span><h3><span class="section-number">4.4.105. </span>spec:/rtems/constraint/delete-by-any-task<a class="headerlink" href="#spec-rtems-constraint-delete-by-any-task" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/constraint/delete-by-any-task</p>
+<p>The calling task does not have to be the task that created the object.  Any
+local task that knows the object identifier can delete the object.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-constraint-directive-ctx-isr-no-wait">
+<span id="specrtemsconstraintdirectivectxisrnowait"></span><h3><span class="section-number">4.4.106. </span>spec:/rtems/constraint/directive-ctx-isr-no-wait<a class="headerlink" href="#spec-rtems-constraint-directive-ctx-isr-no-wait" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/constraint/directive-ctx-isr-no-wait</p>
+<p>When the RTEMS_NO_WAIT option is set, the directive may be
+called from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-constraint-mp-max-global-objects">
+<span id="specrtemsconstraintmpmaxglobalobjects"></span><h3><span class="section-number">4.4.107. </span>spec:/rtems/constraint/mp-max-global-objects<a class="headerlink" href="#spec-rtems-constraint-mp-max-global-objects" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/constraint/mp-max-global-objects</p>
+<p>The number of global objects available to the application is configured
+through the CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS application configuration
+option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-constraint-request-may-block">
+<span id="specrtemsconstraintrequestmayblock"></span><h3><span class="section-number">4.4.108. </span>spec:/rtems/constraint/request-may-block<a class="headerlink" href="#spec-rtems-constraint-request-may-block" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/constraint/request-may-block</p>
+<p>When the request cannot be immediately satisfied and the
+RTEMS_WAIT option is set, the calling task blocks at some
+point during the directive call.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-dpmem-constraint-max">
+<span id="specrtemsdpmemconstraintmax"></span><h3><span class="section-number">4.4.109. </span>spec:/rtems/dpmem/constraint/max<a class="headerlink" href="#spec-rtems-dpmem-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/dpmem/constraint/max</p>
+<p>The number of ports available to the application is configured through
+the CONFIGURE_MAXIMUM_PORTS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-init-constraint-directive-ctx-boot">
+<span id="specrtemsinitconstraintdirectivectxboot"></span><h3><span class="section-number">4.4.110. </span>spec:/rtems/init/constraint/directive-ctx-boot<a class="headerlink" href="#spec-rtems-init-constraint-directive-ctx-boot" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/init/constraint/directive-ctx-boot</p>
+<p>The directive should be called by boot_card() only.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-entry-initialized">
+<span id="specrtemsintrconstraintentryinitialized"></span><h3><span class="section-number">4.4.111. </span>spec:/rtems/intr/constraint/entry-initialized<a class="headerlink" href="#spec-rtems-intr-constraint-entry-initialized" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/entry-initialized</p>
+<p>The interrupt entry shall have been initialized by
+rtems_interrupt_entry_initialize or RTEMS_INTERRUPT_ENTRY_INITIALIZER.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-entry-installed">
+<span id="specrtemsintrconstraintentryinstalled"></span><h3><span class="section-number">4.4.112. </span>spec:/rtems/intr/constraint/entry-installed<a class="headerlink" href="#spec-rtems-intr-constraint-entry-installed" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/entry-installed</p>
+<p>The interrupt entry shall have been installed by
+rtems_interrupt_entry_install.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-no-smp">
+<span id="specrtemsintrconstraintnosmp"></span><h3><span class="section-number">4.4.113. </span>spec:/rtems/intr/constraint/no-smp<a class="headerlink" href="#spec-rtems-intr-constraint-no-smp" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/no-smp</p>
+<p>Where the system was built with SMP support enabled, the directive is not
+available.  Its use will result in compiler warnings and linker errors.  The
+rtems_interrupt_local_disable and rtems_interrupt_local_enable directives are
+available in all build configurations.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-not-within-server">
+<span id="specrtemsintrconstraintnotwithinserver"></span><h3><span class="section-number">4.4.114. </span>spec:/rtems/intr/constraint/not-within-server<a class="headerlink" href="#spec-rtems-intr-constraint-not-within-server" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/not-within-server</p>
+<p>The directive shall not be called from within the context of an interrupt
+server.  Calling the directive from within the context of an interrupt server
+is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-entry-initialized">
+<span id="specrtemsintrconstraintserverentryinitialized"></span><h3><span class="section-number">4.4.115. </span>spec:/rtems/intr/constraint/server-entry-initialized<a class="headerlink" href="#spec-rtems-intr-constraint-server-entry-initialized" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-entry-initialized</p>
+<p>The interrupt server entry shall have been initialized by
+rtems_interrupt_server_entry_initialize and further optional calls to
+rtems_interrupt_server_action_prepend.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-entry-not-while-action-prepend">
+<span id="specrtemsintrconstraintserverentrynotwhileactionprepend"></span><h3><span class="section-number">4.4.116. </span>spec:/rtems/intr/constraint/server-entry-not-while-action-prepend<a class="headerlink" href="#spec-rtems-intr-constraint-server-entry-not-while-action-prepend" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-entry-not-while-action-prepend</p>
+<p>The directive shall not be called concurrently with
+rtems_interrupt_server_action_prepend with the same interrupt server entry.
+Calling the directive under this condition is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-entry-not-while-move">
+<span id="specrtemsintrconstraintserverentrynotwhilemove"></span><h3><span class="section-number">4.4.117. </span>spec:/rtems/intr/constraint/server-entry-not-while-move<a class="headerlink" href="#spec-rtems-intr-constraint-server-entry-not-while-move" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-entry-not-while-move</p>
+<p>The directive shall not be called concurrently with
+rtems_interrupt_server_entry_move with the same interrupt server entry.
+Calling the directive under this condition is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-entry-not-while-pending">
+<span id="specrtemsintrconstraintserverentrynotwhilepending"></span><h3><span class="section-number">4.4.118. </span>spec:/rtems/intr/constraint/server-entry-not-while-pending<a class="headerlink" href="#spec-rtems-intr-constraint-server-entry-not-while-pending" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-entry-not-while-pending</p>
+<p>The directive shall not be called while the interrupt server entry is pending
+on or serviced by its current interrupt server.  Calling the directive under
+these conditions is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-entry-not-while-submit">
+<span id="specrtemsintrconstraintserverentrynotwhilesubmit"></span><h3><span class="section-number">4.4.119. </span>spec:/rtems/intr/constraint/server-entry-not-while-submit<a class="headerlink" href="#spec-rtems-intr-constraint-server-entry-not-while-submit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-entry-not-while-submit</p>
+<p>The directive shall not be called concurrently with
+rtems_interrupt_server_entry_submit with the same interrupt server entry.
+Calling the directive under this condition is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-request-initialized">
+<span id="specrtemsintrconstraintserverrequestinitialized"></span><h3><span class="section-number">4.4.120. </span>spec:/rtems/intr/constraint/server-request-initialized<a class="headerlink" href="#spec-rtems-intr-constraint-server-request-initialized" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-request-initialized</p>
+<p>The interrupt server request shall have been initialized by
+rtems_interrupt_server_request_initialize.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-request-not-while-set-vector">
+<span id="specrtemsintrconstraintserverrequestnotwhilesetvector"></span><h3><span class="section-number">4.4.121. </span>spec:/rtems/intr/constraint/server-request-not-while-set-vector<a class="headerlink" href="#spec-rtems-intr-constraint-server-request-not-while-set-vector" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-request-not-while-set-vector</p>
+<p>The directive shall not be called concurrently with
+rtems_interrupt_server_request_set_vector with the same interrupt server
+request.  Calling the directive under this condition is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-intr-constraint-server-request-not-while-submit">
+<span id="specrtemsintrconstraintserverrequestnotwhilesubmit"></span><h3><span class="section-number">4.4.122. </span>spec:/rtems/intr/constraint/server-request-not-while-submit<a class="headerlink" href="#spec-rtems-intr-constraint-server-request-not-while-submit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/intr/constraint/server-request-not-while-submit</p>
+<p>The directive shall not be called concurrently with
+rtems_interrupt_server_request_submit with the same interrupt server request.
+Calling the directive under this condition is undefined behaviour.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-io-constraint-no-floating-point">
+<span id="specrtemsioconstraintnofloatingpoint"></span><h3><span class="section-number">4.4.123. </span>spec:/rtems/io/constraint/no-floating-point<a class="headerlink" href="#spec-rtems-io-constraint-no-floating-point" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/io/constraint/no-floating-point</p>
+<p>Formatting of floating point numbers is not supported.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-message-constraint-max">
+<span id="specrtemsmessageconstraintmax"></span><h3><span class="section-number">4.4.124. </span>spec:/rtems/message/constraint/max<a class="headerlink" href="#spec-rtems-message-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/message/constraint/max</p>
+<p>The number of message queues available to the application is configured
+through the CONFIGURE_MAXIMUM_MESSAGE_QUEUES application configuration
+option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-message-constraint-receive-isr">
+<span id="specrtemsmessageconstraintreceiveisr"></span><h3><span class="section-number">4.4.125. </span>spec:/rtems/message/constraint/receive-isr<a class="headerlink" href="#spec-rtems-message-constraint-receive-isr" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/message/constraint/receive-isr</p>
+<p>When a local queue is accessed and the RTEMS_NO_WAIT
+option is set, the directive may be called from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-part-constraint-max">
+<span id="specrtemspartconstraintmax"></span><h3><span class="section-number">4.4.126. </span>spec:/rtems/part/constraint/max<a class="headerlink" href="#spec-rtems-part-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/part/constraint/max</p>
+<p>The number of partitions available to the application is configured through
+the CONFIGURE_MAXIMUM_PARTITIONS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-ratemon-constraint-max">
+<span id="specrtemsratemonconstraintmax"></span><h3><span class="section-number">4.4.127. </span>spec:/rtems/ratemon/constraint/max<a class="headerlink" href="#spec-rtems-ratemon-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/ratemon/constraint/max</p>
+<p>The number of periods available to the application is configured through the
+CONFIGURE_MAXIMUM_PERIODS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-region-constraint-max">
+<span id="specrtemsregionconstraintmax"></span><h3><span class="section-number">4.4.128. </span>spec:/rtems/region/constraint/max<a class="headerlink" href="#spec-rtems-region-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/region/constraint/max</p>
+<p>The number of regions available to the application is configured through
+the CONFIGURE_MAXIMUM_REGIONS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-sem-constraint-max">
+<span id="specrtemssemconstraintmax"></span><h3><span class="section-number">4.4.129. </span>spec:/rtems/sem/constraint/max<a class="headerlink" href="#spec-rtems-sem-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/sem/constraint/max</p>
+<p>The number of semaphores available to the application is configured through
+the CONFIGURE_MAXIMUM_SEMAPHORES application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-sem-constraint-obtain-devinit">
+<span id="specrtemssemconstraintobtaindevinit"></span><h3><span class="section-number">4.4.130. </span>spec:/rtems/sem/constraint/obtain-devinit<a class="headerlink" href="#spec-rtems-sem-constraint-obtain-devinit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/sem/constraint/obtain-devinit</p>
+<p>When a local semaphore is accessed and the request can be immediately
+satisfied, the directive may be called from within device driver
+initialization context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-sem-constraint-obtain-isr">
+<span id="specrtemssemconstraintobtainisr"></span><h3><span class="section-number">4.4.131. </span>spec:/rtems/sem/constraint/obtain-isr<a class="headerlink" href="#spec-rtems-sem-constraint-obtain-isr" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/sem/constraint/obtain-isr</p>
+<p>When a local, counting semaphore or a local, simple binary semaphore is
+accessed and the RTEMS_NO_WAIT option is set, the
+directive may be called from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-sem-constraint-release-devinit">
+<span id="specrtemssemconstraintreleasedevinit"></span><h3><span class="section-number">4.4.132. </span>spec:/rtems/sem/constraint/release-devinit<a class="headerlink" href="#spec-rtems-sem-constraint-release-devinit" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/sem/constraint/release-devinit</p>
+<p>When a local semaphore is accessed, the directive may be called from within
+device driver initialization context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-sem-constraint-release-isr">
+<span id="specrtemssemconstraintreleaseisr"></span><h3><span class="section-number">4.4.133. </span>spec:/rtems/sem/constraint/release-isr<a class="headerlink" href="#spec-rtems-sem-constraint-release-isr" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/sem/constraint/release-isr</p>
+<p>When a local, counting semaphore or a local, simple binary semaphore is
+accessed, the directive may be called from within interrupt context.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-task-constraint-max">
+<span id="specrtemstaskconstraintmax"></span><h3><span class="section-number">4.4.134. </span>spec:/rtems/task/constraint/max<a class="headerlink" href="#spec-rtems-task-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/task/constraint/max</p>
+<p>The number of tasks available to the application is configured through
+the CONFIGURE_MAXIMUM_TASKS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-task-constraint-preempt-enable">
+<span id="specrtemstaskconstraintpreemptenable"></span><h3><span class="section-number">4.4.135. </span>spec:/rtems/task/constraint/preempt-enable<a class="headerlink" href="#spec-rtems-task-constraint-preempt-enable" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/task/constraint/preempt-enable</p>
+<p>When the directive enables preemption for the calling task, another task may
+preempt the calling task.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-timer-constraint-max">
+<span id="specrtemstimerconstraintmax"></span><h3><span class="section-number">4.4.136. </span>spec:/rtems/timer/constraint/max<a class="headerlink" href="#spec-rtems-timer-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/timer/constraint/max</p>
+<p>The number of timers available to the application is configured through
+the CONFIGURE_MAXIMUM_TIMERS application configuration option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-userext-constraint-max">
+<span id="specrtemsuserextconstraintmax"></span><h3><span class="section-number">4.4.137. </span>spec:/rtems/userext/constraint/max<a class="headerlink" href="#spec-rtems-userext-constraint-max" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/userext/constraint/max</p>
+<p>The number of extension sets available to the application is configured
+through the CONFIGURE_MAXIMUM_USER_EXTENSIONS application configuration
+option.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-userext-constraint-object-allocator-pthread-create">
+<span id="specrtemsuserextconstraintobjectallocatorpthreadcreate"></span><h3><span class="section-number">4.4.138. </span>spec:/rtems/userext/constraint/object-allocator-pthread-create<a class="headerlink" href="#spec-rtems-userext-constraint-object-allocator-pthread-create" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/userext/constraint/object-allocator-pthread-create</p>
+<p>While a task is created by pthread_create(), the executing
+thread is the owner of the object allocator mutex.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-userext-constraint-object-allocator-system">
+<span id="specrtemsuserextconstraintobjectallocatorsystem"></span><h3><span class="section-number">4.4.139. </span>spec:/rtems/userext/constraint/object-allocator-system<a class="headerlink" href="#spec-rtems-userext-constraint-object-allocator-system" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/userext/constraint/object-allocator-system</p>
+<p>While an idle thread or another internal system thread is created, the object
+allocator mutex has no owner.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-userext-constraint-object-allocator-task-construct">
+<span id="specrtemsuserextconstraintobjectallocatortaskconstruct"></span><h3><span class="section-number">4.4.140. </span>spec:/rtems/userext/constraint/object-allocator-task-construct<a class="headerlink" href="#spec-rtems-userext-constraint-object-allocator-task-construct" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/userext/constraint/object-allocator-task-construct</p>
+<p>While a task is constructed by rtems_task_construct, the
+executing thread is the owner of the object allocator mutex.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+<section id="spec-rtems-userext-constraint-object-allocator-task-create">
+<span id="specrtemsuserextconstraintobjectallocatortaskcreate"></span><h3><span class="section-number">4.4.141. </span>spec:/rtems/userext/constraint/object-allocator-task-create<a class="headerlink" href="#spec-rtems-userext-constraint-object-allocator-task-create" title="Permalink to this heading"></a></h3>
+<div class="topic">
+<p class="topic-title">spec:/rtems/userext/constraint/object-allocator-task-create</p>
+<p>While a task is created by rtems_task_create, the executing
+thread is the owner of the object allocator mutex.</p>
+</div>
+<dl class="simple">
+<dt>rationale:</dt><dd><p>N/A</p>
+</dd>
+</dl>
+<p>This constraint refines <a class="reference internal" href="requirements.html#specrequsageconstraints"><span class="std std-ref">spec:/req/usage-constraints</span></a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="3. Terms, definitions and abbreviated terms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="requirements.html" class="btn btn-neutral float-right" title="5. Requirements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Software_product_quality_assurance:
+
+Software product quality assurance
+**********************************
+
+Software product metrics will be collected on a regular basis and summarised in the SPAMRs.
+
+For metrics that are out of bounds a justification shall be provided on the SPAMR and a corrective action must be applied when possible. 
+
+The following metrics will be reported:
+
+.. list-table:: Target value for each Metric and category level
+   :header-rows: 1
+
+   * - Metric
+     - Level B-
+     - Level C
+     - Level D
+   * - Modularity Size Profile per file
+     - 500 
+     - 500
+     - NA
+   * - Cyclomatic Number
+     - 10
+     - 15
+     - NA
+   * - Code coverage
+     - 100% statement and 100% decision coverage
+     - 90% statement coverage
+     - 75% statement coverage
+   * - Nesting Level
+     - 5
+     - 7
+     - NA
+   * - Test success
+     - 100%
+     - 100%
+     - 100%
+
+The code coverage will be reported in the GTR/SVR documents.
+
+The next sections of this document provides further clarification on the methodology used for each language used.
+
+Methodology to determine the Modularity Size Profile per file
+=============================================================
+
+Different methodologies will be used for measuring lines of code (LOC) depending on the programming language. 
+
+Methodology for code written in Assembly language
+-------------------------------------------------
+
+.. comment-closed
+   (Sebastian Huber) I suggest to not do this manually. Maybe just use the
+   total lines of the assembly files.  This will include comments and empty
+   lines, but who cares?
+
+For code written in Assembler language the measurement is done manually.
+Empty lines are not counted.
+
+Methodology for code written in C language
+------------------------------------------
+
+For code written in C language the measurement is done automatically determined using the Metrixplusplus tool for each function.
+
+The modularity size profile (LOC) for each function is determined using the Metrixplusplus tool with the following equation:
+
+:math:`LOC = std.code.lines.code + std.code.lines.preprocessor`
+
+Methodology to determine the Cyclomatic Number
+==============================================
+
+Cyclomatic Number metric shall be measured per function.
+
+.. comment-open
+   (Sebastian Huber) Maybe: "depending on the programming language of the code."
+
+Different methodologies will be used for measuring the Cyclomatic Number depending if the code is written in C or Assembler languages.
+
+.. comment-open
+   (Sebastian Huber) The Cyclomatic Number itself is a questionable metric and calculating it manually for assembler code is probably a waste of time.
+   (Helder Silva) Remove the "Methodology for code written in Assembly language" entire section.
+   (Sebastian Huber) There should be still a justification why the Cyclomatic Number is not calculated for assembler files.
+
+Methodology for code written in C language
+------------------------------------------
+
+For code written in C language the Cyclomatic Number for each C function is measured automatically using the the std.code.complexity.cyclomatic metric from Metrixplusplus tool.
+
+Methodology for code written in Python language
+-----------------------------------------------
+
+For code written in Python language the cyclomatic number for each function is measured automatically using the hfcca tool.
+
+Methodology to determine the Nesting level
+==========================================
+
+The nesting level only makes sense on C code and is measured automatically using the std.code.complexity.maxindent metric from Metrixplusplus tool.
+

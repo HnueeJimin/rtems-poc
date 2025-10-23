@@ -1,0 +1,923 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>6. Console Driver &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Clock Driver" href="clock.html" />
+    <link rel="prev" title="5. System Initialization" href="initilization_code.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="target_dependant_files.html">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linker_script.html">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="miscellanous_support.html">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-doxygen-bsp.html">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">6. </span>Console Driver</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="console-driver">
+<h1><span class="section-number">6. </span>Console Driver<a class="headerlink" href="#console-driver" title="Permalink to this heading">¶</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The low-level driver API changed between RTEMS 4.10 and RTEMS 4.11.  The
+legacy callback API is still supported, but its use is discouraged.  The
+following functions are deprecated:</p>
+<ul class="simple">
+<li><p><code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_termios_open()</span></code></p></li>
+<li><p><code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_termios_close()</span></code></p></li>
+</ul>
+<p>This manual describes the new API.</p>
+</div>
+<section id="introduction">
+<h2><span class="section-number">6.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>This chapter describes the operation of a console driver using the RTEMS POSIX
+Termios support.  Traditionally, RTEMS has referred to all serial device drivers
+as console drivers.
+<a class="reference external" href="http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap11.html">Termios</a>
+is defined by IEEE Std 1003.1-2008 (POSIX.1-2008).  It supports various modes
+of operations at application level.  This chapter focuses on the low-level
+serial device driver.  Additional Termios information can be found in the
+<a class="reference external" href="http://man7.org/linux/man-pages/man3/termios.3.html">Linux TERMIOS(3)</a>
+manpage or the
+<a class="reference external" href="https://www.freebsd.org/cgi/man.cgi?query=termios&amp;sektion=4">FreeBSD TERMIOS(4)</a>
+manpage.</p>
+<p>There are the following software layers.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Application</p></td>
+</tr>
+<tr class="row-even"><td><p>Termios</p></td>
+</tr>
+<tr class="row-odd"><td><p>Low-Level Device Driver</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the default application configuration RTEMS opens during system
+initialization a <code class="file docutils literal notranslate"><span class="pre">/dev/console</span></code> device file to create the file
+descriptors 0, 1 and 2 used for standard input, output and error, respectively.
+The corresponding device driver is usually a Termios serial device driver
+described here.  The standard file descriptors are used by standard C library
+calls such as <code class="xref c c-func docutils literal notranslate"><span class="pre">printf()</span></code> or <code class="xref c c-func docutils literal notranslate"><span class="pre">scanf()</span></code> or directly via the
+<code class="xref c c-func docutils literal notranslate"><span class="pre">read()</span></code> or <code class="xref c c-func docutils literal notranslate"><span class="pre">write()</span></code> system calls.</p>
+</section>
+<section id="build-system-and-files">
+<h2><span class="section-number">6.2. </span>Build System and Files<a class="headerlink" href="#build-system-and-files" title="Permalink to this heading">¶</a></h2>
+<p>A new serial device driver should consist of three parts.</p>
+<ul class="simple">
+<li><p>A section in the BSPs Makefile.am:</p></li>
+</ul>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span>[...]
+libbsp_a_SOURCES += ../../shared/dev/serial/console-termios.c
+libbsp_a_SOURCES += console/console.c
+[...]
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A general serial device specific low-level driver providing the handler table
+and the device context specialization for the Termios
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_termios_device_install()</span></code> function.  This low-level driver
+could be used for more than one BSP.</p></li>
+<li><p>A BSP-specific initialization routine <code class="xref c c-func docutils literal notranslate"><span class="pre">console_initialize()</span></code>, that calls
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_termios_device_install()</span></code> providing a low-level driver context for
+each installed device.  This is usually defined in the file
+<code class="file docutils literal notranslate"><span class="pre">console/console.c</span></code> relative to the BSP base directory.</p></li>
+</ul>
+<p>The low-level driver should provide a specialization of the Termios device
+context.  The initialization routine must provide a context for each installed
+device via <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_termios_device_install()</span></code>.  Here is an example header
+file for a low-level serial device driver.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef MY_DRIVER_H</span>
+<span class="cp">#define MY_DRIVER_H</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;some-chip/serial.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/termiostypes.h&gt;</span>
+
+<span class="cm">/* My low-level driver specialization of Termios device context */</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">device_name</span><span class="p">;</span>
+<span class="w">  </span><span class="k">volatile</span><span class="w"> </span><span class="n">some_chip_registers</span><span class="w"> </span><span class="o">*</span><span class="n">regs</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/* More stuff */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">my_driver_context</span><span class="p">;</span>
+
+<span class="k">extern</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_termios_device_handler</span><span class="w"> </span><span class="n">my_driver_handler_polled</span><span class="p">;</span>
+
+<span class="k">extern</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_termios_device_handler</span><span class="w"> </span><span class="n">my_driver_handler_interrupt</span><span class="p">;</span>
+
+<span class="cp">#endif </span><span class="cm">/* MY_DRIVER_H */</span>
+</pre></div>
+</div>
+</section>
+<section id="driver-functioning-modes">
+<h2><span class="section-number">6.3. </span>Driver Functioning Modes<a class="headerlink" href="#driver-functioning-modes" title="Permalink to this heading">¶</a></h2>
+<p>There are four main functioning modes for a Termios serial device driver.  The
+mode must be set during device creation and cannot be changed afterwards.</p>
+<dl>
+<dt>Polled Mode (<cite>TERMIOS_POLLED</cite>)</dt><dd><p>In polled mode, the processor blocks on sending/receiving characters.  This
+mode is not the most efficient way to utilize the serial device. But polled
+mode is usually necessary when one wants to print an error message in the
+event of a fatal error such as a fatal error in the BSP.  This is also the
+simplest mode to program.  Polled mode is generally preferred if the serial
+device is to be used primarily as a debug console.  In a simple polled
+driver, the software will continuously check the status of the serial
+device when it is reading or writing to the serial device.  Termios
+improves on this by delaying the caller for one clock tick between
+successive checks of the serial device on a read operation.</p>
+</dd>
+<dt>Interrupt Driven Mode (<cite>TERMIOS_IRQ_DRIVEN</cite>)</dt><dd><p>In interrupt driven mode, the processor does not block on sending/receiving
+characters.  Data is buffered between the interrupt service routine and
+application code.  Two buffers are used to insulate the application from
+the relative slowness of the serial device.  One of the buffers is used for
+incoming characters, while the other is used for outgoing characters.</p>
+<p>An interrupt is raised when a character is received by the serial device.
+The interrupt routine places the incoming character at the end of the input
+buffer.  When an application asks for input, the characters at the front of
+the buffer are returned.</p>
+<p>When the application prints to the serial device, the outgoing characters
+are placed at the end of the output buffer.  The driver will place one or
+more characters in the serial device (the exact number depends on the
+serial device) An interrupt will be raised when all the characters have
+been transmitted.  The interrupt service routine has to send the characters
+remaining in the output buffer the same way.  When the transmitting side of
+the serial device is idle, it is typically necessary to prime the
+transmitter before the first interrupt will occur.</p>
+</dd>
+<dt>Interrupt Server Driven Mode (<cite>TERMIOS_IRQ_SERVER_DRIVEN</cite>)</dt><dd><p>The interrupt server driven mode is identical to the interrupt driven mode,
+except that a mutex is used to protect the low-level device state instead
+of an interrupt lock (disabled interrupts).  Use this mode in case the
+serial device is connected via I2C or SPI and the I2C or SPI framework is
+used.</p>
+</dd>
+<dt>Task Driven Mode (<cite>TERMIOS_TASK_DRIVEN</cite>)</dt><dd><p>The task driven mode is similar to interrupt driven mode, but the actual
+data processing is done in dedicated tasks instead of interrupt routines.
+This mode is not available in SMP configurations.  It has some
+implementation flaws and it is not well tested.</p>
+</dd>
+</dl>
+</section>
+<section id="polled-mode">
+<h2><span class="section-number">6.4. </span>Polled Mode<a class="headerlink" href="#polled-mode" title="Permalink to this heading">¶</a></h2>
+<p>The handler table for the polled mode should look like the following.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">rtems_termios_device_handler</span><span class="w"> </span><span class="n">my_driver_handler_polled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">first_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_first_open</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">last_close</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_last_close</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">poll_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_poll_read</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">write</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_poll_write</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">set_attributes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_set_attributes</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">ioctl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_ioctl</span><span class="p">,</span><span class="w"> </span><span class="cm">/* optional, may be NULL */</span>
+<span class="w">  </span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TERMIOS_POLLED</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_poll_write()</span></code> routine is responsible for writing <code class="docutils literal notranslate"><span class="pre">n</span></code>
+characters from <code class="docutils literal notranslate"><span class="pre">buf</span></code> to the serial device specified by <code class="docutils literal notranslate"><span class="pre">base</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_driver_poll_write</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w"> </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                   </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w">                        </span><span class="n">n</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w">             </span><span class="n">i</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">my_driver_write_char</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_poll_read()</span></code> routine is responsible for reading a single
+character from the serial device specified by <code class="docutils literal notranslate"><span class="pre">base</span></code>.  If no character is
+available, then the routine should immediately return minus one.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">my_driver_poll_read</span><span class="p">(</span><span class="w"> </span><span class="n">rtems_termios_device_context</span><span class="w"> </span><span class="o">*</span><span class="n">base</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">my_driver_can_read_char</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Return the character (must be unsigned) */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">my_driver_read_char</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Return -1 to indicate that no character is available */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="interrupt-driven-mode">
+<h2><span class="section-number">6.5. </span>Interrupt Driven Mode<a class="headerlink" href="#interrupt-driven-mode" title="Permalink to this heading">¶</a></h2>
+<p>The handler table for the interrupt driven mode should look like the following.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">rtems_termios_device_handler</span><span class="w"> </span><span class="n">my_driver_handler_interrupt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">first_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_first_open</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">last_close</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_last_close</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">poll_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">write</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_interrupt_write</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">set_attributes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_set_attributes</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">ioctl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_ioctl</span><span class="p">,</span><span class="w"> </span><span class="cm">/* optional, may be NULL */</span>
+<span class="w">  </span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TERMIOS_IRQ_DRIVEN</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>There is no device driver read handler to be passed to Termios.  Indeed a
+<code class="xref c c-func docutils literal notranslate"><span class="pre">read()</span></code> call returns the contents of Termios input buffer.  This
+buffer is filled in the driver interrupt routine.</p>
+<p>A serial device generally generates interrupts when it is ready to accept or to
+emit a number of characters.  In this mode, the interrupt routine is the core
+of the driver.</p>
+<p>The <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_interrupt_handler()</span></code> is responsible for processing
+asynchronous interrupts from the serial device.  There may be multiple
+interrupt handlers for a single serial device.  Some serial devices can
+generate a unique interrupt vector for each interrupt source such as a
+character has been received or the transmitter is ready for another character.</p>
+<p>In the simplest case, the <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_interrupt_handler()</span></code> will have to
+check the status of the serial device and determine what caused the interrupt.
+The following describes the operation of an
+<code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_interrupt_handler()</span></code> which has to do this:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_driver_interrupt_handler</span><span class="p">(</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="w"> </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rtems_termios_tty</span><span class="w"> </span><span class="o">*</span><span class="n">tty</span><span class="p">;</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w">               </span><span class="n">buf</span><span class="p">[</span><span class="n">N</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w">             </span><span class="n">n</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">tty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span>
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_termios_get_device_context</span><span class="p">(</span><span class="w"> </span><span class="n">tty</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Check if we have received something.  The function reads the</span>
+<span class="cm">   * received characters from the device and stores them in the</span>
+<span class="cm">   * buffer.  It returns the number of read characters.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_read_received_chars</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Hand the data over to the Termios infrastructure */</span>
+<span class="w">    </span><span class="n">rtems_termios_enqueue_raw_characters</span><span class="p">(</span><span class="w"> </span><span class="n">tty</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Check if we have something transmitted.  The functions returns</span>
+<span class="cm">   * the number of transmitted characters since the last write to the</span>
+<span class="cm">   * device.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_transmitted_chars</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * Notify Termios that we have transmitted some characters.  It</span>
+<span class="cm">     * will call now the interrupt write function if more characters</span>
+<span class="cm">     * are ready for transmission.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="n">rtems_termios_dequeue_characters</span><span class="p">(</span><span class="w"> </span><span class="n">tty</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_interrupt_write()</span></code> handler is responsible for telling
+the device that the <code class="docutils literal notranslate"><span class="pre">n</span></code> characters at <code class="docutils literal notranslate"><span class="pre">buf</span></code> are to be transmitted.  It the
+value <code class="docutils literal notranslate"><span class="pre">n</span></code> is zero to indicate that no more characters are to send.  The
+driver can disable the transmit interrupts now.  This routine is invoked either
+from task context with disabled interrupts to start a new transmission process
+with exactly one character in case of an idle output state or from the
+interrupt handler to refill the transmitter.  If the routine is invoked to
+start the transmit process the output state will become busy and Termios starts
+to fill the output buffer.  If the transmit interrupt arises before Termios was
+able to fill the transmit buffer you will end up with one interrupt per
+character.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_driver_interrupt_write</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w">  </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">                    </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w">                         </span><span class="n">n</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * Tell the device to transmit some characters from buf (less than</span>
+<span class="cm">     * or equal to n).  When the device is finished it should raise an</span>
+<span class="cm">     * interrupt.  The interrupt handler will notify Termios that these</span>
+<span class="cm">     * characters have been transmitted and this may trigger this write</span>
+<span class="cm">     * function again.  You may have to store the number of outstanding</span>
+<span class="cm">     * characters in the device data structure.</span>
+<span class="cm">     */</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * Termios will set n to zero to indicate that the transmitter is</span>
+<span class="cm">     * now inactive.  The output buffer is empty in this case.  The</span>
+<span class="cm">     * driver may disable the transmit interrupts now.</span>
+<span class="cm">     */</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="first-open">
+<h2><span class="section-number">6.6. </span>First Open<a class="headerlink" href="#first-open" title="Permalink to this heading">¶</a></h2>
+<p>Upon first open of the device, the <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_first_open()</span></code> handler is
+called by Termios.  The device registered as <code class="file docutils literal notranslate"><span class="pre">/dev/console</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">CONSOLE_DEVICE_NAME</span></code>) is opened automatically during RTEMS initialization.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">my_driver_first_open</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_tty</span><span class="w">             </span><span class="o">*</span><span class="n">tty</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w">  </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">termios</span><span class="w">                </span><span class="o">*</span><span class="n">term</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_libio_open_close_args_t</span><span class="w"> </span><span class="o">*</span><span class="n">args</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rtems_status_code</span><span class="w">  </span><span class="n">sc</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w">               </span><span class="n">ok</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * You may add some initialization code here.</span>
+<span class="cm">   */</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Sets the initial baud rate.  This should be set to the value of</span>
+<span class="cm">   * the boot loader.  This function accepts only exact Termios baud</span>
+<span class="cm">   * values.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">sc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_termios_set_initial_baud</span><span class="p">(</span><span class="w"> </span><span class="n">tty</span><span class="p">,</span><span class="w"> </span><span class="n">MY_DRIVER_BAUD_RATE</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">sc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">RTEMS_SUCCESSFUL</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Not a valid Termios baud */</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Alternatively you can set the best baud.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">rtems_termios_set_best_baud</span><span class="p">(</span><span class="w"> </span><span class="n">term</span><span class="p">,</span><span class="w"> </span><span class="n">MY_DRIVER_BAUD_RATE</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * To propagate the initial Termios attributes to the device use</span>
+<span class="cm">   * this.</span>
+<span class="cm">  */</span>
+<span class="w">  </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_driver_set_attributes</span><span class="p">(</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">term</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="n">ok</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* This is bad */</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Return true to indicate a successful set attributes, and false</span>
+<span class="cm">   * otherwise.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="last-close">
+<h2><span class="section-number">6.7. </span>Last Close<a class="headerlink" href="#last-close" title="Permalink to this heading">¶</a></h2>
+<p>Termios will call the <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_last_close()</span></code> handler if the last close
+happens on the device.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">my_driver_last_close</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_tty</span><span class="w">             </span><span class="o">*</span><span class="n">tty</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w">  </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_libio_open_close_args_t</span><span class="w"> </span><span class="o">*</span><span class="n">args</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * The driver may do some cleanup here.</span>
+<span class="cm">   */</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="set-attributes">
+<h2><span class="section-number">6.8. </span>Set Attributes<a class="headerlink" href="#set-attributes" title="Permalink to this heading">¶</a></h2>
+<p>Termios will call the <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_set_attributes()</span></code> handler if a serial
+line configuration parameter changed, e.g. baud, character size, number of stop
+bits, parity, etc.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">my_driver_set_attributes</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w"> </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">termios</span><span class="w">         </span><span class="o">*</span><span class="n">term</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Inspect the termios data structure and configure the device</span>
+<span class="cm">   * appropriately.  The driver should only be concerned with the</span>
+<span class="cm">   * parts of the structure that specify hardware setting for the</span>
+<span class="cm">   * communications channel such as baud, character size, etc.</span>
+<span class="cm">   */</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Return true to indicate a successful set attributes, and false</span>
+<span class="cm">   * otherwise.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="io-control">
+<h2><span class="section-number">6.9. </span>IO Control<a class="headerlink" href="#io-control" title="Permalink to this heading">¶</a></h2>
+<p>Optionally, the <code class="xref c c-func docutils literal notranslate"><span class="pre">my_driver_ioctl()</span></code> routine may be provided for
+arbitrary device-specific functions.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">my_driver_ioctl</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_termios_device_context</span><span class="w"> </span><span class="o">*</span><span class="n">base</span><span class="p">,</span>
+<span class="w">  </span><span class="n">ioctl_command_t</span><span class="w">               </span><span class="n">request</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">void</span><span class="w">                         </span><span class="o">*</span><span class="n">buffer</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MY_DRIVER_DO_XYZ</span><span class="p">:</span>
+<span class="w">      </span><span class="n">my_driver_do_xyz</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">);</span>
+<span class="w">      </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span>
+<span class="w">      </span><span class="n">rtems_set_errno_and_return_minus_one</span><span class="p">(</span><span class="w"> </span><span class="n">EINVAL</span><span class="w"> </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="flow-control">
+<h2><span class="section-number">6.10. </span>Flow Control<a class="headerlink" href="#flow-control" title="Permalink to this heading">¶</a></h2>
+<p>You can also provide handler for remote transmission control.  This is not
+covered in this manual.</p>
+</section>
+<section id="general-initialization">
+<h2><span class="section-number">6.11. </span>General Initialization<a class="headerlink" href="#general-initialization" title="Permalink to this heading">¶</a></h2>
+<p>The BSP-specific driver initialization is called once during the RTEMS
+initialization process.</p>
+<p>The <code class="xref c c-func docutils literal notranslate"><span class="pre">console_initialize()</span></code> function may look like this:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;my-driver.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/console.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bsp.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bsp/fatal.h&gt;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">my_driver_context</span><span class="w"> </span><span class="n">driver_context_table</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="cm">/* Some values for device 0 */</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="cm">/* Some values for device 1 */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">rtems_device_driver</span><span class="w"> </span><span class="nf">console_initialize</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_device_major_number</span><span class="w">  </span><span class="n">major</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_device_minor_number</span><span class="w">  </span><span class="n">minor</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">void</span><span class="w">                      </span><span class="o">*</span><span class="n">arg</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_termios_device_handler</span><span class="w"> </span><span class="o">*</span><span class="n">handler</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rtems_status_code</span><span class="w">                   </span><span class="n">sc</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w">                              </span><span class="n">i</span><span class="p">;</span>
+
+<span class="w">  </span><span class="cp">#ifdef SOME_BSP_USE_INTERRUPTS</span>
+<span class="w">    </span><span class="n">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">my_driver_handler_interrupt</span><span class="p">;</span>
+<span class="w">  </span><span class="cp">#else</span>
+<span class="w">    </span><span class="n">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">my_driver_handler_polled</span><span class="p">;</span>
+<span class="w">  </span><span class="cp">#endif</span>
+
+<span class="w">  </span><span class="cm">/*</span>
+<span class="cm">   * Initialize the Termios infrastructure.  If Termios has already</span>
+<span class="cm">   * been initialized by another device driver, then this call will</span>
+<span class="cm">   * have no effect.</span>
+<span class="cm">   */</span>
+<span class="w">  </span><span class="n">rtems_termios_initialize</span><span class="p">();</span>
+
+<span class="w">  </span><span class="cm">/* Initialize each device */</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">RTEMS_ARRAY_SIZE</span><span class="p">(</span><span class="w"> </span><span class="n">driver_context_table</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">my_driver_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">driver_context_table</span><span class="p">[</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">];</span>
+
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * Install this device in the file system and Termios.  In order</span>
+<span class="cm">     * to use the console (i.e. being able to do printf, scanf etc.</span>
+<span class="cm">     * on stdin, stdout and stderr), one device must be registered as</span>
+<span class="cm">     * &quot;/dev/console&quot; (CONSOLE_DEVICE_NAME).</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="n">sc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_termios_device_install</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">device_name</span><span class="p">,</span><span class="w"> </span><span class="n">handler</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">sc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">RTEMS_SUCCESSFUL</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">bsp_fatal</span><span class="p">(</span><span class="w"> </span><span class="n">SOME_BSP_FATAL_CONSOLE_DEVICE_INSTALL</span><span class="w"> </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">RTEMS_SUCCESSFUL</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="clock.html" class="btn btn-neutral float-right" title="7. Clock Driver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="initilization_code.html" class="btn btn-neutral float-left" title="5. System Initialization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

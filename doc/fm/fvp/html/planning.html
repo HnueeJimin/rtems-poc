@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>6. PLANNING &mdash; RTEMS-SMP Task 3 4 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. APPENDIX" href="appendix.html" />
+    <link rel="prev" title="5. INTEGRATION" href="integration.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> RTEMS-SMP Task 3
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">2. OVERVIEW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">3. METHODS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">4. ALGORITHMS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">5. INTEGRATION</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. PLANNING</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#task-3-2-overview">6.1. Task 3.2 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ddr-deliverables">6.2. DDR Deliverables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdr-deliverables">6.3. CDR Deliverables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-plan">6.4. The Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timeline">6.5. Timeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">7. APPENDIX</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS-SMP Task 3</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">6. </span>PLANNING</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/planning.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="planning">
+<span id="section-planning"></span><h1><span class="section-number">6. </span>PLANNING<a class="headerlink" href="#planning" title="Permalink to this headline">¶</a></h1>
+<p>We start with a high-level overview of what we propose
+for Task 3.2.
+We then propose some specific details regarding which algorithms
+and tools might be deployed.</p>
+<section id="task-3-2-overview">
+<h2><span class="section-number">6.1. </span>Task 3.2 Overview<a class="headerlink" href="#task-3-2-overview" title="Permalink to this headline">¶</a></h2>
+<p>For each algorithm, or collection of related algorithms,
+that we propose to verify, we then need to
+deploy those tools to work with those algorithms.
+This will require:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Integrating the tools into the toolchain.</p></li>
+<li><p>Developing external models of requirements and specifications as needed.</p></li>
+<li><p>Modifying the RTEMS code if required, either to avoid false positives, or because the tool requires code annotations.</p></li>
+</ol>
+</div></blockquote>
+<p>Task 3.2 in effect has 3 phases of roughly equal length,
+punctuated by the DDR and CDR in that order.
+We see the phase leading up to the DDR focusing on
+evaluating proposed algorithm/tool combinations
+and getting the tools into the toolchain,
+and the reports into the form required for the datapack.
+The focus from DDR onwards would be mainly on using the established toolchain
+to fill out the datapack.
+Consideration may be given at the CDR to adjusting the algorithm/tool choices.</p>
+<p>The precise nature of the DDR deliverables
+will depend on decisions regarding code scope,
+formalisms, approaches and tooling.
+Given that the DDR is notionally 5 months into a 15month Task 3.2 timeline,
+we should expect to have all tooling in place with the various verification
+processes working, and perhaps 20-25% of the code scope covered.</p>
+<p>The CDR deliverables are due in another 5 months along.
+We would expect this time to be spent increasing the
+coverage of the targeted code,
+given the tools developed for the DDR.</p>
+<p>Post CDR, leading up to QR,
+we might anticipate broadening the tool-base,
+based on how the tools chosen earlier are performing.</p>
+</section>
+<section id="ddr-deliverables">
+<h2><span class="section-number">6.2. </span>DDR Deliverables<a class="headerlink" href="#ddr-deliverables" title="Permalink to this headline">¶</a></h2>
+<p>The focus here is really on identifying the tools for the chosen algorithms,
+and getting them deployed in the toolchain
+with some proof of concept demonstrations to populate the datapack.</p>
+<p>We propose that an early focus should be on the use of Promela/SPIN,
+because it can most easily
+address the modelling of atomics and synchronisation.
+It can also be used in a more general setting
+to assist with test generation.</p>
+<p>Frama-C is worth applying to code that is more sequential in nature.</p>
+<p>For each algorithm group already identified,
+we suggest which tools might be effective:</p>
+<blockquote>
+<div><p>Scheduling Algorithms, Synchronisation Primitives</p>
+<blockquote>
+<div><p>Promela/SPIN, or TLAplus.
+SPIN is preferred because atomicity is a built-in concept
+in its model.
+Use of Frama-C is currently problematic.
+However, there may be parts of the scheduler that
+are effectively “single-threaded” in that they don’t
+run concurrently with the tasks they are scheduling.
+However the SMP aspect of the scheduler along with
+task migration means this might not be quite so clear cut.</p>
+</div></blockquote>
+<p>ContextSwitching</p>
+<blockquote>
+<div><p>Isabelle/HOL using the SPARCv8  model developed at Singapore.</p>
+</div></blockquote>
+<p>Key Datastructures</p>
+<blockquote>
+<div><p>Frama-C/WP for code that does not try to be atomic.
+Any API calls that involve atomicity and/or synchronisation
+would require Promela/SPIN modelling.</p>
+</div></blockquote>
+<p>RTEMS API Specifications</p>
+<blockquote>
+<div><p>Again, it depends on the expected atomicity.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="cdr-deliverables">
+<h2><span class="section-number">6.3. </span>CDR Deliverables<a class="headerlink" href="#cdr-deliverables" title="Permalink to this headline">¶</a></h2>
+<p>We would expect to apply the tools to generate the datapack
+based on progress made by the DDR
+and decisions made then on which algorithm/tool combinations
+are most worth pursuing.</p>
+<p>The CDR review may then revise some of these decisions
+for the final phase of Task 3.2 up to the QR.</p>
+</section>
+<section id="the-plan">
+<h2><span class="section-number">6.4. </span>The Plan<a class="headerlink" href="#the-plan" title="Permalink to this headline">¶</a></h2>
+<p>Given the discussion spurred by asking the RTEMS community about Docker,
+the plan for Task 3.2 should be informed by the following summary
+of the most recent email:</p>
+<p>Approach 1: use formal models (of requirements and/or specifications) in a behind the scenes way
+to produce tests. These tests would be deployed to RTEMS just like any other tests from other
+sources, and would be amenable to code review.
+The models and any tools use to produce these tests would not be part of RTEMS proper,
+but we would make them freely available for those who are interested.</p>
+<p>Approach 2: use a formal tool to analyse RTEMS code,
+ideally as part of a standard CI/regression testing process.
+This would require us to ensure that such tools had a “reasonably sized” footprint,
+and that there was a mechanism for long-term maintenance of any code annotations.</p>
+<p>We propose to start with approach 1 - see how far this can go.
+Approach 2 requires us to do some thinking and work.</p>
+</section>
+<section id="timeline">
+<h2><span class="section-number">6.5. </span>Timeline<a class="headerlink" href="#timeline" title="Permalink to this headline">¶</a></h2>
+<p>Kick-off: Feb 13th 2019</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Reviews and Milestones</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>What</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>M/S</p></th>
+<th class="head"><p>Deliverable</p></th>
+<th class="head"><p>R/B?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>KO</p></td>
+<td><p>2019-02-13</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SRR/SwRR</p></td>
+<td><p>2019-07-10</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>PDR</p></td>
+<td><p>2019-10-09</p></td>
+<td><p>MS1</p></td>
+<td><p>Algorithm Selection</p></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-odd"><td><p>DDR#1</p></td>
+<td><p>2020-07-09</p></td>
+<td></td>
+<td><p>Formal Verification Execution</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-even"><td><p>DDR#2</p></td>
+<td><p>2020-10-16</p></td>
+<td><p>MS2</p></td>
+<td><p>Formal Verification Execution</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-odd"><td><p>CDR</p></td>
+<td><p>2021-01-21</p></td>
+<td><p>MS3</p></td>
+<td><p>Formal Verification Execution</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-even"><td><p>QR</p></td>
+<td><p>2021-04-01</p></td>
+<td></td>
+<td><p>Formal Verification Execution</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-odd"><td><p>FR/AR</p></td>
+<td><p>2021-05-15</p></td>
+<td><p>MS4</p></td>
+<td><p>Formal Verification Execution</p></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-even"><td><p>FR/AR</p></td>
+<td><p>2021-05-15</p></td>
+<td><p>MS4</p></td>
+<td><p>Verification Report</p></td>
+<td><p>B</p></td>
+</tr>
+</tbody>
+</table>
+<p>R : Review,
+B : Baseline</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="appendix.html" class="btn btn-neutral float-right" title="7. APPENDIX" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="integration.html" class="btn btn-neutral float-left" title="5. INTEGRATION" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, Trinity College Dublin.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

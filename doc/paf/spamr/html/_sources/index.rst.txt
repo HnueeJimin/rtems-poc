@@ -1,0 +1,181 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]
+********************************************************************************************************
+
+.. topic:: Identification, Copyrights and License
+
+    | © 2019, 2023 embedded brains GmbH & Co. KG
+
+    .. include:: ../include/license.rst
+
+.. table::
+    :class: longtable
+    :widths: 16 26 30 28
+
+    +-------------+--------------------+-------------------------------+-----------+
+    | Action      | Name               | Organization                  | Signature |
+    +=============+====================+===============================+===========+
+    | Written by  | Frank Kühndel      | embedded brains GmbH & Co. KG |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | Matthias Göbel     | embedded brains GmbH & Co. KG |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | Sofia Pacheco      | EDISOFT                       |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | José Valdez        | EDISOFT                       |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | ISVV Team          | Critical Software             |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Verified by | Sebastian Huber    | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Approved by | Dr. Matthias Göbel | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+
+.. topic:: Release: 8, Date: 2023-12-01, Status: Approved
+
+    Final release issued for project *RTEMS SMP SINGLE-CORE* with ESA Contract
+    No.  4000140680/23/NL/AS.  The following changes were implemented:
+
+    * Logos were alphabetically sorted by company names.
+
+.. topic:: Release: 7, Date: 2023-06-20, Status: Replaced
+
+    This is a release issued as a result of the ISVV activity.
+
+    The following ISVV findings and changes were implemented:
+
+    * RTEMS-SMP-REQ-VER-041 - Units for data representing a physical quantity.
+
+    * Minor updates as to contextualise the performed ISVV.
+
+    * Logos and layout were updated.
+
+.. topic:: Release: 6, Date: 2021-12-10, Status: Replaced
+
+    Final release issued for project *Qualification of RTEMS Symmetric
+    Multiprocessing (SMP)* with ESA Contract No. 4000125572/18/NL/GLC/as.  The
+    following changes were implemented:
+
+    * Update :ref:`Documents_Reviewed`
+
+    * Update :ref:`Testing_and_validation` point 6.3.5.5a
+
+    * Update :ref:`DocReviewReqirementClarity`
+
+    * Update :ref:`Suitability of Development Documentation`
+
+    * Add waiver to :ref:`Cyclomatic Number`
+
+    * Update of open :ref:`SPRs_and_SW_NCRs`
+
+    * Add new Coverity results and explanations in
+      :ref:`Coverity <InspectCoverityResult>`.
+
+    * Metric OK in :ref:`Requirement_Testability`
+
+    * Metric OK in :ref:`Requirement_Implementation_Coverage_and_V_V_Coverage`
+
+    * Close findings #635, #638, #640, #641, #643, #701, #771, #775
+
+.. topic:: Release: 5, Date: 2021-10-29, Status: Replaced
+
+    Release issued for the :term:`QR`/2 amendment.  The following changes were
+    implemented:
+
+    * Update document references in :ref:`ApplicableDocuments`
+
+    * Update :ref:`Documents_Reviewed`
+
+    * Update :ref:`DocReviewReqirementClarity`
+
+    * Update current status in :ref:`Executive_summary`
+
+    * Add explaining texts and update review in
+      :ref:`CppCheck <InspectCppCheckResult>` and
+      :ref:`CLANG Static Analyzer <InspectLangResult>`
+
+    * Correcting reference in section :ref:`AdherenceToCodingStandards`
+
+    * Update review in :ref:`Testing_and_validation` point 6.3.5.5b
+
+    * Update of metric in :ref:`UserDocumentationClarity`
+
+    * Update findings #638
+
+    * Close findings #636, #637, #644, #775
+
+    * Check findings #701
+
+    * New findings #771
+
+.. topic:: Release: 4, Date: 2021-10-01, Status: Replaced
+
+    Release issued for the :term:`QR`/2.  The following changes were
+    implemented:
+
+    * Added text :ref:`V_VCoverage_UnitIntegrationLevel` #639
+
+    * Update numbers in :ref:`Testing_and_validation` point 6.3.5.5a
+
+    * Update review in :ref:`CppCheck <InspectCppCheckResult>`
+
+    * Update review for :term:`SCF` in :ref:`Documents Reviewed <InspectQDP1>`
+
+    * Assessment of open :ref:`SPRs_and_SW_NCRs`
+
+    * Update findings #637, #638, #701
+
+    * Close finding #700
+
+    * New issue #742
+
+    * Check findings #635, #643, #644, #648
+
+.. topic:: Release: 3, Date: 2021-07-16, Status: Replaced
+
+    Release issued for review.  The following changes were implemented:
+
+    * Change text in :ref:`Testing_and_validation` point
+      6.3.5.5a to close Issue #712
+
+    * Add progress reports :ref:`References_to_progress_reports`
+
+.. topic:: Release: 2, Date: 2021-05-28, Status: Replaced
+
+    Release issued for the :term:`QR`/1.  The following changes were
+    implemented:
+
+    * SCF replaces old user manual (SUM)
+
+    * Add chapter :ref:`Executive_summary`
+
+    * Add metrics for section :ref:`SPR_NCR_Status`
+
+    * Update section :ref:`MilestoneTracking`
+
+    * Add progress reports :ref:`References_to_progress_reports`
+
+    * Check and update all open findings
+
+.. topic:: Release: 1, Date: 2020-12-23, Status: Replaced
+
+    Release issued for the :term:`CDR`.
+
+.. toctree::
+    :maxdepth: 4
+    :numbered:
+
+    summary
+    introduction
+    appl-ref-docs
+    glossary
+    verification
+    methods
+    standards
+    metrics
+    validation
+    sprs
+    progress
+    zreferences

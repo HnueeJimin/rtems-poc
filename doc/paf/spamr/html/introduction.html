@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Introduction &mdash; RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6] 8 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. Applicable and reference documents" href="appl-ref-docs.html" />
+    <link rel="prev" title="1. Executive Summary" href="summary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="summary.html">1. Executive Summary</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">3. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">4. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">5. Verification Activities Performed</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">6. Methods and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">7. Adherence to Design and Coding Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">8. Product and Process Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">9. Testing and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprs.html">10. SPRs and SW NCRs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="progress.html">11. References to Progress Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Product Assurance Milestone Report [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/introduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<span id="id1"></span><h1><span class="section-number">2. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h1>
+<p>On May 4th 2018, <a class="reference internal" href="glossary.html#term-ESA"><span class="xref std std-term">ESA</span></a> has published an invitation to tender, RFQ/3-15402/
+18/NL/FE/as, with the subject “Qualification of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> Symmetric
+Multiprocessing (SMP)”.</p>
+<p>EDISOFT, Embedded Brains, <a class="reference internal" href="glossary.html#term-TCD"><span class="xref std std-term">TCD</span></a> and Jena-Optronik submitted a proposal in
+response to the European Space Agency (ESA) Invitation to Tender related with
+the qualification <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> Symmetric Multiprocessing hereafter called
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> SMP.</p>
+<p>On 13th February 2019 the Qualification <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> contract,
+<span id="id2">[<a class="reference internal" href="zreferences.html#id212" title="Qualification RTEMS SMP contract 4000125572/18/NL/GLC/as.">Con</a>]</span>, was signed and the activity was initiated.</p>
+<p>The scope of <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> contract has been to pre-qualify
+<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> and to produce the qualification toolchain,
+which allows to automatize parts of the <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> pre-qualification.</p>
+<p>This document is the Software Product Assurance Milestone Report (SPAMR) for <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> <a class="reference internal" href="glossary.html#term-SMP"><span class="xref std std-term">SMP</span></a> – including source
+code, binaries and Qualification Data Package (QDP) (another <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> document exists
+<span id="id3">[<a class="reference internal" href="zreferences.html#id154" title="EDISOFT. Qualification Toolchain Software Product Assurance Milestone Report, Release 2. 2019.">EDI19a</a>]</span> for the qualification toolchain, shall not be confused with
+this <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a>). Parts of this document – which you are reading – are
+automatically generated by tools from the qualification toolchain.</p>
+<p>The main purpose of the Software Product Assurance Milestone Report (SPAMR) is to collect and present at project milestones
+the reporting on the software product assurance activities performed during the
+past project phases.</p>
+<p>The content of this <a class="reference internal" href="glossary.html#term-SPAMR"><span class="xref std std-term">SPAMR</span></a> follows the definition of ECSS-Q-ST-80C Rev.1 Annex C
+<span id="id4">[<a class="reference internal" href="zreferences.html#id130" title="ECSS. ECSS-Q-ST-80C Rev.1 - Software product assurance. European Cooperation for Space Standardization, 2017. URL: https://ecss.nl/standard/ecss-q-st-80c-rev-1-software-product-assurance-15-february-2017/.">ECS17</a>]</span> closely.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="summary.html" class="btn btn-neutral float-left" title="1. Executive Summary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appl-ref-docs.html" class="btn btn-neutral float-right" title="3. Applicable and reference documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

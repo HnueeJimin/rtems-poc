@@ -1,0 +1,67 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) Trinity College Dublin
+
+.. _section_OVERVIEW:
+
+OVERVIEW
+********
+
+The output of Task 3.1 (this document) was described in the SoW as:
+
+.. (Manuel Coutinho) Typo-> as" -> as:
+.. (Andrew Butterfield) fixed
+
+ 1. *RS-TN-FV1*: List of the algorithms to be formally verified,
+    identification (and definition of) applicable qualification requirements,
+    definition of the approach taken during formal verification,
+    including description of the modeling environment, tools used,
+    how it will be integrated in the qualification environment.
+
+In the proposal it was described as:
+
+Tasks
+
+  * To determine the scope of the formal verification effort.
+  * To identify the tools and approaches to be used for formal verification
+  * To develop a proposal with the RTEMS community about
+    how best to handle code annotations.
+
+
+The main purpose of Task 3 can be summarized as the use of formal methods
+to assist in ensuring that RTEMS-SMP pre-qualification tests of critical parts
+are focused on what are key correctness properties.
+A series of concrete decisions need to be made in this regard:
+
+ 1. We need to decide precisely which parts of the RTEMS-SMP code
+    are to be considered
+
+ 2. We need to decide what formalisms and tools we will employ
+
+ 3. We need to consider how to deploy tools in a way that fits with
+    the RTEMS community.
+
+The overall aim of the activity is to have a toolkit
+that generates all verification and validation evidence
+as documents that satisfy the ECSS-E-ST-40C :cite:`ECSS_E_ST_40C`
+and ECSS-Q-ST-80C :cite:`ECSS_Q_ST_80C_R1` standards,
+along with datapacks of such evidence for the target configurations
+running the example application.
+Also required is documentation to allow others to reproduce this
+for their own applications.
+For this to be workable,
+it is very important that as much as possible of the datapack generation
+is automated.
+
+One role for task 3 is to assist in deploying static analysis
+tool within the RTEMS development process,
+so that it will become a permanent part of their methodology
+even after this activity has completed.
+Again, automation and integration into the build process will be key.
+
+A key focus will be on the relationship between
+formal methods and testing :cite:`Gaudel:1995:FMT` :cite:`Gaudel:2005:FMT` :cite:`Hierons:2009:FMT`.
+The goal is to explore obtaining complete test suites
+from formal specifications,
+automating test result interpretation,
+and generation of observer processes.

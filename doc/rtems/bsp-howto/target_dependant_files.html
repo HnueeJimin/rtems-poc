@@ -1,0 +1,575 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>2. Target Dependent Files &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. Linker Script" href="linker_script.html" />
+    <link rel="prev" title="1. Introduction" href="preface.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linker_script.html">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="miscellanous_support.html">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miscellanous_support.html#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-doxygen-bsp.html">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">2. </span>Target Dependent Files</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="target-dependent-files">
+<h1><span class="section-number">2. </span>Target Dependent Files<a class="headerlink" href="#target-dependent-files" title="Permalink to this heading">¶</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This chapter contains outdated and confusing information.</p>
+</div>
+<p>RTEMS has a multi-layered approach to portability. This is done to maximize the
+amount of software that can be reused. Much of the RTEMS source code can be
+reused on all RTEMS platforms. Other parts of the executive are specific to
+hardware in some sense.  RTEMS classifies target dependent code based upon its
+dependencies into one of the following categories.</p>
+<ul class="simple">
+<li><p>CPU dependent</p></li>
+<li><p>Board dependent</p></li>
+<li><p>Peripheral dependent</p></li>
+</ul>
+<section id="cpu-dependent">
+<h2><span class="section-number">2.1. </span>CPU Dependent<a class="headerlink" href="#cpu-dependent" title="Permalink to this heading">¶</a></h2>
+<p>This class of code includes the foundation routines for the executive proper
+such as the context switch and the interrupt subroutine implementations.
+Sources for the supported processor families can be found in
+<code class="docutils literal notranslate"><span class="pre">cpukit/score/cpu</span></code>.  A good starting point for a new family of processors is
+the <code class="docutils literal notranslate"><span class="pre">no_cpu</span></code> directory, which holds both prototypes and descriptions of each
+needed CPU dependent function.</p>
+<p>CPU dependent code is further subcategorized if the implementation is dependent
+on a particular CPU model.  For example, the MC68000 and MC68020 processors are
+both members of the m68k CPU family but there are significant differences
+between these CPU models which RTEMS must take into account.</p>
+<p>The source code found in the <code class="docutils literal notranslate"><span class="pre">cpukit/score/cpu</span></code> is required to only depend
+upon the CPU model variations that GCC distinguishes for the purposes of
+multilib’ing.  Multilib is the term the GNU community uses to refer to building
+a single library source multiple times with different compiler options so the
+binary code generated is compatible.  As an example, from GCC’s perspective,
+many PowerPC CPU models are just a PPC603e.  Remember that GCC only cares about
+the CPU code itself and need not be aware of any peripherals.  In the embedded
+community, we are exposed to thousands of CPU models which are all based upon
+only a relative small number of CPU cores.</p>
+<p>Similarly for the SPARC/ERC32 BSP, the <code class="docutils literal notranslate"><span class="pre">RTEMS_CPU</span></code> is specified as <code class="docutils literal notranslate"><span class="pre">erc32</span></code>
+which is the name of the CPU model and BSP for this SPARC V7 system on chip.
+But the multilib variant used is actually <code class="docutils literal notranslate"><span class="pre">v7</span></code> which indicates the ERC32 CPU
+core is a SPARC V7.</p>
+</section>
+<section id="board-dependent">
+<h2><span class="section-number">2.2. </span>Board Dependent<a class="headerlink" href="#board-dependent" title="Permalink to this heading">¶</a></h2>
+<p>This class of code provides the most specific glue between RTEMS and a
+particular board.  This code is represented by the Board Support Packages and
+associated Device Drivers.  Sources for the BSPs included in the RTEMS
+distribution are located in the directory
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps">bsps</a>.  The BSP source directory is
+further subdivided based on the CPU family and BSP.</p>
+<p>Some BSPs may support multiple board models within a single board family.  This
+is necessary when the board supports multiple variants on a single base board.
+For example, the Motorola MVME162 board family has a fairly large number of
+variations based upon the particular CPU model and the peripherals actually
+placed on the board.</p>
+</section>
+<section id="peripheral-dependent">
+<h2><span class="section-number">2.3. </span>Peripheral Dependent<a class="headerlink" href="#peripheral-dependent" title="Permalink to this heading">¶</a></h2>
+<p>This class of code provides a reusable library of peripheral device drivers
+which can be tailored easily to a particular board.  The libchip library is a
+collection of reusable software objects that correspond to standard
+controllers.  Just as the hardware engineer chooses a standard controller when
+designing a board, the goal of this library is to let the software engineer do
+the same thing.</p>
+<p>The source code for the reusable peripheral driver library may be found in the
+directory
+<a class="reference external" href="https://git.rtems.org/rtems/tree/cpukit/dev">cpukit/dev</a> or
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/shared/dev">bsps/shared/dev</a>.  The
+source code is further divided based upon the class of hardware.  Example
+classes include serial communications controllers, real-time clocks,
+non-volatile memory, and network controllers.</p>
+</section>
+<section id="questions-to-ask">
+<h2><span class="section-number">2.4. </span>Questions to Ask<a class="headerlink" href="#questions-to-ask" title="Permalink to this heading">¶</a></h2>
+<p>When evaluating what is required to support RTEMS applications on a particular
+target board, the following questions should be asked:</p>
+<ul class="simple">
+<li><p>Does a BSP for this board exist?</p></li>
+<li><p>Does a BSP for a similar board exists?</p></li>
+<li><p>Is the board’s CPU supported?</p></li>
+</ul>
+<p>If there is already a BSP for the board, then things may already be ready to
+start developing application software.  All that remains is to verify that the
+existing BSP provides device drivers for all the peripherals on the board that
+the application will be using.  For example, the application in question may
+require that the board’s Ethernet controller be used and the existing BSP may
+not support this.</p>
+<p>If the BSP does not exist and the board’s CPU model is supported, then examine
+the reusable chip library and existing BSPs for a close match.  Other BSPs and
+libchip provide starting points for the development of a new BSP.  It is often
+possible to copy existing components in the reusable chip library or device
+drivers from BSPs from different CPU families as the starting point for a new
+device driver.  This will help reduce the development effort required.</p>
+<p>If the board’s CPU family is supported but the particular CPU model on that
+board is not, then the RTEMS port to that CPU family will have to be augmented.
+After this is done, development of the new BSP can proceed.</p>
+<p>Otherwise both CPU dependent code and the BSP will have to be written.</p>
+<p>This type of development often requires specialized skills and there are people
+in the community who provide those services.  If you need help in making these
+modifications to RTEMS try a search in a search engine with something like
+“RTEMS support”. The RTEMS Project encourages users to use support services
+however we do not endorse any providers.</p>
+</section>
+<section id="cpu-dependent-executive-files">
+<h2><span class="section-number">2.5. </span>CPU Dependent Executive Files<a class="headerlink" href="#cpu-dependent-executive-files" title="Permalink to this heading">¶</a></h2>
+<p>The CPU dependent files in the RTEMS executive source code are found in the
+<code class="docutils literal notranslate"><span class="pre">cpukit/score/cpu/${RTEMS_CPU}</span></code> directories.  The <code class="docutils literal notranslate"><span class="pre">${RTEMS_CPU}</span></code> is a
+particular architecture, e.g. arm, powerpc, riscv, sparc, etc.</p>
+<p>Within each CPU dependent directory inside the executive proper is a file named
+<code class="file docutils literal notranslate"><span class="pre">cpu.h</span></code> which contains information about each of the supported CPU models
+within that family.</p>
+</section>
+<section id="board-support-package-structure">
+<h2><span class="section-number">2.6. </span>Board Support Package Structure<a class="headerlink" href="#board-support-package-structure" title="Permalink to this heading">¶</a></h2>
+<p>The BSPs are all under the <a class="reference external" href="https://git.rtems.org/rtems/tree/bsps">bsps</a>
+directory.  The structure in this source subtree is:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsps/shared</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bsps/${RTEMS_CPU}/shared</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bsps/${RTEMS_CPU}/${RTEMS_BSP_FAMILY}</span></code></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">${RTEMS_CPU}</span></code> is a particular architecture, e.g. arm, powerpc, riscv,
+sparc, etc.  The <code class="docutils literal notranslate"><span class="pre">shared</span></code> directories contain code shared by all BSPs or BSPs
+of a particular architecture.  The <code class="docutils literal notranslate"><span class="pre">${RTEMS_BSP_FAMILY}</span></code> directories contain
+BSPs for a particular system on chip (SoC) or processor family.</p>
+<p>Use the following structure under the
+<code class="docutils literal notranslate"><span class="pre">bsps/${RTEMS_CPU}/${RTEMS_BSP_FAMILY}</span></code>:</p>
+<ul class="simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">ata</span></code> - the legacy ATA/IDE driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">btimer</span></code> - the legacy benchmark timer driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">cache</span></code> - cache controller support</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">clock</span></code> - the clock driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">config</span></code> - build system configuration files</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">console</span></code> - the console driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">contrib</span></code> - imports of external sources</p>
+<ul>
+<li><p>the layout of external sources should be used as is if possible</p></li>
+</ul>
+</li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">i2c</span></code> - the I2C driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">include</span></code> - public header files</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">irq</span></code> - the interrupt controller support</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">mpci</span></code> - support for heterogeneous multiprocessing
+(<code class="docutils literal notranslate"><span class="pre">RTEMS_MULTIPROCESSING</span></code>)</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">net</span></code> - legacy network stack drivers</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">rtc</span></code> - the RTC driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">spi</span></code> - the SPI driver</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">start</span></code> - everything required to run a minimal application without
+devices</p>
+<ul>
+<li><p><code class="file docutils literal notranslate"><span class="pre">start.S</span></code> - lowest level startup code</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">bspstart.c</span></code> - low level startup code</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">bspsmp.c</span></code> - SMP support</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">linkcmds</span></code> - a linker command file</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="linker_script.html" class="btn btn-neutral float-right" title="3. Linker Script" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="preface.html" class="btn btn-neutral float-left" title="1. Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

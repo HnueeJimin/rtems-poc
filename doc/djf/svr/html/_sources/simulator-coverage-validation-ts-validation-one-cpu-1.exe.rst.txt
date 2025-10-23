@@ -1,0 +1,102 @@
+
+.. _simulatorcoverageTestsuitesValidationOneCpu1:
+
+Test Suite - TestsuitesValidationOneCpu1
+========================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-one-cpu-1.exe
+
+executable-sha512
+    K2Hdzs3bTgwkHBXDfNaVGa8QRZCrxWqwDa0Kf9VIfK8M6XfeFz58rXGNBxVxzpgC
+    w3fwMZ4AM9AAdaVfMxr-9Q==
+
+execution-start
+    2023-12-05T19:05:15.821358
+
+execution-duration
+    246.55658182801562
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-one-cpu-1.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only/coverage``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorcoverageTestsuitesValidationOneCpu1RtemsTaskReqConstruct:
+
+Test Case - RtemsTaskReqConstruct
+---------------------------------
+
+In this test case 196804 test steps were executed.
+All steps passed.
+The test case execution time was 0.765106s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskReqConstruct
+    E:RtemsTaskReqConstruct:N:196804:F:0:D:0.765106
+
+.. _simulatorcoverageTestsuitesValidationOneCpu1AcfgValSchedulerTableEntriesOneCpu:
+
+Test Case - AcfgValSchedulerTableEntriesOneCpu
+----------------------------------------------
+
+In this test case 1 test steps were executed.
+All steps passed.
+The test case execution time was 0.001692s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:AcfgValSchedulerTableEntriesOneCpu
+    E:AcfgValSchedulerTableEntriesOneCpu:N:1:F:0:D:0.001692
+.. _simulatorcoverageTestsuitesValidationOneCpu1ReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``60WklPHDGO59GML2rP3ZJEhG51-LM_7ggwwaAARv8_s=``

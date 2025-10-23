@@ -1,0 +1,214 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Annex C - Sphinx Documentation Standard
+***************************************
+
+This annex describes the guidelines to write Sphinx documentation. The following guidelines are placed so that the document writers have some rules to be guided by. However, these guidelines are not enforced and are not verified (manually or automatically).
+.. This file contains the "documentation standard".
+
+**SPHINX-1**
+
+All text shall be formatted to wrap at 80 columns.
+Note: pasted text such as console output may exceed 80 columns however it
+is preferred even this text is wrapped at 80 columns. Long lines in code
+block text causes issues with the PDF output.
+
+
+.. comment-closed
+.. (Andrew Butterfield) a lot fo the sphinx sources that I have reviewed
+.. this week most certainly do not adhere to this standard.
+.. Soft-wrapping to 80 columns in an editor is not the same as having linebreak
+.. characters no more than 80 characters apart.
+.. (Manuel Coutinho) I agree with you. However these are guidelines and 
+.. "should" be done, as opposed to "must" be done. Can we close this issue?
+.. (Sebastian Huber) If you want to submit documentation to the RTEMS project,
+.. then the should turns into a shall.
+
+.. comment-open
+.. (Sebastian Huber) Copying this content from the RTEMS documentation
+.. https://git.rtems.org/rtems-docs/tree/README.txt
+.. as is, is a copyright violation.
+
+.. comment-open
+.. (Sebastian Huber) EDISOFT should work on a patch to move the content in the
+.. RTEMS documentation README.txt to the RTEMS Software Engineering manual and
+.. submit it to devel@rtems.org.  The SDP should reference the RTEMS Software
+.. Engineering manual.
+
+**SPHINX-2**
+
+Tab characters shall not be used (use spaces instead).
+
+**SPHINX-3**
+
+Tailing white space shall not be used.
+
+**SPHINX-4**
+
+The headings shall use the following:
+
+      Heading   Description
+
+      1  \###### Part
+
+      2  \****** Section
+
+      3  \====== Sub-section
+
+      4  \------ Sub-sub-section
+
+      5  \^^^^^^ Sub-sub-sub-section
+
+      6  \~~~~~~ Sub-sub-sub-sub-section
+
+**SPHINX-5**
+
+For literal output (such as shell commands and code) the \'::' shall not be used
+at the trailing edge of the previous paragraph (as it generates
+warnings as the autodetect fails to find a suitable format). Note: use the
+\'\.. code-block\:\:\' with a suitable lexical label. The lexers are:
+
+     http://pygments.org/docs/lexers/
+
+**SPHINX-6**
+
+Short names shall be used. Note: for C code use \'c' code and \'shell' for shell
+scripts and for terminal output use \'none'. If line numbers are needed use:
+
+    \.. code-block:: shell
+    \  :linenos:
+
+   Two forms of commands and outputs are supported:
+
+   a. have a shell command block with just the commands
+   and if required an output block with the output or some of the
+   output. Use 'none' for the output block. Make sure the text clearly
+   states the block is the output, if it has been edited to shorten
+   the amount of output and if there are any special operating modes,
+   for example needing to be 'root'.
+
+   b. use a single block of type 'none' with the command
+   and output together as seen in a terminal session. The commands are
+   identified by the standard shell prompt characters where '$' is a
+   user prompt and '#' is a 'root' prompt.
+
+**SPHINX-7**
+
+The following directives shall be used: 'note', 'warning', and 'topic'. These directives reference specific CSS style support.
+
+**SPHINX-8**
+
+The following directives shall not be used: \'TIP',\'Important' or \'Warning'.
+Note: let the mark-up language handle this (see \#7).
+
+**SPHINX-9**
+
+Images shall be placed in the \'images' directory. Note: do not place images in the source directories.
+Using a common 'images' tree of images promotes sharing of images.
+
+**SPHINX-10**
+
+Images shall be added with:
+
+    \.. figure\:\: ../images/my-image.png
+
+       \:width: 75%
+
+       \:align: center
+
+       \:alt: This is the alt text for some output types.
+
+
+.. comment-closed
+.. (Andrew Butterfield) is this enough to allow a reference to this figure to
+.. be made in sphinx from elsewhere? LateX has the notion of a label{labeltext}
+.. that can be referenced using ref{labeltext}. What is the equivalent in RST/sphinx? In any case such labelling and referencing should be mandatory.
+.. See my comments on SCMP.
+.. (Manuel Coutinho) This guideline was copied from the RTEMS community.
+
+**SPHINX-11**
+
+Callouts may be implemented manually using a literal block which can use '\:\:'
+or a code block and topic block is used for the items. For example:
+
+     \.. \code-block: c
+
+        #include <stdio.h>  \<1>
+
+        int main(int argc, char** argv)  \<2>
+
+        {
+
+           printf("Hello world\n");  \<3>
+
+           return 0;   \<4>
+
+        }
+
+     \.. \topic:: Items:
+
+       1. Include the standard input/output header file.
+
+       2. The program starts here.
+
+       3. Print something to the standard output device.
+
+       4. Exit with an exit code of 0. This value can be checked by the
+          caller of this program.
+
+   Note: the topic items are manually numbered, which makes it easier to see
+   which item matches the text. Use <> for the number and align at a position
+   that works and makes the number as visible as possible. Use hanging indents
+   if an items extends past a single line.
+
+**SPHINX-12**
+
+The RTEMS domain references for URLs and mailing lists shall be used. Note: for example to insert the RTEMS developers list use:
+
+     \:r\:list\:`devel`
+
+     \:r\:url\:`git`
+
+The valid lists are:
+
+     announce     : Announce Mailing List
+
+     bugs         : Bugs Mailing List
+
+     devel        : Developers Mailing List
+
+     build        : Build Logs
+
+     users        : Users Mailing List
+
+     vc           : Version Control Mailing List
+
+The valid URLs are:
+
+     trac         : https://devel.rtems.org/
+
+     devel        : https://devel.rtems.org/
+
+     www          : https://www.rtems.org/
+
+     buildbot     : https://buildbot.rtems.org/
+
+     builder      : https://builder.rtems.org/
+
+     docs         : https://docs.rtems.org/
+
+     lists        : https://lists.rtems.org/
+
+     git          : https://git.rtems.org/
+
+     ftp          : https://ftp.rtems.org/
+
+     review       : https://review.rtems.org/
+
+     bugs         : https://devel.rtems.org/wiki/Bugs/
+
+     gsoc         : https://devel.rtems.org/wiki/GSoC/
+
+     socis        : https://devel.rtems.org/wiki/SOCIS/

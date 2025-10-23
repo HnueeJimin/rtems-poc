@@ -1,0 +1,669 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>4. Miscellaneous Support Files &mdash; RTEMS BSP and Driver Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. System Initialization" href="initilization_code.html" />
+    <link rel="prev" title="3. Linker Script" href="linker_script.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS BSP and Driver Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="target_dependant_files.html">2. Target Dependent Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent">2.1. CPU Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-dependent">2.2. Board Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#peripheral-dependent">2.3. Peripheral Dependent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#questions-to-ask">2.4. Questions to Ask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#cpu-dependent-executive-files">2.5. CPU Dependent Executive Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_dependant_files.html#board-support-package-structure">2.6. Board Support Package Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linker_script.html">3. Linker Script</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#what-is-a-linkcmds-file">3.1. What is a “linkcmds” file?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#program-sections">3.2. Program Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#image-of-an-executable">3.3. Image of an Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#example-linker-command-script">3.4. Example Linker Command Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linker_script.html#initialized-data">3.5. Initialized Data</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Miscellaneous Support Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#readme-files">4.1. README Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#times">4.2. Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tools-subdirectory">4.3. Tools Subdirectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bsp-h-include-file">4.4. bsp.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tm27-h-include-file">4.5. tm27.h Include File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sbrk-implementation">4.6. sbrk() Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bsp-fatal-extension-cleanup-the-hardware">4.7. bsp_fatal_extension() - Cleanup the Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-macros">4.8. Configuration Macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#set-vector-install-an-interrupt-vector">4.9. set_vector() - Install an Interrupt Vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interrupt-delay-profiling">4.10. Interrupt Delay Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#programmable-interrupt-controller-api">4.11. Programmable Interrupt Controller API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="initilization_code.html">5. System Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#low-level-initialization-via-start-code-in-the-start-file-start-o">5.2. Low-Level Initialization via Start Code in the Start File (start.o)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#high-level-initialization-via-boot-card">5.3. High-Level Initialization via boot_card()</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#early-bsp-initialization">5.3.1. Early BSP Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#memory-information">5.3.2. Memory Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="initilization_code.html#bsp-initialization">5.3.3. BSP Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="initilization_code.html#error-handling">5.4. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">6. Console Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#build-system-and-files">6.2. Build System and Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#driver-functioning-modes">6.3. Driver Functioning Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#polled-mode">6.4. Polled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#interrupt-driven-mode">6.5. Interrupt Driven Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#first-open">6.6. First Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#last-close">6.7. Last Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#set-attributes">6.8. Set Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#io-control">6.9. IO Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#flow-control">6.10. Flow Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#general-initialization">6.11. General Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">7. Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#initialization">7.2. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#timecounter-variant">7.2.1. Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#simple-timecounter-variant">7.2.2. Simple Timecounter Variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-tick-only-variant">7.2.3. Clock Tick Only Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#install-clock-tick-interrupt-service-routine">7.3. Install Clock Tick Interrupt Service Routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#support-at-tick">7.4. Support At Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#system-shutdown-support">7.5. System Shutdown Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#smp-support">7.6. SMP Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#multiple-clock-driver-ticks-per-clock-tick">7.7. Multiple Clock Driver Ticks Per Clock Tick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#clock-driver-ticks-counter">7.8. Clock Driver Ticks Counter</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="target-hash.html">8. Target Hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getentropy.html">9. Entropy Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">10. I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">11. SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_time_clock.html">12. Real-Time Clock Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#initialization">12.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimetortems">12.3. setRealTimeToRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtimefromrtems">12.4. setRealTimeFromRTEMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#getrealtime">12.5. getRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#setrealtime">12.6. setRealTime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real_time_clock.html#checkrealtime">12.7. checkRealTime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">13. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#learn-about-the-network-device">13.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#understand-the-network-scheduling-conventions">13.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#network-driver-makefile">13.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-attach-function">13.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-start-function">13.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-initialization-function">13.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-transmit-task">13.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-receive-task">13.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-interrupt-handler">13.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-ioctl-function">13.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#write-the-driver-statistic-printing-function">13.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_buffer.html">14. Frame Buffer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_buffer.html#driver-function-overview">14.2. Driver Function Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#initialization">14.2.1. Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#opening-the-frame-buffer-device">14.2.2. Opening the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#closing-the-frame-buffer-device">14.2.3. Closing the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#reading-from-the-frame-buffer-device">14.2.4. Reading from the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#writing-to-the-frame-buffer-device">14.2.5. Writing to the Frame Buffer Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_buffer.html#frame-buffer-io-control">14.2.6. Frame Buffer IO Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ada95_interrupt.html">15. Ada95 Interrupt Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#mapping-interrupts-to-posix-signals">15.2. Mapping Interrupts to POSIX Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#example-ada95-interrupt-program">15.3. Example Ada95 Interrupt Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ada95_interrupt.html#version-requirements">15.4. Version Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_memory_support.html">16. Shared Memory Support Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#shared-memory-configuration-table">16.1. Shared Memory Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#primitives">16.2. Primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#convert-address">16.2.1. Convert Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#get-configuration">16.2.2. Get Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared_memory_support.html#locking-primitives">16.2.3. Locking Primitives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#initializing-a-shared-lock">16.2.3.1. Initializing a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#acquiring-a-shared-lock">16.2.3.2. Acquiring a Shared Lock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="shared_memory_support.html#releasing-a-shared-lock">16.2.3.3. Releasing a Shared Lock</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shared_memory_support.html#installing-the-mpci-isr">16.3. Installing the MPCI ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">17. Timer Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#benchmark-timer">17.1. Benchmark Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-initialize">17.1.1. benchmark_timer_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#read-timer">17.1.2. Read_timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#benchmark-timer-disable-subtracting-average-overhead">17.1.3. benchmark_timer_disable_subtracting_average_overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#gen68340-uart-fifo-full-mode">17.2. gen68340 UART FIFO Full Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ata.html">18. ATA Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#terms">18.1. Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#introduction">18.2. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#initialization">18.3. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ata.html#ata-driver-architecture">18.4. ATA Driver Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#ata-driver-main-internal-data-structures">18.4.1. ATA Driver Main Internal Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ata.html#brief-ata-driver-core-overview">18.4.2. Brief ATA Driver Core Overview</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ide_controller.html">19. IDE Controller Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#initialization">19.2. Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-ide-controller-register">19.3. Read IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-ide-controller-register">19.4. Write IDE Controller Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#read-data-block-through-ide-controller-data-register">19.5. Read Data Block Through IDE Controller Data Register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ide_controller.html#write-data-block-through-ide-controller-data-register">19.6. Write Data Block Through IDE Controller Data Register</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">20. Command and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-doxygen-bsp.html">21. Doxygen Recommendations for BSPs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#bsp-basics">21.1. BSP Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#common-features-found-in-bsps">21.2. Common Features Found In BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#shared-features">21.3. Shared Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#rationale">21.4. Rationale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-structure-of-the-bsps-directory">21.5. The Structure of the bsps/ directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen">21.6. Doxygen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-basics">21.7. Doxygen Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-headers">21.8. Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-defgroup-command">21.9. The &#64;defgroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-ingroup-command">21.10. The &#64;ingroup Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-brief-command">21.11. The &#64;brief Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#the-two-types-of-doxygen-headers">21.12. The Two Types of Doxygen Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#generating-documentation">21.13. Generating Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#doxygen-in-bsps">21.14. Doxygen in bsps/</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#group-naming-conventions">21.15. Group Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-defgroup">21.16. Where to place &#64;defgroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-cpu-architectures-and-shared-directories">21.17. &#64;defgroups for CPU Architectures and Shared Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-bsps">21.18. &#64;defgroups for BSPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#defgroups-for-everything-else">21.19. &#64;defgroups for Everything Else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#look-common-features-implemented">21.20. Look Common Features Implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#check-out-the-makefile">21.21. Check out the Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#start-with-a-h-and-look-for-files-that-include-it">21.22. Start with a .h, and look for files that include it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#files-with-similar-names">21.23. Files with similar names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#where-to-place-ingroup">21.24. Where to place &#64;ingroup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-first-type-of-doxygen-header">21.25. &#64;ingroup in the first type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-in-the-second-type-of-doxygen-header">21.26. &#64;ingroup in the second type of Doxygen Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-doxygen-bsp.html#ingroup-for-shared-code">21.27. &#64;ingroup for shared code</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS BSP and Driver Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">4. </span>Miscellaneous Support Files</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="miscellaneous-support-files">
+<h1><span class="section-number">4. </span>Miscellaneous Support Files<a class="headerlink" href="#miscellaneous-support-files" title="Permalink to this heading">¶</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This chapter contains outdated and confusing information.</p>
+</div>
+<section id="readme-files">
+<h2><span class="section-number">4.1. </span>README Files<a class="headerlink" href="#readme-files" title="Permalink to this heading">¶</a></h2>
+<p>Most BSPs provide one or more <code class="docutils literal notranslate"><span class="pre">README</span></code> files.  Generally, there is a
+<code class="docutils literal notranslate"><span class="pre">README</span></code> file at the top of the BSP source.  This file describes the board
+and its hardware configuration, provides vendor information, local
+configuration information, information on downloading code to the board,
+debugging, etc..  The intent of this file is to help someone begin to use the
+BSP faster.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">README</span></code> file in a BSP subdirectory typically explains something about the
+contents of that subdirectory in greater detail.  For example, it may list the
+documentation available for a particular peripheral controller and how to
+obtain that documentation.  It may also explain some particularly cryptic part
+of the software in that directory or provide rationale on the implementation.</p>
+</section>
+<section id="times">
+<h2><span class="section-number">4.2. </span>Times<a class="headerlink" href="#times" title="Permalink to this heading">¶</a></h2>
+<p>This file contains the results of the RTEMS Timing Test Suite.  It is in a
+standard format so that results from one BSP can be easily compared with those
+of another target board.</p>
+<p>If a BSP supports multiple variants, then there may be multiple <code class="docutils literal notranslate"><span class="pre">times</span></code>
+files.  Usually these are named <code class="docutils literal notranslate"><span class="pre">times.VARIANTn</span></code>.</p>
+</section>
+<section id="tools-subdirectory">
+<h2><span class="section-number">4.3. </span>Tools Subdirectory<a class="headerlink" href="#tools-subdirectory" title="Permalink to this heading">¶</a></h2>
+<p>Some BSPs provide additional tools that aid in using the target board.  These
+tools run on the development host and are built as part of building the BSP.
+Most common is a script to automate running the RTEMS Test Suites on the BSP.
+Examples of this include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">powerpc/psim</span></code> includes scripts to ease use of the simulator</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m68k/mvme162</span></code> includes a utility to download across the VMEbus into target
+memory if the host is a VMEbus board in the same chasis.</p></li>
+</ul>
+</section>
+<section id="bsp-h-include-file">
+<h2><span class="section-number">4.4. </span>bsp.h Include File<a class="headerlink" href="#bsp-h-include-file" title="Permalink to this heading">¶</a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">include/bsp.h</span></code> contains prototypes and definitions specific to this
+board.  Every BSP is required to provide a <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code>.  The best approach to
+writing a <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code> is copying an existing one as a starting point.</p>
+<p>Many <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code> files provide prototypes of variables defined in the linker
+script (<code class="docutils literal notranslate"><span class="pre">linkcmds</span></code>).</p>
+</section>
+<section id="tm27-h-include-file">
+<h2><span class="section-number">4.5. </span>tm27.h Include File<a class="headerlink" href="#tm27-h-include-file" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">tm27</span></code> test from the RTEMS Timing Test Suite is designed to measure the
+length of time required to vector to and return from an interrupt handler. This
+test requires some help from the BSP to know how to cause and manipulate the
+interrupt source used for this measurement.  The following is a list of these:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MUST_WAIT_FOR_INTERRUPT</span></code> - modifies behavior of <code class="docutils literal notranslate"><span class="pre">tm27</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Install_tm27_vector</span></code> - installs the interrupt service routine for the
+Interrupt Benchmark Test (<code class="docutils literal notranslate"><span class="pre">tm27</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Cause_tm27_intr</span></code> - generates the interrupt source used in the Interrupt
+Benchmark Test (<code class="docutils literal notranslate"><span class="pre">tm27</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Clear_tm27_intr</span></code> - clears the interrupt source used in the Interrupt
+Benchmark Test (<code class="docutils literal notranslate"><span class="pre">tm27</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Lower_tm27_intr</span></code> - lowers the interrupt mask so the interrupt source used
+in the Interrupt Benchmark Test (<code class="docutils literal notranslate"><span class="pre">tm27</span></code>) can generate a nested interrupt.</p></li>
+</ul>
+<p>All members of the Timing Test Suite are designed to run <em>WITHOUT</em> the Clock
+Device Driver installed.  This increases the predictability of the tests’
+execution as well as avoids occassionally including the overhead of a clock
+tick interrupt in the time reported.  Because of this it is sometimes possible
+to use the clock tick interrupt source as the source of this test interrupt.
+On other architectures, it is possible to directly force an interrupt to occur.</p>
+</section>
+<section id="sbrk-implementation">
+<h2><span class="section-number">4.6. </span>sbrk() Implementation<a class="headerlink" href="#sbrk-implementation" title="Permalink to this heading">¶</a></h2>
+<p>Although nearly all BSPs give all possible memory to the C Program Heap at
+initialization, it is possible for a BSP to configure the initial size of the
+heap small and let it grow on demand.  If the BSP wants to dynamically extend
+the heap used by the C Library memory allocation routines (i.e. <code class="docutils literal notranslate"><span class="pre">malloc</span></code>
+family), then the``sbrk`` routine must be functional.  The following is the
+prototype for this routine:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sbrk</span><span class="p">(</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">increment</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">increment</span></code> amount is based upon the <code class="docutils literal notranslate"><span class="pre">sbrk_amount</span></code> parameter passed to
+the <code class="docutils literal notranslate"><span class="pre">bsp_libc_init</span></code> during system initialization.</p>
+<p id="index-0">If your BSP does not want to support dynamic heap extension, then you do not
+have to do anything special.  However, if you want to support <code class="docutils literal notranslate"><span class="pre">sbrk</span></code>, you
+must provide an implementation of this method and define
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_MALLOC_BSP_SUPPORTS_SBRK</span></code> in <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code>.  This informs
+<code class="docutils literal notranslate"><span class="pre">rtems/confdefs.h</span></code> to configure the Malloc Family Extensions which support
+<code class="docutils literal notranslate"><span class="pre">sbrk</span></code>.</p>
+</section>
+<section id="bsp-fatal-extension-cleanup-the-hardware">
+<h2><span class="section-number">4.7. </span>bsp_fatal_extension() - Cleanup the Hardware<a class="headerlink" href="#bsp-fatal-extension-cleanup-the-hardware" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">bsp_fatal_extension()</span></code> is an optional BSP specific initial extension
+invoked once a fatal system state is reached.  Most of the BSPs use the same
+shared version of <code class="docutils literal notranslate"><span class="pre">bsp_fatal_extension()</span></code> that does nothing or performs a
+system reset.  This implementation is located in the
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/shared/start/bspfatal-default.c">bsps/shared/start/bspfatal-default.c</a>
+file.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">bsp_fatal_extension()</span></code> routine can be used to return to a ROM monitor,
+insure that interrupt sources are disabled, etc..  This routine is the last
+place to ensure a clean shutdown of the hardware.  The fatal source, internal
+error indicator, and the fatal code arguments are available to evaluate the
+fatal condition.  All of the non-fatal shutdown sequences ultimately pass their
+exit status to <code class="docutils literal notranslate"><span class="pre">rtems_shutdown_executive</span></code> and this is what is passed to this
+routine in case the fatal source is <code class="docutils literal notranslate"><span class="pre">RTEMS_FATAL_SOURCE_EXIT</span></code>.</p>
+<p>On some BSPs, it prints a message indicating that the application completed
+execution and waits for the user to press a key before resetting the board.
+The PowerPC/gen83xx and PowerPC/gen5200 BSPs do this when they are built to
+support the FreeScale evaluation boards.  This is convenient when using the
+boards in a development environment and may be disabled for production use.</p>
+</section>
+<section id="configuration-macros">
+<h2><span class="section-number">4.8. </span>Configuration Macros<a class="headerlink" href="#configuration-macros" title="Permalink to this heading">¶</a></h2>
+<p>Each BSP can define macros in bsp.h which alter some of the the default
+configuration parameters in <code class="docutils literal notranslate"><span class="pre">rtems/confdefs.h</span></code>.  This section describes those
+macros:</p>
+<ul class="simple" id="index-1">
+<li><p><code class="docutils literal notranslate"><span class="pre">CONFIGURE_MALLOC_BSP_SUPPORTS_SBRK</span></code> must be defined if the BSP has proper
+support for <code class="docutils literal notranslate"><span class="pre">sbrk</span></code>.  This is discussed in more detail in the previous
+section.</p></li>
+</ul>
+<ul class="simple" id="index-2">
+<li><p><code class="docutils literal notranslate"><span class="pre">BSP_IDLE_TASK_BODY</span></code> may be defined to the entry point of a BSP specific
+IDLE thread implementation.  This may be overridden if the application
+provides its own IDLE task implementation.</p></li>
+</ul>
+<ul class="simple" id="index-3">
+<li><p><code class="docutils literal notranslate"><span class="pre">BSP_IDLE_TASK_STACK_SIZE</span></code> may be defined to the desired default stack size
+for the IDLE task as recommended when using this BSP.</p></li>
+</ul>
+<ul class="simple" id="index-4">
+<li><p><code class="docutils literal notranslate"><span class="pre">BSP_INTERRUPT_STACK_SIZE</span></code> may be defined to the desired default interrupt
+stack size as recommended when using this BSP.  This is sometimes required
+when the BSP developer has knowledge of stack intensive interrupt handlers.</p></li>
+</ul>
+<ul class="simple" id="index-5">
+<li><p><code class="docutils literal notranslate"><span class="pre">BSP_DEFAULT_UNIFIED_WORK_AREAS</span></code> is defined when the BSP recommends that
+the unified work areas configuration should always be used.  This is
+desirable when the BSP is known to always have very little RAM and thus
+saving memory by any means is desirable.</p></li>
+</ul>
+</section>
+<section id="set-vector-install-an-interrupt-vector">
+<h2><span class="section-number">4.9. </span>set_vector() - Install an Interrupt Vector<a class="headerlink" href="#set-vector-install-an-interrupt-vector" title="Permalink to this heading">¶</a></h2>
+<p>On targets with Simple Vectored Interrupts, the BSP must provide an
+implementation of the <code class="docutils literal notranslate"><span class="pre">set_vector</span></code> routine.  This routine is responsible for
+installing an interrupt vector.  It invokes the support routines necessary to
+install an interrupt handler as either a “raw” or an RTEMS interrupt handler.
+Raw handlers bypass the RTEMS interrupt structure and are responsible for
+saving and restoring all their own registers.  Raw handlers are useful for
+handling traps, debug vectors, etc.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">set_vector</span></code> routine is a central place to perform interrupt controller
+manipulation and encapsulate that information.  It is usually implemented as
+follows:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_isr_entry</span><span class="w"> </span><span class="nf">set_vector</span><span class="p">(</span><span class="w">                 </span><span class="cm">/* returns old vector */</span>
+<span class="w">  </span><span class="n">rtems_isr_entry</span><span class="w"> </span><span class="n">handler</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* isr routine        */</span>
+<span class="w">  </span><span class="n">rtems_vector_number</span><span class="w"> </span><span class="n">vector</span><span class="p">,</span><span class="w">               </span><span class="cm">/* vector number      */</span>
+<span class="w">  </span><span class="kt">int</span><span class="w">                 </span><span class="n">type</span><span class="w">                  </span><span class="cm">/* RTEMS or RAW intr  */</span>
+<span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">RAW</span>
+<span class="w">    </span><span class="n">install</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="n">vector</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="n">use</span><span class="w"> </span><span class="n">rtems_interrupt_catch</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">vector</span>
+<span class="w">  </span><span class="n">perform</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="n">necessary</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">unmask</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">source</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">previous</span><span class="w"> </span><span class="n">handler</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The i386, PowerPC and ARM ports use a Programmable Interrupt Controller
+model which does not require the BSP to implement <code class="docutils literal notranslate"><span class="pre">set_vector</span></code>.  BSPs for
+these architectures must provide a different set of support routines.</p>
+</div>
+</section>
+<section id="interrupt-delay-profiling">
+<h2><span class="section-number">4.10. </span>Interrupt Delay Profiling<a class="headerlink" href="#interrupt-delay-profiling" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS profiling needs support by the BSP for the interrupt delay times.  In
+case profiling is enabled via the RTEMS build configuration option
+<code class="docutils literal notranslate"><span class="pre">--enable-profiling</span></code> (in this case the pre-processor symbol
+<code class="docutils literal notranslate"><span class="pre">RTEMS_PROFILING</span></code> is defined) a BSP may provide data for the interrupt delay
+times.  The BSP can feed interrupt delay times with the
+<code class="docutils literal notranslate"><span class="pre">_Profiling_Update_max_interrupt_delay()</span></code> function (<code class="docutils literal notranslate"><span class="pre">#include</span>
+<span class="pre">&lt;rtems/score/profiling.h&gt;</span></code>).  For an example please have a look at
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/sparc/leon3/clock/ckinit.c">bsps/sparc/leon3/clock/ckinit.c</a>.</p>
+</section>
+<section id="programmable-interrupt-controller-api">
+<h2><span class="section-number">4.11. </span>Programmable Interrupt Controller API<a class="headerlink" href="#programmable-interrupt-controller-api" title="Permalink to this heading">¶</a></h2>
+<p>A BSP can use the PIC API to install Interrupt Service Routines through a set
+of generic methods. In order to do so, the header files
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/include/bsp/irq-generic.h">&lt;bsp/irq-generic.h&gt;</a>
+and
+<a class="reference external" href="https://git.rtems.org/rtems/tree/bsps/include/bsp/irq-info.h">&lt;bsp/irq-info.h&gt;</a>
+must be included by the bsp specific irq.h file present in the include/
+directory. The irq.h acts as a BSP interrupt support configuration file which
+is used to define some important MACROS. It contains the declarations for any
+required global functions like bsp_interrupt_dispatch(). Thus later on, every
+call to the PIC interface requires including <code class="docutils literal notranslate"><span class="pre">&lt;bsp/irq.h&gt;</span></code></p>
+<p>The generic interrupt handler table is intitalized by invoking the
+<code class="docutils literal notranslate"><span class="pre">bsp_interrupt_initialize()</span></code> method from bsp_start() in the bspstart.c file
+which sets up this table to store the ISR addresses, whose size is based on the
+definition of macros, <code class="docutils literal notranslate"><span class="pre">BSP_INTERRUPT_VECTOR_MIN</span></code> and
+<code class="docutils literal notranslate"><span class="pre">BSP_INTERRUPT_VECTOR_MAX</span></code> in include/bsp.h</p>
+<p>For the generic handler table to properly function, some bsp specific code is
+required, that should be present in <code class="docutils literal notranslate"><span class="pre">irq/irq.c</span></code>. The bsp-specific functions
+required to be writen by the BSP developer are :</p>
+<ul class="simple" id="index-6">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_interrupt_facility_initialize()</span></code> contains bsp specific interrupt
+initialization code(Clear Pending interrupts by modifying registers, etc.).
+This method is called from <code class="docutils literal notranslate"><span class="pre">bsp_interrupt_initialize()</span></code> internally while
+setting up the table.</p></li>
+</ul>
+<ul class="simple" id="index-7">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_interrupt_handler_default()</span></code> acts as a fallback handler when no ISR
+address has been provided corresponding to a vector in the table.</p></li>
+</ul>
+<ul class="simple" id="index-8">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_interrupt_dispatch()</span></code> services the ISR by handling any bsp specific
+code &amp; calling the generic method <code class="docutils literal notranslate"><span class="pre">bsp_interrupt_handler_dispatch()</span></code> which
+in turn services the interrupt by running the ISR after looking it up in the
+table. It acts as an entry to the interrupt switchboard, since the bsp
+branches to this function at the time of occurrence of an interrupt.</p></li>
+</ul>
+<ul class="simple" id="index-9">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_interrupt_vector_enable()</span></code> enables interrupts and is called in
+irq-generic.c while setting up the table.</p></li>
+</ul>
+<ul class="simple" id="index-10">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_interrupt_vector_disable()</span></code> disables interrupts and is called in
+irq-generic.c while setting up the table &amp; during other important parts.</p></li>
+</ul>
+<p>An interrupt handler is installed or removed with the help of the following functions :</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="n">rtems_interrupt_handler_install</span><span class="p">(</span><span class="w">   </span><span class="cm">/* returns status code */</span>
+<span class="w">  </span><span class="n">rtems_vector_number</span><span class="w">     </span><span class="n">vector</span><span class="p">,</span><span class="w">                    </span><span class="cm">/* interrupt vector */</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">             </span><span class="o">*</span><span class="n">info</span><span class="p">,</span><span class="w">                      </span><span class="cm">/* custom identification text */</span>
+<span class="w">  </span><span class="n">rtems_option</span><span class="w">            </span><span class="n">options</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* Type of Interrupt */</span>
+<span class="w">  </span><span class="n">rtems_interrupt_handler</span><span class="w"> </span><span class="n">handler</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* interrupt handler */</span>
+<span class="w">  </span><span class="kt">void</span><span class="w">                   </span><span class="o">*</span><span class="n">arg</span><span class="w">                        </span><span class="cm">/* parameter to be passed</span>
+<span class="cm">                                                        to handler at the time of</span>
+<span class="cm">                                                        invocation */</span>
+<span class="p">)</span>
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">rtems_interrupt_handler_remove</span><span class="p">(</span><span class="w">   </span><span class="cm">/* returns status code */</span>
+<span class="w">  </span><span class="n">rtems_vector_number</span><span class="w">     </span><span class="n">vector</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* interrupt vector */</span>
+<span class="w">  </span><span class="n">rtems_interrupt_handler</span><span class="w"> </span><span class="n">handler</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* interrupt handler */</span>
+<span class="w">  </span><span class="kt">void</span><span class="w">                   </span><span class="o">*</span><span class="n">arg</span><span class="w">                       </span><span class="cm">/* parameter to be passed to handler */</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="initilization_code.html" class="btn btn-neutral float-right" title="5. System Initialization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="linker_script.html" class="btn btn-neutral float-left" title="3. Linker Script" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

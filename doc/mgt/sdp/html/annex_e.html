@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Annex E - Software verification plan (SVerP) &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="11. Bibliography" href="zreferences.html" />
+    <link rel="prev" title="9. Annex D - Technical Note Agile Conclusions" href="annex_d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Annex E - Software verification plan (SVerP)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#software-verification-process-overview">10.1. Software verification process overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general">10.1.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#organization">10.1.2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#master-schedule">10.1.3. Master Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-summary">10.1.4. Resource Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#responsibilities">10.1.5. Responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identification-of-risks-and-level-of-independence">10.1.6. Identification of risks and level of independence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tools-techniques-and-methods">10.1.7. Tools, techniques and methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#control-procedures-for-verification-process">10.2. Control Procedures for verification process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verification-activities">10.3. Verification activities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">10.3.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-process-verification">10.3.2. Software process verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-quality-requirements-verification">10.3.3. Software quality requirements verification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#activities">10.3.3.1. Activities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#inputs">10.3.3.2. Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#outputs">10.3.3.3. Outputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#methodology-tools-and-facilities">10.3.3.4. Methodology, tools and facilities</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">10. </span>Annex E - Software verification plan (SVerP)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex_e.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annex-e-software-verification-plan-sverp">
+<h1><span class="section-number">10. </span>Annex E - Software verification plan (SVerP)<a class="headerlink" href="#annex-e-software-verification-plan-sverp" title="Permalink to this headline"></a></h1>
+<p>This annex contains the SVerP (Software verification plan) content.</p>
+<section id="software-verification-process-overview">
+<h2><span class="section-number">10.1. </span>Software verification process overview<a class="headerlink" href="#software-verification-process-overview" title="Permalink to this headline"></a></h2>
+<section id="general">
+<h3><span class="section-number">10.1.1. </span>General<a class="headerlink" href="#general" title="Permalink to this headline"></a></h3>
+<p>The SVerP describes the approach and organization of the software verification activities. This includes the degree of independence of the verification activities.</p>
+</section>
+<section id="organization">
+<h3><span class="section-number">10.1.2. </span>Organization<a class="headerlink" href="#organization" title="Permalink to this headline"></a></h3>
+<p>The verification process requires the intervention of various stakeholders, including stakeholders from EDISOFT and EB. In general terms, the verification of the
+engineering activities (e.g. Requirement Standard, Design Standard, Code Standard, Code coverage) is performed by EB while the verification of the process related
+activities (e.g. SPR tracking, higher level items are traced to lower level items, check that all envisaged verification’s are performed and reported) is performed by EDISOFT.</p>
+<p>There is no level of independence envisaged for neither activity. That is, the same person that creates/maintains the requirements/code could be also the same
+person that creates the validation tests and/or verifies the code coverage metrics.</p>
+</section>
+<section id="master-schedule">
+<h3><span class="section-number">10.1.3. </span>Master Schedule<a class="headerlink" href="#master-schedule" title="Permalink to this headline"></a></h3>
+<p>The master schedule is presented in section <a class="reference internal" href="software_management_approach.html#section-master-schedule"><span class="std std-numref">4.2</span></a>.</p>
+</section>
+<section id="resource-summary">
+<h3><span class="section-number">10.1.4. </span>Resource Summary<a class="headerlink" href="#resource-summary" title="Permalink to this headline"></a></h3>
+<p>The main actors are described in section <a class="reference internal" href="software_management_approach.html#section-staffing-plan"><span class="std std-numref">4.7</span></a>.</p>
+</section>
+<section id="responsibilities">
+<h3><span class="section-number">10.1.5. </span>Responsibilities<a class="headerlink" href="#responsibilities" title="Permalink to this headline"></a></h3>
+<p>Part of the responsibilities are described in table <a class="reference internal" href="#table-verificationprocess"><span class="std std-numref">10.1</span></a>. Furthermore, EDISOFT is responsible for the overall
+Verification Report. EDISOFT is responsible for the process verification. For example:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Performing the QA activities in the deliverables</p></li>
+<li><p>Verify that the traceability tables are complete (that is, that every higher level item is traced to at least one lower level item)</p></li>
+<li><p>Verify that inspections/analysis were done</p></li>
+<li><p>Verify that the inspections/analysis are more recent than the items being verified</p></li>
+<li><p>Verify that ECSS requirements were verified for the current version</p></li>
+<li><p>Verify that SRD requirements were verified for the current version</p></li>
+<li><p>Verify that the requirement standards reported violations have been justified</p></li>
+<li><p>Verify that the design standards reported violations have been justified</p></li>
+<li><p>Verify that the coding standards tool reported violations have been justified</p></li>
+<li><p>Verify that the C code coverage report is inline with the expected 100% statement and decision coverage and if not there is a corresponding justification</p></li>
+<li><p>Verify that the Assembly code coverage report (generated manually or by external tool) is inline with the expected 100% statement and decision coverage</p></li>
+</ul>
+</div></blockquote>
+<p>The manual engineering verification activities related solely to RTEMS are performed by Embedded Brains. These engineering activities include (at least):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>verification of the source code and design according to the source code standard and design standard.</p></li>
+<li><p>verification of the requirements according to the requirement standard.</p></li>
+<li><p>verification of the code coverage according to the defined metrics</p></li>
+<li><p>verification of the source code according to the quality metrics defined in the SPAP and RTEMS Software Engineering Manual of the RTEMS Project.</p></li>
+<li><p>verification of the requirements. That is, creating validation tests and/or performing the respective verification by inspection/analysis/review of design/etc. This includes the respective documentation (SVS).</p></li>
+<li><p>verification of the interfaces. That is, creation of the integration tests and respective documentation (SUITP) according to the plan</p></li>
+<li><p>verification of the source code. That is, creation of the unit tests and respective documentation (SUITP) according to the plan</p></li>
+</ul>
+</div></blockquote>
+<p>These verifications include producing the justifications for the violations to respective standard.</p>
+<p>The manual engineering verification activities related solely to the Qualification toolchain are performed by EDISOFT. These engineering activities include (at least):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>verification of the source code and design according to the source code standard and design standard</p></li>
+<li><p>verification of the requirements according to the requirement standard</p></li>
+<li><p>verification of the code coverage according to the defined metrics</p></li>
+<li><p>verification of the source code according to the quality metrics defined in the SPAP</p></li>
+<li><p>verification of the requirements. That is, creating validation tests and/or performing the respective verifications by inspection/analysis/review of design/etc. This includes the respective documentation (SVS)</p></li>
+<li><p>verification of the source code. That is, creation of the unit tests and respective documentation (SUITP) according to the plan</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="identification-of-risks-and-level-of-independence">
+<h3><span class="section-number">10.1.6. </span>Identification of risks and level of independence<a class="headerlink" href="#identification-of-risks-and-level-of-independence" title="Permalink to this headline"></a></h3>
+<p>The level of independence is appropriate for the components developed in CAT-B-, CAT-C and CAT-D.</p>
+</section>
+<section id="tools-techniques-and-methods">
+<h3><span class="section-number">10.1.7. </span>Tools, techniques and methods<a class="headerlink" href="#tools-techniques-and-methods" title="Permalink to this headline"></a></h3>
+<p>Section <a class="reference internal" href="software_development_approach.html#section-software-development-and-software-testing-environment"><span class="std std-numref">5.4</span></a>. Describes the tools envisaged for the verification activities.</p>
+</section>
+</section>
+<section id="control-procedures-for-verification-process">
+<h2><span class="section-number">10.2. </span>Control Procedures for verification process<a class="headerlink" href="#control-procedures-for-verification-process" title="Permalink to this headline"></a></h2>
+<p>For each verification activity there is a well-defined criteria to verify the given input against. The report of each verification is described in the corresponding
+deliverable (e.g. SPAMR, SVR, PR).</p>
+<p>The PA ensure that the planned verification activities are adequate and furthermore that the verification activities followed that plan.</p>
+<p>The SPAMR deliverable includes a summary of the quality assurance activities performed.</p>
+<p>SPR/NCR/RFW management is described in the SCMP-001 deliverable.</p>
+</section>
+<section id="verification-activities">
+<h2><span class="section-number">10.3. </span>Verification activities<a class="headerlink" href="#verification-activities" title="Permalink to this headline"></a></h2>
+<section id="id1">
+<h3><span class="section-number">10.3.1. </span>General<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h3>
+<p>This section describes the verification activities. In particular, the responsibility and planning for the verification activities.
+For RTEMS, the verification activities are detailed in QT-109, <a class="bibtex reference internal" href="zreferences.html#rqt" id="id2">[eb19b]</a> in the Software Verification Report (SVR) and
+Software Product Assurance Milestone Report (SPAMR) Artifacts content description.</p>
+</section>
+<section id="software-process-verification">
+<h3><span class="section-number">10.3.2. </span>Software process verification<a class="headerlink" href="#software-process-verification" title="Permalink to this headline"></a></h3>
+<span id="table-verificationprocess"></span><table class="colwidths-given longtable docutils align-default" id="id3">
+<caption><span class="caption-number">Table 10.1 </span><span class="caption-text">Verification process and responsibilities</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 14%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 14%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>SW Process activity</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Verification activity description</p></th>
+<th class="head"><p>Entity Responsible</p></th>
+<th class="head"><p>ECSS E40 section</p></th>
+<th class="head"><p>Milestone</p></th>
+<th class="head"><p>Report Deliverable</p></th>
+<th class="head"><p>Tool</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Software Requirements Analysis</p></td>
+<td><p>SRS-300; QDP-(SRS and ICD)</p></td>
+<td><p>#1 - Check the completeness and consistency of the SRSs (upper level requirements are all traced); 
+#2 - Check the document is compliant with the requirement standard; 
+#3 - Check description of the operation environment/scenarios; 
+#4 - Check external interfaces; 
+#5 - Check modes and transitions; 
+#6 - Check configuration data of the software; 
+#7 - Check verifiability and verification method of the requirement; 
+#8 - Safety and criticality requirements are correct; 
+#9 - Check hardware environment constraints; 
+#10 - Check implementation constraints; 
+#11 - Check the behaviour model 
+#12 - SW Design, operations and maintenance are feasible</p></td>
+<td><p>#1 - EDISOFT;
+#2 to #11 - EDISOFT reviews the SRS-300
+#2 to #10 – EB reviews the QDP-(SRS and ICD)</p></td>
+<td><p>5.8.3.1, 5.8.3.2 and 5.8.3.13</p></td>
+<td><p>PDR; DDR</p></td>
+<td><p>SPAMR will contain the report</p></td>
+<td><p>Sphinx; PDF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software Architectural Design and Design of Software Items</p></td>
+<td><p>SDD-301; QDP-SDD</p></td>
+<td><p>#1 - Check the SDD is complete (SRS requirements are all traced), externally and internally consistent and correct with the respect to the requirements; 
+#2 - Check safety and criticality implementation; 
+#3 - Check inputs, outputs and interfaces, 
+#4 - Check timing, budgets and error handling; 
+#5 - Check hierarchy components and its traceability; 
+#6 - Check testing feasibility; 
+#7 - Check behaviour model and real-time choices are justified</p></td>
+<td><p>#1 to #7 – EDISOFT for SDD-301
+#1 to #6 – EB for QDP-SDD</p></td>
+<td><p>5.8.3.3, 5.8.3.4 and 5.8.3.13</p></td>
+<td><p>DDR</p></td>
+<td><p>SPAMR will contain the report</p></td>
+<td><p>Sphinx; PDF</p></td>
+</tr>
+<tr class="row-even"><td><p>Coding</p></td>
+<td><p>SFW-305;  QDP-SFW</p></td>
+<td><p>#1 - Check the source is in accordance with the SCS and the quality metrics by executing the static code analysis with the tools identified; 
+#2 - Check the code is consistent with the design and internal components; 
+#3 - Check the code is testable; 
+#4 - Check the code implements the safety and critical requirements; 
+#5 - Check the code implements the sizing and timing; 
+#6 - Check the code coverage (See QT-109 statement and decision coverage for RTEMS, 90% code coverage for Tester and 75% for Qualification Toolchain); 
+#7 - Check memory leaks for RTEMS with formal methods; 
+#8 - Check code robustness</p></td>
+<td><p>EDISOFT verifies the SFW-305 and EB verifies the QDP-SFW</p></td>
+<td><p>5.8.3.5</p></td>
+<td><p>DDR; CDR</p></td>
+<td><p>VR will contain the report for the SCS; SPAMR will contain the report for the quality metrics</p></td>
+<td><p>Pylint; Flake8; Coverity;</p></td>
+</tr>
+<tr class="row-odd"><td><p>Testing and validation</p></td>
+<td><p>SVS-304; TS-306; QDP-SVS; QDP-SUITP; QDP-SFW</p></td>
+<td><p>#1 - Verify that the tests are complete (all requirements are traced to validation tests) - note the traceability from integration and unit tests will not be verified; 
+#2 - Verify that the tests results were correctly run and the requirements were validated correctly by the tests; 
+#4 - Verify the requirements tested and verified are complete. 
+#5 - Requirements not able to be tested or verified shall be noted and forward to ESA.</p></td>
+<td><p>EDISOFT for the SVS-304 and TS-306. EDISOFT (with the help of the Qualification toolchain) for the QDP deliverables with EB</p></td>
+<td><p>5.8.3.8 and 5.8.3.9</p></td>
+<td><p>DDR; CDR; QR; AR</p></td>
+<td><p>VR will contain the report</p></td>
+<td><p>Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>User Manual Documentation</p></td>
+<td><p>SUM-303; QDP-UM</p></td>
+<td><p>#1 - Verify the UM is adequate, complete and consistent; 
+#2 - Verify Configuration procedures are adequate; 
+#3 – Verify the technical budgets (To be check in QT-109)</p></td>
+<td><p>EDISOFT for the UM-303 and EB for the QDP deliverables</p></td>
+<td><p>5.8.3.10 and 5.8.3.12</p></td>
+<td><p>DDR; CDR; QR;AR</p></td>
+<td><p>VR will contain the report</p></td>
+<td><p>Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>Control of configuration management</p></td>
+<td><p>SCMP-001;QDP-SCF</p></td>
+<td><p>Check all configurable elements are reported</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Reviews</p></td>
+<td><p>SCF contains the report</p></td>
+<td><p>Qualification toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>Setup of anomalies reports</p></td>
+<td><p>SDP-000; SCMP-001</p></td>
+<td><p>Check the existence of a mechanism for the management of non-conformities</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>Progress Reports contains the report of the created SPRs/NCRs/RFWs</p></td>
+<td><p>GitLab</p></td>
+</tr>
+<tr class="row-odd"><td><p>Open an external non-conformance anomaly</p></td>
+<td><p>SDP-000; SCMP-001</p></td>
+<td><p>Check for non-conformaty reports or RFD reported to the client for all open issues before acceptance</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>AR</p></td>
+<td><p>PR contains the report</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-even"><td><p>Monitor actions</p></td>
+<td><p>SCMP-001; SPAP-002</p></td>
+<td><p>Monitor the progress of improvement actions</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>Progress Reports contains the report</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>Progress report</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify the progress report creation</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>monthly</p></td>
+<td><p>Progress Reports contains the report</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-even"><td><p>Control of the project resources</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify the availability of project resources (human resources; materials; software tools)</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>SPAMR contains the report</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>Schedule update</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify that the schedule is up-to-date</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>Progress reports reports the up-to-date schedule</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-even"><td><p>Risk management</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify that the risks are identified and have an appropriate mitigation</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Monthly</p></td>
+<td><p>Progress report contains the risk report</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>Check analysis of client’s remarks</p></td>
+<td><p>RIDs</p></td>
+<td><p>Verify that the RIDs are discussed and appropriate actions were raised</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>SPAMR contains the report of the RIDs</p></td>
+<td><p>GitLab; Excel</p></td>
+</tr>
+<tr class="row-even"><td><p>Tools setup</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify the appropriatness of the tools setup</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>SPAMR contains the report of the tools setup</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>Check delivery completeness</p></td>
+<td><p>SDP-000; SPAP-002; SCMP-001</p></td>
+<td><p>Verify that the deliverables are complete and coherent and comply with the configuration management procedures</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>Data pacakage</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-even"><td><p>Check the delivery</p></td>
+<td><p>SDP-000; SPAP-002</p></td>
+<td><p>Verify the state (implemented or not) of the previously opened actions</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>SPAMR contains the report of the actions</p></td>
+<td><p>GitLab</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Planning pair reviews</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify that the planned pair reviews were performed</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>SPAMR</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-even"><td><p>Check the RTEMS implementation (coding standards and quality metrics)</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify the source code according to the code standards and quality metrics defined (justify violations)</p></td>
+<td><p>Embedded Brains</p></td>
+<td><p>5.8.2</p></td>
+<td><p>SPAMR contains the report of the code standard and quality metrics verification</p></td>
+<td><p>Coverity; Metrixplusplus;</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Check the Qualification toolchain implementation (coding standards and quality metrics)</p></td>
+<td><p>SDP-000</p></td>
+<td><p>Verify the source code according to the code standards and quality metrics defined (justify violations)</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>SPAMR contains the report of the code standard and quality metrics verification</p></td>
+<td><p>Flake8;Pylint;hfcca</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Code standard and quality metrics completeness</p></td>
+<td><p>SDP-001; SPAP-002</p></td>
+<td><p>Verify the completeness of the verification of the code standard and quality metrics violations (for RTEMS and the Qualification toolchain)</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>SPAMR contains the report of the code standard and quality metrics verification</p></td>
+<td><p>Qualification toolchain (for RTEMS); Manual (for Qualification toolchain)</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Application of the methods</p></td>
+<td><p>SPAP-002</p></td>
+<td><p>Verify the application of the methods and standards and tools defined in SPAP-002</p></td>
+<td><p>EDISOFT</p></td>
+<td><p>5.8.2</p></td>
+<td><p>Review</p></td>
+<td><p>SPAMR contains the report</p></td>
+<td><p>Manual</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software-quality-requirements-verification">
+<h3><span class="section-number">10.3.3. </span>Software quality requirements verification<a class="headerlink" href="#software-quality-requirements-verification" title="Permalink to this headline"></a></h3>
+<section id="activities">
+<h4><span class="section-number">10.3.3.1. </span>Activities<a class="headerlink" href="#activities" title="Permalink to this headline"></a></h4>
+<p>The software quality requirements verification is composed by the following activities:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>collection and analysis of metrics defined in SPAP-002 deliverable</p></li>
+<li><p>quality review of the deliverables on each formal review</p></li>
+</ul>
+</div></blockquote>
+<p>These activities are already included in table <a class="reference internal" href="#table-verificationprocess"><span class="std std-numref">10.1</span></a>.</p>
+</section>
+<section id="inputs">
+<h4><span class="section-number">10.3.3.2. </span>Inputs<a class="headerlink" href="#inputs" title="Permalink to this headline"></a></h4>
+<p>The quality metrics inputs are defined in the SPAP-002 document for CAT-B, CAT-C and CAT-D components. The remaining inputs are the deliverables
+for the source code, requirements and design (SFW, SRSs, SDD).</p>
+</section>
+<section id="outputs">
+<h4><span class="section-number">10.3.3.3. </span>Outputs<a class="headerlink" href="#outputs" title="Permalink to this headline"></a></h4>
+<p>Metrics are collected at each review, violations to the limits are justified and
+reported in the SPAMR deliverable.</p>
+</section>
+<section id="methodology-tools-and-facilities">
+<h4><span class="section-number">10.3.3.4. </span>Methodology, tools and facilities<a class="headerlink" href="#methodology-tools-and-facilities" title="Permalink to this headline"></a></h4>
+<p>The tools and facilities are defined in section <a class="reference internal" href="software_development_approach.html#section-software-development-and-software-testing-environment"><span class="std std-numref">5.4</span></a>, the methodology and tools for quality metrics is defined in the SPAP-002.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="annex_d.html" class="btn btn-neutral float-left" title="9. Annex D - Technical Note Agile Conclusions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="zreferences.html" class="btn btn-neutral float-right" title="11. Bibliography" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

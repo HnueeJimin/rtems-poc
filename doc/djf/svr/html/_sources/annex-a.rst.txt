@@ -1,0 +1,5160 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2022 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _SoftwareTestReports:
+
+Annex A - Test Reports
+######################
+
+This annex to the :term:`SVR` contains the reports of validation,
+unit, and integration test runs for each test platform.  In addition, the
+structural coverage per file is reported.
+
+Simulator Execution Test Report Standard
+****************************************
+
+The execution status summary is described below:
+
+start-time
+    2023-12-05T18:31:46.527063
+
+end-time
+    2023-12-05T19:05:09.690182
+
+Software Validation Report with Respect to TS
+=============================================
+
+.. toctree::
+
+   simulator-standard-validation-ts-fatal-boot-processor-not-assigned-to-scheduler.exe
+
+   simulator-standard-validation-ts-fatal-idle-thread-create-failed.exe
+
+   simulator-standard-validation-ts-fatal-idle-thread-stack-too-small.exe
+
+   simulator-standard-validation-ts-fatal-init-task-construct-failed.exe
+
+   simulator-standard-validation-ts-fatal-mandatory-processor-not-present.exe
+
+   simulator-standard-validation-ts-fatal-scheduler-requires-exactly-one-processor.exe
+
+   simulator-standard-validation-ts-fatal-smp.exe
+
+   simulator-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe
+
+   simulator-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe
+
+   simulator-standard-validation-ts-fatal-sparc-leon3-clock-initialization.exe
+
+   simulator-standard-validation-ts-fatal-sparc-leon3-shutdown.exe
+
+   simulator-standard-validation-ts-fatal-start-of-mandatory-processor-failed.exe
+
+   simulator-standard-validation-ts-fatal-start-on-not-online-processor.exe
+
+   simulator-standard-validation-ts-fatal-too-large-tls-size.exe
+
+   simulator-standard-validation-ts-model-0.exe
+
+   simulator-standard-validation-ts-performance-no-clock-0.exe
+
+   simulator-standard-validation-ts-terminate.exe
+
+   simulator-standard-validation-ts-userext.exe
+
+   simulator-standard-validation-ts-validation-0.exe
+
+   simulator-standard-validation-ts-validation-1.exe
+
+   simulator-standard-validation-ts-validation-acfg-0.exe
+
+   simulator-standard-validation-ts-validation-acfg-1.exe
+
+   simulator-standard-validation-ts-validation-bsp-0.exe
+
+   simulator-standard-validation-ts-validation-cache.exe
+
+   simulator-standard-validation-ts-validation-intr.exe
+
+   simulator-standard-validation-ts-validation-io-kernel.exe
+
+   simulator-standard-validation-ts-validation-no-clock-0.exe
+
+   simulator-standard-validation-ts-validation-one-cpu-0.exe
+
+   simulator-standard-validation-ts-validation-one-cpu-1.exe
+
+   simulator-standard-validation-ts-validation-smp-one-cpu-0.exe
+
+   simulator-standard-validation-ts-validation-smp-only-0.exe
+
+   simulator-standard-validation-ts-validation-smp-only-2.exe
+
+   simulator-standard-validation-ts-validation-timecounter-0.exe
+
+   simulator-standard-validation-ts-validation-timecounter-1.exe
+
+   simulator-standard-validation-ts-validation-timecounter-smp-0.exe
+
+   simulator-standard-validation-ts-validation-tls-0.exe
+
+   simulator-standard-validation-ts-validation-tls-1.exe
+
+Software Unit and Integration Test Report
+=========================================
+
+.. toctree::
+
+   simulator-standard-unit-barrier_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-barrier_multi.exe
+
+   simulator-standard-unit-barrier_multi_timeout.exe
+
+   simulator-standard-unit-base_defs_undefined_behaviour.exe
+
+   simulator-standard-unit-basic_smp_multi.exe
+
+   simulator-standard-unit-basic_smp_uni.exe
+
+   simulator-standard-unit-clock_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-core_affinity_multi.exe
+
+   simulator-standard-unit-event_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-immediate_ceiling_disabled.exe
+
+   simulator-standard-unit-immediate_ceiling_enabled.exe
+
+   simulator-standard-unit-message_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-messages_multi.exe
+
+   simulator-standard-unit-mrsp_multi.exe
+
+   simulator-standard-unit-mrsp_omip_uni_reference.exe
+
+   simulator-standard-unit-multi_cache_l2_disabled.exe
+
+   simulator-standard-unit-multi_cache_l2_enabled.exe
+
+   simulator-standard-unit-multi_cache_repl_policy_l2_lru.exe
+
+   simulator-standard-unit-multi_cache_repl_policy_l2_random.exe
+
+   simulator-standard-unit-multi_cache_split_transactions_disabled.exe
+
+   simulator-standard-unit-multi_cache_split_transactions_enabled.exe
+
+   simulator-standard-unit-multi_cache_way_locking_disabled.exe
+
+   simulator-standard-unit-multi_cache_way_locking_enabled.exe
+
+   simulator-standard-unit-omip_multi.exe
+
+   simulator-standard-unit-partition_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-priorities_multi.exe
+
+   simulator-standard-unit-priority_inheritance_disabled.exe
+
+   simulator-standard-unit-priority_inheritance_enabled.exe
+
+   simulator-standard-unit-rate_monotonic_multi.exe
+
+   simulator-standard-unit-semaphore_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-semaphores_multi.exe
+
+   simulator-standard-unit-task_manager_undefined_behaviour.exe
+
+   simulator-standard-unit-timer_multi.exe
+
+   simulator-standard-unit-ts-unit-no-clock-0.exe
+
+   simulator-standard-unit-uni_cache_l2_enabled.exe
+
+   simulator-standard-unit-uni_cache_repl_policy_l2_lru.exe
+
+   simulator-standard-unit-uni_cache_split_transactions_disabled.exe
+
+   simulator-standard-unit-uni_cache_way_locking_disabled.exe
+
+Simulator Execution Test Report Coverage
+****************************************
+
+The execution status summary is described below:
+
+start-time
+    2023-12-05T19:05:09.748458
+
+end-time
+    2023-12-05T19:11:37.653621
+
+Software Validation Report with Respect to TS
+=============================================
+
+.. toctree::
+
+   simulator-coverage-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe
+
+   simulator-coverage-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe
+
+   simulator-coverage-validation-ts-fatal-sparc-leon3-clock-initialization.exe
+
+   simulator-coverage-validation-ts-fatal-sparc-leon3-shutdown.exe
+
+   simulator-coverage-validation-ts-validation-bsp-0.exe
+
+   simulator-coverage-validation-ts-fatal-boot-processor-not-assigned-to-scheduler.exe
+
+   simulator-coverage-validation-ts-fatal-idle-thread-create-failed.exe
+
+   simulator-coverage-validation-ts-fatal-idle-thread-stack-too-small.exe
+
+   simulator-coverage-validation-ts-fatal-init-task-construct-failed.exe
+
+   simulator-coverage-validation-ts-fatal-mandatory-processor-not-present.exe
+
+   simulator-coverage-validation-ts-fatal-scheduler-requires-exactly-one-processor.exe
+
+   simulator-coverage-validation-ts-fatal-smp.exe
+
+   simulator-coverage-validation-ts-fatal-start-of-mandatory-processor-failed.exe
+
+   simulator-coverage-validation-ts-fatal-start-on-not-online-processor.exe
+
+   simulator-coverage-validation-ts-fatal-too-large-tls-size.exe
+
+   simulator-coverage-validation-ts-model-0.exe
+
+   simulator-coverage-validation-ts-terminate.exe
+
+   simulator-coverage-validation-ts-userext.exe
+
+   simulator-coverage-validation-ts-validation-0.exe
+
+   simulator-coverage-validation-ts-validation-1.exe
+
+   simulator-coverage-validation-ts-validation-acfg-0.exe
+
+   simulator-coverage-validation-ts-validation-acfg-1.exe
+
+   simulator-coverage-validation-ts-validation-cache.exe
+
+   simulator-coverage-validation-ts-validation-intr.exe
+
+   simulator-coverage-validation-ts-validation-io-kernel.exe
+
+   simulator-coverage-validation-ts-validation-no-clock-0.exe
+
+   simulator-coverage-validation-ts-validation-one-cpu-0.exe
+
+   simulator-coverage-validation-ts-validation-one-cpu-1.exe
+
+   simulator-coverage-validation-ts-validation-smp-one-cpu-0.exe
+
+   simulator-coverage-validation-ts-validation-smp-only-0.exe
+
+   simulator-coverage-validation-ts-validation-smp-only-2.exe
+
+   simulator-coverage-validation-ts-validation-timecounter-0.exe
+
+   simulator-coverage-validation-ts-validation-timecounter-1.exe
+
+   simulator-coverage-validation-ts-validation-timecounter-smp-0.exe
+
+   simulator-coverage-validation-ts-validation-tls-0.exe
+
+   simulator-coverage-validation-ts-validation-tls-1.exe
+
+Software Unit and Integration Test Report
+=========================================
+
+.. toctree::
+
+   simulator-coverage-unit-ts-unit-no-clock-0.exe
+
+.. _SimulatorExecutionStructuralCoverage:
+
+Simulator Execution Structural Coverage
+***************************************
+
+.. list-table:: Simulator Execution Structural Coverage
+    :class: longtable
+    :header-rows: 1
+    :widths: 28, 12, 12, 12, 12, 12, 12
+
+    * - File
+      - Lines
+      - Exec
+      - Cover
+      - Branches
+      - Taken
+      - Cover
+    * - bsps/​include/​bsp/​fatal.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​include/​bsp/​irq-generic.h
+      - 35
+      - 35
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - bsps/​shared/​cache/​cacheimpl.h
+      - 76
+      - 76
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​dev/​clock/​clockimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​shared/​grlib/​uart/​apbuart_polled.c
+      - 15
+      - 15
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​irq/​irq-affinity.c
+      - 23
+      - 23
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - bsps/​shared/​irq/​irq-default-handler.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​shared/​irq/​irq-enable-disable.c
+      - 22
+      - 22
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - bsps/​shared/​irq/​irq-entry-remove.c
+      - 25
+      - 25
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - bsps/​shared/​irq/​irq-generic.c
+      - 70
+      - 70
+      - 100%
+      - 30
+      - 30
+      - 100%
+    * - bsps/​shared/​irq/​irq-handler-iterate.c
+      - 13
+      - 13
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - bsps/​shared/​irq/​irq-lock.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​irq/​irq-raise-clear.c
+      - 22
+      - 22
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - bsps/​shared/​start/​bootcard.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​include/​grlib/​io.h
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​clock/​ckinit.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - bsps/​sparc/​leon3/​console/​printk_support.c
+      - 21
+      - 21
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​include/​bsp/​irqimpl.h
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​include/​bsp/​leon3.h
+      - 29
+      - 29
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​bspclean.c
+      - 6
+      - 6
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​bspsmp.c
+      - 29
+      - 29
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​bspstart.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​cache.c
+      - 63
+      - 63
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​cpucounter.c
+      - 13
+      - 13
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​eirq.c
+      - 128
+      - 128
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - bsps/​sparc/​shared/​irq/​bsp_isr_handler.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​shared/​start/​bspgetworkarea.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​bswapdi2.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​bswapsi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​clzdi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​clzsi2.c
+      - 15
+      - 15
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​ctzdi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​ctzsi2.c
+      - 17
+      - 17
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​divdi3.c
+      - 1
+      - 1
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​ffsdi2.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​ffssi2.c
+      - 4
+      - 4
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​int_div_impl.inc
+      - 53
+      - 53
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​moddi3.c
+      - 1
+      - 1
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​paritydi2.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​paritysi2.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​popcountdi2.c
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​popcountsi2.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​udivdi3.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​udivmoddi4.c
+      - 93
+      - 93
+      - 100%
+      - 48
+      - 48
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​umoddi3.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​dev/​iorelax.c
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​extensionimpl.h
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​fatal.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​linkersets.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​posix/​posixapi.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​attrimpl.h
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​barrierimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​eventimpl.h
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​intr.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​messageimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​modesimpl.h
+      - 20
+      - 20
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​rtems/​optionsimpl.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​partimpl.h
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​ratemonimpl.h
+      - 21
+      - 21
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​semimpl.h
+      - 28
+      - 28
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​rtems/​statusimpl.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​support.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​tasksimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​timerimpl.h
+      - 31
+      - 31
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​address.h
+      - 6
+      - 6
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​atomic.h
+      - 31
+      - 31
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​chainimpl.h
+      - 129
+      - 129
+      - 100%
+      - 18
+      - 18
+      - 100%
+    * - cpukit/​include/​rtems/​score/​corebarrierimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​coremsgimpl.h
+      - 41
+      - 41
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​coremuteximpl.h
+      - 120
+      - 120
+      - 100%
+      - 24
+      - 24
+      - 100%
+    * - cpukit/​include/​rtems/​score/​coresemimpl.h
+      - 29
+      - 29
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​include/​rtems/​score/​freechainimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​isrlock.h
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​memory.h
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​mrspimpl.h
+      - 130
+      - 130
+      - 100%
+      - 30
+      - 30
+      - 100%
+    * - cpukit/​include/​rtems/​score/​object.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​objectimpl.h
+      - 38
+      - 38
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​percpu.h
+      - 45
+      - 45
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​prioritybitmapimpl.h
+      - 39
+      - 39
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​priorityimpl.h
+      - 103
+      - 103
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​processormask.h
+      - 38
+      - 38
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​include/​rtems/​score/​profiling.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​rbtree.h
+      - 63
+      - 63
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulerimpl.h
+      - 175
+      - 175
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulernodeimpl.h
+      - 37
+      - 37
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​schedulerpriorityimpl.h
+      - 43
+      - 43
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulersmpimpl.h
+      - 367
+      - 367
+      - 100%
+      - 108
+      - 108
+      - 100%
+    * - cpukit/​include/​rtems/​score/​scheduleruniimpl.h
+      - 36
+      - 36
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​smp.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​smpimpl.h
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​smplock.h
+      - 22
+      - 22
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​smplockticket.h
+      - 16
+      - 16
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​stackimpl.h
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​statesimpl.h
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​sysstate.h
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​threaddispatch.h
+      - 24
+      - 24
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​threadimpl.h
+      - 280
+      - 280
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​include/​rtems/​score/​threadqimpl.h
+      - 91
+      - 91
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​timestampimpl.h
+      - 18
+      - 18
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​tls.h
+      - 26
+      - 26
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​todimpl.h
+      - 22
+      - 22
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​userextimpl.h
+      - 66
+      - 66
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​include/​rtems/​score/​watchdogimpl.h
+      - 84
+      - 84
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - cpukit/​include/​rtems/​timecounter.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​libc/​string/​flsl.c
+      - 3
+      - 3
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libc/​string/​memcpy.c
+      - 19
+      - 19
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​libc/​string/​memset.c
+      - 23
+      - 23
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​libcsupport/​src/​alloconly.c
+      - 19
+      - 19
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​libcsupport/​src/​getchark.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libcsupport/​src/​rtems_put_char.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​libcsupport/​src/​rtems_putc.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libcsupport/​src/​rtemscalloc.c
+      - 11
+      - 11
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​libmisc/​cpuuse/​cpuusagereset.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​posix/​src/​clocknanosleep.c
+      - 21
+      - 21
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​barriercreate.c
+      - 21
+      - 21
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​barrierdelete.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​barrierident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​barrierrelease.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​barrierwait.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clockgettickspersecond.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clockgettickssinceboot.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clockgettod.c
+      - 44
+      - 44
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​clockgetuptime.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clockset.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clocktodtoseconds.c
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clocktodvalidate.c
+      - 24
+      - 24
+      - 100%
+      - 22
+      - 22
+      - 100%
+    * - cpukit/​rtems/​src/​eventreceive.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​eventseize.c
+      - 31
+      - 31
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​eventsend.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​eventsurrender.c
+      - 36
+      - 36
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - cpukit/​rtems/​src/​msgqbroadcast.c
+      - 10
+      - 10
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​msgqconstruct.c
+      - 42
+      - 42
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​msgqdelete.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​msgqflush.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqgetnumberpending.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​msgqreceive.c
+      - 15
+      - 15
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​msgqsend.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqurgent.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​partcreate.c
+      - 42
+      - 42
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​partdelete.c
+      - 17
+      - 17
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​partgetbuffer.c
+      - 17
+      - 17
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​partident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​partreturnbuffer.c
+      - 25
+      - 25
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemoncancel.c
+      - 21
+      - 21
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​ratemoncreate.c
+      - 24
+      - 24
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemondelete.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​ratemongetstatus.c
+      - 18
+      - 18
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemonident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​ratemonperiod.c
+      - 104
+      - 104
+      - 100%
+      - 26
+      - 26
+      - 100%
+    * - cpukit/​rtems/​src/​ratemontimeout.c
+      - 29
+      - 29
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​rtemsbuildname.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​rtemsmaxprio.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​rtemsnametoid.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​scheduleraddprocessor.c
+      - 39
+      - 39
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​schedulergetmaxprio.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​schedulergetprocessor.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​schedulergetprocessormax.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​schedulergetprocessorset.c
+      - 11
+      - 11
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​schedulerident.c
+      - 9
+      - 9
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​scheduleridentbyprocessor.c
+      - 10
+      - 10
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​scheduleridentbyprocessorset.c
+      - 17
+      - 17
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​schedulerremoveprocessor.c
+      - 73
+      - 73
+      - 100%
+      - 24
+      - 24
+      - 100%
+    * - cpukit/​rtems/​src/​semcreate.c
+      - 77
+      - 77
+      - 100%
+      - 40
+      - 40
+      - 100%
+    * - cpukit/​rtems/​src/​semdelete.c
+      - 39
+      - 39
+      - 100%
+      - 11
+      - 11
+      - 100%
+    * - cpukit/​rtems/​src/​semflush.c
+      - 15
+      - 15
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​semident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​semobtain.c
+      - 28
+      - 28
+      - 100%
+      - 9
+      - 9
+      - 100%
+    * - cpukit/​rtems/​src/​semrelease.c
+      - 28
+      - 28
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​semsetpriority.c
+      - 45
+      - 45
+      - 100%
+      - 19
+      - 19
+      - 100%
+    * - cpukit/​rtems/​src/​signalcatch.c
+      - 23
+      - 23
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​signalsend.c
+      - 56
+      - 56
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​statustext.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​systemeventreceive.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​systemeventsend.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskconstruct.c
+      - 69
+      - 69
+      - 100%
+      - 26
+      - 26
+      - 100%
+    * - cpukit/​rtems/​src/​taskconstructuser.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskcreate.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskdelete.c
+      - 15
+      - 15
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​taskexit.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​taskgetaffinity.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskgetpriority.c
+      - 19
+      - 19
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​taskgetscheduler.c
+      - 11
+      - 11
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskident.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskissuspended.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskiterate.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​taskmode.c
+      - 49
+      - 49
+      - 100%
+      - 38
+      - 38
+      - 100%
+    * - cpukit/​rtems/​src/​taskrestart.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskresume.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetaffinity.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetpriority.c
+      - 28
+      - 28
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetscheduler.c
+      - 19
+      - 19
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​taskstart.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksuspend.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskwakeafter.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskwakewhen.c
+      - 16
+      - 16
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​timercancel.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timercreate.c
+      - 73
+      - 73
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​rtems/​src/​timerdelete.c
+      - 13
+      - 13
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timerfireafter.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerfirewhen.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerreset.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​timerserver.c
+      - 57
+      - 57
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​timerserverfireafter.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timerserverfirewhen.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​exinit.c
+      - 14
+      - 14
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​extensioncreate.c
+      - 18
+      - 18
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​sapi/​src/​extensiondelete.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​extensionident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​sapi/​src/​getconfigmax.c
+      - 24
+      - 24
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​cpu/​no_cpu/​cpuidle.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​cpu.c
+      - 23
+      - 23
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​cpu.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​cpuimpl.h
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​sparc.h
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​allocatormutex.c
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​apimutexisowner.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​apimutexlock.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​apimutexunlock.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​chain.c
+      - 15
+      - 15
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​corebarrier.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​corebarrierwait.c
+      - 15
+      - 15
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coremsg.c
+      - 21
+      - 21
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​coremsgbroadcast.c
+      - 14
+      - 14
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coremsgclose.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coremsgflush.c
+      - 16
+      - 16
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coremsginsert.c
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coremsgseize.c
+      - 27
+      - 27
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​coremsgsubmit.c
+      - 24
+      - 24
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​coremutexseize.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coresem.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretod.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodhookregister.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodhookrun.c
+      - 11
+      - 11
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coretodhookunregister.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodset.c
+      - 19
+      - 19
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​futex.c
+      - 39
+      - 39
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​interr.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​isr.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​isrisinprogress.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​kern_tc.c
+      - 215
+      - 215
+      - 100%
+      - 44
+      - 44
+      - 100%
+    * - cpukit/​score/​src/​memoryallocate.c
+      - 14
+      - 14
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​mutex.c
+      - 127
+      - 127
+      - 100%
+      - 22
+      - 22
+      - 100%
+    * - cpukit/​score/​src/​objectallocate.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectallocatenone.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectallocatestatic.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectclose.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectfreenothing.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectfreestatic.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectgetlocal.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​objectgetnoprotection.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​objectinitializeinformation.c
+      - 20
+      - 20
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​objectnametoid.c
+      - 15
+      - 15
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - cpukit/​score/​src/​percpujobs.c
+      - 38
+      - 38
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​processormaskcopy.c
+      - 26
+      - 26
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - cpukit/​score/​src/​rbtreeappend.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreeextract.c
+      - 6
+      - 6
+      - 100%
+      - 70
+      - 70
+      - 100%
+    * - cpukit/​score/​src/​rbtreeinsert.c
+      - 4
+      - 4
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - cpukit/​score/​src/​rbtreemax.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreemin.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreeprepend.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreereplace.c
+      - 16
+      - 16
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​scheduler.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerdefaultmakecleansticky.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultmappriority.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultnodedestroy.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultpinunpindonothing.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerdefaultreleasejob.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultsetaffinity.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultstartidle.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​scheduleredfreleasejob.c
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​scheduleredfsmp.c
+      - 266
+      - 266
+      - 100%
+      - 56
+      - 56
+      - 100%
+    * - cpukit/​score/​src/​schedulergetaffinity.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriority.c
+      - 13
+      - 13
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerpriorityblock.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerprioritychangepriority.c
+      - 16
+      - 16
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriorityschedule.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerpriorityunblock.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriorityyield.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulersetaffinity.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​schedulersmp.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​smp.c
+      - 112
+      - 112
+      - 100%
+      - 52
+      - 52
+      - 100%
+    * - cpukit/​score/​src/​smplock.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​smpmulticastaction.c
+      - 22
+      - 22
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​smpothercastaction.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​stackallocatorforidle.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​thread.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadchangepriority.c
+      - 138
+      - 138
+      - 100%
+      - 19
+      - 19
+      - 100%
+    * - cpukit/​score/​src/​threadclearstate.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​threadcreateidle.c
+      - 41
+      - 41
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​threaddispatch.c
+      - 125
+      - 125
+      - 100%
+      - 44
+      - 44
+      - 100%
+    * - cpukit/​score/​src/​threadentryadaptoridle.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadentryadaptornumeric.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadget.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​threadgetcputimeused.c
+      - 14
+      - 14
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadgetcputimeusedafterreset.c
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadhandler.c
+      - 20
+      - 20
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadinitialize.c
+      - 100
+      - 100
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​score/​src/​threaditerate.c
+      - 12
+      - 12
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​threadloadenv.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadq.c
+      - 20
+      - 20
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadqenqueue.c
+      - 244
+      - 244
+      - 100%
+      - 42
+      - 42
+      - 100%
+    * - cpukit/​score/​src/​threadqflush.c
+      - 47
+      - 47
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​score/​src/​threadqops.c
+      - 328
+      - 328
+      - 100%
+      - 52
+      - 52
+      - 100%
+    * - cpukit/​score/​src/​threadqtimeout.c
+      - 33
+      - 33
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​score/​src/​threadresettimeslice.c
+      - 13
+      - 13
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadrestart.c
+      - 181
+      - 181
+      - 100%
+      - 36
+      - 36
+      - 100%
+    * - cpukit/​score/​src/​threadscheduler.c
+      - 32
+      - 32
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​threadselfid.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadsetstate.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadstackallocate.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadstackfree.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadstart.c
+      - 13
+      - 13
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadstartmultitasking.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadtimeout.c
+      - 25
+      - 25
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadunpin.c
+      - 24
+      - 24
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadyield.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​tlsallocsize.c
+      - 23
+      - 23
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​userext.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​userextaddset.c
+      - 21
+      - 21
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​userextiterate.c
+      - 74
+      - 74
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - cpukit/​score/​src/​userextremoveset.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​watchdoginsert.c
+      - 18
+      - 18
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​watchdogremove.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​watchdogtick.c
+      - 40
+      - 40
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - TOTAL
+      - 8408
+      - 8408
+      - 100%
+      - 2138
+      - 2138
+      - 100%
+
+Hardware Execution Test Report Standard
+***************************************
+
+The execution status summary is described below:
+
+start-time
+    2023-12-05T19:11:37.723450
+
+end-time
+    2023-12-05T19:11:37.726595
+
+Software Validation Report with Respect to TS
+=============================================
+
+.. toctree::
+
+   board-standard-validation-ts-fatal-boot-processor-not-assigned-to-scheduler.exe
+
+   board-standard-validation-ts-fatal-idle-thread-create-failed.exe
+
+   board-standard-validation-ts-fatal-idle-thread-stack-too-small.exe
+
+   board-standard-validation-ts-fatal-init-task-construct-failed.exe
+
+   board-standard-validation-ts-fatal-mandatory-processor-not-present.exe
+
+   board-standard-validation-ts-fatal-scheduler-requires-exactly-one-processor.exe
+
+   board-standard-validation-ts-fatal-smp.exe
+
+   board-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe
+
+   board-standard-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe
+
+   board-standard-validation-ts-fatal-sparc-leon3-clock-initialization.exe
+
+   board-standard-validation-ts-fatal-sparc-leon3-shutdown.exe
+
+   board-standard-validation-ts-fatal-start-of-mandatory-processor-failed.exe
+
+   board-standard-validation-ts-fatal-start-on-not-online-processor.exe
+
+   board-standard-validation-ts-fatal-too-large-tls-size.exe
+
+   board-standard-validation-ts-model-0.exe
+
+   board-standard-validation-ts-performance-no-clock-0.exe
+
+   board-standard-validation-ts-terminate.exe
+
+   board-standard-validation-ts-userext.exe
+
+   board-standard-validation-ts-validation-0.exe
+
+   board-standard-validation-ts-validation-1.exe
+
+   board-standard-validation-ts-validation-acfg-0.exe
+
+   board-standard-validation-ts-validation-acfg-1.exe
+
+   board-standard-validation-ts-validation-bsp-0.exe
+
+   board-standard-validation-ts-validation-cache.exe
+
+   board-standard-validation-ts-validation-intr.exe
+
+   board-standard-validation-ts-validation-io-kernel.exe
+
+   board-standard-validation-ts-validation-no-clock-0.exe
+
+   board-standard-validation-ts-validation-one-cpu-0.exe
+
+   board-standard-validation-ts-validation-one-cpu-1.exe
+
+   board-standard-validation-ts-validation-smp-one-cpu-0.exe
+
+   board-standard-validation-ts-validation-smp-only-0.exe
+
+   board-standard-validation-ts-validation-smp-only-2.exe
+
+   board-standard-validation-ts-validation-timecounter-0.exe
+
+   board-standard-validation-ts-validation-timecounter-1.exe
+
+   board-standard-validation-ts-validation-timecounter-smp-0.exe
+
+   board-standard-validation-ts-validation-tls-0.exe
+
+   board-standard-validation-ts-validation-tls-1.exe
+
+Software Unit and Integration Test Report
+=========================================
+
+.. toctree::
+
+   board-standard-unit-barrier_manager_undefined_behaviour.exe
+
+   board-standard-unit-barrier_multi.exe
+
+   board-standard-unit-barrier_multi_timeout.exe
+
+   board-standard-unit-base_defs_undefined_behaviour.exe
+
+   board-standard-unit-basic_smp_multi.exe
+
+   board-standard-unit-basic_smp_uni.exe
+
+   board-standard-unit-clock_manager_undefined_behaviour.exe
+
+   board-standard-unit-core_affinity_multi.exe
+
+   board-standard-unit-event_manager_undefined_behaviour.exe
+
+   board-standard-unit-immediate_ceiling_disabled.exe
+
+   board-standard-unit-immediate_ceiling_enabled.exe
+
+   board-standard-unit-message_manager_undefined_behaviour.exe
+
+   board-standard-unit-messages_multi.exe
+
+   board-standard-unit-mrsp_multi.exe
+
+   board-standard-unit-mrsp_omip_uni_reference.exe
+
+   board-standard-unit-multi_cache_l2_disabled.exe
+
+   board-standard-unit-multi_cache_l2_enabled.exe
+
+   board-standard-unit-multi_cache_repl_policy_l2_lru.exe
+
+   board-standard-unit-multi_cache_repl_policy_l2_random.exe
+
+   board-standard-unit-multi_cache_split_transactions_disabled.exe
+
+   board-standard-unit-multi_cache_split_transactions_enabled.exe
+
+   board-standard-unit-multi_cache_way_locking_disabled.exe
+
+   board-standard-unit-multi_cache_way_locking_enabled.exe
+
+   board-standard-unit-omip_multi.exe
+
+   board-standard-unit-partition_manager_undefined_behaviour.exe
+
+   board-standard-unit-priorities_multi.exe
+
+   board-standard-unit-priority_inheritance_disabled.exe
+
+   board-standard-unit-priority_inheritance_enabled.exe
+
+   board-standard-unit-rate_monotonic_multi.exe
+
+   board-standard-unit-semaphore_manager_undefined_behaviour.exe
+
+   board-standard-unit-semaphores_multi.exe
+
+   board-standard-unit-task_manager_undefined_behaviour.exe
+
+   board-standard-unit-timer_multi.exe
+
+   board-standard-unit-ts-unit-no-clock-0.exe
+
+   board-standard-unit-uni_cache_l2_enabled.exe
+
+   board-standard-unit-uni_cache_repl_policy_l2_lru.exe
+
+   board-standard-unit-uni_cache_split_transactions_disabled.exe
+
+   board-standard-unit-uni_cache_way_locking_disabled.exe
+
+Hardware Execution Test Report Coverage
+***************************************
+
+The execution status summary is described below:
+
+start-time
+    2023-12-05T19:11:37.804196
+
+end-time
+    2023-12-05T19:11:37.810341
+
+Software Validation Report with Respect to TS
+=============================================
+
+.. toctree::
+
+   board-coverage-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe
+
+   board-coverage-validation-ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe
+
+   board-coverage-validation-ts-fatal-sparc-leon3-clock-initialization.exe
+
+   board-coverage-validation-ts-fatal-sparc-leon3-shutdown.exe
+
+   board-coverage-validation-ts-validation-bsp-0.exe
+
+   board-coverage-validation-ts-fatal-boot-processor-not-assigned-to-scheduler.exe
+
+   board-coverage-validation-ts-fatal-idle-thread-create-failed.exe
+
+   board-coverage-validation-ts-fatal-idle-thread-stack-too-small.exe
+
+   board-coverage-validation-ts-fatal-init-task-construct-failed.exe
+
+   board-coverage-validation-ts-fatal-mandatory-processor-not-present.exe
+
+   board-coverage-validation-ts-fatal-scheduler-requires-exactly-one-processor.exe
+
+   board-coverage-validation-ts-fatal-smp.exe
+
+   board-coverage-validation-ts-fatal-start-of-mandatory-processor-failed.exe
+
+   board-coverage-validation-ts-fatal-start-on-not-online-processor.exe
+
+   board-coverage-validation-ts-fatal-too-large-tls-size.exe
+
+   board-coverage-validation-ts-model-0.exe
+
+   board-coverage-validation-ts-terminate.exe
+
+   board-coverage-validation-ts-userext.exe
+
+   board-coverage-validation-ts-validation-0.exe
+
+   board-coverage-validation-ts-validation-1.exe
+
+   board-coverage-validation-ts-validation-acfg-0.exe
+
+   board-coverage-validation-ts-validation-acfg-1.exe
+
+   board-coverage-validation-ts-validation-cache.exe
+
+   board-coverage-validation-ts-validation-intr.exe
+
+   board-coverage-validation-ts-validation-io-kernel.exe
+
+   board-coverage-validation-ts-validation-no-clock-0.exe
+
+   board-coverage-validation-ts-validation-one-cpu-0.exe
+
+   board-coverage-validation-ts-validation-one-cpu-1.exe
+
+   board-coverage-validation-ts-validation-smp-one-cpu-0.exe
+
+   board-coverage-validation-ts-validation-smp-only-0.exe
+
+   board-coverage-validation-ts-validation-smp-only-2.exe
+
+   board-coverage-validation-ts-validation-timecounter-0.exe
+
+   board-coverage-validation-ts-validation-timecounter-1.exe
+
+   board-coverage-validation-ts-validation-timecounter-smp-0.exe
+
+   board-coverage-validation-ts-validation-tls-0.exe
+
+   board-coverage-validation-ts-validation-tls-1.exe
+
+Software Unit and Integration Test Report
+=========================================
+
+.. toctree::
+
+   board-coverage-unit-ts-unit-no-clock-0.exe
+
+.. _HardwareExecutionStructuralCoverage:
+
+Hardware Execution Structural Coverage
+**************************************
+
+.. list-table:: Hardware Execution Structural Coverage
+    :class: longtable
+    :header-rows: 1
+    :widths: 28, 12, 12, 12, 12, 12, 12
+
+    * - File
+      - Lines
+      - Exec
+      - Cover
+      - Branches
+      - Taken
+      - Cover
+    * - bsps/​include/​bsp/​fatal.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​include/​bsp/​irq-generic.h
+      - 35
+      - 35
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - bsps/​shared/​cache/​cacheimpl.h
+      - 76
+      - 76
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​dev/​clock/​clockimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​shared/​grlib/​uart/​apbuart_polled.c
+      - 15
+      - 15
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​irq/​irq-affinity.c
+      - 23
+      - 23
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - bsps/​shared/​irq/​irq-default-handler.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​shared/​irq/​irq-enable-disable.c
+      - 22
+      - 22
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - bsps/​shared/​irq/​irq-entry-remove.c
+      - 25
+      - 25
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - bsps/​shared/​irq/​irq-generic.c
+      - 70
+      - 70
+      - 100%
+      - 30
+      - 30
+      - 100%
+    * - bsps/​shared/​irq/​irq-handler-iterate.c
+      - 13
+      - 13
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - bsps/​shared/​irq/​irq-lock.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​shared/​irq/​irq-raise-clear.c
+      - 22
+      - 22
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - bsps/​shared/​start/​bootcard.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​include/​grlib/​io.h
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​clock/​ckinit.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - bsps/​sparc/​leon3/​console/​printk_support.c
+      - 21
+      - 21
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​include/​bsp/​irqimpl.h
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​include/​bsp/​leon3.h
+      - 29
+      - 29
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​bspclean.c
+      - 6
+      - 6
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​bspsmp.c
+      - 29
+      - 29
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​bspstart.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​cache.c
+      - 63
+      - 63
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - bsps/​sparc/​leon3/​start/​cpucounter.c
+      - 13
+      - 13
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​leon3/​start/​eirq.c
+      - 128
+      - 128
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - bsps/​sparc/​shared/​irq/​bsp_isr_handler.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - bsps/​sparc/​shared/​start/​bspgetworkarea.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​bswapdi2.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​bswapsi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​clzdi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​clzsi2.c
+      - 15
+      - 15
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​ctzdi2.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​ctzsi2.c
+      - 17
+      - 17
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​divdi3.c
+      - 1
+      - 1
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​ffsdi2.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​ffssi2.c
+      - 4
+      - 4
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​int_div_impl.inc
+      - 53
+      - 53
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​moddi3.c
+      - 1
+      - 1
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​paritydi2.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​paritysi2.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​popcountdi2.c
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​popcountsi2.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​udivdi3.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​compiler-rt/​lib/​builtins/​udivmoddi4.c
+      - 93
+      - 93
+      - 100%
+      - 48
+      - 48
+      - 100%
+    * - cpukit/​compiler-rt/​lib/​builtins/​umoddi3.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​dev/​iorelax.c
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​extensionimpl.h
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​fatal.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​linkersets.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​posix/​posixapi.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​attrimpl.h
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​barrierimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​eventimpl.h
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​intr.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​messageimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​modesimpl.h
+      - 20
+      - 20
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​rtems/​optionsimpl.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​partimpl.h
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​ratemonimpl.h
+      - 21
+      - 21
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​semimpl.h
+      - 28
+      - 28
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​rtems/​statusimpl.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​support.h
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​tasksimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​rtems/​timerimpl.h
+      - 31
+      - 31
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​address.h
+      - 6
+      - 6
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​atomic.h
+      - 31
+      - 31
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​chainimpl.h
+      - 129
+      - 129
+      - 100%
+      - 18
+      - 18
+      - 100%
+    * - cpukit/​include/​rtems/​score/​corebarrierimpl.h
+      - 11
+      - 11
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​coremsgimpl.h
+      - 41
+      - 41
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​coremuteximpl.h
+      - 120
+      - 120
+      - 100%
+      - 24
+      - 24
+      - 100%
+    * - cpukit/​include/​rtems/​score/​coresemimpl.h
+      - 29
+      - 29
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​include/​rtems/​score/​freechainimpl.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​isrlock.h
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​memory.h
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​mrspimpl.h
+      - 130
+      - 130
+      - 100%
+      - 30
+      - 30
+      - 100%
+    * - cpukit/​include/​rtems/​score/​object.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​objectimpl.h
+      - 38
+      - 38
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​percpu.h
+      - 45
+      - 45
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​prioritybitmapimpl.h
+      - 39
+      - 39
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​priorityimpl.h
+      - 103
+      - 103
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​processormask.h
+      - 38
+      - 38
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​include/​rtems/​score/​profiling.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​rbtree.h
+      - 63
+      - 63
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulerimpl.h
+      - 175
+      - 175
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulernodeimpl.h
+      - 37
+      - 37
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​schedulerpriorityimpl.h
+      - 43
+      - 43
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​schedulersmpimpl.h
+      - 367
+      - 367
+      - 100%
+      - 108
+      - 108
+      - 100%
+    * - cpukit/​include/​rtems/​score/​scheduleruniimpl.h
+      - 36
+      - 36
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​include/​rtems/​score/​smp.h
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​smpimpl.h
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​smplock.h
+      - 22
+      - 22
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​smplockticket.h
+      - 16
+      - 16
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​stackimpl.h
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​statesimpl.h
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​sysstate.h
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​threaddispatch.h
+      - 24
+      - 24
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​include/​rtems/​score/​threadimpl.h
+      - 280
+      - 280
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​include/​rtems/​score/​threadqimpl.h
+      - 91
+      - 91
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​include/​rtems/​score/​timestampimpl.h
+      - 18
+      - 18
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​tls.h
+      - 26
+      - 26
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​todimpl.h
+      - 22
+      - 22
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​include/​rtems/​score/​userextimpl.h
+      - 66
+      - 66
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​include/​rtems/​score/​watchdogimpl.h
+      - 84
+      - 84
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - cpukit/​include/​rtems/​timecounter.h
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​libc/​string/​flsl.c
+      - 3
+      - 3
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libc/​string/​memcpy.c
+      - 19
+      - 19
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​libc/​string/​memset.c
+      - 23
+      - 23
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​libcsupport/​src/​alloconly.c
+      - 19
+      - 19
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​libcsupport/​src/​getchark.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libcsupport/​src/​rtems_put_char.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​libcsupport/​src/​rtems_putc.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​libcsupport/​src/​rtemscalloc.c
+      - 11
+      - 11
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​libmisc/​cpuuse/​cpuusagereset.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​posix/​src/​clocknanosleep.c
+      - 21
+      - 21
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​barriercreate.c
+      - 21
+      - 21
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​barrierdelete.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​barrierident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​barrierrelease.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​barrierwait.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clockgettickspersecond.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clockgettickssinceboot.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clockgettod.c
+      - 44
+      - 44
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​clockgetuptime.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clockset.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​clocktodtoseconds.c
+      - 12
+      - 12
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​clocktodvalidate.c
+      - 24
+      - 24
+      - 100%
+      - 22
+      - 22
+      - 100%
+    * - cpukit/​rtems/​src/​eventreceive.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​eventseize.c
+      - 31
+      - 31
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​eventsend.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​eventsurrender.c
+      - 36
+      - 36
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - cpukit/​rtems/​src/​msgqbroadcast.c
+      - 10
+      - 10
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​msgqconstruct.c
+      - 42
+      - 42
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​msgqdelete.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​msgqflush.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqgetnumberpending.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​msgqreceive.c
+      - 15
+      - 15
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​msgqsend.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​msgqurgent.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​partcreate.c
+      - 42
+      - 42
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​partdelete.c
+      - 17
+      - 17
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​partgetbuffer.c
+      - 17
+      - 17
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​partident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​partreturnbuffer.c
+      - 25
+      - 25
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemoncancel.c
+      - 21
+      - 21
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​ratemoncreate.c
+      - 24
+      - 24
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemondelete.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​ratemongetstatus.c
+      - 18
+      - 18
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​ratemonident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​ratemonperiod.c
+      - 104
+      - 104
+      - 100%
+      - 26
+      - 26
+      - 100%
+    * - cpukit/​rtems/​src/​ratemontimeout.c
+      - 29
+      - 29
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​rtemsbuildname.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​rtemsmaxprio.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​rtemsnametoid.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​scheduleraddprocessor.c
+      - 39
+      - 39
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​schedulergetmaxprio.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​schedulergetprocessor.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​schedulergetprocessormax.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​schedulergetprocessorset.c
+      - 11
+      - 11
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​schedulerident.c
+      - 9
+      - 9
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​scheduleridentbyprocessor.c
+      - 10
+      - 10
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​scheduleridentbyprocessorset.c
+      - 17
+      - 17
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​schedulerremoveprocessor.c
+      - 73
+      - 73
+      - 100%
+      - 24
+      - 24
+      - 100%
+    * - cpukit/​rtems/​src/​semcreate.c
+      - 77
+      - 77
+      - 100%
+      - 40
+      - 40
+      - 100%
+    * - cpukit/​rtems/​src/​semdelete.c
+      - 39
+      - 39
+      - 100%
+      - 11
+      - 11
+      - 100%
+    * - cpukit/​rtems/​src/​semflush.c
+      - 15
+      - 15
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​semident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​semobtain.c
+      - 28
+      - 28
+      - 100%
+      - 9
+      - 9
+      - 100%
+    * - cpukit/​rtems/​src/​semrelease.c
+      - 28
+      - 28
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​semsetpriority.c
+      - 45
+      - 45
+      - 100%
+      - 19
+      - 19
+      - 100%
+    * - cpukit/​rtems/​src/​signalcatch.c
+      - 23
+      - 23
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​rtems/​src/​signalsend.c
+      - 56
+      - 56
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​rtems/​src/​statustext.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​systemeventreceive.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​systemeventsend.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskconstruct.c
+      - 69
+      - 69
+      - 100%
+      - 26
+      - 26
+      - 100%
+    * - cpukit/​rtems/​src/​taskconstructuser.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskcreate.c
+      - 17
+      - 17
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskdelete.c
+      - 15
+      - 15
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​taskexit.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​taskgetaffinity.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskgetpriority.c
+      - 19
+      - 19
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​taskgetscheduler.c
+      - 11
+      - 11
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskident.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskissuspended.c
+      - 8
+      - 8
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskiterate.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​taskmode.c
+      - 49
+      - 49
+      - 100%
+      - 38
+      - 38
+      - 100%
+    * - cpukit/​rtems/​src/​taskrestart.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskresume.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetaffinity.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetpriority.c
+      - 28
+      - 28
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​rtems/​src/​tasksetscheduler.c
+      - 19
+      - 19
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​taskstart.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​tasksuspend.c
+      - 10
+      - 10
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​taskwakeafter.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​taskwakewhen.c
+      - 16
+      - 16
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​rtems/​src/​timercancel.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timercreate.c
+      - 73
+      - 73
+      - 100%
+      - 28
+      - 28
+      - 100%
+    * - cpukit/​rtems/​src/​timerdelete.c
+      - 13
+      - 13
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timerfireafter.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerfirewhen.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​rtems/​src/​timerreset.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​rtems/​src/​timerserver.c
+      - 57
+      - 57
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​rtems/​src/​timerserverfireafter.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​rtems/​src/​timerserverfirewhen.c
+      - 5
+      - 5
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​exinit.c
+      - 14
+      - 14
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​extensioncreate.c
+      - 18
+      - 18
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​sapi/​src/​extensiondelete.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​sapi/​src/​extensionident.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​sapi/​src/​getconfigmax.c
+      - 24
+      - 24
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​cpu/​no_cpu/​cpuidle.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​cpu.c
+      - 23
+      - 23
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​cpu.h
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​cpuimpl.h
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​cpu/​sparc/​include/​rtems/​score/​sparc.h
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​allocatormutex.c
+      - 8
+      - 8
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​apimutexisowner.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​apimutexlock.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​apimutexunlock.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​chain.c
+      - 15
+      - 15
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​corebarrier.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​corebarrierwait.c
+      - 15
+      - 15
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coremsg.c
+      - 21
+      - 21
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​coremsgbroadcast.c
+      - 14
+      - 14
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coremsgclose.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coremsgflush.c
+      - 16
+      - 16
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coremsginsert.c
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coremsgseize.c
+      - 27
+      - 27
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​coremsgsubmit.c
+      - 24
+      - 24
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​coremutexseize.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​coresem.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretod.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodhookregister.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodhookrun.c
+      - 11
+      - 11
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​coretodhookunregister.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​coretodset.c
+      - 19
+      - 19
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​futex.c
+      - 39
+      - 39
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​interr.c
+      - 7
+      - 7
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​isr.c
+      - 11
+      - 11
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​isrisinprogress.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​kern_tc.c
+      - 215
+      - 215
+      - 100%
+      - 44
+      - 44
+      - 100%
+    * - cpukit/​score/​src/​memoryallocate.c
+      - 14
+      - 14
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​mutex.c
+      - 127
+      - 127
+      - 100%
+      - 22
+      - 22
+      - 100%
+    * - cpukit/​score/​src/​objectallocate.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectallocatenone.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectallocatestatic.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectclose.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectfreenothing.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectfreestatic.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​objectgetlocal.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​objectgetnoprotection.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​objectinitializeinformation.c
+      - 20
+      - 20
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​objectnametoid.c
+      - 15
+      - 15
+      - 100%
+      - 16
+      - 16
+      - 100%
+    * - cpukit/​score/​src/​percpujobs.c
+      - 38
+      - 38
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​processormaskcopy.c
+      - 26
+      - 26
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - cpukit/​score/​src/​rbtreeappend.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreeextract.c
+      - 6
+      - 6
+      - 100%
+      - 70
+      - 70
+      - 100%
+    * - cpukit/​score/​src/​rbtreeinsert.c
+      - 4
+      - 4
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - cpukit/​score/​src/​rbtreemax.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreemin.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreeprepend.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​rbtreereplace.c
+      - 16
+      - 16
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​scheduler.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerdefaultmakecleansticky.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultmappriority.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultnodedestroy.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultpinunpindonothing.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerdefaultreleasejob.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultsetaffinity.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerdefaultstartidle.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​scheduleredfreleasejob.c
+      - 19
+      - 19
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​scheduleredfsmp.c
+      - 266
+      - 266
+      - 100%
+      - 56
+      - 56
+      - 100%
+    * - cpukit/​score/​src/​schedulergetaffinity.c
+      - 9
+      - 9
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriority.c
+      - 13
+      - 13
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerpriorityblock.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerprioritychangepriority.c
+      - 16
+      - 16
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriorityschedule.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​schedulerpriorityunblock.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulerpriorityyield.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​schedulersetaffinity.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​schedulersmp.c
+      - 7
+      - 7
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​smp.c
+      - 112
+      - 112
+      - 100%
+      - 52
+      - 52
+      - 100%
+    * - cpukit/​score/​src/​smplock.c
+      - 6
+      - 6
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​smpmulticastaction.c
+      - 22
+      - 22
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​smpothercastaction.c
+      - 5
+      - 5
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​stackallocatorforidle.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​thread.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadchangepriority.c
+      - 138
+      - 138
+      - 100%
+      - 19
+      - 19
+      - 100%
+    * - cpukit/​score/​src/​threadclearstate.c
+      - 13
+      - 13
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​threadcreateidle.c
+      - 41
+      - 41
+      - 100%
+      - 8
+      - 8
+      - 100%
+    * - cpukit/​score/​src/​threaddispatch.c
+      - 125
+      - 125
+      - 100%
+      - 44
+      - 44
+      - 100%
+    * - cpukit/​score/​src/​threadentryadaptoridle.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadentryadaptornumeric.c
+      - 4
+      - 4
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadget.c
+      - 9
+      - 9
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​threadgetcputimeused.c
+      - 14
+      - 14
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadgetcputimeusedafterreset.c
+      - 10
+      - 10
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadhandler.c
+      - 20
+      - 20
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadinitialize.c
+      - 100
+      - 100
+      - 100%
+      - 20
+      - 20
+      - 100%
+    * - cpukit/​score/​src/​threaditerate.c
+      - 12
+      - 12
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​threadloadenv.c
+      - 8
+      - 8
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadq.c
+      - 20
+      - 20
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadqenqueue.c
+      - 244
+      - 244
+      - 100%
+      - 42
+      - 42
+      - 100%
+    * - cpukit/​score/​src/​threadqflush.c
+      - 47
+      - 47
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​score/​src/​threadqops.c
+      - 328
+      - 328
+      - 100%
+      - 52
+      - 52
+      - 100%
+    * - cpukit/​score/​src/​threadqtimeout.c
+      - 33
+      - 33
+      - 100%
+      - 12
+      - 12
+      - 100%
+    * - cpukit/​score/​src/​threadresettimeslice.c
+      - 13
+      - 13
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadrestart.c
+      - 181
+      - 181
+      - 100%
+      - 36
+      - 36
+      - 100%
+    * - cpukit/​score/​src/​threadscheduler.c
+      - 32
+      - 32
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​threadselfid.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadsetstate.c
+      - 12
+      - 12
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadstackallocate.c
+      - 2
+      - 2
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadstackfree.c
+      - 3
+      - 3
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadstart.c
+      - 13
+      - 13
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​threadstartmultitasking.c
+      - 9
+      - 9
+      - 100%
+      - 0
+      - 0
+      - N/A
+    * - cpukit/​score/​src/​threadtimeout.c
+      - 25
+      - 25
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadunpin.c
+      - 24
+      - 24
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​threadyield.c
+      - 6
+      - 6
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​tlsallocsize.c
+      - 23
+      - 23
+      - 100%
+      - 10
+      - 10
+      - 100%
+    * - cpukit/​score/​src/​userext.c
+      - 12
+      - 12
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​userextaddset.c
+      - 21
+      - 21
+      - 100%
+      - 6
+      - 6
+      - 100%
+    * - cpukit/​score/​src/​userextiterate.c
+      - 74
+      - 74
+      - 100%
+      - 34
+      - 34
+      - 100%
+    * - cpukit/​score/​src/​userextremoveset.c
+      - 10
+      - 10
+      - 100%
+      - 2
+      - 2
+      - 100%
+    * - cpukit/​score/​src/​watchdoginsert.c
+      - 18
+      - 18
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​watchdogremove.c
+      - 7
+      - 7
+      - 100%
+      - 4
+      - 4
+      - 100%
+    * - cpukit/​score/​src/​watchdogtick.c
+      - 40
+      - 40
+      - 100%
+      - 14
+      - 14
+      - 100%
+    * - TOTAL
+      - 8408
+      - 8408
+      - 100%
+      - 2138
+      - 2138
+      - 100%

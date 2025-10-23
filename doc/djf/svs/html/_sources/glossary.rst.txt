@@ -1,0 +1,88 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2017, 2021 embedded brains GmbH & Co. KG
+.. Copyright (C) 1988, 1998 On-Line Applications Research Corporation (OAR)
+
+Terms, definitions and abbreviated terms
+****************************************
+
+.. glossary::
+    :sorted:
+
+    API
+        This term is an acronym for Application Programming Interface.
+
+    applicable document
+        This term is defined by the :term:`ECSS` standard ECSS-S-ST-00-01C as a
+        "document that contains provisions which, through reference in the source
+        document, constitute additional provisions of the source document".
+
+    C++11
+        The standard ISO/IEC 14882:2011.
+
+    C++14
+        The standard ISO/IEC 14882:2014.
+
+    C11
+        The standard ISO/IEC 9899:2011.
+
+    ECSS
+        This term is an acronym for
+        `European Cooperation for Space Standardization <https://ecss.nl/>`__.
+
+    EDF
+        This term is an acronym for Earliest Deadline First.
+
+    Futex
+        This term is an abbreviation for
+        `Fast User-Space Locking <https://man7.org/linux/man-pages/man2/futex.2.html>`_.
+        The futex support in RTEMS is provided for the barriers of the
+        :term:`OpenMP` library provided by :term:`GCC`.  It could be used to
+        implement high performance :term:`SMP` synchronization primitives which
+        offer random-fairness.
+
+    GCC
+        This term is an acronym for `GNU Compiler Collection <https://gcc.gnu.org/>`_.
+
+    MrsP
+        This term is an acronym for Multiprocessor Resource-Sharing Protocol.
+
+    OMIP
+        This term is an acronym for O(m) Independence-Preserving Protocol.  OMIP is a
+        generalization of the :term:`priority inheritance` locking protocol to
+        clustered scheduling.  The ``m`` denotes the number of processors in the
+        system.
+
+    OpenMP
+        This term is an acronym for
+        `Open Multi-Processing <https://www.openmp.org/>`_.
+
+    POSIX
+        This term is an acronym for
+        `Portable Operating System Interface <https://en.wikipedia.org/wiki/POSIX>`_.
+
+    priority inheritance
+        An algorithm that calls for the lower priority task holding a resource to
+        have its priority increased to that of the highest priority task blocked
+        waiting for that resource.  This avoids the problem of priority
+        inversion.
+
+    QDP
+        This term is an acronym for Qualification Data Package.
+
+    QR
+        Qualification Review
+
+    RTEMS
+        This term is an acronym for Real-Time Executive for Multiprocessor Systems.
+
+    SMP
+        This term is an acronym for Symmetric Multiprocessing.
+
+    target
+        The system on which the application will ultimately execute.
+
+    TLS
+        This term is an acronym for Thread-Local Storage :cite:`Drepper:2013:TLS`.
+        TLS is available in :term:`C11` and :term:`C++11`.  The support for TLS
+        depends on the CPU port :cite:`RTEMS:CPU`.

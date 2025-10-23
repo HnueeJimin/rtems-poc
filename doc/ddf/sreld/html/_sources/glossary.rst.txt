@@ -1,0 +1,71 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2017, 2021 embedded brains GmbH & Co. KG
+.. Copyright (C) 1988, 1998 On-Line Applications Research Corporation (OAR)
+
+Terms, definitions and abbreviated terms
+****************************************
+
+.. glossary::
+    :sorted:
+
+    API
+        This term is an acronym for Application Programming Interface.
+
+    applicable document
+        This term is defined by the :term:`ECSS` standard ECSS-S-ST-00-01C as a
+        "document that contains provisions which, through reference in the source
+        document, constitute additional provisions of the source document".
+
+    ECSS
+        This term is an acronym for
+        `European Cooperation for Space Standardization <https://ecss.nl/>`__.
+
+    GR712RC
+        The
+        `GR712RC <https://www.gaisler.com/index.php/products/components/gr712rc>`_
+        is a :term:`system-on-chip` containing two processors of the :term:`SPARC`
+        :term:`target architecture`.
+
+    IDLE task
+        A special low priority task which assumes control of the CPU when no
+        other task is able to execute.
+
+    OpenMP
+        This term is an acronym for
+        `Open Multi-Processing <https://www.openmp.org/>`_.
+
+    POSIX
+        This term is an acronym for
+        `Portable Operating System Interface <https://en.wikipedia.org/wiki/POSIX>`_.
+
+    QDP
+        This term is an acronym for Qualification Data Package.
+
+    QR
+        Qualification Review
+
+    RTEMS
+        This term is an acronym for Real-Time Executive for Multiprocessor Systems.
+
+    SPARC
+        This term is an acronym for
+        `Scalable Processor ARChitecture <https://en.wikipedia.org/wiki/SPARC>`_.
+        See also :term:`target architecture`.
+
+    system-on-chip
+        This project uses the `system on a chip definition of Wikipedia
+        <https://en.wikipedia.org/wiki/System_on_a_chip>`_: "A system on a chip or
+        system-on-chip is an integrated circuit that integrates most or all
+        components of a computer or other electronic system."
+
+        Systems on a chip are :term:`target` systems for applications using
+        :term:`RTEMS`.
+
+    target
+        The system on which the application will ultimately execute.
+
+    target architecture
+        The target architecture is the instruction set architecture (ISA) of the
+        :term:`target`.  Some RTEMS features depend on the target architecture.  For
+        the details consult the *RTEMS CPU Architecture Supplement*.

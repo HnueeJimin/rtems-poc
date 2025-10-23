@@ -1,0 +1,867 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Adherence_to_design_and_coding_standards:
+
+Adherence to Design and Coding Standards
+****************************************
+
+Application of Measures to Meet the Quality Requirements
+========================================================
+
+The Static Analyzer results for Pre-Qualified RTEMS are presented in
+this section. These results are presented for informative purposes
+and it is up to RTEMS community to decide whether or not the findings
+presented should be corrected. The justification is provided in the
+next section.
+
+Coverity
+--------
+
+The Coverity results for Pre-Qualified RTEMS are found in
+``doc/paf/spamr/coverity/gr740_smp/index.html`` and
+``doc/paf/spamr/coverity/gr740_uni/index.html``
+attached to this document, in form of html pages. The results present here
+refer to the Pre-Qualified RTEMS version for :term:`AR`/:term:`FR`.
+
+.. _InspectCoverityResult:
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-11-22/23, 2021-05-26
+  Preceding review 2020-12-18 opened (`Issue #635`_)
+* **Input Item:**
+
+    + Coverity reports of ``gr740_smp_coverity_report`` and
+      ``gr740_uni_coverity_report`` received via ESA Gitlab from ESA
+      the 23th of November 2021 11:31:03 AM.
+
+      These two reports are mostly identical. ``gr740_smp``
+      contains most entries. It only misses the following entries from
+      ``gr740_uni``:
+
+      FORWARD_NULL ``cpukit/score/src/threadcreateidle.c:69``
+
+          (``_Thread_Create_idle_for_CPU``)
+
+      NULL_RETURNS ``cpukit/include/rtems/score/priorityimpl.h:678``
+
+          (``_Priority_Extract_non_empty``)
+
+      RW.NOT_A_FIELD ``cpukit/score/src/threadgetcputimeused.c:45``
+
+          (``unknown``)
+
+      RW.ROUTINE_NOT_EMITTED ``cpukit/score/src/threadgetcputimeused.c:40``
+
+          (``unknown``)
+
+* **Compliant:** Yes
+
+* **Comment:**
+
+    + The command line options and configurations of the Coverity tool
+      where not provided and could not be inspected.
+
+.. _`Issue #635`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/635
+
+All relevant Coverity reports have been fixed before. The remaining
+Coverity reports are all false positives. The following list gives reasons
+why these messages can be ignored followed by the messages to which each
+explanation applies.
+
+``_ISR_Get_level()`` returns always a valid value. Therefore, checking
+the returned value for an error state does not make sense.
+
+  CHECKED_RETURN ``cpukit/rtems/src/signalsend.c:91``
+
+      (``_Signal_Action_handler``)
+
+The point where the NULL value is dereferenced requires that
+``(int)((loops + 1) * 4) >= wordlen`` holds true. Since ``wordlen``
+is ``INT_MAX`` this can never happen.
+
+  FORWARD_NULL ``cpukit/score/src/hash.c:67``
+
+      (``_Hash_Finalize``)
+
+  FORWARD_NULL ``cpukit/libtest/t-test-hash-sha256.c:79``
+
+      (``T_report_hash_sha256_finalize``)
+
+The statement ``_Assert( xyz != NULL );`` makes Coverity assume
+``xyz`` could be ``NULL``. Yet, the opposite is true. These values
+can never become ``NULL``. Note: ``bsp_interrupt_assert()`` and
+``T_quiet_assert_not_null()`` are equal to ``_Assert()``.
+
+  FORWARD_NULL ``cpukit/score/src/threadcreateidle.c:42``
+
+      (``_Thread_Create_idle_for_CPU``)
+
+  FORWARD_NULL ``cpukit/score/src/scheduleredfsmp.c:460``
+
+      (``_Scheduler_EDF_SMP_Get_idle``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/objectimpl.h:729``
+
+      (``_Objects_Open_u32``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/priorityimpl.h:718``
+
+      (``_Priority_Changed``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/objectimpl.h:892``
+
+      (``_Objects_Free``)
+
+  FORWARD_NULL ``cpukit/score/src/scheduleredfsmp.c:162``
+
+      (``_Scheduler_EDF_SMP_Challenge_highest_ready``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/objectimpl.h:703``
+
+      (``_Objects_Invalidate_Id``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/objectimpl.h:703``
+
+      (``_Objects_Invalidate_Id``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/objectimpl.h:732``
+
+      (``_Objects_Open_u32``)
+
+  FORWARD_NULL ``cpukit/score/src/coretodhookunregister.c:59``
+
+      (``_TOD_Hook_Unregister``)
+
+  FORWARD_NULL ``bsps/sparc/leon3/start/eirq.c:112``
+
+      (``bsp_interrupt_is_pending``)
+
+  FORWARD_NULL ``cpukit/include/rtems/score/priorityimpl.h:643``
+
+      (``_Priority_Extract``)
+
+  FORWARD_NULL ``cpukit/rtems/src/timerserver.c:71``
+
+      (``_Timer_server_Routine_adaptor``)
+
+  FORWARD_NULL ``cpukit/score/src/threadchangepriority.c:220``
+
+      (``_Thread_Priority_perform_actions``)
+
+  FORWARD_NULL ``cpukit/score/src/threadqenqueue.c:417``
+
+      (``_Thread_queue_Enqueue``)
+
+  FORWARD_NULL ``cpukit/score/src/threadqops.c:739``
+
+      (``_Thread_queue_Priority_inherit_priority_actions``)
+
+  FORWARD_NULL ``cpukit/score/src/threadcreateidle.c:69``
+
+      (``_Thread_Create_idle_for_CPU``)
+
+  FORWARD_NULL ``cpukit/score/src/scheduleredfsmp.c:210``
+
+      (``_Scheduler_EDF_SMP_Get_highest_ready``)
+
+  FORWARD_NULL ``cpukit/score/src/threadchangepriority.c:235``
+
+      (``_Thread_Priority_perform_actions``)
+
+  FORWARD_NULL ``cpukit/rtems/src/scheduleraddprocessor.c:85``
+
+      (``rtems_scheduler_add_processor``)
+
+  FORWARD_NULL ``cpukit/score/src/threadchangepriority.c:220``
+
+      (``_Thread_Priority_perform_actions``)
+
+  FORWARD_NULL ``cpukit/score/src/watchdogtick.c:134``
+
+      (``_Watchdog_Tick``)
+
+  FORWARD_NULL ``cpukit/score/src/threadqflush.c:156``
+
+      (``_Thread_queue_Flush_critical``)
+
+  NULL_RETURNS ``cpukit/libtest/t-test-rtems-objs.c:434``
+
+      (``T_seize_objects``)
+
+  NULL_RETURNS ``cpukit/libtest/t-test-rtems-objs.c:436``
+
+      (``T_seize_objects``)
+
+The following reports have the same wrong cause as the above ones only that
+the statement ``_Assert( xyz != NULL );`` appears in a function which
+was called before and ``xyz`` is its return value. These values
+can never become ``NULL``.
+
+  NULL_RETURNS ``cpukit/score/src/threadrestart.c:146``
+
+      (``_Thread_Make_zombie``)
+
+  NULL_RETURNS ``cpukit/score/src/threadrestart.c:198``
+
+      (``_Thread_Kill_zombies``)
+
+All these loops are intentionally infinite. These are no bugs.
+
+  INFINITE_LOOP ``cpukit/score/cpu/no_cpu/cpuidle.c:23``
+
+      (``_CPU_Thread_Idle_body``)
+
+  INFINITE_LOOP ``cpukit/libtest/t-test-rtems-measure.c:141``
+
+      (``load_worker``)
+
+  INFINITE_LOOP ``cpukit/rtems/src/timerserver.c:93``
+
+      (``_Timer_server_Body``)
+
+In ``_RBTree_Minimum()`` the statement ``node = _RBTree_Root( tree );``
+assigns ``note`` a value which can never be ``NULL``. Hence the
+``while ( node != NULL )`` loop is always entered at least once and
+consequently the return value ``parent = node`` is assigned a value
+not ``NULL``.
+
+  NULL_RETURNS ``cpukit/include/rtems/score/priorityimpl.h:678``
+
+      (``_Priority_Extract_non_empty``)
+
+``RTEMS_INLINE_ROUTINE RBTree_Node *_RBTree_Root()`` returns
+a value of type ``RBTree_Node *``.
+``static const RBTree_Node *_RBTree_Find_root()`` returns a value
+of the same type. Operands of the same type are compatible.
+
+  PW.INCOMPATIBLE_OPERANDS ``cpukit/score/src/rbtreeextract.c:49``
+
+      (``unknown``)
+
+The format string is not user controlled but written by the programmer
+who created the test or library.
+
+  PW.NON_CONST_PRINTF_FORMAT_STRING ``cpukit/libtest/t-test.c:804``
+
+      (``unknown``)
+
+These functions cause a task context switch. Hence, they do indeed
+not return.
+
+  PW.NORETURN_FUNCTION_DOES_RETURN ``cpukit/score/src/threadrestart.c:535``
+
+      (``unknown``)
+
+  PW.NORETURN_FUNCTION_DOES_RETURN ``cpukit/score/src/threadstartmultitasking.c:70``
+
+      (``unknown``)
+
+In file ``scheduler.h`` it is defined that ``Scheduler_Context`` has
+a field ``ISR_LOCK_MEMBER( Lock )`` (otherwise the compiler would reject
+this code).
+
+  RW.NOT_A_FIELD ``cpukit/score/src/threadgetcputimeused.c:45``
+
+      (``unknown``)
+
+``_Thread_Get_CPU_time_used_locked()`` is a private function. It is used
+by ``_Thread_Get_CPU_time_used()``. If it would nevertheless not be emitted,
+that would cause a linker error in the worst case.
+
+  RW.ROUTINE_NOT_EMITTED ``cpukit/score/src/threadgetcputimeused.c:40``
+
+      (``unknown``)
+
+``max_prio`` is always initialized by the preceding call to
+``sc = rtems_scheduler_get_maximum_priority(scheduler, &max_prio);``
+because ``scheduler`` contains always a pointer to a valid scheduler.
+
+  UNINIT ``cpukit/libtest/t-test-rtems-measure.c:284``
+
+      (``T_measure_runtime_create``)
+
+100% code coverage is achieved in the red-black-trees. Hence, unreachable
+code does not exist there.
+
+  UNREACHABLE ``cpukit/score/src/rbtreeextract.c:26``
+
+      (``RBTree_Control_RB_REMOVE``)
+
+CLANG Static Analyzer
+---------------------
+
+The CLANG Static Analyzer results for Pre-Qualified RTEMS are found in the
+folder clang attached to this document, in form of html pages. The results
+reflect the findings for the Pre-Qualified RTEMS delivered in this QDP.
+
+.. _InspectLangResult:
+
+Rational why the reported CLANG results need not or cannot to be fixed:
+
+Dead assignment
+    This happens four times in file ``cpukit/score/src/iovprintf.c``.
+    Here a variable is assigned a value but that value is never
+    read. Setting a variable to a value which is not used later on
+    causes no harm. Indeed it is considered good practice
+    in order to avoid unintended access of not initialize data.
+
+Dereference of null pointer
+    The private function ``_Chain_Initialize_one()`` could
+    be called with null pointers and that would result in a catastrophic
+    error. Yet, this could happen in all functions in that source file
+    and with many other functions elsewhere in the code. All private
+    functions expect to get correct input arguments. Error handling
+    is not foreseen for such internal functions.
+    Moreover, there is no sane way to handle this
+    issue in this code without hard terminating the program.
+    Why CLANG complains about a possible null pointer
+    at this place in code and not everywhere or nowhere remains a mystery.
+
+Other Error
+    The file ``bsps/sparc/leon3/console/printk_support.c``
+    and the nine more files CLANG cannot analyze include
+    ``rtems/bsps/sparc/include/grlib/io.h`` which contains assembler
+    code which CLANG apparently does not understand. This is a CLANG
+    problem and poses not harm.
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-10-22. Earlier reviews 2020-12-16 and 2021-05-26
+  opened `Issue #636`_.
+* **Input Item:**
+  ``bsp-qual-only-clang-analyzer/2021-10-22-010656-107719-1/index.html``
+* **Compliant:** Yes
+* **Verification:**
+
+    + Inspection of the list of analyzer results.
+
+    + Inspection of the places in code:
+
+        - ``score/src/iovprintf.c:136``
+        - ``score/src/scheduleredfsmp.c:694``
+        - ``include/rtems/score/chainimpl.h:525``
+        - ``cpukit/score/src/iovprintf.c``
+        - ``rtems/bsps/sparc/include/grlib/io.h``
+        - ``cpukit/include/rtems/score/chainimpl.h``
+
+    + Inspection of the used command line options for ``scan-build`` in
+      ``config/steps/build-bsp-qual-only-analyzer.yml``.
+
+.. _`Issue #636`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/636
+
+.. config/steps/build-bsp-qual-only-analyzer.yml
+   default checkers running scan-build --help
+
+CppCheck
+--------
+
+Below are presented the results gathered with the CppCheck for the
+Pre-Qualified RTEMS delivered in this QDP:
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/bsps/shared/irq/irq-generic.c:139:28: style: Parameter 'arg' can be declared with const [constParameter]
+
+.. code-block:: bash
+
+      void                    *arg,
+
+.. code-block:: bash
+
+                               ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/bsps/shared/rtems-version.c:29:0: error: #error "Missing CPU_NAME" [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error "Missing CPU_NAME"
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/bsps/shared/cache/cacheimpl.h:121:0: error: #error "CPU_DATA_CACHE_ALIGNMENT is greater than CPU_CACHE_LINE_BYTES" [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error "CPU_DATA_CACHE_ALIGNMENT is greater than CPU_CACHE_LINE_BYTES"
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/compiler-rt/lib/builtins/int_types.h:34:0: error: #error could not determine appropriate clzsi macro for this system [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error could not determine appropriate clzsi macro for this system
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/dev/iovprintf.c:307:13: style: Condition 'lflag' is always false [knownConditionTrueFalse]
+
+.. code-block:: bash
+
+       else if (lflag)
+
+.. code-block:: bash
+
+                ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/dev/iovprintf.c:304:13: note: Assuming that condition 'lflag' is not redundant
+
+.. code-block:: bash
+
+       else if (tflag)
+
+.. code-block:: bash
+
+                ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/dev/iovprintf.c:307:13: note: Condition 'lflag' is always false
+
+.. code-block:: bash
+
+       else if (lflag)
+
+.. code-block:: bash
+
+                ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/memcmp.c:67:18: style: The scope of the variable 'a1' can be reduced. [variableScope]
+
+.. code-block:: bash
+
+      unsigned long *a1;
+
+.. code-block:: bash
+
+                     ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/memcmp.c:68:18: style: The scope of the variable 'a2' can be reduced. [variableScope]
+
+.. code-block:: bash
+
+      unsigned long *a2;
+
+.. code-block:: bash
+
+                     ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/memcpy.c:68:9: style: The scope of the variable 'aligned_dst' can be reduced. [variableScope]
+
+.. code-block:: bash
+
+      long *aligned_dst;
+
+.. code-block:: bash
+
+            ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/memcpy.c:69:15: style: The scope of the variable 'aligned_src' can be reduced. [variableScope]
+
+.. code-block:: bash
+
+      const long *aligned_src;
+
+.. code-block:: bash
+
+                  ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/strchr.c:46:0: error: #error long int is not a 32bit or 64bit type. [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error long int is not a 32bit or 64bit type.
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/strcmp.c:46:0: error: #error long int is not a 32bit or 64bit type. [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error long int is not a 32bit or 64bit type.
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libc/string/strlen.c:43:0: error: #error long int is not a 32bit or 64bit type. [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error long int is not a 32bit or 64bit type.
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libtest/t-test-interrupt.c:283:43: style: Parameter 'executing' can be declared with const [constParameter]
+
+.. code-block:: bash
+
+    T_interrupt_thread_switch(Thread_Control *executing, Thread_Control *heir)
+
+.. code-block:: bash
+
+                                              ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libtest/t-test-rtems-measure.c:493:10: warning: Obsolete function 'alloca' called. In C99 and later it is recommended to use a variable length array instead. [allocaCalled]
+
+.. code-block:: bash
+
+     space = alloca(1024);
+
+.. code-block:: bash
+
+             ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libtest/t-test-scheduler.c:48:2: error: There is an unknown macro here somewhere. Configuration is required. If RTEMS_INTERRUPT_LOCK_MEMBER is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+     RTEMS_INTERRUPT_LOCK_MEMBER(lock)
+
+.. code-block:: bash
+
+     ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libtest/t-test-thread-switch.c:50:2: error: There is an unknown macro here somewhere. Configuration is required. If RTEMS_INTERRUPT_LOCK_MEMBER is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+     RTEMS_INTERRUPT_LOCK_MEMBER(lock)
+
+.. code-block:: bash
+
+     ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/libtest/t-test.c:74:12: error: syntax error [syntaxError]
+
+.. code-block:: bash
+
+     LIST_HEAD(, T_destructor) destructors;
+
+.. code-block:: bash
+
+               ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/sapi/src/exinit.c:61:1: error: There is an unknown macro here somewhere. Configuration is required. If RTEMS_SECTION is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RTEMS_SECTION(".rtemsroset.copyright") const char _Copyright_Notice[] =
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/futex.c:129:54: style: Parameter 'uaddr' can be declared with const [constParameter]
+
+.. code-block:: bash
+
+    int _Futex_Wait( struct _Futex_Control *_futex, int *uaddr, int val )
+
+.. code-block:: bash
+
+                                                         ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/futex.c:218:17: style: Variable 'context.count' is assigned a value that is never used. [unreadVariable]
+
+.. code-block:: bash
+
+      context.count = count;
+
+.. code-block:: bash
+
+                    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/kern_tc.c:2755:1: error: There is an unknown macro here somewhere. Configuration is required. If RTEMS_ALIAS is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RTEMS_ALIAS(_Timecounter_Sbinuptime)
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/rbtreeextract.c:43:1: error: There is an unknown macro here somewhere. Configuration is required. If RB_GENERATE_REMOVE_COLOR is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RB_GENERATE_REMOVE_COLOR( RBTree_Control, RBTree_Node, Node, static )
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/rbtreeinsert.c:43:1: error: There is an unknown macro here somewhere. Configuration is required. If RB_GENERATE_INSERT_COLOR is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RB_GENERATE_INSERT_COLOR( RBTree_Control, RBTree_Node, Node, static inline )
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/rbtreenext.c:45:1: error: There is an unknown macro here somewhere. Configuration is required. If RB_GENERATE_NEXT is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RB_GENERATE_NEXT( RBTree_Control, RBTree_Node, Node, static )
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/rbtreeprev.c:44:1: error: There is an unknown macro here somewhere. Configuration is required. If RB_GENERATE_PREV is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RB_GENERATE_PREV( RBTree_Control, RBTree_Node, Node, static inline )
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/smp.c:54:0: error: #error "deferred FP switch not implemented for SMP" [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+      #error "deferred FP switch not implemented for SMP"
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/threadqenqueue.c:278:25: style: Parameter 'the_thread' can be declared with const [constParameter]
+
+.. code-block:: bash
+
+      Thread_Control       *the_thread,
+
+.. code-block:: bash
+
+                            ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/threadrestart.c:435:21: style: Parameter 'executing' can be declared with const [constParameter]
+
+.. code-block:: bash
+
+      Thread_Control   *executing,
+
+.. code-block:: bash
+
+                        ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/threadrestart.c:97:27: style: Variable 'join_context.exit_value' is assigned a value that is never used. [unreadVariable]
+
+.. code-block:: bash
+
+      join_context.exit_value = the_thread->Life.exit_value;
+
+.. code-block:: bash
+
+                              ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/threadselfid.c:51:1: error: There is an unknown macro here somewhere. Configuration is required. If RTEMS_ALIAS is a macro then please configure it. [unknownMacro]
+
+.. code-block:: bash
+
+    RTEMS_ALIAS( _Thread_Self_id ) pthread_t pthread_self( void );
+
+.. code-block:: bash
+
+    ^
+
+.. code-block:: bash
+
+    /src/rtems-qual-only/cpukit/score/src/threadstartmultitasking.c:68:0: error: #error "The CPU port has to provide _CPU_Start_multitasking()" [preprocessorErrorDirective]
+
+.. code-block:: bash
+
+    #error "The CPU port has to provide _CPU_Start_multitasking()"
+
+.. code-block:: bash
+
+    ^
+
+Rational why the reported CppCheck results need not or cannot to be fixed:
+
+``(error) #error [...]``
+    These statements are precautions against configuration and programming
+    errors and cause no harm. The C pre-compiler does not "run" into
+    these `#error` statement otherwise the program would not be compiled.
+    CppCheck does not use exactly the same defines as the C pre-compiler
+    and thus "runs" wrongly into these `#error` statement.
+
+``(style) The scope of the variable '[...]' can be reduced.``
+    A variable is visible in code parts in which it is not used. The RTEMS
+    coding style rules as well as the use of the pre-processor sometimes
+    require such code. That a variable is visible in some code fragments
+    but is not used there does not cause any harm.
+
+``(warning) Obsolete function '[...]' called. [...]``
+    This is a hint that a modern way exists to gain the same
+    effect as doing it the old way. The old way still works fine and
+    causes no harm. Since RTEMS code is rather old in some places
+    it comes to no surprise that such code is unearthed.
+
+``(style) Local variable [...] shadows outer variable``
+    There exists two different variables with exactly the same name.
+    This is a hint that the programmer must be careful to use the right
+    one. Such a programming habit is considered bad style but by itself
+    does not harm the correct function of the code.
+
+.. _InspectCppCheckResult:
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-10-22, replacing earlier reviews from 2021-09-30,
+  2020-12-18 and 2021-05-26 which opened `Issue #637`_ and `Issue #700`_.
+* **Input Item:**
+
+    + The ``doc/djf/svr/svr.pdf``
+      (including the above list of CppCheck results)
+      from post-:term:`QR`\#2 |QDP| build from commit
+
+      ``0824da0ef4a4d7a8a4859bccf7bc8ade64409b44``
+
+    + The configuration file ``config/steps/build-paf-spamr.yml`` in
+      Repository: ``rtems-smp-qualification-qual`` of the same commit.
+
+* **Compliant:** Yes
+* **Verification:**
+
+    + Inspection of the above list of provided analyzer results.
+
+    + Inspection of these places in code:
+
+        - ``src/rtems-qual-only/cpukit/score/src/kern_tc.c:1357``
+
+    + Inspection of these files:
+
+        - ``cpukit/score/src/smp.c``
+        - ``bsps/sparc/leon3/start/cache.c``
+        - ``bsps/shared/rtems-version.c``
+        - ``bsps/shared/cache/cacheimpl.h``
+        - ``bsps/sparc/leon3/start/eirq.c``
+
+    + Inspection of the used command line options for ``cppcheck-command``.
+
+* **Comment:**
+
+    + At the 2021-09-30 review CppCheck has not reported any "possible null
+      pointer dereference errors". Consequently, this point of finding #637
+      is considered fixed and closed.
+
+    + The files ``cpukit/score/src/smp.c`` and
+      ``bsps/sparc/leon3/start/cache.c`` files are inspected manually
+      during the review at 2021-09-30.
+      The few undefined defines (such as ``RTEMS_VERSION``, ``CPU_NAME`` etc.)
+      have only minor influence. `Issue #700`_ is therefore resolved.
+
+    + At the 2021-10-22 review all previous findings were resolved.
+
+.. _`Issue #637`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/637
+.. _`Issue #700`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/700
+
+.. _`DesignDocumentationSuitabilityForMaintenance`:
+
+Design Documentation w.r.t. Suitability for Maintenance
+=======================================================
+
+RTEMS has been maintained by the RTEMS community for several decades.
+Consequently, the available design documentation has proven itself to be
+suitable for maintenance.
+
+RTEMS code was developed since the late 1980s under ever changing coding
+standards. The current code contains all these different coding styles.
+Changing these styles now would have grave negative effects on the
+maintainability. For example, changing the coding style will make it hard to
+figure out who has written a certain code in the past. Only new RTEMS source
+files adhere to the current coding standards as defined in
+:cite:`RTEMS:Engineering` section 6.3
+
+The project does not use models (see QT-109 :cite:`RQT_R4` section
+*No Logical and Computational Model*)
+
+
+Independent Verifications
+=========================
+
+As part of the |ISVV| activities several additional verifications have been
+preformed, namely in what respects design and implementation and their
+adherence to Standards. The specific activities, verified items,
+methodologies, tools, baselines and outcomes are fully detailed within the
+|IVER| :cite:`ISVVVER`.

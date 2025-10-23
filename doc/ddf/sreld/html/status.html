@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Status of the software configuration item &mdash; RTEMS Qualification Software Release Document [sparc/gr740/smp/6] 5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Advice for use of the software configuration item" href="advice.html" />
+    <link rel="prev" title="4. Software release overview" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Release Document [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                5
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software release overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Status of the software configuration item</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#evolution-since-previous-version">5.1. Evolution since previous version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#known-problems-or-limitations">5.2. Known problems or limitations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#new-issues">5.2.1. New issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#open-issues">5.2.2. Open issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#closed-issues">5.2.3. Closed issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advice.html">6. Advice for use of the software configuration item</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ongoing.html">7. On–going changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">8. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Release Document [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>Status of the software configuration item</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/status.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="status-of-the-software-configuration-item">
+<h1><span class="section-number">5. </span>Status of the software configuration item<a class="headerlink" href="#status-of-the-software-configuration-item" title="Permalink to this heading"></a></h1>
+<section id="evolution-since-previous-version">
+<span id="changes"></span><h2><span class="section-number">5.1. </span>Evolution since previous version<a class="headerlink" href="#evolution-since-previous-version" title="Permalink to this heading"></a></h2>
+<p>This section describes only the changes since the previous package version.
+For a list of changes which includes all previous versions, see the <em>Change
+List</em> section of the Software Configuration File (SCF) <span id="id1">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.</p>
+<p>The sixth version of the QDP contains the final release issued for project
+<em>RTEMS SMP SINGLE-CORE</em> with ESA Contract No.  4000140680/23/NL/AS.  The
+following changes were implemented:</p>
+<ul>
+<li><p>The RTEMS baseline changed.  In package version 5, we had about 55
+QDP-specific patches on top of the RTEMS baseline.  Now, there are only
+24 patches left.  These patches fall into two categories</p>
+<ul class="simple">
+<li><p>static memory benchmarks and formal methods tests, and</p></li>
+<li><p>changes in the build system to support building the pre-qualified only
+feature set.</p></li>
+</ul>
+<p>In particular, all BSP-specific patches were reviewed by Frontgrade
+Gaisler and integrated in the RTEMS baseline.  The current RTEMS baseline
+is expected to be close to the RTEMS 6.1 release version.
+See <em>Annex B</em> of the SVR for a comparison of the RTEMS sources of this
+package version to the previous package version for the files
+contributing to the pre-qualified feature set of RTEMS.</p>
+</li>
+<li><p>Applications using only the pre-qualified feature set of RTEMS, should
+configure the task storage area of <a class="reference internal" href="glossary.html#term-IDLE-task"><span class="xref std std-term">IDLE tasks</span></a> using
+the new application configuration option
+<code class="xref c c-data docutils literal notranslate"><span class="pre">CONFIGURE_IDLE_TASK_STORAGE_SIZE</span></code>.</p></li>
+<li><p>For the <a class="reference internal" href="glossary.html#term-GR712RC"><span class="xref std std-term">GR712RC</span></a>, the clock driver and CPU counter
+support use now the time tag register of the Debug Support Unit (DSU).
+In general, using the DSU is not recommended for the clock driver and CPU
+counter implementation.  However, for the GR712RC, the DSU cannot be
+disabled and is always available in flight models.  The time tag register
+is implemented in radiation hardened flip-flops.  The version 2.16 of the
+<a class="reference external" href="https://www.gaisler.com/doc/gr712rc-usermanual-2_16.pdf">GR712RC User Manual</a>
+contains some updates with respect to the DSU usage.</p></li>
+<li><p>The specification was updated to fully cover the uniprocessor
+configuration of RTEMS for the pre-qualified feature set.  With the new
+validation tests, the 100% branch and code coverage goal is met also for
+the uniprocessor configuration.</p></li>
+<li><p>QDPs for several other targets were built by embedded brains.  They are
+available on request.  This work exposed some shortcomings in the
+functional specification of RTEMS which were fixed for this package
+version.  See <em>Annex C</em> of the SVR for a detailed list of specification
+changes.</p></li>
+<li><p>In the SVR section <em>4.6.1.1 Software Validation Specifications to TS</em>,
+the rules to determine if a requirement or interface is <em>validated</em> were
+clarified.  The specification and the qualification toolchain was
+restructured, to use this simple rule set.  The table in this section was
+modified to show for each requirement or interface, the validation
+status, the associated refinements or validations, and the role of the
+refinement or validation.</p></li>
+<li><p>As a preparation to pre-qualify <a class="reference internal" href="glossary.html#term-POSIX"><span class="xref std std-term">POSIX</span></a> interfaces,
+Newlib was modified to use thread-local storage objects for its internal
+data structures instead of one giant thread-specific object.</p></li>
+<li><p>GCC was updated to version 13.2.  This update includes a fix for the
+critical bug <a class="reference external" href="https://gcc.gnu.org/bugzilla/show_bug.cgi?id=107248">PR 107248</a> which is not
+fixed in previous package versions.  This GCC release includes a
+significantly improved support to get <a class="reference external" href="https://gcc.gnu.org/onlinedocs/gcc/Freestanding-Environments.html">profiling and test coverage in
+freestanding environments</a>.
+This new GCC feature was specifically added for this activity.  The
+qualification toolchain was updated to use it.</p></li>
+<li><p>GCC was configured with Ada language support.</p></li>
+<li><p>Binutils was updated to version 2.41 as a maintenance activity.</p></li>
+<li><p>GDB was updated to version 13.2 as a maintenance activity.</p></li>
+<li><p>Doxgyen 1.9.7 was used to build the QDP.  To improve the traceability
+between the specification and the software design several Doxygen
+improvements were implemented:
+<a class="reference external" href="https://github.com/doxygen/doxygen/pull/9926">#9926</a>,
+<a class="reference external" href="https://github.com/doxygen/doxygen/pull/9948">#9948</a>,
+<a class="reference external" href="https://github.com/doxygen/doxygen/pull/9952">#9952</a>, and
+<a class="reference external" href="https://github.com/doxygen/doxygen/pull/9965">#9965</a>.
+The improvements are included in this release.</p></li>
+<li><p>The QDP host environment changed from Debian to Ubuntu 22.04 LTS.</p></li>
+<li><p>The RTEMS Software Engineering manual contains now a <em>Formal
+Verification</em> chapter <span id="id2">[<a class="reference internal" href="zreferences.html#id95" title="The RTEMS Project contributors. RTEMS Software Engineering, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng.pdf.">con21d</a>]</span>.</p></li>
+</ul>
+</section>
+<section id="known-problems-or-limitations">
+<span id="problems"></span><h2><span class="section-number">5.2. </span>Known problems or limitations<a class="headerlink" href="#known-problems-or-limitations" title="Permalink to this heading"></a></h2>
+<p>This section lists the new issues since the previous package version, the open
+issues at the time of the package creation, and the closed issues with respect
+to the previous package version.  The issues were queried from external
+databases.  Please note their respective terms of use.</p>
+<section id="new-issues">
+<span id="newissues"></span><h3><span class="section-number">5.2.1. </span>New issues<a class="headerlink" href="#new-issues" title="Permalink to this heading"></a></h3>
+<p>When the QDP of this package version was produced, there were the following new issues associated:</p>
+<table class="longtable colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 14%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Database</p></th>
+<th class="head"><p>Identifier</p></th>
+<th class="head"><p>Subject</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4920">4920</a></p></td>
+<td><p>libdl does not support TLS</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4961">4961</a></p></td>
+<td><p>Document and test CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4963">4963</a></p></td>
+<td><p>New build configuration option RTEMS_QUALIFIED</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="open-issues">
+<span id="openissues"></span><h3><span class="section-number">5.2.2. </span>Open issues<a class="headerlink" href="#open-issues" title="Permalink to this heading"></a></h3>
+<p>When the QDP of this package version was produced, there were the following open issues associated:</p>
+<table class="longtable colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 14%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Database</p></th>
+<th class="head"><p>Identifier</p></th>
+<th class="head"><p>Subject</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/742">742</a></p></td>
+<td><p>QDP and Coverity Results contain personal information</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/803">803</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-004 - Incomplete Requirements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/804">804</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-032 - Incorrect definition of inner elements of structs</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/805">805</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-037 - Missing interfaces</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/806">806</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-001 - No Test cases descriptions</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/807">807</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-001 - SRS typos and small mistakes</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/808">808</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-002 - Contradictory constraints</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/809">809</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-003 - Time margins</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/810">810</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-005 - “Will” verb within requirements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/811">811</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-006 - Confusing wording</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/812">812</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-007 - Unclear connections</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/813">813</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-009 - Too many dependent requirements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/814">814</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-011 - Differing wording between GR740 and GR712</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/815">815</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-012 - Typos/small mistakes</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/816">816</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-013 - Formatting of parameters and directives</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/817">817</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-014 - Missing references in bibliography and links</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/818">818</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-015 - Incorrect verb for a requirement</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/819">819</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-016 - Directive not specified</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/820">820</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-017 - Inconsistent dates</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/821">821</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-019 - Repeated descriptions</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/822">822</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-020 - Colliding descriptions</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/823">823</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-021 - Bibliography references</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/824">824</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-023 - Inconsistency between requirements sections</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/825">825</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-025 - ICD references</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/826">826</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-026 - Constraints sections</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/827">827</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-027 - Missing presentations</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/828">828</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-028 - HW documentation</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/829">829</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-029 - Too many conditions / very complex requirement</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/830">830</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-030 - ICD typos/small mistakes</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/831">831</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-031 - Merge requirements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/832">832</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-034 - Duplicated line</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/833">833</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-035 - ICD undefined acronyms</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/834">834</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-036 - Undescribed interface enumerator definitions</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/835">835</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-038 - Unspecified interface-types</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/836">836</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-039 - Sentence construction</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/837">837</a></p></td>
+<td><p>RTEMS-SMP-REQ-VER-040 - ICD is very tied to a specific C compiler</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/838">838</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-001 - Document vs QDP releases</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/839">839</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-002 - RTEMS version from which QDPs have been derived</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/840">840</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-003 - Unclear SUM</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/841">841</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-004 - No SUM which follows ECSS clauses</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/842">842</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-005 - SCF missing acronyms</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/843">843</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-006 - SCF typos</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/844">844</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-007 - SCF conflicting information</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/845">845</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-008 - Memory usage benchmarks</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/847">847</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-011 - Requirements not traced to design</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/848">848</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-012 - No abbreviations/ acronym list</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/849">849</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-013 - Unclear traced requirements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/850">850</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-014 - No tracing matrix</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/851">851</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-015 - No verification method</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/852">852</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-017 - Missing descriptions</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/853">853</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-019 - Incorrect macro</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/854">854</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-020 - Untraced requirement</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/855">855</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-021 - Requirement wording</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/856">856</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-022 - Incomplete/empty design</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/857">857</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-023 - Unexplained text</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/858">858</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-024 - Complex requirement</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/859">859</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-025 - Untraced requirements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/860">860</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-026 - Incomplete requirements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/861">861</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-028 - Design element names</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/862">862</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-029 - Empty section</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/863">863</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-030 - Requirement naming</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/864">864</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-031 - Incomplete</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/865">865</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-032 - Naming of design elements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/866">866</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-033 - Unspecified elements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/867">867</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-034 - Language and compiler requirements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/868">868</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-035 - Untraced design components</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/869">869</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-036 - Hyperlinks not working</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/870">870</a></p></td>
+<td><p>RTEMS-SMP-DESIGN-VER-037 - Multiple traced Requirements</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/871">871</a></p></td>
+<td><p>RTEMS-SMP-VAL-001 - “Timer Server” not directly usable</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/872">872</a></p></td>
+<td><p>RTEMS-SMP-VAL-003 - Some functions are listed as unspecified on ICD</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/873">873</a></p></td>
+<td><p>RTEMS-SMP-VAL-004 - Documentation refers undefined behaviour on cases where an error is to be expected</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/874">874</a></p></td>
+<td><p>RTEMS-SMP-VAL-005 - Missing NULL pointer check for clock manager directives</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/875">875</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-002 - Potential typing error</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/876">876</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-003 - Testcase 7.13 not found in test matrix</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/877">877</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-004 - Testcase 7.31 too long</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/878">878</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-005 - Testcase 7.32 too long</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/879">879</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-007 - Linking between testcases and test requirements</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/880">880</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-008 - Testcase dependency on Detailed Design</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/881">881</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-015 - Non-human readable test report</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/882">882</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-016 - Document Identifiers not available</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/883">883</a></p></td>
+<td><p>RTEMS-SMP-TS-VER-018 - Analysis, inspection or review testcases not reported</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/884">884</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-004 - No SPDX License</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/885">885</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-005 - SPDX License misplaced</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/886">886</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-006 - Header Files Format “”extern C”” missing</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/887">887</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-007 - Two paragraphs</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/888">888</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-008 - Format of “”if””, “”while”” or “”for”” statements are not properly defined</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/889">889</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-009 - Format of “”!”” statements might not be properly defined</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/890">890</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-010 - TODO section left undone</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/891">891</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-011 - FIXME</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/892">892</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-013 - Macro defined but magic number used instead</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/893">893</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-014 - Macros wrongly defined</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/894">894</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-018 - Deprecated Functions</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/895">895</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-021 - Unclear comments</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/896">896</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-022 - Comments not in accordance with template</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/897">897</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-023 - Code not in accordance with comments</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/898">898</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-024 - Inaccurate comments at the beginning of file</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/899">899</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-025 - Incorrect Copyright License Information</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/900">900</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-026 - Function defined in header file</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/901">901</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-028 - Unused input parameter</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/902">902</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-029 - Input validity unchecked</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/903">903</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-030 - Wrong data type</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/904">904</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-032 - Output value not assigned</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/905">905</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-033 - Wrong output type</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/908">908</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-044 - Code for test software</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/909">909</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-052 - #pragmas to ignore warnings</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/910">910</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-062 - CLANG flagged error</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/911">911</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-063 - Missing design details</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/912">912</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-071 - Confusing #IF 1 clause</p></td>
+</tr>
+<tr class="row-even"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/913">913</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-073 - Low power Power-down workaround</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESA Issue</p></td>
+<td><p><a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/914">914</a></p></td>
+<td><p>RTEMS-SMP-CODE-VER-078 - Bitwise operator applied to a signed operand</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/2986">2986</a></p></td>
+<td><p>Convert Coding Style to Sphinx Document</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3700">3700</a></p></td>
+<td><p>Add rtems_rate_monotonic_deadline()</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3701">3701</a></p></td>
+<td><p>RTEMS Pre-Qualification (ECSS) for SMP</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3703">3703</a></p></td>
+<td><p>Technical Specification (TS) for space profile</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3716">3716</a></p></td>
+<td><p>Unit, integration and validation tests for space profile</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3923">3923</a></p></td>
+<td><p>Add traceability information to the application configuration options</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3963">3963</a></p></td>
+<td><p>Add build specification item verification</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4805">4805</a></p></td>
+<td><p>SPDX Licenses and Header File Formatting</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4806">4806</a></p></td>
+<td><p>Header Source files format “extern C” missing</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4807">4807</a></p></td>
+<td><p>Two consecutive paragraphs</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4808">4808</a></p></td>
+<td><p>Incorrect Formatting of “if”, “while”, or “for” Statements</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4809">4809</a></p></td>
+<td><p>Incorrect Formatting of “!” Statements</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4810">4810</a></p></td>
+<td><p>Unfinished TODO section</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4811">4811</a></p></td>
+<td><p>Non-compliant Comments with Templates</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4812">4812</a></p></td>
+<td><p>Discrepancy between Code and Comments</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4813">4813</a></p></td>
+<td><p>Inaccurate comments at the beginning of file</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4814">4814</a></p></td>
+<td><p>Incorrect Copyright License Information</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4815">4815</a></p></td>
+<td><p>Function defined in header file</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4816">4816</a></p></td>
+<td><p>Wrong data type</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4819">4819</a></p></td>
+<td><p>Unclear #IF 1 Clause in File: Possible Error</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4827">4827</a></p></td>
+<td><p>Section left to be fixed in kern_tc.c and tls.h (FIXME)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4829">4829</a></p></td>
+<td><p>Unclear comments</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4830">4830</a></p></td>
+<td><p>Output value not assigned</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4831">4831</a></p></td>
+<td><p>#pragmas to ignore warnings</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4844">4844</a></p></td>
+<td><p>Unchecked boundaries</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4846">4846</a></p></td>
+<td><p>Code for test software</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4849">4849</a></p></td>
+<td><p>“Timer Server” Cannot be Used in Systems with Static Memory Allocation</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4852">4852</a></p></td>
+<td><p>Deprecated Functions</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4862">4862</a></p></td>
+<td><p>score/ &amp; bsps/: Unused input parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4864">4864</a></p></td>
+<td><p>Bitwise operator applied to a signed operand</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4875">4875</a></p></td>
+<td><p>LEON3FT - Power-down workaround</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4918">4918</a></p></td>
+<td><p>Some functions are listed as unspecified on ICD</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4925">4925</a></p></td>
+<td><p>Deal with GR740 errata: Level-2 Cache Issues H1 2023 (GRLIB-TN-0021)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4928">4928</a></p></td>
+<td><p>Upgrade Version of Sphinx to 7</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4932">4932</a></p></td>
+<td><p>Monitor GCC Bug 108658</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4936">4936</a></p></td>
+<td><p>Building sphinx 7.0.1 fails (cloned)</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4953">4953</a></p></td>
+<td><p>Use of symbol addresses for arbitrary values may not work for some code models</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="closed-issues">
+<span id="closedissues"></span><h3><span class="section-number">5.2.3. </span>Closed issues<a class="headerlink" href="#closed-issues" title="Permalink to this heading"></a></h3>
+<p>The following issues were closed for this package version.</p>
+<table class="longtable colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 14%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Database</p></th>
+<th class="head"><p>Identifier</p></th>
+<th class="head"><p>Subject</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/2348">2348</a></p></td>
+<td><p>Timecounter: Add NTP support</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/2349">2349</a></p></td>
+<td><p>Timecounter: Add PPS support</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3456">3456</a></p></td>
+<td><p>Add support for CPU counter timestamps</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3704">3704</a></p></td>
+<td><p>Review and update Doxygen recommendations</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3705">3705</a></p></td>
+<td><p>Software Design Document (SDD) for space profile</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3706">3706</a></p></td>
+<td><p>Create a hierarchy of RTEMS software components using Doxygen groups</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3707">3707</a></p></td>
+<td><p>Assign each code file to a Doxygen group</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3715">3715</a></p></td>
+<td><p>Add Requirements Engineering chapter to RTEMS Software Engineering Handbook</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3717">3717</a></p></td>
+<td><p>Add test guidelines chapter to RTEMS Software Engineering Handbook</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3719">3719</a></p></td>
+<td><p>Update libcrypt to latest FreeBSD to address Coverity Scan Issues</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/3935">3935</a></p></td>
+<td><p>Remove use of RTEMS_INLINE_ROUTINE in the RTEMS sources</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4267">4267</a></p></td>
+<td><p>Add rtems_get_target_hash()</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4269">4269</a></p></td>
+<td><p>Add rtems_get_build_label()</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4560">4560</a></p></td>
+<td><p>Use thread-local storage for Newlib reentrancy objects</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4662">4662</a></p></td>
+<td><p>Fix GCC 12 warnings</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4667">4667</a></p></td>
+<td><p>include/sys/_bitset.h defines struct bitset, pollutes namespace</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4668">4668</a></p></td>
+<td><p>Use thread-local storage in libstdc++</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4669">4669</a></p></td>
+<td><p>clock_nanosleep() uses the wrong clock to determine the start time point</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4672">4672</a></p></td>
+<td><p>Thread-local storage should be usable once an idle thread exists</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4677">4677</a></p></td>
+<td><p>incorrect handling of “inactive_per_block” from “Objects_Information” structure (cloned)</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4678">4678</a></p></td>
+<td><p>System initialization time increased compared to RTEMS 4.11</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4679">4679</a></p></td>
+<td><p>Use priority inheritance for thread join</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4680">4680</a></p></td>
+<td><p>POSIX tasks cancelled through rtems_task_delete() should have an exit value of PTHREAD_CANCELED</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4690">4690</a></p></td>
+<td><p>CLOCK_REALTIME thread queue not updated as part of clock_settime call</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4691">4691</a></p></td>
+<td><p>Add support for FACE Technical Standard Restriction on POSIX Absolute Timers</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4706">4706</a></p></td>
+<td><p>Installed header break C++</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4741">4741</a></p></td>
+<td><p>Fix GCC PR 107248</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4817">4817</a></p></td>
+<td><p>Wrong output type</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4818">4818</a></p></td>
+<td><p>Incomplete Statement in “cpu-&gt;heir”</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4820">4820</a></p></td>
+<td><p>Hazardous cast</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4822">4822</a></p></td>
+<td><p>Function returning unchanged function input</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4828">4828</a></p></td>
+<td><p>Macro defined but magic number used instead</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4832">4832</a></p></td>
+<td><p>CLANG flagged error</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4842">4842</a></p></td>
+<td><p>SPARC/grlib - Registers definitions wrongly defined when there are reserved bits</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4843">4843</a></p></td>
+<td><p>Output value not assigned</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4845">4845</a></p></td>
+<td><p>Global variable declared/defined in the wrong file</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4847">4847</a></p></td>
+<td><p>Goto statements</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4850">4850</a></p></td>
+<td><p>LEON3 - Variable not initialized in any file / missing #ifdefs</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4851">4851</a></p></td>
+<td><p>Variable not initialized in any file / missing #ifdefs</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4854">4854</a></p></td>
+<td><p>Deprecated Functions</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4855">4855</a></p></td>
+<td><p>Input validity unchecked</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4863">4863</a></p></td>
+<td><p>Operations evaluation order.</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4874">4874</a></p></td>
+<td><p>Undefined behaviour</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4900">4900</a></p></td>
+<td><p>PowerPC score warnings in score headers</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4909">4909</a></p></td>
+<td><p>Multiple Protected Heap Functions are Ununused</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4915">4915</a></p></td>
+<td><p>Building sphinx 7.0.1 fails</p></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4954">4954</a></p></td>
+<td><p>sparc: Simplify the clock driver and CPU counter support</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Ticket</p></td>
+<td><p><a class="reference external" href="https://devel.rtems.org/ticket/4955">4955</a></p></td>
+<td><p>sparc: Potential stack corruption in uniprocessor configurations during start multitasking</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="4. Software release overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advice.html" class="btn btn-neutral float-right" title="6. Advice for use of the software configuration item" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

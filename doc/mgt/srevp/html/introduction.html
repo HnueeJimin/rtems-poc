@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Introduction &mdash; RTEMS SMP Software Review Plan 9 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Applicable and Reference Documents" href="appl-ref-docs.html" />
+    <link rel="prev" title="Software Review Plan" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS SMP Software Review Plan
+          </a>
+              <div class="version">
+                9
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_title_and_project.html">4. Review title and project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference_documents.html">5. Reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_objectives.html">6. Review objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="expected_results.html">7. Expected results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_process.html">8. Review process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_schedule.html">9. Review schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_subject_review.html">10. Documentation subject to review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">11. Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logistics.html">12. Logistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_rid_form.html">13. Annex - RID form</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">14. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS SMP Software Review Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">1. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/introduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<span id="section-introduction"></span><h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline"></a></h1>
+<p>On May 4th 2018, ESA has published an invitation to tender, RFQ/3-15402/ 18/NL/FE/as, with the subject
+“Qualification of RTEMS Symmetric Multiprocessing (SMP)”.</p>
+<p>EDISOFT, embedded brains, TCD and Jena-Optronik submitted a proposal in response to the European Space Agency (ESA)
+Invitation to Tender related with the qualification RTEMS Symmetric Multiprocessing hereafter called RTEMS SMP.</p>
+<p>On 13th February 2019 the Qualification RTEMS SMP contract, <a class="bibtex reference internal" href="zreferences.html#contract" id="id1">[Con]</a>, was signed and the activity was initiated.</p>
+<p>The aim of the RTEMS SMP project is to pre-qualify RTEMS of the community (rtems.org) and to decrease the manual work
+required for future pre-qualifications. For this purpose the project is split into two main tasks:</p>
+<ul class="simple">
+<li><p>RTEMS pre-qualification</p></li>
+<li><p>Qualification toolchain</p></li>
+</ul>
+<p>Where the qualification toolchain consists of a new tool (produced in the scope of this project) that will automate some work
+required for the RTEMS pre-qualification.</p>
+<p>A dedicated task will perform the formal methods verification (e.g. OMIP and MrsP algorithms) and a space application will be ported to the RTEMS SMP to guarantee the future easy reuse of the RTEMS SMP for other space applications.</p>
+<p>This document presents Review Plan for the FR one of the required reviews defined in the proposal and in the Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id2">[EDI19f]</a>. This document follows the clauses defined in the Qualification RTEMS SMP contract 4000125572/18/NL/GLC/as,
+<a class="bibtex reference internal" href="zreferences.html#contract" id="id3">[Con]</a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Software Review Plan" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appl-ref-docs.html" class="btn btn-neutral float-right" title="2. Applicable and Reference Documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

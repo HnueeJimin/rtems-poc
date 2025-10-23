@@ -1,0 +1,106 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+RTEMS Qualification Software Requirement Specification [sparc/gr740/smp/6]
+***********************************************************************************************
+
+.. topic:: Identification, Copyrights and License
+
+    | © 2019, 2023 embedded brains GmbH & Co. KG
+
+    .. include:: ../include/license.rst
+
+.. table::
+    :class: longtable
+    :widths: 16 26 30 28
+
+    +-------------+--------------------+-------------------------------+-----------+
+    | Action      | Name               | Organization                  | Signature |
+    +=============+====================+===============================+===========+
+    | Written by  | Sebastian Huber    | embedded brains GmbH & Co. KG |           |
+    +             +--------------------+-------------------------------+-----------+
+    |             | Frank Kühndel      | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Verified by | Frank Kühndel      | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+    | Approved by | Dr. Matthias Göbel | embedded brains GmbH & Co. KG |           |
+    +-------------+--------------------+-------------------------------+-----------+
+
+.. topic:: Release: 5, Date: 2023-12-01, Status: Approved
+
+    Final release issued for project *RTEMS SMP SINGLE-CORE* with ESA Contract
+    No.  4000140680/23/NL/AS.  The following changes were implemented:
+
+    * The :term:`global construction` was specified by
+      :ref:`spec:/score/thread/req/global-construction
+      <SpecScoreThreadReqGlobalConstruction>`.
+
+    * Requirements specific to the uniprocessor configuration were added.
+
+    * See *Annex C* of the SVR :cite:`QDP:SVR` for a detailed list of
+      specification changes.
+
+    * Logos were alphabetically sorted by company names.
+
+.. topic:: Release: 4, Date: 2023-06-20, Status: Replaced
+
+    This is a release issued as a result of the ISVV activity.
+
+    The following ISVV findings and changes were implemented:
+
+    * RTEMS-SMP-REQ-VER-041 - Units for data representing a physical quantity.
+
+    * RTEMS-SMP-REQ-VER-010 - No requirements
+
+    * RTEMS-SMP-REQ-VER-022 - Performance limits
+
+    * Logos and layout were updated.
+
+.. topic:: Release: 3, Date: 2022-04-11, Status: Replaced
+
+    This is a warranty release issued for project *Qualification of RTEMS
+    Symmetric Multiprocessing (SMP)* ESA Contract No. 4000125572/18/NL/GLC/as.
+    The following changes were implemented:
+
+    * Move the listing of constraints in :ref:`Constraints` from a chapter into
+      a section of the :ref:`SoftwareOverview` chapter to be in line with
+      ECSS-E-ST-40C Annex D.
+
+    * Replace text of :ref:`Traceability`.
+
+    * Replace text of :ref:`LogicalModelDescription`.
+
+    * Add requirements.
+
+    * Add validation evidence.
+
+    * Add Frank Kühndel (embedded brains GmbH) as an author of the document.
+
+    * Add Sebastian Huber (embedded brains GmbH) as a verifier of the document.
+
+    * All CC-BY-SA-4.0 licensed contributions to this document are copyright
+      embedded brains GmbH.
+
+.. topic:: Release: 2, Date: 2021-12-10, Status: Replaced
+
+    This is the final release issued for project *Qualification of RTEMS
+    Symmetric Multiprocessing (SMP)* ESA Contract No. 4000125572/18/NL/GLC/as.
+
+.. topic:: Release: 1, Date: 2021-10-01, Status: Replaced
+
+    Release issued for the :term:`QR`/2.
+
+.. toctree::
+    :maxdepth: 4
+    :numbered:
+
+    introduction
+    appl-ref-docs
+    glossary
+    overview
+    requirements
+    validation_requirements
+    traceability
+    logical-model
+    zreferences

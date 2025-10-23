@@ -1,0 +1,279 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2019 EDISOFT
+
+.. _section_Management:
+
+Management
+**********
+
+Organization
+============
+
+The project's organisation is presented below.
+
+.. figure:: images/project_organisation_structure.pdf
+    :width: 600
+    :align: center
+
+    Project Organisation Structure
+
+The key personnel within the RTEMS SMP project have been identified and their role is presented below.
+
+.. list-table:: The key personnel involved
+   :header-rows: 1
+
+   * - **Name**
+     - **Main Role**
+     - **Company**
+     - **% Time Allocation**
+   * - Teresa Cardoso
+     - Contract Officer
+     - EDISOFT
+     - As needed
+   * - Helder Silva
+     - Product owner & Configuration Manager
+     - EDISOFT
+     - 15%
+   * - Manuel Coutinho
+     - Scrum Master
+     - EDISOFT
+     - 15%
+   * - Andre Ribeiro
+     - QA Manager
+     - EDISOFT
+     - 5%
+   * - Matthias Gobel
+     - Project Manager
+     - EB
+     - 2%
+   * - Sebastian Huber
+     - Software Engineer
+     - EB
+     - 50%
+   * - Christian Mauderer
+     - Software Engineer
+     - EB
+     - 9%
+   * - Thomas Dorfler
+     - General Manager
+     - EB
+     - 4%
+   * - Andrew Butterfield
+     - Formal Methods Expert
+     - TCD
+     - 10%
+   * - Olivier Ballereau
+     - Project Manager
+     - JOP
+     - 20%
+   * - Michael Schwarz
+     - Software Engineer
+     - JOP
+     - As needed
+
+The key personnel can be contacted by telephone, fax or email, using the coordinates below:
+
+.. list-table:: The key personnel contacts
+   :header-rows: 1
+
+   * - Name
+     - Telephone
+     - Fax
+     - E-mail
+   * - Teresa Cardoso
+     - +351 212 945 900
+     - +351 212 945 999
+     - teresa.cardoso@edisoft.pt
+   * - Helder Silva
+     - +351 212 945 900
+     - +351 212 945 999
+     - helder.silva@edisoft.pt
+   * - Andre Ribeiro
+     - +351 212 945 900
+     - +351 212 945 999
+     - andre.ribeiro@edisoft.pt
+   * - Manuel Coutinho
+     - +351 212 945 900
+     - +351 212 945 999
+     - jose.valdez@edisoft.pt
+   * - Matthias Gobel
+     - +49 89 189 474 1-20
+     - +49 89 189 474 1-09
+     - matthias.goebel@embedded-brains.de
+   * - Sebastian Huber
+     - +49 89 189 474 1-16
+     - +49 89 189 474 1-08
+     - sebastian.huber@embedded-brains.de
+   * - Christian Mauderer
+     - +49 89 189 47 41 18
+     - +49 89 189 47 41 08
+     - christian.mauderer@embedded-brains.de
+   * - Thomas Dorfler
+     - +49 89 189 4741 12
+     - +49 89 189 4741 09
+     - thomas.laroche@spacebel.be
+   * - Andrew Butterfield
+     - +353-1-896-2517
+     - +353-1-677-2204
+     - Andrew.Butterfield@scss.tcd.ie
+   * - Olivier Ballereau
+     - +49 3641 200-172
+     - +49 3641 200-222
+     - Olivier.Ballereau@jena-optronik.de
+   * - Michael Schwarz
+     - +49 3641 200-172
+     - +49 3641 200-222
+     - Michael.Schwarz@jena-optronik.de
+
+Or by mail, using the following address for EDISOFT’s personnel:
+
+.. code-block:: text
+
+	Rua Calvet Magalhaes, 245
+	2770-153 Paco de Arcos
+	Portugal
+
+The project has two dedicated mailing lists, the qualrtemssmp.tech@edisoft.pt for the technical personnel and the qualrtemssmp.man@edisoft.pt for the management personnel.
+
+Interface with ESA is performed through two actors, the Edisoft Project Director for contractual and managerial aspects and the Edisoft Product owner for all technical and quality aspects.
+
+Interface with the project by any external actor shall be made through the Edisoft Product owner, using the email, fax, mail presented above or through the Ticket system (SPR/NCR).
+The Configuration Management System can be accessed by all project personnel.
+
+The current envisaged interfaces between RTEMS SMP project
+and external entities providing hardware and software interfaces to the Configuration Items are:
+European Space Agency (ESA),
+and OAR for the RTEMS software.
+
+The points of contact for the external entities are:
+
+.. list-table:: External Entities Contact Points
+   :header-rows: 1
+
+   * - Entity
+     - Name
+     - Telephone
+     - Fax
+     - E-mail
+   * - ESA
+     - Javier Fernandez Salgado
+     - +31 71 565 4892
+     - +31 71 565 5420
+     - Javierfernandezsalgado@esa.int
+   * - OAR
+     - Joel Scherrill
+     - (256) 722-9985
+     - (256) 722-0985
+     - joel.scherrill@oarcorp.com
+
+.. comment-open
+
+  (Andrew Butterfield) emails to big for their table box.
+  I'll leave this to someone more familair with sphinx right now to fix.
+  (Helder Silva) Not able yet to understand Sphinx in this topic.
+
+The points of contact for configuration management will be performed through the Edisoft Product owner.
+The contact information is provided in section :numref:`%s <section_Management>`.
+The Configuration Manager will interface with the Project Team, PA Manager, V&V Team, Quality Manager and Project Director for Configuration Management activities.
+
+The interface between RTEMS SMP project and RTEMS community is made through the RTEMS mailing list and RTEMS Ticket system.
+The emails in the mailing list are analysed by the RTEMS SMP team and when any problem is related with the project, a ticket is created in the OAR ticket system with the appropriate relevance (action/SPR/NCR, depending on the gravity and phase of the project).
+
+Responsibilities
+================
+
+In this project, the Edisoft Product owner will accumulate the Edisoft Configuration Manager responsibilities.
+The Configuration Manager will be responsible for the general implementation and execution of the CM process.
+Within this project, some of the configuration activities and sub-activities could be delegated in a deputy belonging to the project team.
+
+The Quality Manager is responsible for:
+
+* Applying the configuration identification marking
+* Implementing information/documentation management
+
+  * Create and revise
+  * Deliver
+  * Store and retrieve
+
+The Edisoft PA Manager is responsible to:
+
+* Configuration baseline contribution
+* Apply the configuration identification marking
+* Participate in the configuration control
+* Audit the configuration management system
+* Implement information/documentation management
+
+  * Create and revise
+  * Deliver
+  * Store and retrieve
+
+
+The Edisoft Project Director is responsible to:
+
+* Apply the configuration identification marking
+* Implement information/documentation management
+
+  * Create and revise
+  * Deliver
+  * Store and retrieve
+
+The Edisoft Configuration Manager is responsible to:
+
+* Develop a Configuration Management Plan
+* Manage the internal CM procedures
+* Manage the configuration management interfaces
+* Configuration of the procurement process
+* Configuration Baseline establishment
+* Manage the configuration items identification marking
+* Report configuration status
+* Implement information/documentation management
+
+  * Create and revise
+  * Deliver
+  * Store and retrieve
+  * Archive and retrieve
+
+The Edisoft Project Team is responsible to:
+
+* Configuration baseline contribution
+* Apply the configuration identification marking
+* Participate in the configuration control
+* Report configuration status
+* Implement information/documentation management
+
+  * Create and revise
+  * Deliver
+  * Store and retrieve
+
+The Teams are responsible to:
+
+* Configuration baseline contribution
+* Verify the configuration identification marking
+* Report configuration status
+* Verify the Configuration Management System
+
+Policies, directives and procedures
+===================================
+
+SCMP follows closely the policies, the directives and the procedures defined in :cite:`ECSS_M_ST_40C_R1` and the Software Development Plan (SDP) :cite:`SDP`.
+Any update in the SDP has impact in this SCMP.
+
+Security
+========
+
+RTEMS SMP will use ESA and RTEMS community repositories.
+Both project's mechanism to assure that all data is kept safely stored is described below.
+
+ESA GitLab
+----------
+
+The ESA GitLab has a process taking daily backups of both the repositories' data and their metadata (i.e. the GitLab database containing tickets, etc).
+This allows to restore a specific day's data and metadata if needed.
+
+RTEMS Git Server
+----------------
+
+RTEMS has a dedicated Git server.
+The machine runs cgit to provide a web interface to Git, the Git protocol for direct read-only access and ssh accounts for those with commit access.
+The configuration is standard with two hooks currently used to send commit details to the rtems-vc@… mailing list and to synchronize with github at https://github.com/RTEMS

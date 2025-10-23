@@ -1,0 +1,2407 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>15.5. Configuration &mdash; RTEMS User Manual 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="15.6. Commands" href="commands.html" />
+    <link rel="prev" title="15.4. Third-Party Packages" href="third-party-packages.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="../index.html" class="icon icon-home" alt="Documentation Home"> RTEMS User Manual
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview/index.html">1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html#overview">1.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html#features">1.2. Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html#ecosystem">1.3. Ecosystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../overview/index.html#rational">1.3.1. Rational</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../overview/index.html#open-source">1.3.2. Open Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../overview/index.html#deployment">1.3.3. Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html#real-time-application-systems">1.4. Real-time Application Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html#real-time-executive">1.5. Real-time Executive</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">2. Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start/preparation.html">2.1. Preparation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/preparation.html#host-computer">2.1.1. Host Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/preparation.html#selecting-a-bsp">2.1.2. Selecting a BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/preparation.html#selecting-a-version-of-rtems">2.1.3. Selecting a Version of RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/prefixes.html">2.2. Choose an Installation Prefix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start/sources.html">2.3. Obtain the Sources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/sources.html#releases">2.3.1. Releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/sources.html#git">2.3.2. Git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/sources.html#offline-download">2.3.3. Offline Download</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/tools.html">2.4. Install the Tool Suite</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/tools.html#need-for-rtems-specific-cross-compiler">2.4.1. Need for RTEMS-Specific Cross-Compiler</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/bsp-build.html">2.5. Build a Board Support Package (BSP)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/bsp-build.html#rsb-bsp-build">2.5.1. RSB BSP Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/bsp-build.html#manual-bsp-build">2.5.2. Manual BSP Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/bsp-test.html">2.6. Test a Board Support Package (BSP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start/app.html">2.7. Build Your Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start/rsb-packages.html">2.8. Build an RSB Package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/rsb-packages.html#rtems-packages">2.8.1. RTEMS Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/rsb-packages.html#bsp-stack-build">2.8.2. BSP Stack Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/rsb-packages.html#package-build">2.8.3. Package Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../start/gsoc.html">2.9. GSoC Getting Started</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#installing-dependencies">2.9.1. Installing Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#choosing-an-installation-prefix">2.9.2. Choosing an installation prefix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#downloading-the-sources">2.9.3. Downloading the Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#installing-the-tool-suite">2.9.4. Installing the Tool Suite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#building-the-board-support-package">2.9.5. Building the Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#testing-the-board-support-package">2.9.6. Testing the Board Support Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#prove-you-can-work-on-rtems">2.9.7. Prove You Can Work On RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../start/gsoc.html#creating-and-sending-patches">2.9.8. Creating and Sending Patches</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">3. Support and Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../support/support-project.html">3.1. RTEMS Project Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../support/support-project.html#users-mailing-list">3.1.1. Users Mailing List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/support-project.html#documentation">3.1.2. Documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/support-project.html#all-mailing-lists">3.1.3. All Mailing Lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/support-project.html#irc">3.1.4. IRC</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../support/bugs.html">3.2. Report Bugs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../support/bugs.html#search-for-existing-bugs">3.2.1. Search for Existing Bugs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/bugs.html#not-rtems-bugs">3.2.2. Not RTEMS Bugs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/bugs.html#good-bug-reports">3.2.3. Good Bug Reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/bugs.html#nobody-fixes-my-bug">3.2.4. Nobody Fixes my Bug</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../support/contrib.html">3.3. Contributing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#how-to-contribute">3.3.1. How to Contribute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#preparing-and-sending-patches">3.3.2. Preparing and Sending Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#checklist-for-patches">3.3.3. Checklist for Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#patch-review-process">3.3.4. Patch Review Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#why-contribute">3.3.5. Why Contribute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../support/contrib.html#common-questions-and-answers">3.3.6. Common Questions and Answers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../support/support-commercial.html">3.4. Commercial Support Services</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hosts/index.html">4. Host Computer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../hosts/python.html">4.1. Python</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/python.html#virtual-environment">4.1.1. Virtual Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/python.html#symbolic-link">4.1.2. Symbolic Link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/python.html#directly-invoking-python">4.1.3. Directly Invoking Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hosts/os.html">4.2. Host Operating Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hosts/posix.html">4.3. POSIX Hosts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/posix.html#root-access">4.3.1. Root Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/posix.html#linux">4.3.2. Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#archlinux">4.3.2.1. ArchLinux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#centos">4.3.2.2. CentOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#fedora">4.3.2.3. Fedora</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#raspbian">4.3.2.4. Raspbian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#xubuntu">4.3.2.5. Ubuntu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#linux-mint">4.3.2.6. Linux Mint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hosts/posix.html#opensuse">4.3.2.7. openSUSE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/posix.html#freebsd">4.3.3. FreeBSD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/posix.html#netbsd">4.3.4. NetBSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hosts/macos.html">4.4. Apple macOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/macos.html#catalina">4.4.1. Catalina</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/macos.html#sierra">4.4.2. Sierra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/macos.html#mavericks">4.4.3. Mavericks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hosts/windows.html">4.5. Microsoft Windows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#windows-path-length">4.5.1. Windows Path Length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#windows-spaces-in-paths">4.5.2. Windows Spaces In Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#parallel-builds-with-make">4.5.3. Parallel Builds with Make</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#posix-support">4.5.4. POSIX Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#python">4.5.5. Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#msys2">4.5.6. MSYS2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hosts/windows.html#cygwin">4.5.7. Cygwin</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">5. Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/releases.html">5.1. Releases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/releases.html#rtems-tools-and-kernel">5.1.1. RTEMS Tools and Kernel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/developer.html">5.2. Developer (Unstable)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/developer.html#posix-and-os-x-host-tools-chain">5.2.1. POSIX and OS X Host Tools Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/developer.html#windows-host-tool-chain">5.2.2. Windows Host Tool Chain</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../installation/developer.html#rtems-windows-tools">5.2.2.1. RTEMS Windows Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../installation/developer.html#building-the-kernel">5.2.2.2. Building the Kernel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/kernel.html">5.3. RTEMS Kernel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/kernel.html#development-sources">5.3.1. Development Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/kernel.html#building-a-bsp">5.3.2. Building a BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/kernel.html#installing-a-bsp">5.3.3. Installing A BSP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/kernel.html#contributing-patches">5.3.4. Contributing Patches</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/project-sandboxing.html">5.4. Project Sandboxing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/index.html">6. Deployment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deployment/index.html#rsb-deployment">6.1. RSB Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#deployment-repository">6.1.1. Deployment Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#tools-configuration">6.1.2. Tools Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#tools-and-kernel">6.1.3. Tools and Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#tools-and-kernel-with-config">6.1.4. Tools and Kernel with Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#tools-kernel-and-packages">6.1.5. Tools, Kernel and Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deployment/index.html#tools-kernel-with-config-and-packages">6.1.6. Tools, Kernel with Config and Packages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/index.html">7. Target Hardware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/targets.html">7.1. Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/architectures.html">7.2. Architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/tiers.html">7.3. Tiers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../bld/index.html">8. BSP Build System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../bld/index.html#overview">8.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bld/index.html#work-flow">8.2. Work Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bld/index.html#commands">8.3. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bld/index.html#help">8.3.1. Help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bld/index.html#bsp-list">8.3.2. BSP List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bld/index.html#bsp-defaults">8.3.3. BSP Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bld/index.html#configure">8.3.4. Configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bld/index.html#build-clean-and-install">8.3.5. Build, Clean, and Install</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bld/index.html#configuration">8.4. Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bld/index.html#migration-from-autoconf-automake">8.5. Migration from Autoconf/Automake</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../bsps/index.html">9. Board Support Packages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-aarch64.html">9.1. aarch64 (AArch64)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-aarch64.html#qemu-a53">9.1.1. Qemu A53</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#boot-via-elf">9.1.1.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#clock-driver">9.1.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#console-driver">9.1.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#running-executables">9.1.1.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-aarch64.html#qemu-a72">9.1.2. Qemu A72</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id1">9.1.2.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id2">9.1.2.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id3">9.1.2.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id4">9.1.2.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-aarch64.html#qemu-xilinx-versal">9.1.3. Qemu Xilinx Versal</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id5">9.1.3.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id6">9.1.3.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id7">9.1.3.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id8">9.1.3.4. Running Executables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-aarch64.html#qemu-xilinx-zynqmp">9.1.4. Qemu Xilinx ZynqMP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#boot-on-qemu">9.1.4.1. Boot on QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#boot-on-zynqmp-hardware">9.1.4.2. Boot on ZynqMP Hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#hardware-boot-image-generation">9.1.4.3. Hardware Boot Image Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#example-booting-a-rtems-image-on-the-zcu102-zynqmp-board">9.1.4.4. Example: Booting a RTEMS image on the ZCU102 ZynqMP board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id11">9.1.4.5. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id12">9.1.4.6. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#sdhci-driver">9.1.4.7. SDHCI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#network-configuration">9.1.4.8. Network Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#running-executables-on-qemu">9.1.4.9. Running Executables on QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-aarch64.html#raspberry-pi-4b">9.1.5. Raspberry Pi 4B</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id13">9.1.5.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#id14">9.1.5.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#preparing-to-boot">9.1.5.3. Preparing to boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-aarch64.html#jtag-setup">9.1.5.4. JTAG Setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-arm.html">9.2. arm (ARM)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html">9.2.1. altera-cyclone-v (Intel Cyclone V)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#boot-via-u-boot">9.2.1.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#clock-driver">9.2.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#console-driver">9.2.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#i2c-driver">9.2.1.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#network-interface-driver">9.2.1.5. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#mmc-sdcard-driver">9.2.1.6. MMC/SDCard Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#usb-host-driver">9.2.1.7. USB Host Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/altera-cyclone-v.html#caveats">9.2.1.8. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/atsam.html">9.2.2. atsam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/beagle.html">9.2.3. beagle</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#boot-via-u-boot">9.2.3.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#getting-the-device-tree-blob">9.2.3.2. Getting the Device Tree Blob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#writing-the-uenv-txt-file">9.2.3.3. Writing the uEnv.txt file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#i2c-driver">9.2.3.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#spi-driver">9.2.3.5. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#debugging-using-libdebugger">9.2.3.6. Debugging using libdebugger</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/beagle.html#debugging-beagle-bone-black-using-a-jtag-debugger-and-gdb">9.2.3.7. Debugging Beagle Bone Black using a JTAG debugger and gdb</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/csb336.html">9.2.4. csb336</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/csb337.html">9.2.5. csb337</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/edb7312.html">9.2.6. edb7312</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/fvp.html">9.2.7. fvp (Fixed Virtual Platform)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/fvp.html#run-an-executable">9.2.7.1. Run an Executable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/fvp.html#clock-driver">9.2.7.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/fvp.html#console-driver">9.2.7.3. Console Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/gumstix.html">9.2.8. gumstix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/imx.html">9.2.9. imx (NXP i.MX)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#build-configuration-options">9.2.9.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#clock-settings-for-different-boards">9.2.9.2. Clock settings for different boards</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#boot-via-u-boot">9.2.9.3. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#boot-via-barebox">9.2.9.4. Boot via barebox</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#clock-driver">9.2.9.5. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#console-driver">9.2.9.6. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#i2c-driver">9.2.9.7. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#spi-driver">9.2.9.8. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#network-interface-driver">9.2.9.9. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#mmc-sdcard-driver">9.2.9.10. MMC/SDCard Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imx.html#caveats">9.2.9.11. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/imxrt.html">9.2.10. imxrt (NXP i.MXRT)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#build-configuration-options">9.2.10.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#adapting-to-a-different-board">9.2.10.2. Adapting to a different board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#boot-process-of-imxrt1050-evkb">9.2.10.3. Boot Process of IMXRT1050-EVKB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#flash-image">9.2.10.4. Flash Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#fdt">9.2.10.5. FDT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#clock-driver">9.2.10.6. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#iomux">9.2.10.7. IOMUX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#console-driver">9.2.10.8. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#i2c-driver">9.2.10.9. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#spi-driver">9.2.10.10. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#network-interface-driver">9.2.10.11. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#nxp-sdk-files">9.2.10.12. NXP SDK files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#clocks-and-sdram">9.2.10.13. Clocks and SDRAM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/imxrt.html#caveats">9.2.10.14. Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/lm3s69xx.html">9.2.11. lm3s69xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/lpc176x.html">9.2.12. lpc176x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/lpc24xx.html">9.2.13. lpc24xx (NXP LPC17XX/LPC24XX/LPC40XX)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#clock-driver">9.2.13.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#console-driver">9.2.13.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#i2c-bus-driver">9.2.13.3. I2C Bus Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#spi-bus-driver">9.2.13.4. SPI Bus Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#network-interface-driver">9.2.13.5. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#usb-driver">9.2.13.6. USB Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#framebuffer-driver">9.2.13.7. Framebuffer Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/lpc24xx.html#rtc-driver">9.2.13.8. RTC Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/raspberrypi.html">9.2.14. raspberrypi</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/raspberrypi.html#setup-sd-card">9.2.14.1. Setup SD card</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/raspberrypi.html#kernel-image">9.2.14.2. Kernel image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/raspberrypi.html#spi-driver">9.2.14.3. SPI Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/raspberrypi.html#i2c-driver">9.2.14.4. I2C Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/raspberrypi.html#testing-using-qemu">9.2.14.5. Testing using QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/realview-pbx-a9.html">9.2.15. realview-pbx-a9</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/rtl22xx.html">9.2.16. rtl22xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/smdk2410.html">9.2.17. smdk2410</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/stm32f4.html">9.2.18. stm32f4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/stm32h7.html">9.2.19. stm32h7</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#clock-driver">9.2.19.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#console-driver">9.2.19.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#network-interface-driver">9.2.19.3. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#usb-host-driver">9.2.19.4. USB Host Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#sd-mmc-driver">9.2.19.5. SD/MMC Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/stm32h7.html#how-to-run-rtems-on-the-board">9.2.19.6. How to run RTEMS on the board</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/tms570.html">9.2.20. tms570</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/xen.html">9.2.21. xen (Xen on ARM)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xen.html#execution">9.2.21.1. Execution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xen.html#additional-information">9.2.21.2. Additional Information</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html">9.2.22. xilinx-zynq</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html#bootloader">9.2.22.1. Bootloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html#clocks">9.2.22.2. Clocks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html#console">9.2.22.3. Console</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html#network">9.2.22.4. Network</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/arm/xilinx-zynq.html#debugging-with-xilinx-zynq-a9-qemu">9.2.22.5. Debugging with xilinx_zynq_a9_qemu</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/arm/xilinx-zynqmp.html">9.2.23. xilinx-zynqmp</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-bfin.html">9.3. bfin (Blackfin)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-bfin.html#bf537stamp">9.3.1. bf537Stamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-bfin.html#ezkit533">9.3.2. eZKit533</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-bfin.html#tll6527m">9.3.3. TLL6527M</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-i386.html">9.4. i386</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-i386.html#pc386">9.4.1. pc386</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#build-configuration-options">9.4.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#runtime-options">9.4.1.2. Runtime Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#testing-with-qemu">9.4.1.3. Testing with Qemu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#running-on-a-pc-hardware">9.4.1.4. Running on a PC hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#clock-drivers">9.4.1.5. Clock Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#console-drivers">9.4.1.6. Console Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#frame-buffer-drivers">9.4.1.7. Frame-Buffer Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#network-interface-drivers">9.4.1.8. Network Interface Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#usb-host-drivers">9.4.1.9. USB Host Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#rtc-drivers">9.4.1.10. RTC Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#i2c-drivers">9.4.1.11. I2C Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#spi-drivers">9.4.1.12. SPI Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-i386.html#legacy-drivers">9.4.1.13. Legacy Drivers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-lm32.html">9.5. lm32 (LatticeMicro32)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-lm32.html#lm32-evr">9.5.1. lm32_evr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-lm32.html#milkymist">9.5.2. milkymist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-m68k.html">9.6. m68k (Motorola 68000 / ColdFire)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#av5282">9.6.1. av5282</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#csb360">9.6.2. csb360</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#gen68340">9.6.3. gen68340</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#gen68360">9.6.4. gen68360</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#genmcf548x">9.6.5. genmcf548x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mcf5206elite">9.6.6. mcf5206elite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mcf52235">9.6.7. mcf52235</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mcf5225x">9.6.8. mcf5225x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mcf5235">9.6.9. mcf5235</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mcf5329">9.6.10. mcf5329</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-m68k.html#overview">9.6.10.1. Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mrm332">9.6.11. mrm332</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mvme147">9.6.12. mvme147</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mvme147s">9.6.13. mvme147s</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mvme162">9.6.14. mvme162</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-m68k.html#id1">9.6.14.1. Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-m68k.html#board-setup">9.6.14.2. Board Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-m68k.html#downloading-and-executing">9.6.14.3. Downloading and Executing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#mvme167">9.6.15. mvme167</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-m68k.html#uc5282">9.6.16. uC5282</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-microblaze.html">9.7. microblaze (MicroBlaze)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-microblaze.html#kcu105-qemu">9.7.1. KCU105 QEMU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#boot-via-elf">9.7.1.1. Boot via ELF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#clock-driver">9.7.1.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#console-driver">9.7.1.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#network-driver">9.7.1.4. Network Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#qspi-nor-jffs2-driver">9.7.1.5. QSPI NOR JFFS2 Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#running-executables">9.7.1.6. Running Executables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#debugging-with-qemu">9.7.1.7. Debugging with QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-microblaze.html#kcu105">9.7.2. KCU105</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#id1">9.7.2.1. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#id2">9.7.2.2. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-microblaze.html#debugging">9.7.2.3. Debugging</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-mips.html">9.8. mips (MIPS)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#csb350">9.8.1. csb350</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#hurricane">9.8.2. hurricane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#jmr3904">9.8.3. jmr3904</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#malta">9.8.4. malta</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#rbtx4925">9.8.5. rbtx4925</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-mips.html#rbtx4938">9.8.6. rbtx4938</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-moxie.html">9.9. moxie</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-moxie.html#moxiesim">9.9.1. moxiesim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-nios2.html">9.10. nios2 (Nios II)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-nios2.html#nios2-iss">9.10.1. nios2_iss</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-or1k.html">9.11. or1k (OpenRISC 1000)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-or1k.html#generic-or1k">9.11.1. generic_or1k</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-powerpc.html">9.12. powerpc (PowerPC)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#beatnik">9.12.1. beatnik</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#gen5200">9.12.2. gen5200</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#gen83xx">9.12.3. gen83xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#haleakala">9.12.4. haleakala</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#motorola-powerpc">9.12.5. motorola_powerpc</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#boot-image-generation">9.12.5.1. Boot Image Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#mpc55xxevb">9.12.6. mpc55xxevb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#mpc8260ads">9.12.7. mpc8260ads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#mvme3100">9.12.8. mvme3100</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#mvme5500">9.12.9. mvme5500</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#psim">9.12.10. psim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#qemuppc">9.12.11. qemuppc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#qoriq-qoriq">9.12.12. qoriq (QorIQ)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#boot-via-u-boot">9.12.12.1. Boot via U-Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#clock-driver">9.12.12.2. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#console-driver">9.12.12.3. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#network-interface-driver">9.12.12.4. Network Interface Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-powerpc.html#topaz-hypervisor-guest">9.12.12.5. Topaz Hypervisor Guest</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#ss555">9.12.13. ss555</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#t32mppc">9.12.14. t32mppc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#tqm8xx">9.12.15. tqm8xx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#virtex">9.12.16. virtex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#virtex4">9.12.17. virtex4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-powerpc.html#virtex5">9.12.18. virtex5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-riscv.html">9.13. riscv (RISC-V)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-riscv.html#riscv">9.13.1. riscv</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#build-configuration-options">9.13.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#interrupt-controller">9.13.1.2. Interrupt Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#clock-driver">9.13.1.3. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#console-driver">9.13.1.4. Console Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#qemu">9.13.1.5. QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#spike">9.13.1.6. Spike</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#microchip-polarfire-soc">9.13.1.7. Microchip PolarFire SoC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#kendryte-k210">9.13.1.8. Kendryte K210</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-riscv.html#noel">9.13.2. noel</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#reference-designs">9.13.2.1. Reference Designs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-riscv.html#id1">9.13.2.2. Build Configuration Options</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-riscv.html#griscv">9.13.3. griscv</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-sh.html">9.14. sh (SuperH)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sh.html#gensh1">9.14.1. gensh1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sh.html#gensh2">9.14.2. gensh2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sh.html#gensh4">9.14.3. gensh4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sh.html#shsim">9.14.4. shsim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-sparc64.html">9.15. sparc64 (SPARC V9)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sparc64.html#niagara">9.15.1. niagara</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sparc64.html#usiii">9.15.2. usiii</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-sparc.html">9.16. sparc (SPARC / LEON)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sparc.html#erc32">9.16.1. erc32</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sparc.html#leon2">9.16.2. leon2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-sparc.html#leon3">9.16.3. leon3</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-sparc.html#driver-manager">9.16.3.1. Driver Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-sparc.html#build-configuration-options">9.16.3.2. Build Configuration Options</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-v850.html">9.17. v850 (V850)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-v850.html#gdbv850sim">9.17.1. gdbv850sim</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../bsps/bsps-x86_64.html">9.18. x86_64</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bsps/bsps-x86_64.html#amd64">9.18.1. amd64</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#build-configuration-options">9.18.1.1. Build Configuration Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#testing-with-qemu">9.18.1.2. Testing with QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#boot-rtems-via-freebsd-s-bootloader">9.18.1.3. Boot RTEMS via FreeBSD’s bootloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#paging">9.18.1.4. Paging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#interrupt-setup">9.18.1.5. Interrupt Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#clock-driver">9.18.1.6. Clock Driver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bsps/bsps-x86_64.html#console-driver">9.18.1.7. Console Driver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../exe/index.html">10. Executables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../exe/executables.html">10.1. RTEMS Executable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/executables.html#building-an-application">10.2. Building an Application</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../exe/executables.html#machine-flags-and-abi">10.2.1. Machine Flags and ABI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/execution.html">10.3. Target Execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/initialization.html">10.4. BSP Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/initialization.html#rtems-initialization">10.5. RTEMS Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../exe/initialization.html#system-initialization-handlers">10.5.1. System Initialization Handlers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/debugging.html">10.6. Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/loader.html">10.7. Dynamic Loader</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#system-design">10.7.1. System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#loader-interface">10.7.2. Loader Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#symbols">10.7.3. Symbols</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#base-image-symbols">10.7.3.1. Base Image Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#embedded-symbols">10.7.3.2. Embedded Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#loadable-symbols">10.7.3.3. Loadable Symbols</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#unresolved-symbols">10.7.4. Unresolved Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#libraries">10.7.5. Libraries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#large-memory">10.7.6. Large Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#allocator">10.7.7. Allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#languages">10.7.8. Languages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#thread-local-storage">10.7.9. Thread Local Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/loader.html#architectures">10.7.10. Architectures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#aarch64">10.7.10.1. AArch64</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#arm">10.7.10.2. ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../exe/loader.html#powerpc">10.7.10.3. PowerPC</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../exe/device-tree.html">10.8. Device Tree</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../exe/device-tree.html#building-the-dtb">10.8.1. Building the DTB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exe/device-tree.html#using-device-tree-overlay">10.8.2. Using Device Tree Overlay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">11. Testing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/tests.html">11.1. Test Banners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/tests.html#test-controls">11.2. Test Controls</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../testing/tests.html#expected-test-states">11.2.1. Expected Test States</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../testing/tests.html#test-configuration">11.2.2. Test Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/tests.html#test-builds">11.3. Test Builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/configuration.html">11.4. Tester Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../testing/configuration.html#defaults">11.4.1. Defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../testing/configuration.html#bsp-and-user-configuration">11.4.2. BSP and User Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../testing/configuration.html#configuration-scripts">11.4.3. Configuration Scripts</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../testing/configuration.html#console">11.4.3.1. Console</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../testing/configuration.html#execute">11.4.3.2. Execute</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../testing/configuration.html#gdb">11.4.3.3. GDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../testing/configuration.html#tftp">11.4.3.4. TFTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../testing/configuration.html#wait">11.4.3.5. Wait</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/coverage.html">11.5. Coverage Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/consoles.html">11.6. Consoles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/simulation.html">11.7. Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/gdb-jtag.html">11.8. GDB and JTAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/tftp.html">11.9. TFTP and U-Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../testing/tftp.html#target-hardware">11.9.1. Target Hardware</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../testing/tftp.html#u-boot-set-up">11.9.1.1. U-Boot Set Up</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../testing/tftp.html#bsp-configuration">11.9.2. BSP Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../testing/tftp.html#tftp-sequences">11.9.3. TFTP Sequences</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tracing/index.html">12. Tracing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tracing/introduction.html">12.1. Introduction to Tracing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/introduction.html#rtems-trace-using-trace-buffering">12.1.1. RTEMS Trace Using Trace Buffering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/introduction.html#rtems-trace-using-printk">12.1.2. RTEMS Trace Using Printk</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tracing/examples.html">12.2. Tracing Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/examples.html#features">12.2.1. Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/examples.html#prerequisites">12.2.2. Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/examples.html#demonstration">12.2.3. Demonstration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tracing/captureengine.html">12.3. Capture Engine</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/captureengine.html#capture-engine-commands">12.3.1. Capture Engine Commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/captureengine.html#example">12.3.2. Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tracing/tracelinker.html">12.4. Trace Linker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/tracelinker.html#command-line">12.4.1. Command Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/tracelinker.html#configuration-ini-files">12.4.2. Configuration (INI) files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tracing/tracelinker.html#tracer-section">12.4.2.1. Tracer Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tracing/tracelinker.html#options-section">12.4.2.2. Options section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tracing/tracelinker.html#trace-section">12.4.2.3. Trace Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tracing/tracelinker.html#function-section">12.4.2.4. Function Section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tracing/tracelinker.html#generators">12.4.2.5. Generators</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/tracelinker.html#development">12.4.3. Development</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tracing/eventrecording.html">12.5. Event Recording</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/eventrecording.html#target-system-configuration-and-event-generation">12.5.1. Target System: Configuration and Event Generation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/eventrecording.html#transfer-of-event-records-to-the-host-computer">12.5.2. Transfer of Event Records to the Host Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tracing/eventrecording.html#analysis-of-event-records-on-the-host-computer">12.5.3. Analysis of Event Records on the Host Computer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/index.html">13. Changing Versions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../migration/v4_11-to-v5.html">13.1. RTEMS 4.11 to RTEMS 5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v4_11-to-v5.html#application-configuration-options">13.1.1. Application Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v4_11-to-v5.html#clock-manager">13.1.2. Clock Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v4_11-to-v5.html#file-descriptors">13.1.3. File Descriptors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v4_11-to-v5.html#networking">13.1.4. Networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v4_11-to-v5.html#shell-environment">13.1.5. Shell Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../migration/v5-to-v6.html">13.2. RTEMS 5 to RTEMS 6</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v5-to-v6.html#update-to-gcc-10-and-later">13.2.1. Update to GCC 10 and Later</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v5-to-v6.html#no-specs-bsp-specs-gcc-option">13.2.2. No -specs bsp_specs GCC Option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../migration/v5-to-v6.html#replacements-for-removed-apis">13.2.3. Replacements for Removed APIs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">14. Host Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tools/linker.html">14.1. RTEMS Linker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/symbols.html">14.2. RTEMS Symbols</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/symbols.html#symbol-table">14.2.1. Symbol Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/symbols.html#pass-linking">14.2.2. 2-Pass Linking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/symbols.html#command">14.2.3. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/symbols.html#examples">14.2.4. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/exeinfo.html">14.3. RTEMS Executable Infomation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/exeinfo.html#system-initialisation">14.3.1. System Initialisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/exeinfo.html#command">14.3.2. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/exeinfo.html#examples">14.3.3. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/bsp-builder.html">14.4. RTEMS BSP Builder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/bsp-builder.html#developer-workflows">14.4.1. Developer Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/bsp-builder.html#build-characteristics">14.4.2. Build Characteristics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/bsp-builder.html#profiles">14.4.2.1. Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/bsp-builder.html#builds">14.4.2.2. Builds</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/bsp-builder.html#build-configurations">14.4.3. Build Configurations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/bsp-builder.html#performance">14.4.4. Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/bsp-builder.html#command">14.4.5. Command</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/bsp-builder.html#examples">14.4.5.1. Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/tester.html">14.5. RTEMS Tester and Run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#available-bsp-testers">14.5.1. Available BSP testers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#building-rtems-tests">14.5.2. Building RTEMS Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#running-the-tests">14.5.3. Running the Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#test-status">14.5.4. Test Status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#pass">14.5.4.1. Pass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#fail">14.5.4.2. Fail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#user-input">14.5.4.3. User-input</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#expected-fail">14.5.4.4. Expected-fail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#indeterminate">14.5.4.5. Indeterminate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#benchmark">14.5.4.6. Benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#timeout">14.5.4.7. Timeout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#invalid">14.5.4.8. Invalid</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#logging">14.5.5. Logging</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#all">14.5.5.1. All</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#failures">14.5.5.2. Failures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/tester.html#none">14.5.5.3. None</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#reporting">14.5.6. Reporting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#running-tests-in-parallel">14.5.7. Running Tests in Parallel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tester.html#command-line-help">14.5.8. Command Line Help</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/boot-image.html">14.6. RTEMS Boot Image</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/boot-image.html#boot-loaders">14.6.1. Boot Loaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/boot-image.html#u-boot">14.6.1.1. U-Boot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/boot-image.html#hosts">14.6.2. Hosts</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tools/boot-image.html#freebsd">14.6.2.1. FreeBSD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/boot-image.html#linux">14.6.2.2. Linux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tools/boot-image.html#macos">14.6.2.3. MacOS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/boot-image.html#configuration">14.6.3. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/boot-image.html#command">14.6.4. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/boot-image.html#examples">14.6.5. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tools/tftp-proxy.html">14.7. RTEMS TFTP Proxy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tftp-proxy.html#operation">14.7.1. Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tftp-proxy.html#configuration">14.7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tftp-proxy.html#command">14.7.3. Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tools/tftp-proxy.html#examples">14.7.4. Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">15. Source Builder</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="why-build-from-source.html">15.1. Why Build from Source?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project-sets.html">15.2. Project Sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="project-sets.html#bare-metal">15.2.1. Bare Metal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="project-sets.html#rtems">15.2.2. RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="project-sets.html#patches">15.2.3. Patches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project-sets.html#testing-a-newlib-patch">15.2.3.1. Testing a Newlib Patch</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cross-canadian-cross.html">15.3. Cross and Canadian Cross Building</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cross-canadian-cross.html#cross-building">15.3.1. Cross Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cross-canadian-cross.html#canadian-cross-building">15.3.2. Canadian Cross Building</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="third-party-packages.html">15.4. Third-Party Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#vertical-integration">15.4.1. Vertical Integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#building">15.4.2. Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#adding">15.4.3. Adding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#host-and-build-flags">15.4.4. Host and Build Flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#bsp-support">15.4.5. BSP Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="third-party-packages.html#bsp-configuration">15.4.6. BSP Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">15.5. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#source-and-patches">15.5.1. Source and Patches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#http-https-and-ftp">15.5.1.1. HTTP, HTTPS, and FTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#git">15.5.1.2. GIT</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#macros-and-defaults">15.5.2. Macros and Defaults</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#macro-maps-and-files">15.5.2.1. Macro Maps and Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#personal-macros">15.5.2.2. Personal Macros</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-reports">15.5.3. Configuration Reports</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#report-mailing">15.5.3.1. Report Mailing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#build-set-files">15.5.4. Build Set Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-control">15.5.5. Configuration Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#personal-configurations">15.5.6. Personal Configurations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#new-configurations">15.5.7. New Configurations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#layering-by-including">15.5.7.1. Layering by Including</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-file-numbering">15.5.7.2. Configuration File Numbering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#common-configuration-scripts">15.5.7.3. Common Configuration Scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dtc-example">15.5.7.4. DTC Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#debugging">15.5.7.5. Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#scripting">15.5.8. Scripting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#expanding">15.5.8.1. Expanding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prep">15.5.8.2. %prep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build">15.5.8.3. %build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#install">15.5.8.4. %install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clean">15.5.8.5. %clean</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#include">15.5.8.6. %include</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name">15.5.8.7. %name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summary">15.5.8.8. %summary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#release">15.5.8.9. %release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#version">15.5.8.10. %version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buildarch">15.5.8.11. %buildarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#source">15.5.8.12. %source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#patch">15.5.8.13. %patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hash">15.5.8.14. %hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#echo">15.5.8.15. %echo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#warning">15.5.8.16. %warning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#error">15.5.8.17. %error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#select">15.5.8.18. %select</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#define">15.5.8.19. %define</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#undefine">15.5.8.20. %undefine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#if">15.5.8.21. %if</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ifn">15.5.8.22. %ifn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ifarch">15.5.8.23. %ifarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ifnarch">15.5.8.24. %ifnarch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ifos">15.5.8.25. %ifos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#else">15.5.8.26. %else</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#endfi">15.5.8.27. %endfi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bconf-with">15.5.8.28. %bconf_with</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bconf-without">15.5.8.29. %bconf_without</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html">15.6. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands.html#checker-sb-check">15.6.1. Checker (sb-check)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands.html#defaults-sb-defaults">15.6.2. Defaults (sb-defaults)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands.html#set-builder-sb-set-builder">15.6.3. Set Builder (sb-set-builder)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands.html#track-sb-track">15.6.4. Track (sb-track)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">15.7. Building and Deploying Tool Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bug-reporting.html">15.8. Bugs, Crashes, and Build Failures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bug-reporting.html#contributing">15.8.1. Contributing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="history.html">15.9. History</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">16. Glossary</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="../genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">RTEMS User Manual</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="index.html"><span class="section-number">15. </span>Source Builder</a> &raquo;</li>
+        
+      <li><span class="section-number">15.5. </span>Configuration</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="configuration">
+<span id="id1"></span><h1><span class="section-number">15.5. </span>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading">¶</a></h1>
+<p>The RTEMS Source Builder has two types of configuration data:</p>
+<ul class="simple">
+<li><p>Build Sets</p></li>
+<li><p>Package Build Configurations</p></li>
+</ul>
+<p>By default these files can be located in two separate directories and
+searched. The first directory is <code class="docutils literal notranslate"><span class="pre">config</span></code> in your current working directory
+(<code class="docutils literal notranslate"><span class="pre">_topdir</span></code>) and the second is <code class="docutils literal notranslate"><span class="pre">config</span></code> located in the base directory of the
+RTEMS Source Builder command you run (<code class="docutils literal notranslate"><span class="pre">_sbdir</span></code>). The RTEMS directory
+<code class="docutils literal notranslate"><span class="pre">rtems`</span></code> located at the top of the RTEMS Source Builder source code is an
+example of a specific build configuration directory. You can create custom or
+private build configurations and if you run the RTEMS Source Builder command
+from that directory your configurations will be used.</p>
+<p>The configuration search path is a macro variable and is reference as
+<code class="docutils literal notranslate"><span class="pre">%{_configdir}</span></code>. It’s default is defined as:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>_configdir<span class="w">   </span>:<span class="w"> </span>dir<span class="w">  </span>optional<span class="w">  </span><span class="kp">%{_topdir}</span>/config:<span class="kp">%{_sbdir}</span>/config
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">_topdir</span></code> is the directory you run the command from and <code class="docutils literal notranslate"><span class="pre">_sbdir</span></code>
+is the location of the RTEMS Source Builder command.</p></li>
+<li><p>A macro definition in a macro file has 4 fields, the label, type,
+constraint and the definition.</p></li>
+</ol>
+</div>
+<p>Build set files have the file extension <code class="docutils literal notranslate"><span class="pre">.bset</span></code> and the package build
+configuration files have the file extension of <code class="docutils literal notranslate"><span class="pre">.cfg</span></code>. The <code class="docutils literal notranslate"><span class="pre">sb-set-builder</span></code>
+command will search for <em>build sets</em>.</p>
+<p>Both types of configuration files use the <code class="docutils literal notranslate"><span class="pre">#</span></code> character as a comment
+character. Anything after this character on the line is ignored. There is no
+block comment.</p>
+<section id="source-and-patches">
+<h2><span class="section-number">15.5.1. </span>Source and Patches<a class="headerlink" href="#source-and-patches" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS Source Builder provides a flexible way to manage source. Source and
+patches are declare in configurations file using the <code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">patch</span></code>
+directives. These are a single line containing a Universal Resource Location or
+URL and can contain macros and shell expansions. The <a class="reference internal" href="#prep"><span class="std std-ref">%prep</span></a> section
+details the <em>source</em> and <em>patch</em> directives</p>
+<p>The URL can reference remote and local source and patch resources. The
+following schemes are provided:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">http</span></code>:</dt><dd><p>Remote access using the HTTP protocol.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">https</span></code>:</dt><dd><p>Remote access using the Secure HTTP protocol.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ftp</span></code>:</dt><dd><p>Remote access using the FTP protocol.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">git</span></code>:</dt><dd><p>Remote access to a GIT repository.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pm</span></code>:</dt><dd><p>Remote access to a patch management repository.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">file</span></code>:</dt><dd><p>Local access to an existing source directory.</p>
+</dd>
+</dl>
+<section id="http-https-and-ftp">
+<h3><span class="section-number">15.5.1.1. </span>HTTP, HTTPS, and FTP<a class="headerlink" href="#http-https-and-ftp" title="Permalink to this heading">¶</a></h3>
+<p>Remote access to TAR or ZIP files is provided using HTTP, HTTPS and FTP
+protocols. The full URL provided is used to access the remote file including
+any query components. The URL is parsed to extract the file component and the
+local source directory is checked for that file. If the file is located locally
+the remote file is not downloaded. Currently no other checks are made. If a
+download fails you need to manually remove the file from the source directory
+and start the build process again.</p>
+<p>The URL can contain macros. These are expanded before issuing the request to
+download the file. The standard GNU GCC compiler source URL is:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/gcc-<span class="kc">%{gcc_version}</span>.tar.bz2
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">%source</span></code> command’s <code class="docutils literal notranslate"><span class="pre">set</span></code> command sets the source. The
+first is set and following sets are ignored.</p></li>
+<li><p>The source package is part of the <code class="docutils literal notranslate"><span class="pre">gcc</span></code> group.</p></li>
+</ol>
+</div>
+<p>The type of compression is automatically detected from the file extension. The
+supported compression formats are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">gz</span></code>:</dt><dd><p>GNU ZIP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bzip2</span></code>:</dt><dd><p>BZIP2</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">zip</span></code>:</dt><dd><p>ZIP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">xz</span></code>:</dt><dd><p>XZ</p>
+</dd>
+</dl>
+<p>The output of the decompression tool is fed to the standard <code class="docutils literal notranslate"><span class="pre">tar</span></code> utility if
+not a ZIP file and unpacked into the build directory. ZIP files are unpacked by
+the decompression tool and all other files must be in the tar file format.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">%source</span></code> directive typically supports a single source file tar or zip
+file. The <code class="docutils literal notranslate"><span class="pre">set</span></code> command is used to set the URL for a specific source
+group. The first set command encountered is registered and any further set
+commands are ignored. This allows you to define a base standard source location
+and override it in build and architecture specific files. You can also add
+extra source files to a group. This is typically done when a collection of
+source is broken down in a number of smaller files and you require the full
+package. The source’s <code class="docutils literal notranslate"><span class="pre">setup</span></code> command must reside in the <code class="docutils literal notranslate"><span class="pre">%prep:</span></code> section
+and it unpacks the source code ready to be built.</p>
+<p>If the source URL references the GitHub API server a tarball of the specified
+version is download. For example the URL for a Newlib snapshot GitHub is:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define newlib_version 08eab6396f678cf5e5968acaed0bae9fd129983b</span>
+<span class="cp">%define newlib_external 1</span>
+<span class="cp">%define newlib_expand_name sourceware-mirror-newlib-cygwin-%{newlib_version}</span>
+%source<span class="w"> </span>set<span class="w"> </span>newlib<span class="w"> </span>--rsb-file=newlib-<span class="kc">%{newlib_version}</span>.tar.gz<span class="w"> </span>\
+<span class="w">   </span>https://codeload.github.com/RTEMS/sourceware-mirror-newlib-cygwin/tar.gz/<span class="kc">%{newlib_version}</span>
+</pre></div>
+</div>
+</section>
+<section id="git">
+<h3><span class="section-number">15.5.1.2. </span>GIT<a class="headerlink" href="#git" title="Permalink to this heading">¶</a></h3>
+<p>A GIT repository can be cloned and used as source. The GIT repository resides
+in the ‘source’ directory under the <code class="docutils literal notranslate"><span class="pre">git</span></code> directory. You can edit, update and
+use the repository as you normally do and the results will used to build the
+tools. This allows you to prepare and test patches in the build environment the
+tools are built in. The GIT URL only supports the GIT protocol. You can control
+the repository via the URL by appending options and arguments to the GIT
+path. The options are delimited by <code class="docutils literal notranslate"><span class="pre">?</span></code> and option arguments are delimited
+from the options with <code class="docutils literal notranslate"><span class="pre">=</span></code>. The options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">protocol</span></code>:</dt><dd><p>Use a specific protocol. The supported values are <code class="docutils literal notranslate"><span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span></code>, <code class="docutils literal notranslate"><span class="pre">http</span></code>,
+<code class="docutils literal notranslate"><span class="pre">https</span></code>, <code class="docutils literal notranslate"><span class="pre">ftp</span></code>, <code class="docutils literal notranslate"><span class="pre">ftps</span></code>, <code class="docutils literal notranslate"><span class="pre">rsync</span></code>, and <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">branch</span></code>:</dt><dd><p>Checkout the specified branch.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pull</span></code>:</dt><dd><p>Perform a pull to update the repository.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fetch</span></code>:</dt><dd><p>Perform a fetch to get any remote updates.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">reset</span></code>:</dt><dd><p>Reset the repository. Useful to remove any local changes. You can pass the
+<code class="docutils literal notranslate"><span class="pre">hard</span></code> argument to force a hard reset.</p>
+</dd>
+</dl>
+<p>An example is:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gcc<span class="w"> </span>git://gcc.gnu.org/git/gcc.git?branch=gcc-4_7-branch?reset=hard
+</pre></div>
+</div>
+<p>This will clone the GCC git repository and checkout the 4.7-branch and perform
+a hard reset. You can select specific branches and apply patches. The
+repository is cleaned up before each build to avoid various version control
+errors that can arise.</p>
+<p>The protocol option lets you set a specific protocol. The <code class="docutils literal notranslate"><span class="pre">git://</span></code> prefix
+used by the RSB to select a git repository can be removed using <em>none</em> or
+replaced with one of the standard git protocols.</p>
+</section>
+</section>
+<section id="macros-and-defaults">
+<h2><span class="section-number">15.5.2. </span>Macros and Defaults<a class="headerlink" href="#macros-and-defaults" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS Source Builder uses tables of <em>macros</em> read in when the tool
+runs. The initial global set of macros is called the <em>defaults</em>. These values
+are read from a file called <code class="docutils literal notranslate"><span class="pre">defaults.mc</span></code> and modified to suite your
+host. This host specific adaption lets the Source Builder handle differences in
+the build hosts.</p>
+<p>Build set and configuration files can define new values updating and extending
+the global macro table. For example builds are given a release number. This is
+typically a single number at the end of the package name. For example:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define release 1</span>
+</pre></div>
+</div>
+<p>Once defined if can be accessed in a build set or package configuration file
+with:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="kc">%{release}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">sb-defaults</span></code> command lists the defaults for your host. I will not include
+the output of this command because of its size:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ../source-builder/sb-defaults
+</pre></div>
+</div>
+<p>A nested build set is given a separate copy of the global macro maps. Changes
+in one change set are not seen in other build sets. That same happens with
+configuration files unless inline includes are used. Inline includes are seen
+as part of the same build set and configuration and changes are global to that
+build set and configuration.</p>
+<section id="macro-maps-and-files">
+<h3><span class="section-number">15.5.2.1. </span>Macro Maps and Files<a class="headerlink" href="#macro-maps-and-files" title="Permalink to this heading">¶</a></h3>
+<p>Macros are read in from files when the tool starts. The default settings are
+read from the defaults macro file called <code class="docutils literal notranslate"><span class="pre">defaults.mc</span></code> located in the top
+level RTEMS Source Builder command directory. User macros can be read in at
+start up by using the <code class="docutils literal notranslate"><span class="pre">--macros</span></code> command line option.</p>
+<p>The format for a macro in macro files is:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">Name Type Attribute String</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">Name</span></code> is a case insensitive macro name, the <code class="docutils literal notranslate"><span class="pre">Type</span></code> field is:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">none</span></code>:</dt><dd><p>Nothing, ignore.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dir</span></code>:</dt><dd><p>A directory path.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">exe</span></code>:</dt><dd><p>An executable path.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">triplet</span></code>:</dt><dd><p>A GNU style architecture, platform, operating system string.</p>
+</dd>
+</dl>
+<p>the <code class="docutils literal notranslate"><span class="pre">Attribute</span></code> field is:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">none</span></code>:</dt><dd><p>Nothing, ignore</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">required</span></code>:</dt><dd><p>The host check must find the executable or path.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">optional</span></code>:</dt><dd><p>The host check generates a warning if not found.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">override</span></code>:</dt><dd><p>Only valid outside of the <code class="docutils literal notranslate"><span class="pre">global</span></code> map to indicate this macro overrides the
+same one in the <code class="docutils literal notranslate"><span class="pre">global</span></code> map when the map containing it is selected.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">undefine</span></code>:</dt><dd><p>Only valid outside of the <code class="docutils literal notranslate"><span class="pre">global</span></code> map to undefine the macro if it exists
+in the <code class="docutils literal notranslate"><span class="pre">global</span></code> map when the map containing it is selected. The <code class="docutils literal notranslate"><span class="pre">global</span></code>
+map’s macro is not visible but still exists.</p>
+</dd>
+</dl>
+<p>and the <code class="docutils literal notranslate"><span class="pre">String</span></code> field is a single or tripled multiline quoted string. The
+‘String’ can contain references to other macros. Macro that loop are not
+currently detected and will cause the tool to lock up.</p>
+<p>Maps are declared anywhere in the map using the map directive:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># Comments</span>
+<span class="na">[my-special-map] &lt;1&gt;</span>
+<span class="na">_host</span><span class="o">:</span><span class="w">  </span><span class="s">none, override, &#39;abc-xyz&#39;</span>
+<span class="na">multiline</span><span class="o">:</span><span class="w"> </span><span class="s">none, override, &#39;&#39;&#39;First line,</span>
+<span class="na">second line,</span>
+<span class="na">and finally the last line&#39;&#39;&#39;</span>
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The map is set to <code class="docutils literal notranslate"><span class="pre">my-special-map</span></code>.</p></li>
+</ol>
+</div>
+<p>Any macro definitions following a map declaration are placed in that map and the
+default map is <code class="docutils literal notranslate"><span class="pre">global</span></code> when loading a file. Maps are selected in
+configuration files by using the <code class="docutils literal notranslate"><span class="pre">%select</span></code> directive:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%select<span class="w"> </span>my-special-map
+</pre></div>
+</div>
+<p>Selecting a map means all requests for a macro first check the selected map and
+if present return that value else the <code class="docutils literal notranslate"><span class="pre">global</span></code> map is used. Any new macros or
+changes update only the <code class="docutils literal notranslate"><span class="pre">global</span></code> map. This may change in future releases so
+please make sure you use the <code class="docutils literal notranslate"><span class="pre">override</span></code> attribute.</p>
+<p>The macro files specified on the command line are looked for in the
+<code class="docutils literal notranslate"><span class="pre">_configdir</span></code> paths. See the definition of <code class="docutils literal notranslate"><span class="pre">_configdir</span></code> in
+<a class="reference internal" href="#configuration"><span class="std std-ref">Configuration</span></a> for details. Included files need to add the
+<code class="docutils literal notranslate"><span class="pre">%{_configdir}</span></code> macro to the start of the file.</p>
+<p>Macro map files can include other macro map files using the <code class="docutils literal notranslate"><span class="pre">%include</span></code>
+directive. The macro map to build <em>binutils</em>, <em>gcc</em>, <em>newlib</em>, <em>gdb</em> and
+RTEMS from version control heads is:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># Build all tool parts from version control head.</span>
+<span class="c">#</span>
+%include<span class="w"> </span><span class="kp">%{_configdir}</span>/snapshots/binutils-head.mc
+%include<span class="w"> </span><span class="kp">%{_configdir}</span>/snapshots/gcc-head.mc
+%include<span class="w"> </span><span class="kp">%{_configdir}</span>/snapshots/newlib-head.mc
+%include<span class="w"> </span><span class="kp">%{_configdir}</span>/snapshots/gdb-head.mc
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The file is <code class="docutils literal notranslate"><span class="pre">config/snapshots/binutils-gcc-newlib-gdb-head.mc</span></code>.</p></li>
+</ol>
+</div>
+<p>The macro map defaults to <code class="docutils literal notranslate"><span class="pre">global</span></code> at the start of each included file and the
+map setting of the macro file including the other macro files does not change.</p>
+</section>
+<section id="personal-macros">
+<h3><span class="section-number">15.5.2.2. </span>Personal Macros<a class="headerlink" href="#personal-macros" title="Permalink to this heading">¶</a></h3>
+<p>When the tools start to run they will load personal macros. Personal macros are
+in the standard format for macros in a file. There are two places personal
+macros can be configured. The first is the environment variable
+<code class="docutils literal notranslate"><span class="pre">RSB_MACROS</span></code>. If present the macros from the file the environment variable
+points to are loaded. The second is a file called <code class="docutils literal notranslate"><span class="pre">.rsb_macros</span></code> in your home
+directory. You need to have the environment variable <code class="docutils literal notranslate"><span class="pre">HOME</span></code> defined for this
+work.</p>
+</section>
+</section>
+<section id="configuration-reports">
+<h2><span class="section-number">15.5.3. </span>Configuration Reports<a class="headerlink" href="#configuration-reports" title="Permalink to this heading">¶</a></h2>
+<p>A configuration report detailing a build configuration is generated by the
+<code class="docutils literal notranslate"><span class="pre">sb-set-builder</span></code> command. The report can also be generated separately from
+the build process by invoking the <code class="docutils literal notranslate"><span class="pre">sb-report</span></code> command on the build set used
+for the build, for example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>rtems
+../source-builder/sb-reports<span class="w"> </span><span class="m">5</span>/rtems-sparc
+less<span class="w"> </span><span class="m">5</span>-rtems-sparc.txt
+</pre></div>
+</div>
+<section id="report-mailing">
+<h3><span class="section-number">15.5.3.1. </span>Report Mailing<a class="headerlink" href="#report-mailing" title="Permalink to this heading">¶</a></h3>
+<p>Configuration reports from a build can be mailed to a specific email address
+for logging and monitoring. Mailing requires a number of parameters to
+function. These are:</p>
+<ul class="simple">
+<li><p>To mail address</p></li>
+<li><p>From mail address</p></li>
+<li><p>SMTP host</p></li>
+</ul>
+<p id="to-mail-address">The <code class="docutils literal notranslate"><span class="pre">to</span></code> mail address is taken from the macro <code class="docutils literal notranslate"><span class="pre">%{_mail_tools_to}</span></code> and the
+default is <em>rtems-tooltestresults at rtems.org</em>. You can override the default
+with a personal or user macro file or via the command line option
+<code class="docutils literal notranslate"><span class="pre">--mail-to</span></code>.</p>
+<p id="from-mail-address">The <code class="docutils literal notranslate"><span class="pre">from</span></code> mail address is taken from:</p>
+<ul class="simple">
+<li><p>GIT configuration</p></li>
+<li><p>User <code class="docutils literal notranslate"><span class="pre">.mailrc</span></code> file</p></li>
+<li><p>Command line</p></li>
+</ul>
+<p>If you have configured an email and name in git it will be used used. If you do
+not a check is made for a <code class="docutils literal notranslate"><span class="pre">.mailrc</span></code> file. The environment variable <code class="docutils literal notranslate"><span class="pre">MAILRC</span></code>
+is used if present else your home directory is check. If found the file is
+scanned for the <code class="docutils literal notranslate"><span class="pre">from</span></code> setting:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="w"> </span><span class="nv">from</span><span class="o">=</span><span class="s2">&quot;Foo Bar &lt;foo@bar&gt;&quot;</span>
+</pre></div>
+</div>
+<p>You can also support a from address on the command line with the <code class="docutils literal notranslate"><span class="pre">--mail-from</span></code>
+option.</p>
+<p>The SMTP host is taken from the macro <code class="docutils literal notranslate"><span class="pre">%{_mail_smtp_host}</span></code> and the
+default is <code class="docutils literal notranslate"><span class="pre">localhost</span></code>. You can override the default with a personal
+or user macro file or via the command line option <code class="docutils literal notranslate"><span class="pre">--smtp-host</span></code>.</p>
+</section>
+</section>
+<section id="build-set-files">
+<h2><span class="section-number">15.5.4. </span>Build Set Files<a class="headerlink" href="#build-set-files" title="Permalink to this heading">¶</a></h2>
+<p>Build set files lets you list the packages in the build set you are defining
+and have a file extension of <code class="docutils literal notranslate"><span class="pre">.bset</span></code>. Build sets can define macro variables,
+inline include other files and reference other build set or package
+configuration files.</p>
+<p>Defining macros is performed with the <code class="docutils literal notranslate"><span class="pre">%define</span></code> macro:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define _target m32r-rtems4.11</span>
+</pre></div>
+</div>
+<p>Inline including another file with the <code class="docutils literal notranslate"><span class="pre">%include</span></code> macro continues processing
+with the specified file returning to carry on from just after the include
+point:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%include<span class="w"> </span>rtems-4.11-base.bset
+</pre></div>
+</div>
+<p>This includes the RTEMS 4.11 base set of defines and checks. The configuration
+paths as defined by <code class="docutils literal notranslate"><span class="pre">_configdir</span></code> are scanned. The file extension is optional.</p>
+<p>You reference build set or package configuration files by placing the file name
+on a single line:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>tools/rtems-binutils-2.22-1
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">_configdir</span></code> path is scanned for <code class="docutils literal notranslate"><span class="pre">tools/rtems-binutils-2.22-1.bset</span></code> or
+<code class="docutils literal notranslate"><span class="pre">tools/rtems-binutils-2.22-1.cfg</span></code>. Build set files take precedent over
+package configuration files. If <code class="docutils literal notranslate"><span class="pre">tools/rtems-binutils-2.22-1</span></code> is a build set
+a new instance of the build set processor is created and if the file is a
+package configuration the package is built with the package builder. This all
+happens once the build set file has finished being scanned.</p>
+</section>
+<section id="configuration-control">
+<h2><span class="section-number">15.5.5. </span>Configuration Control<a class="headerlink" href="#configuration-control" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS Souce Builder is designed to fit within most verification and
+validation processes. All of the RTEMS Source Builder is source code. The
+Python code is source and comes with a commercial friendly license. All
+configuration data is text and can be read or parsed with standard text based
+tools.</p>
+<p>File naming provides configuration management. A specific version of a package
+is captured in a specific set of configuration files. The top level
+configuration file referenced in a <em>build set</em> relates to a specific
+configuration of the package being built. For example the RTEMS configuration
+file <code class="docutils literal notranslate"><span class="pre">rtems-gcc-4.7.2-newlib-2.0.0-1.cfg</span></code> creates an RTEMS GCC and Newlib
+package where the GCC version is 4.7.2, the Newlib version is 2.0.0, plus any
+RTEMS specific patches that related to this version. The configuration defines
+the version numbers of the various parts that make up this package:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define gcc_version    4.7.2</span>
+<span class="cp">%define newlib_version 2.0.0</span>
+<span class="cp">%define mpfr_version   3.0.1</span>
+<span class="cp">%define mpc_version    0.8.2</span>
+<span class="cp">%define gmp_version    5.0.5</span>
+</pre></div>
+</div>
+<p>The package build options, if there are any are also defined:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define with_threads 1</span>
+<span class="cp">%define with_plugin  0</span>
+<span class="cp">%define with_iconv   1</span>
+</pre></div>
+</div>
+<p>The generic configuration may provide defaults in case options are not
+specified. The patches this specific version of the package requires can be
+included:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="gh">Patch0</span><span class="p">:</span><span class="w"> </span>gcc-4.7.2-rtems4.11-20121026.diff
+</pre></div>
+</div>
+<p>Finally including the GCC 4.7 configuration script:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%include<span class="w"> </span><span class="kp">%{_configdir}</span>/gcc-4.7-1.cfg
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">gcc-4.7-1.cfg</span></code> file is a generic script to build a GCC 4.7 compiler with
+Newlib. It is not specific to RTEMS. A bare no operating system tool set can be
+built with this file.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-1</span></code> part of the file names is a revision. The GCC 4.7 script maybe
+revised to fix a problem and if this fix effects an existing script the file is
+copied and given a <code class="docutils literal notranslate"><span class="pre">-2</span></code> revision number. Any dependent scripts referencing
+the earlier revision number will not be effected by the change. This locks down
+a specific configuration over time.</p>
+</section>
+<section id="personal-configurations">
+<h2><span class="section-number">15.5.6. </span>Personal Configurations<a class="headerlink" href="#personal-configurations" title="Permalink to this heading">¶</a></h2>
+<p>The RSB supports personal configurations. You can view the RTEMS support in the
+<code class="docutils literal notranslate"><span class="pre">rtems</span></code> directory as a private configuration tree that resides within the RSB
+source. There is also the <code class="docutils literal notranslate"><span class="pre">bare</span></code> set of configurations. You can create your
+own configurations away from the RSB source tree yet use all that the RSB
+provides.</p>
+<p>To create a private configuration change to a suitable directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ~/work
+$ mkdir test
+$ cd test
+$ mkdir config
+</pre></div>
+</div>
+<p>and create a <code class="docutils literal notranslate"><span class="pre">config</span></code> directory. Here you can add a new configuration or
+build set file. The section ‘Adding New Configurations’ details how to add a
+new confguration.</p>
+</section>
+<section id="new-configurations">
+<h2><span class="section-number">15.5.7. </span>New Configurations<a class="headerlink" href="#new-configurations" title="Permalink to this heading">¶</a></h2>
+<p>This section describes how to add a new configuration to the RSB. We will add a
+configuration to build the Device Tree Compiler. The Device Tree Compiler or
+DTC is part of the Flattened Device Tree project and compiles Device Tree
+Source (DTS) files into Device Tree Blobs (DTB). DTB files can be loaded by
+operating systems and used to locate the various resources such as base
+addresses of devices or interrupt numbers allocated to devices. The Device Tree
+Compiler source code can be downloaded from <a class="reference external" href="http://www.jdl.com/software">http://www.jdl.com/software</a>. The
+DTC is supported in the RSB and you can find the configuration files under the
+<code class="docutils literal notranslate"><span class="pre">bare/config</span></code> tree. I suggest you have a brief look over these files.</p>
+<section id="layering-by-including">
+<h3><span class="section-number">15.5.7.1. </span>Layering by Including<a class="headerlink" href="#layering-by-including" title="Permalink to this heading">¶</a></h3>
+<p>Configurations can be layered using the <code class="docutils literal notranslate"><span class="pre">%include</span></code> directive. The user
+invokes the outer layers which include inner layers until all the required
+configuration is present and the package can be built. The outer layers can
+provide high level details such as the version and the release and the inner
+layers provide generic configuration details that do not change from one
+release to another. Macro variables are used to provide the specific
+configuration details.</p>
+</section>
+<section id="configuration-file-numbering">
+<h3><span class="section-number">15.5.7.2. </span>Configuration File Numbering<a class="headerlink" href="#configuration-file-numbering" title="Permalink to this heading">¶</a></h3>
+<p>Configuration files have a number at the end. This is a release number for that
+configuration and it gives us the ability to track a specific configuration for
+a specific version. For example lets say the developers of the DTC package
+change the build system from a single makefile to autoconf and automake between
+version 1.3.0 and version 1.4.0. The configuration file used to build the
+package would change have to change. If we did not number the configuration
+files the ability to build 1.1.0, 1.2.0 or 1.3.0 would be lost if we update a
+common configuration file to build an autoconf and automake version. For
+version 1.2.0 the same build script can be used so we can share the same
+configuration file between version 1.1.0 and version 1.2.0. An update to any
+previous release lets us still build the package.</p>
+</section>
+<section id="common-configuration-scripts">
+<h3><span class="section-number">15.5.7.3. </span>Common Configuration Scripts<a class="headerlink" href="#common-configuration-scripts" title="Permalink to this heading">¶</a></h3>
+<p>Common configuration scripts that are independent of version, platform and
+architecture are useful to everyone. These live in the Source Builder’s
+configuration directory. Currently there are scripts to build binutils, expat,
+DTC, GCC, GDB and libusb. These files contain the recipes to build these
+package without the specific details of the versions or patches being
+built. They expect to be wrapped by a configuration file that ties the package
+to a specific version and optionally specific patches.</p>
+</section>
+<section id="dtc-example">
+<h3><span class="section-number">15.5.7.4. </span>DTC Example<a class="headerlink" href="#dtc-example" title="Permalink to this heading">¶</a></h3>
+<p>We will be building the DTC for your host rather than a package for RTEMS. We
+will create a file called <code class="docutils literal notranslate"><span class="pre">source-builder/config/dtc-1-1.cfg</span></code>. This is a
+common script that can be used to build a specific version using a general
+recipe. The file name is <code class="docutils literal notranslate"><span class="pre">dtc-1-1.cfg</span></code> where the <code class="docutils literal notranslate"><span class="pre">cfg</span></code> extension indicates
+this is a configuration file. The first <code class="docutils literal notranslate"><span class="pre">1</span></code> says this is for the major
+release 1 of the package and the last <code class="docutils literal notranslate"><span class="pre">1</span></code> is the build configuration version.</p>
+<p>The file starts with some comments that detail the configuration. If there is
+anything unusual about the configuration it is a good idea to add something in
+the comments here. The comments are followed by a check for the release. In
+this case if a release is not provided a default of 1 is used:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># DTC 1.x.x Version 1.</span>
+<span class="c">#</span>
+<span class="c"># This configuration file configure&#39;s, make&#39;s and install&#39;s DTC.</span>
+<span class="c">#</span>
+
+<span class="cp">%if</span> %{release} == %{nil}
+<span class="cp">%define release 1</span>
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+<p>The next section defines some information about the package. It does not effect
+the build and is used to annotate the reports. It is recommended this
+information is kept updated and accurate:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="gh">Name</span><span class="p">:</span><span class="w">      </span>dtc-<span class="kc">%{dtc_version}</span>-%{_host}-<span class="kc">%{release}</span>
+<span class="gh">Summary</span><span class="p">:</span><span class="w">   </span>Device<span class="w"> </span>Tree<span class="w"> </span>Compiler<span class="w"> </span>v<span class="kc">%{dtc_version}</span><span class="w"> </span>for<span class="w"> </span>target<span class="w"> </span>%{_target}<span class="w"> </span>on<span class="w"> </span>host<span class="w"> </span>%{_host}
+<span class="gh">Version</span><span class="p">:</span><span class="w">   </span><span class="kc">%{dtc_version}</span>
+<span class="gh">Release</span><span class="p">:</span><span class="w">   </span><span class="kc">%{release}</span>
+<span class="gh">URL</span><span class="p">:</span><span class="w">       </span>https://www.devicetree.org/
+<span class="gh">BuildRoot</span><span class="p">:</span><span class="w"> </span><span class="kp">%{_tmppath}</span>/<span class="kc">%{name}</span>-root-%(<span class="nf">%{__id_u}</span><span class="w"> </span>-n)
+</pre></div>
+</div>
+<p>The next section defines the source and any patches. In this case there is a
+single source package and it can be downloaded using the HTTP protocol. The RSB
+knows this is GZip’ped tar file. If more than one package is needed, add
+them increasing the index. The <code class="docutils literal notranslate"><span class="pre">gcc-8-1.cfg</span></code> configuration contains
+examples of more than one source package as well as conditionally including
+source packages based on the outer configuration options:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># Source</span>
+<span class="c">#</span>
+%source<span class="w"> </span>set<span class="w"> </span>dtc<span class="w"> </span>https://www.kernel.org/pub/software/utils/dtc/dtc-<span class="kc">%{dtc_version}</span>.tar.gz
+</pre></div>
+</div>
+<p>The remainder of the script is broken in to the various phases of a build. They
+are:</p>
+<p>. Preparation
+. Building
+. Installing, and
+. Cleaning</p>
+<p>Preparation is the unpacking of the source, applying any patches as well as any
+package specific set ups. This part of the script is a standard Unix shell
+script. Be careful with the use of <code class="docutils literal notranslate"><span class="pre">%</span></code> and <code class="docutils literal notranslate"><span class="pre">$</span></code>. The RSB uses <code class="docutils literal notranslate"><span class="pre">%</span></code> while
+the shell scripts use <code class="docutils literal notranslate"><span class="pre">$</span></code>.</p>
+<p>A standard pattern you will observe is the saving of the build’s top
+directory. This is used instead of changing into a subdirectory and then
+changing to the parent when finished. Some hosts will change in a subdirectory
+that is a link however changing to the parent does not change back to the
+parent of the link rather it changes to the parent of the target of the link
+and that is something the RSB nor you can track easily. The RSB configuration
+script’s are a collection of various subtle issues so please ask if you are
+unsure why something is being done a particular way.</p>
+<p>The preparation phase will often include source and patch setup commands. Outer
+layers can set the source package and add patches as needed while being able to
+use a common recipe for the build. Users can override the standard build and
+supply a custom patch for testing using the user macro command line interface:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># Prepare the source code.</span>
+<span class="c">#</span>
+<span class="nd">%prep</span>
+<span class="w">  </span>build_top=$(pwd)
+
+<span class="w">  </span>%source<span class="w"> </span>setup<span class="w"> </span>dtc<span class="w"> </span>-q<span class="w"> </span>-n<span class="w"> </span>dtc-v<span class="kc">%{dtc_version}</span>
+<span class="w">  </span>%patch<span class="w"> </span>setup<span class="w"> </span>dtc<span class="w"> </span>-p1
+
+<span class="w">  </span>cd<span class="w"> </span>${build_top}
+</pre></div>
+</div>
+<p>The configuration file <code class="docutils literal notranslate"><span class="pre">gcc-common-1.cfg</span></code> is a complex example of source
+preparation. It contains a number of source packages and patches and it
+combines these into a single source tree for building. It uses links to map
+source into the GCC source tree so GCC can be built using the <em>single source
+tree</em> method. It also shows how to fetch source code from version
+control. Newlib is taken directly from its CVS repository.</p>
+<p>Next is the building phase and for the DTC example this is simply a matter of
+running <code class="docutils literal notranslate"><span class="pre">make</span></code>. Note the use of the RSB macros for commands. In the case of
+<code class="docutils literal notranslate"><span class="pre">%{__make}</span></code> it maps to the correct make for your host. In the case of BSD
+systems we need to use the BSD make and not the GNU make.</p>
+<p>If your package requires a configuration stage you need to run this before the
+make stage. Again the GCC common configuration file provides a detailed example:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="nd">%build</span>
+<span class="w">  </span>build_top=$(pwd)
+
+<span class="w">  </span>cd<span class="w"> </span>dtc-v<span class="kc">%{dtc_version}</span>
+
+<span class="w">  </span><span class="kc">%{build_build_flags}</span>
+
+<span class="w">  </span><span class="nf">%{__make}</span><span class="w"> </span>PREFIX=<span class="kp">%{_prefix}</span>
+
+<span class="w">  </span>cd<span class="w"> </span>${build_top}
+</pre></div>
+</div>
+<p>You can invoke make with the macro <code class="docutils literal notranslate"><span class="pre">%{?_smp_flags}</span></code> as a command line
+argument. This macro is controlled by the <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> command line option and
+the host CPU detection support in the RSB. If you are on a multicore host you
+can increase the build speed using this macro. It also lets you disabled
+building on multicores to aid debugging when testing.</p>
+<p>Next is the install phase. This phase is a little more complex because you may
+be building a tar file and the end result of the build is never actually
+installed into the prefix on the build host and you may not even have
+permissions to perform a real install. Most packages install to the <code class="docutils literal notranslate"><span class="pre">prefix</span></code>
+and the prefix is typically supplied via the command to the RSB or the
+package’s default is used. The default can vary depending on the host’s
+operating system. To install to a path that is not the prefix the <code class="docutils literal notranslate"><span class="pre">DESTDIR</span></code>
+make variable is used. Most packages should honour the <code class="docutils literal notranslate"><span class="pre">DESTDIR</span></code> make
+variables and you can typically specify it on the command line to make when
+invoking the install target. This results in the package being installed to a
+location that is not the prefix but one you can control. The RSB provides a
+shell variable called <code class="docutils literal notranslate"><span class="pre">SB_BUILD_ROOT</span></code> you can use. In a build set where you
+are building a number of packages you can collect all the built packages in a
+single tree that is captured in the tar file.</p>
+<p>Also note the use of the macro <code class="docutils literal notranslate"><span class="pre">%{__rmdir}</span></code>. The use of these macros allow
+the RSB to vary specific commands based on the host. This can help on hosts
+like Windows where bugs can effect the standard commands such as <code class="docutils literal notranslate"><span class="pre">rm</span></code>. There
+are many many macros to help you. You can find these listed in the
+<code class="docutils literal notranslate"><span class="pre">defaults.mc</span></code> file and in the trace output. If you are new to creating and
+editing configurations learning these can take a little time:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="nd">%install</span>
+<span class="w">  </span>build_top=$(pwd)
+
+<span class="w">  </span><span class="nf">%{__rmdir}</span><span class="w"> </span>-rf<span class="w"> </span>$SB_BUILD_ROOT
+
+<span class="w">  </span>cd<span class="w"> </span>dtc-v<span class="kc">%{dtc_version}</span>
+<span class="w">  </span><span class="nf">%{__make}</span><span class="w"> </span>DESTDIR=$SB_BUILD_ROOT<span class="w"> </span>PREFIX=<span class="kp">%{_prefix}</span><span class="w"> </span>install
+
+<span class="w">  </span>cd<span class="w"> </span>${build_top}
+</pre></div>
+</div>
+<p>Finally there is an optional clean section. The RSB will run this section if
+<code class="docutils literal notranslate"><span class="pre">--no-clean</span></code> has not been provided on the command line. The RSB does clean up
+for you.</p>
+<p>To have a package installed automatically create a build set. A build set can
+build one or more packages from their configurations at once to create a
+single package. For example the GNU tools is typically seen as binutils, GCC
+and GDB and a build set will build each of these packages and create a single
+build set tar file or install the tools on the host into the prefix path.</p>
+<p>The DTC build set file is called <code class="docutils literal notranslate"><span class="pre">dtc.bset</span></code> and contains:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># Build the DTC.</span>
+<span class="c">#</span>
+
+<span class="cp">%define release 1</span>
+
+devel/dtc-1.2.0.cfg
+</pre></div>
+</div>
+<p>To build this you can use something similar to:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ../source-builder/sb-set-builder --prefix=/usr/local --log=log_dtc \
+   --trace --bset-tar-file --no-install dtc
+RTEMS Source Builder - Set Builder, v0.2.0
+Build Set: dtc
+config: devel/dtc-1.2.0.cfg
+package: dtc-1.2.0-x86_64-freebsd9.1-1
+building: dtc-1.2.0-x86_64-freebsd9.1-1
+tarball: tar/x86_64-freebsd9.1-dtc-set.tar.bz2
+cleaning: dtc-1.2.0-x86_64-freebsd9.1-1
+Build Set: Time 0:00:02.865758
+$ ls tar
+dtc-1.2.0-x86_64-freebsd9.1-1.tar.bz2   x86_64-freebsd9.1-dtc-set.tar.bz2
+</pre></div>
+</div>
+<p>The build is for a FreeBSD host and the prefix is for user installed
+packages. In this example I cannot let the source builder perform the install
+because I never run the RSB with root privileges so a build set or bset tar
+file is created. This can then be installed using root privileges.</p>
+<p>The command also supplies the <code class="docutils literal notranslate"><span class="pre">--trace</span></code> option. The output in the log file
+will contain all the macros.</p>
+</section>
+<section id="debugging">
+<h3><span class="section-number">15.5.7.5. </span>Debugging<a class="headerlink" href="#debugging" title="Permalink to this heading">¶</a></h3>
+<p>New configuration files require debugging. There are two types of
+debugging. The first is debugging RSB script bugs. The <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option is
+used here. Suppling this option will result in most of the RSB processing to be
+performed and suitable output placed in the log file. This with the <code class="docutils literal notranslate"><span class="pre">--trace</span></code>
+option should help you resolve any issues.</p>
+<p>The second type of bug to fix are related to the execution of one of
+phases. These are usually a mix of shell script bugs or package set up or
+configuration bugs. Here you can use any normal shell script type debug
+technique such as <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">+x</span></code> to output the commands or <code class="docutils literal notranslate"><span class="pre">echo</span></code>
+statements. Debugging package related issues may require you start a build with
+the RSB and supply <code class="docutils literal notranslate"><span class="pre">--no-clean</span></code> option and then locate the build directories
+and change directory into them and manually run commands until to figure what
+the package requires.</p>
+</section>
+</section>
+<section id="scripting">
+<h2><span class="section-number">15.5.8. </span>Scripting<a class="headerlink" href="#scripting" title="Permalink to this heading">¶</a></h2>
+<p>Configuration files specify how to build a package. Configuration files are
+scripts and have a <code class="docutils literal notranslate"><span class="pre">.cfg</span></code> file extension. The script format is based loosely
+on the RPM spec file format however the use and purpose in this tool does not
+compare with the functionality and therefore the important features of the spec
+format RPM needs and uses.</p>
+<p>The script language is implemented in terms of macros. The built-in list is:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">%{}</span></code>:</dt><dd><p>Macro expansion with conditional logic.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%()</span></code>:</dt><dd><p>Shell expansion.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%prep</span></code>:</dt><dd><p>The source preparation shell commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%build</span></code>:</dt><dd><p>The build shell commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%install</span></code>:</dt><dd><p>The package install shell commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%clean</span></code>:</dt><dd><p>The package clean shell commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%include</span></code>:</dt><dd><p>Inline include another configuration file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%name</span></code>:</dt><dd><p>The name of the package.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%summary</span></code>:</dt><dd><p>A brief package description. Useful when reporting about a build.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%release</span></code>:</dt><dd><p>The package release. A number that is the release as built by this tool.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%version</span></code>:</dt><dd><p>The package’s version string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%buildarch</span></code>:</dt><dd><p>The build architecture.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%source</span></code>:</dt><dd><p>Define a source code package. This macro has a number appended.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%patch</span></code>:</dt><dd><p>Define a patch. This macro has a number appended.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%hash</span></code>:</dt><dd><p>Define a checksum for a source or patch file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{echo</span> <span class="pre">message}</span></code>:</dt><dd><p>Print the following string as a message.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{warning</span> <span class="pre">message}</span></code>:</dt><dd><p>Print the following string as a warning and continue.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{error</span> <span class="pre">message}</span></code>:</dt><dd><p>Print the following string as an error and exit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%select</span></code>:</dt><dd><p>Select the macro map. If there is no map nothing is reported.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%define</span></code>:</dt><dd><p>Define a macro. Macros cannot be redefined, you must first undefine it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%undefine</span></code>:</dt><dd><p>Undefine a macro.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%if</span></code>:</dt><dd><p>Start a conditional logic block that ends with a <code class="docutils literal notranslate"><span class="pre">%endif</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%ifn</span></code>:</dt><dd><p>Inverted start of a conditional logic block.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%ifarch</span></code>:</dt><dd><p>Test the architecture against the following string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%ifnarch</span></code>:</dt><dd><p>Inverted test of the architecture</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%ifos</span></code>:</dt><dd><p>Test the host operating system.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%else</span></code>:</dt><dd><p>Start the <em>else</em> conditional logic block.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%endfi</span></code>:</dt><dd><p>End the conditional logic block.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%bconf_with</span></code>:</dt><dd><p>Test the build condition <em>with</em> setting. This is the <code class="docutils literal notranslate"><span class="pre">--with-*</span></code> command
+line option.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%bconf_without</span></code>:</dt><dd><p>Test the build condition <em>without</em> setting. This is the <code class="docutils literal notranslate"><span class="pre">--without-*</span></code>
+command line option.</p>
+</dd>
+</dl>
+<section id="expanding">
+<h3><span class="section-number">15.5.8.1. </span>Expanding<a class="headerlink" href="#expanding" title="Permalink to this heading">¶</a></h3>
+<p>A macro can be <code class="docutils literal notranslate"><span class="pre">%{string}</span></code> or the equivalent of <code class="docutils literal notranslate"><span class="pre">%string</span></code>. The following macro
+expansions supported are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">%{string}</span></code>:</dt><dd><p>Expand the ‘string’ replacing the entire macro text with the text in the
+table for the entry ‘string . For example if ‘var’ is ‘foo’ then <code class="docutils literal notranslate"><span class="pre">${var}</span></code>
+would become <code class="docutils literal notranslate"><span class="pre">foo</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{expand:</span> <span class="pre">string}</span></code>:</dt><dd><p>Expand the ‘string’ and then use it as a <code class="docutils literal notranslate"><span class="pre">string</span></code> to the macro expanding
+the macro. For example if <code class="docutils literal notranslate"><span class="pre">foo</span></code> is set to <code class="docutils literal notranslate"><span class="pre">bar</span></code> and <code class="docutils literal notranslate"><span class="pre">bar</span></code> is set to
+<code class="docutils literal notranslate"><span class="pre">foobar</span></code> then <code class="docutils literal notranslate"><span class="pre">%{expand:foo}</span></code> would result in <code class="docutils literal notranslate"><span class="pre">foobar</span></code>. Shell expansion
+can also be used.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{with</span> <span class="pre">string}</span></code>:</dt><dd><p>Expand the macro to <code class="docutils literal notranslate"><span class="pre">1</span></code> if the macro <code class="docutils literal notranslate"><span class="pre">with_string</span></code> is defined else expand
+to <code class="docutils literal notranslate"><span class="pre">0</span></code>. Macros with the name <code class="docutils literal notranslate"><span class="pre">with_string</span></code> can be define with command
+line arguments to the RTEMS Source Builder commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{defined</span> <span class="pre">string}</span></code>:</dt><dd><p>Expand the macro to <code class="docutils literal notranslate"><span class="pre">1</span></code> if a macro of name <code class="docutils literal notranslate"><span class="pre">string</span></code> is defined else
+expand to ‘0’.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{?string:</span> <span class="pre">expression}</span></code>:</dt><dd><p>Expand the macro to <code class="docutils literal notranslate"><span class="pre">expression</span></code> if a macro of name <code class="docutils literal notranslate"><span class="pre">string</span></code> is defined
+else expand to <code class="docutils literal notranslate"><span class="pre">%{nil}</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%{!?string:</span> <span class="pre">expression}</span></code>:</dt><dd><p>Expand the macro to <code class="docutils literal notranslate"><span class="pre">expression</span></code> if a macro of name <code class="docutils literal notranslate"><span class="pre">string</span></code> is not
+defined. If the macro is define expand to <code class="docutils literal notranslate"><span class="pre">%{nil}</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">%(expression)</span></code>:</dt><dd><p>Expand the macro to the result of running the <code class="docutils literal notranslate"><span class="pre">expression</span></code> in a host
+shell. It is assumed this is a Unix type shell. For example <code class="docutils literal notranslate"><span class="pre">%(whoami)</span></code>
+will return your user name and <code class="docutils literal notranslate"><span class="pre">%(date)</span></code> will return the current date
+string.</p>
+</dd>
+</dl>
+</section>
+<section id="prep">
+<span id="id2"></span><h3><span class="section-number">15.5.8.2. </span>%prep<a class="headerlink" href="#prep" title="Permalink to this heading">¶</a></h3>
+<p>The <cite>%prep</cite> macro starts a block that continues until the next block macro. The
+<em>prep</em> or preparation block defines the setup of the package’s source and is a
+mix of RTEMS Source Builder macros and shell scripting. The sequence is
+typically <cite>%source</cite> macros for source, <cite>%patch</cite> macros to patch the source
+mixed with some shell commands to correct any source issues:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>setup<span class="w"> </span>gcc<span class="w"> </span>-q<span class="w"> </span>-c<span class="w"> </span>-T<span class="w"> </span>-n<span class="w"> </span><span class="kc">%{name}</span>-<span class="kc">%{version}</span>
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The source group to set up is <code class="docutils literal notranslate"><span class="pre">gcc</span></code>.</p></li>
+<li><p>The source’s name is the macro <code class="docutils literal notranslate"><span class="pre">%{name}</span></code>.</p></li>
+<li><p>The version of the source is the macro <code class="docutils literal notranslate"><span class="pre">%{version}</span></code>.</p></li>
+</ol>
+</div>
+<p>The source set up are declared with the source <code class="docutils literal notranslate"><span class="pre">set</span></code> and <code class="docutils literal notranslate"><span class="pre">add</span></code> commands. For
+example:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gdb<span class="w"> </span>http://ftp.gnu.org/gnu/gdb/gdb-<span class="kc">%{gdb_version}</span>.tar.bz2
+</pre></div>
+</div>
+<p>This URL is the primary location of the GNU GDB source code and the RTEMS
+Source Builder can download the file from this location and by inspecting the
+file extension use <code class="docutils literal notranslate"><span class="pre">bzip2</span></code> decompression with <cite>tar</cite>. When the <code class="docutils literal notranslate"><span class="pre">%prep</span></code>
+section is processed a check of the local <code class="docutils literal notranslate"><span class="pre">source</span></code> directory is made to see
+if the file has already been downloaded. If not found in the source cache
+directory the package is downloaded from the URL. You can append other base
+URLs via the command line option <code class="docutils literal notranslate"><span class="pre">--url</span></code>. This option accepts a comma
+delimited list of sites to try.</p>
+<p>You could optionally have a few source files that make up the package. For
+example GNU’s GCC was a few tar files for a while and it is now a single tar
+file. Support for multiple source files can be conditionally implemented with
+the following scripting:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/gcc-code-<span class="kc">%{gcc_version}</span>.tar.bz2
+%source<span class="w"> </span>add<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/gcc-g++-<span class="kc">%{gcc_version}</span>.tar.bz2
+%source<span class="w"> </span>setup<span class="w"> </span>gcc<span class="w"> </span>-q<span class="w"> </span>-T<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span>gcc-<span class="kc">%{gcc_version}</span>
+</pre></div>
+</div>
+<p>Separate modules use separate source groups. The GNU GCC compiler for RTEMS
+uses Newlib, MPFR, MPC, and GMP source packages. You define the source with:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/gcc-<span class="kc">%{gcc_version}</span>.tar.bz2
+%source<span class="w"> </span>set<span class="w"> </span>newlib<span class="w"> </span>ftp://sourceware.org/pub/newlib/newlib-<span class="kc">%{newlib_version}</span>.tar.gz
+%source<span class="w"> </span>set<span class="w"> </span>mpfr<span class="w"> </span>http://www.mpfr.org/mpfr-<span class="kc">%{mpfr_version}</span>/mpfr-<span class="kc">%{mpfr_version}</span>.tar.bz2
+%source<span class="w"> </span>set<span class="w"> </span>mpc<span class="w"> </span>http://www.multiprecision.org/mpc/download/mpc-<span class="kc">%{mpc_version}</span>.tar.gz
+%source<span class="w"> </span>set<span class="w"> </span>gmp<span class="w"> </span>ftp://ftp.gnu.org/gnu/gmp/gmp-<span class="kc">%{gmp_version}</span>.tar.bz2
+</pre></div>
+</div>
+<p>and set up with:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>setup<span class="w"> </span>gcc<span class="w"> </span>-q<span class="w"> </span>-n<span class="w"> </span>gcc-<span class="kc">%{gcc_version}</span>
+%source<span class="w"> </span>setup<span class="w"> </span>newlib<span class="w"> </span>-q<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span>newlib-<span class="kc">%{newlib_version}</span>
+%source<span class="w"> </span>setup<span class="w"> </span>mpfr<span class="w"> </span>-q<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span>mpfr-<span class="kc">%{mpfr_version}</span>
+%source<span class="w"> </span>setup<span class="w"> </span>mpc<span class="w"> </span>-q<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span>mpc-<span class="kc">%{mpc_version}</span>
+%source<span class="w"> </span>setup<span class="w"> </span>gmp<span class="w"> </span>-q<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span>gmp-<span class="kc">%{gmp_version}</span>
+</pre></div>
+</div>
+<p>Patching also occurs during the preparation stage. Patches are handled in a
+similar way to the source packages except you only <code class="docutils literal notranslate"><span class="pre">add</span></code> patches. Patches are
+applied using the <cite>setup</cite> command. The <cite>setup</cite> command takes the default patch
+option. You can provide options with each patch by adding them as arguments
+before the patch URL. Patches with no options uses the <cite>setup</cite> default.</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%patch<span class="w"> </span>add<span class="w"> </span>gdb<span class="w"> </span><span class="kc">%{rtems_gdb_patches}</span>/gdb-sim-arange-inline.diff
+%patch<span class="w"> </span>add<span class="w"> </span>gdb<span class="w"> </span>-p0<span class="w"> </span><span class="kc">%{rtems_gdb_patches}</span>/gdb-sim-cgen-inline.diff
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>This patch has the custom option of <code class="docutils literal notranslate"><span class="pre">-p0</span></code>.</p></li>
+</ol>
+</div>
+<p>To apply these patches:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%patch<span class="w"> </span>setup<span class="w"> </span>gdb<span class="w"> </span>-p1
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The default options for <code class="docutils literal notranslate"><span class="pre">gdb</span></code> set up.</p></li>
+</ol>
+</div>
+</section>
+<section id="build">
+<span id="id3"></span><h3><span class="section-number">15.5.8.3. </span>%build<a class="headerlink" href="#build" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%build</span></code> macro starts a block that continues until the next block
+macro. The build block is a series of shell commands that execute to build the
+package. It assumes all source code has been unpacked, patch and adjusted so
+the build will succeed.</p>
+<p>The following is an example take from the GitHub STLink project. The STLink is
+a JTAG debugging device for the ST ARM family of processors:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="nd">%build</span>
+<span class="w">  </span>export<span class="w"> </span>PATH=<span class="s2">&quot;</span><span class="kp">%{_bindir}</span><span class="s2">:${PATH}&quot;</span>
+
+<span class="w">  </span>cd<span class="w"> </span>texane-stlink-<span class="kc">%{stlink_version}</span>
+
+<span class="w">  </span>./autogen.sh
+
+<span class="cp">%if</span> &quot;%{_build}&quot; != &quot;%{_host}&quot;
+<span class="w">  </span>CFLAGS_FOR_BUILD=<span class="s2">&quot;-g -O2 -Wall&quot;</span><span class="w"> </span>\
+<span class="cp">%endif</span>
+<span class="w">  </span>CPPFLAGS=<span class="s2">&quot;-I $SB_TMPPREFIX/include/libusb-1.0&quot;</span><span class="w"> </span>\
+<span class="w">  </span>CFLAGS=<span class="s2">&quot;$SB_OPT_FLAGS&quot;</span><span class="w"> </span>\
+<span class="w">  </span>LDFLAGS=<span class="s2">&quot;-L $SB_TMPPREFIX/lib&quot;</span><span class="w"> </span>\
+<span class="w">  </span>./configure<span class="w"> </span>\
+<span class="w">    </span>--build=%{_build}<span class="w"> </span>--host=%{_host}<span class="w"> </span>\
+<span class="w">    </span>--verbose<span class="w"> </span>\
+<span class="w">    </span>--prefix=<span class="kp">%{_prefix}</span><span class="w"> </span>--bindir=<span class="kp">%{_bindir}</span><span class="w"> </span>\
+<span class="w">    </span>--exec-prefix=%{_exec_prefix}<span class="w"> </span>\
+<span class="w">    </span>--includedir=<span class="kp">%{_includedir}</span><span class="w"> </span>--libdir=<span class="kp">%{_libdir}</span><span class="w"> </span>\
+<span class="w">    </span>--mandir=<span class="kp">%{_mandir}</span><span class="w"> </span>--infodir=<span class="kp">%{_infodir}</span>
+
+<span class="w">  </span><span class="nf">%{__make}</span><span class="w"> </span><span class="nv">%{?_smp_mflags}</span><span class="w"> </span>all
+
+<span class="w">  </span>cd<span class="w"> </span>..
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>Set up the PATH environment variable by setting the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment
+variable. This is not always needed.</p></li>
+<li><p>This package builds in the source tree
+<code class="docutils literal notranslate"><span class="pre">texane-stlink-%{stlink_version}</span></code> so enter it before building.</p></li>
+<li><p>The package is actually checked directly out from the github project and
+so it needs its <code class="docutils literal notranslate"><span class="pre">autoconf</span></code> and <code class="docutils literal notranslate"><span class="pre">automake</span></code> files generated. Invoke the
+provided script <code class="docutils literal notranslate"><span class="pre">autogen.sh</span></code></p></li>
+<li><p>If the build machine and host are not the same the build is a
+cross-compile. Update the flags for a cross-compiled build.</p></li>
+<li><p>The flags set in the environment before <code class="docutils literal notranslate"><span class="pre">configure</span></code> are various
+settings that need to be passed to customise the build. In this example
+an include path is being set to the install point of <code class="docutils literal notranslate"><span class="pre">libusb</span></code>. This
+package requires <code class="docutils literal notranslate"><span class="pre">libusb</span></code> is built before it.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">configure</span></code> command. The RTEMS Source Builder provides all the
+needed paths as macro variables. You just need to provide them to
+<code class="docutils literal notranslate"><span class="pre">configure</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span></code>. Do not use <code class="docutils literal notranslate"><span class="pre">make</span></code> directly, use the RTEMS Source
+Builder’s defined value. This value is specific to the host. A large
+number of packages need GNU make and on BSD systems this is
+<code class="docutils literal notranslate"><span class="pre">gmake</span></code>. You can optionally add the SMP flags if the packages build
+system can handle parallel building with multiple jobs. The
+<code class="docutils literal notranslate"><span class="pre">_smp_mflags</span></code> value is automatically setup for SMP hosts to match the
+number of cores the host has.</p></li>
+</ol>
+</div>
+</section>
+<section id="install">
+<h3><span class="section-number">15.5.8.4. </span>%install<a class="headerlink" href="#install" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%install</span></code> macro starts a block that continues until the next block
+macro. The install block is a series of shell commands that execute to install
+the package. You can assume the package has built correctly when this block
+starts executing.</p>
+<p>Never install the package to the actual <em>prefix</em> the package was built
+with. Always install to the RTEMS Source Builder’s temporary path defined in
+the macro variable <code class="docutils literal notranslate"><span class="pre">__tmpdir</span></code>. The RTEMS Source Builder sets up a shell
+environment variable called <code class="docutils literal notranslate"><span class="pre">SB_BUILD_ROOT</span></code> as the standard install point. Most
+packages support adding <code class="docutils literal notranslate"><span class="pre">DESTDIR=</span></code> to the <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code> command.</p>
+<p>Looking at the same example as in <a class="reference internal" href="#build"><span class="std std-ref">%build</span></a>:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="nd">%install</span>
+<span class="w">  </span>export<span class="w"> </span>PATH=<span class="s2">&quot;</span><span class="kp">%{_bindir}</span><span class="s2">:${PATH}&quot;</span><span class="w"> </span>&lt;1&gt;
+<span class="w">  </span>rm<span class="w"> </span>-rf<span class="w"> </span>$SB_BUILD_ROOT<span class="w"> </span>&lt;2&gt;
+
+<span class="w">  </span>cd<span class="w"> </span>texane-stlink-<span class="kc">%{stlink_version}</span><span class="w"> </span>&lt;3&gt;
+<span class="w">  </span><span class="nf">%{__make}</span><span class="w"> </span>DESTDIR=$SB_BUILD_ROOT<span class="w"> </span>install<span class="w"> </span>&lt;4&gt;
+
+<span class="w">  </span>cd<span class="w"> </span>..
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>Setup the PATH environment variable. This is not always needed.</p></li>
+<li><p>Clean any installed files. This makes sure the install is just what the
+package installs and not any left over files from a broken build or
+install.</p></li>
+<li><p>Enter the build directory. In this example it just happens to be the
+source directory.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code> to install the package overriding the <code class="docutils literal notranslate"><span class="pre">DESTDIR</span></code>
+make variable.</p></li>
+</ol>
+</div>
+</section>
+<section id="clean">
+<h3><span class="section-number">15.5.8.5. </span>%clean<a class="headerlink" href="#clean" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%clean</span></code> macro starts a block that continues until the next block
+macro. The clean block is a series of shell commands that execute to clean up
+after a package has been built and install. This macro is currenly not been
+used because the RTEMS Source Builder automatically cleans up.</p>
+</section>
+<section id="include">
+<h3><span class="section-number">15.5.8.6. </span>%include<a class="headerlink" href="#include" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%include</span></code> macro inline includes the specific file. The <code class="docutils literal notranslate"><span class="pre">__confdir</span></code>
+path is searched. Any relative path component of the include file is appended
+to each part of the <code class="docutils literal notranslate"><span class="pre">__configdir</span></code>. Adding an extension is optional as files
+with <code class="docutils literal notranslate"><span class="pre">.bset</span></code> and <code class="docutils literal notranslate"><span class="pre">.cfg</span></code> are automatically searched for.</p>
+<p>Inline including means the file is processed as part of the configuration at
+the point it is included. Parsing continues from the next line in the
+configuration file that contains the <code class="docutils literal notranslate"><span class="pre">%include</span></code> macro.</p>
+<p>Including files allow a kind of configuration file reuse. The outer
+configuration files provide specific information such as package version
+numbers and patches and then include a generic configuration script which
+builds the package:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%include<span class="w"> </span><span class="kp">%{_configdir}</span>/gcc-4.7-1.cfg
+</pre></div>
+</div>
+</section>
+<section id="name">
+<h3><span class="section-number">15.5.8.7. </span>%name<a class="headerlink" href="#name" title="Permalink to this heading">¶</a></h3>
+<p>The name of the package being built. The name typically contains the components
+of the package and their version number plus a revision number. For the GCC
+with Newlib configuration the name is typically:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">Name</span><span class="p">:</span><span class="w"> </span><span class="o">%</span><span class="p">{</span><span class="n">_target</span><span class="p">}</span><span class="o">-</span><span class="n">gcc</span><span class="o">-%</span><span class="p">{</span><span class="n">gcc_version</span><span class="p">}</span><span class="o">-</span><span class="n">newlib</span><span class="o">-%</span><span class="p">{</span><span class="n">newlib_version</span><span class="p">}</span><span class="o">-%</span><span class="p">{</span><span class="n">release</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="summary">
+<h3><span class="section-number">15.5.8.8. </span>%summary<a class="headerlink" href="#summary" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%summary</span></code> is a brief description of the package. It is useful when
+reporting. This information is not capture in the package anywhere. For the GCC
+with Newlib configuration the summary is typically:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="gh">Summary</span><span class="p">:</span><span class="w"> </span>GCC<span class="w"> </span>v<span class="kc">%{gcc_version}</span><span class="w"> </span>and<span class="w"> </span>Newlib<span class="w"> </span>v<span class="kc">%{newlib_version}</span><span class="w"> </span>for<span class="w"> </span>target<span class="w"> </span>%{_target}<span class="w"> </span>on<span class="w"> </span>host<span class="w"> </span>%{_host}
+</pre></div>
+</div>
+</section>
+<section id="release">
+<h3><span class="section-number">15.5.8.9. </span>%release<a class="headerlink" href="#release" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%release</span></code> is a packaging number that allows revisions of a package to
+happen where no package versions change. This value typically increases when
+the configuration building the package changes:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define release 1</span>
+</pre></div>
+</div>
+</section>
+<section id="version">
+<h3><span class="section-number">15.5.8.10. </span>%version<a class="headerlink" href="#version" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%version</span></code> macro sets the version the package. If the package is a single
+component it tracks that component’s version number. For example in the
+<code class="docutils literal notranslate"><span class="pre">libusb</span></code> configuration the <code class="docutils literal notranslate"><span class="pre">%version</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">%libusb_version</span></code>,
+however in a GCC with Newlib configuration there is no single version
+number. In this case the GCC version is used:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="gh">Version</span><span class="p">:</span><span class="w"> </span><span class="kc">%{gcc_version}</span>
+</pre></div>
+</div>
+</section>
+<section id="buildarch">
+<h3><span class="section-number">15.5.8.11. </span>%buildarch<a class="headerlink" href="#buildarch" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%buildarch</span></code> macro is set to the architecture the package contains. This
+is currently not used in the RTEMS Source Builder and may go away. This macro
+is more important in a real packaging system where the package could end up on
+the wrong architecture.</p>
+</section>
+<section id="source">
+<h3><span class="section-number">15.5.8.12. </span>%source<a class="headerlink" href="#source" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%source</span></code> macro has 3 commands that controls what it does. You can
+<code class="docutils literal notranslate"><span class="pre">set</span></code> the source files, <code class="docutils literal notranslate"><span class="pre">add</span></code> source files to a source group, and <code class="docutils literal notranslate"><span class="pre">setup</span></code>
+the source file group getting it ready to be used.</p>
+<p>Source files are source code files in tar or zip files that are unpacked,
+copied or symbolically linked into the package’s build tree. Building a package
+requires one or more dependent packages. These are typically the packages
+source code plus dependent libraries or modules. You can create any number of
+these source groups and set each of them up with a separate source group for
+each needed library or module. Each source group normally has a single tar, zip
+or repository and the <code class="docutils literal notranslate"><span class="pre">set</span></code> defines this. Some projects split the source code
+into separate tar or zip files and you install them by using the <code class="docutils literal notranslate"><span class="pre">add</span></code>
+command.</p>
+<p>The first instance of a <code class="docutils literal notranslate"><span class="pre">set</span></code> command creates the source group and sets the
+source files to be set up. Subsequent <code class="docutils literal notranslate"><span class="pre">set</span></code> commands for the same source
+group are ignored. this lets you define the standard source files and override
+them for specific releases or snapshots. To set a source file group:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>set<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/gcc-<span class="kc">%{gcc_version}</span>.tar.bz2
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The source group is <code class="docutils literal notranslate"><span class="pre">gcc</span></code>.</p></li>
+</ol>
+</div>
+<p>To add another source package to be installed into the same source tree you use
+the <code class="docutils literal notranslate"><span class="pre">add</span></code> command:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>add<span class="w"> </span>gcc<span class="w"> </span>ftp://ftp.gnu.org/gnu/gcc/gcc-<span class="kc">%{gcc_version}</span>/g++-<span class="kc">%{gcc_version}</span>.tar.bz2
+</pre></div>
+</div>
+<p>The source <code class="docutils literal notranslate"><span class="pre">setup</span></code> command can only be issued in the <code class="docutils literal notranslate"><span class="pre">%prep:</span></code> section. The
+setup is:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%source<span class="w"> </span>gcc<span class="w"> </span>setup<span class="w"> </span>-q<span class="w"> </span>-T<span class="w"> </span>-D<span class="w"> </span>-n<span class="w"> </span><span class="kc">%{name}</span>-<span class="kc">%{version}</span>
+</pre></div>
+</div>
+<p>Accepted options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-n</span></code>:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">-n</span></code> option is used to set the name of the software’s build
+directory. This is necessary only when the source archive unpacks into a
+directory named other than <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;version&gt;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-c</span></code>:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">-c</span></code> option is used to direct <code class="docutils literal notranslate"><span class="pre">%setup</span></code> to create the top-level build
+directory before unpacking the sources.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-D</span></code>:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">-D</span></code> option is used to direct <code class="docutils literal notranslate"><span class="pre">%setup</span></code> to not delete the build
+directory prior to unpacking the sources. This option is used when more than
+one source archive is to be unpacked into the build directory, normally with
+the <code class="docutils literal notranslate"><span class="pre">-b</span></code> or <code class="docutils literal notranslate"><span class="pre">-a</span></code> options.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-T</span></code>:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">-T</span></code> option is used to direct %setup to not perform the default
+unpacking of the source archive specified by the first <code class="docutils literal notranslate"><span class="pre">Source:</span></code> macro. It
+is used with the <code class="docutils literal notranslate"><span class="pre">-a</span></code> or <code class="docutils literal notranslate"><span class="pre">-b</span></code> options.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;n&gt;</span></code>:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">-b</span></code> option is used to direct <code class="docutils literal notranslate"><span class="pre">%setup</span></code> to unpack the source archive
+specified on the nth <code class="docutils literal notranslate"><span class="pre">Source:</span></code> macro line before changing directory into
+the build directory.</p>
+</dd>
+</dl>
+</section>
+<section id="patch">
+<h3><span class="section-number">15.5.8.13. </span>%patch<a class="headerlink" href="#patch" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%patch</span></code> macro has the same 3 command as the <code class="docutils literal notranslate"><span class="pre">%source</span></code> command however
+the <code class="docutils literal notranslate"><span class="pre">set</span></code> commands is not really that useful with the <code class="docutils literal notranslate"><span class="pre">%patch</span></code> command. You
+add patches with the <code class="docutils literal notranslate"><span class="pre">add</span></code> command and <code class="docutils literal notranslate"><span class="pre">setup</span></code> applies the patches. Patch
+options can be added to each patch by placing them before the patch URL. If no
+patch option is provided the default options passed to the <code class="docutils literal notranslate"><span class="pre">setup</span></code> command
+are used. An option starts with a <code class="docutils literal notranslate"><span class="pre">-</span></code>. The <code class="docutils literal notranslate"><span class="pre">setup</span></code> command must reside
+inside the <code class="docutils literal notranslate"><span class="pre">%prep</span></code> section.</p>
+<p>Patches are grouped in a similar way to the <code class="docutils literal notranslate"><span class="pre">%source</span></code> macro so you can
+control applying a group of patches to a specific source tree.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">__patchdir</span></code> path is searched.</p>
+<p>To add a patch:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%patch<span class="w"> </span>add<span class="w"> </span>gcc<span class="w">  </span>gcc-4.7.2-rtems4.11-20121026.diff
+%patch<span class="w"> </span>add<span class="w"> </span>gcc<span class="w"> </span>-p0<span class="w">  </span>gcc-4.7.2-rtems4.11-20121101.diff
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The patch group is <code class="docutils literal notranslate"><span class="pre">gcc</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">-p0</span></code> is this specific to this patch.</p></li>
+</ol>
+</div>
+<p>Placing <code class="docutils literal notranslate"><span class="pre">%patch</span> <span class="pre">setup</span></code> in the <code class="docutils literal notranslate"><span class="pre">%prep</span></code> section will apply the groups
+patches:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">..</span><span class="w"> </span><span class="n">code</span><span class="o">-</span><span class="n">block</span><span class="o">::</span><span class="w"> </span><span class="n">spec</span>
+</pre></div>
+</div>
+<blockquote>
+<div><blockquote>
+<div><p>%patch setup gcc  -p1</p>
+</div></blockquote>
+<ol class="arabic simple">
+<li><p>The patch group is <code class="docutils literal notranslate"><span class="pre">gcc</span></code>.</p></li>
+<li><p>The default option used to apply the patch is <code class="docutils literal notranslate"><span class="pre">-p1</span></code>.</p></li>
+</ol>
+</div></blockquote>
+</section>
+<section id="hash">
+<h3><span class="section-number">15.5.8.14. </span>%hash<a class="headerlink" href="#hash" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%hash</span></code> macro requires 3 arguments and defines a checksum for a specific
+file. The checksum is not applied until the file is checked before downloading
+and once downloaded. A patch or source file that does not have a hash defined
+generates a warning.</p>
+<p>A file to be checksummed must be unique in the source and patch directories.
+The basename of the file is used as the key for the hash.</p>
+<p>The hash algorthim can be <code class="docutils literal notranslate"><span class="pre">md5</span></code>, <code class="docutils literal notranslate"><span class="pre">sha1</span></code>, <code class="docutils literal notranslate"><span class="pre">sha224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sha384</span></code>, and <code class="docutils literal notranslate"><span class="pre">sha512</span></code> and we typically use <code class="docutils literal notranslate"><span class="pre">md5</span></code>.</p>
+<p>To add a hash:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%hash<span class="w"> </span>md5<span class="w"> </span>&lt;1&gt;<span class="w"> </span>net-snmp-<span class="kc">%{net_snmp_version}</span>.tar.gz<span class="w"> </span>&lt;2&gt;<span class="w"> </span>7db683faba037249837b226f64d566d4<span class="w"> </span>&lt;3&gt;
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The type of checksum.</p></li>
+<li><p>The file to checksum. It can contain macros that are expanded for you.</p></li>
+<li><p>The MD5 hash for the Net-SNMP file <code class="docutils literal notranslate"><span class="pre">net-snmp-5.7.2.1.tar.gz</span></code>.</p></li>
+</ol>
+</div>
+<p>Do not include a path with the file name. Only the basename is required. Files
+can be searched for from a number of places and having a path conponent would
+create confusion. This does mean files with hashes must be unique.</p>
+<p>Downloading off repositories such as git and cvs cannot be checksummed. It is
+assumed those protocols and tools manage the state of the files.</p>
+</section>
+<section id="echo">
+<h3><span class="section-number">15.5.8.15. </span>%echo<a class="headerlink" href="#echo" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%echo</span></code> macro outputs the following string to stdout. This can also be used
+as <code class="docutils literal notranslate"><span class="pre">%{echo:</span> <span class="pre">message}</span></code>.</p>
+</section>
+<section id="warning">
+<h3><span class="section-number">15.5.8.16. </span>%warning<a class="headerlink" href="#warning" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%warning</span></code> macro outputs the following string as a warning. This can also
+be used as <code class="docutils literal notranslate"><span class="pre">%{warning:</span> <span class="pre">message}</span></code>.</p>
+</section>
+<section id="error">
+<h3><span class="section-number">15.5.8.17. </span>%error<a class="headerlink" href="#error" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%error</span></code> macro outputs the follow string as an error and exits the RTEMS
+Source Builder. This can also be used as <code class="docutils literal notranslate"><span class="pre">%{error:</span> <span class="pre">message}</span></code>.</p>
+</section>
+<section id="select">
+<h3><span class="section-number">15.5.8.18. </span>%select<a class="headerlink" href="#select" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%select</span></code> macro selects the map specified. If there is no map no error or
+warning is generated. Macro maps provide a simple way for a user to override
+the settings in a configuration file without having to edit it. The changes are
+recorded in the build report so they can be traced.</p>
+<p>Configurations use different maps so macro overrides can target a specific
+package.</p>
+<p>The default map is <code class="docutils literal notranslate"><span class="pre">global</span></code>:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span>%select<span class="w"> </span>gcc-4.8-snapshot<span class="w"> </span>&lt;1&gt;
+<span class="cp">%define one_plus_one 2 &lt;2&gt;</span>
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The map switches to <code class="docutils literal notranslate"><span class="pre">gcc-4.8-snapshot</span></code>. Any overrides in this map will
+be used.</p></li>
+<li><p>Defining macros only updates the <code class="docutils literal notranslate"><span class="pre">global</span></code> map and not the selected map.</p></li>
+</ol>
+</div>
+</section>
+<section id="define">
+<h3><span class="section-number">15.5.8.19. </span>%define<a class="headerlink" href="#define" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%define</span></code> macro defines a new macro or updates an existing one. If no
+value is given it is assumed to be <code class="docutils literal notranslate"><span class="pre">1</span></code>:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define foo bar</span>
+<span class="cp">%define one_plus_one 2</span>
+<span class="cp">%define one &lt;1&gt;</span>
+</pre></div>
+</div>
+<div class="topic">
+<p class="topic-title">Items:</p>
+<ol class="arabic simple">
+<li><p>The macro _one_ is set to 1.</p></li>
+</ol>
+</div>
+</section>
+<section id="undefine">
+<h3><span class="section-number">15.5.8.20. </span>%undefine<a class="headerlink" href="#undefine" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%undefine</span></code> macro removes a macro if it exists. Any further references to
+it will result in an undefine macro error.</p>
+</section>
+<section id="if">
+<h3><span class="section-number">15.5.8.21. </span>%if<a class="headerlink" href="#if" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%if</span></code> macro starts a conditional logic block that can optionally have a
+<em>else</em> section. A test follows this macro and can have the following operators:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>%{}</strong></p></td>
+<td><p>Check the macro is set or <em>true</em>, ie non-zero:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%if</span> ${foo}
+<span class="w"> </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes,<span class="w"> </span>must<span class="w"> </span>not<span class="w"> </span>be<span class="w"> </span>empty<span class="w"> </span>or<span class="w"> </span>is<span class="w"> </span>non-zero
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails,<span class="w"> </span>must<span class="w"> </span>be<span class="w"> </span>empty<span class="w"> </span>or<span class="w"> </span>zero
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>!</strong></p></td>
+<td><p>The <em>not</em> operator inverts the test of the macro:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%if</span> ! ${foo}
+<span class="w"> </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes,<span class="w"> </span>must<span class="w"> </span>be<span class="w"> </span>empty<span class="w"> </span>or<span class="w"> </span>zero
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails,<span class="w"> </span>must<span class="w"> </span>not<span class="w"> </span>be<span class="w"> </span>empty<span class="w"> </span>or<span class="w"> </span>is<span class="w"> </span>non-zero
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>==</strong></p></td>
+<td><p>The left hand size must equal the right hand side. For example:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%define one 1</span>
+<span class="cp">%if</span> ${one} == 1
+<span class="w"> </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+<p>You can also check to see if a macro is empty:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%if</span> ${nothing} == %{nil}
+<span class="w"> </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>!=</strong></p></td>
+<td><p>The left hand size does not equal the right hand side. For example:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># Check a value not being equal.</span>
+<span class="c">#</span>
+<span class="cp">%define one 1</span>
+<span class="cp">%if</span> ${one} != 2
+<span class="w"> </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails
+<span class="cp">%endif</span>
+<span class="c">#</span>
+<span class="c"># Check if a macro is set.</span>
+<span class="c">#</span>
+<span class="cp">%if</span> ${something} != %{nil}
+<span class="w">  </span>%warning<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>passes
+<span class="cp">%else</span>
+<span class="w"> </span>%error<span class="w"> </span>The<span class="w"> </span>test<span class="w"> </span>fails
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>&gt;</strong></p></td>
+<td><p>The left hand side is numerically greater than the right hand side.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>&gt;</strong></p></td>
+<td><p>The left hand side is numerically greater than or equal to the
+right hand side.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>&lt;</strong></p></td>
+<td><p>The left hand side is numerically less than the right hand side.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>&lt;=</strong></p></td>
+<td><p>The left hand side is numerically less than or equal to the
+right hand side.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ifn">
+<h3><span class="section-number">15.5.8.22. </span>%ifn<a class="headerlink" href="#ifn" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%ifn</span></code> macro inverts the normal <code class="docutils literal notranslate"><span class="pre">%if</span></code> logic. It avoids needing to provide
+empty <em>if</em> blocks followed by <em>else</em> blocks. It is useful when checking if a
+macro is defined:</p>
+<div class="highlight-spec notranslate"><div class="highlight"><pre><span></span><span class="cp">%if</span>n %{defined foo}
+<span class="w"> </span><span class="cp">%define foo bar</span>
+<span class="cp">%endif</span>
+</pre></div>
+</div>
+</section>
+<section id="ifarch">
+<h3><span class="section-number">15.5.8.23. </span>%ifarch<a class="headerlink" href="#ifarch" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%ifarch</span></code> is a short cut for <code class="docutils literal notranslate"><span class="pre">%if</span> <span class="pre">%{_arch}</span> <span class="pre">==</span> <span class="pre">i386</span></code>. Currently not used.</p>
+</section>
+<section id="ifnarch">
+<h3><span class="section-number">15.5.8.24. </span>%ifnarch<a class="headerlink" href="#ifnarch" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%ifnarch</span></code> is a short cut for <code class="docutils literal notranslate"><span class="pre">%if</span> <span class="pre">%{_arch}</span> <span class="pre">!=</span> <span class="pre">i386</span></code>. Currently not
+used.</p>
+</section>
+<section id="ifos">
+<h3><span class="section-number">15.5.8.25. </span>%ifos<a class="headerlink" href="#ifos" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%ifos</span></code> is a short cut for <code class="docutils literal notranslate"><span class="pre">%if</span> <span class="pre">%{_os}</span> <span class="pre">!=</span> <span class="pre">mingw32</span></code>. It allows
+conditional support for various operating system differences when building
+packages.</p>
+</section>
+<section id="else">
+<h3><span class="section-number">15.5.8.26. </span>%else<a class="headerlink" href="#else" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%else</span></code> macro starts the conditional <em>else</em> block.</p>
+</section>
+<section id="endfi">
+<h3><span class="section-number">15.5.8.27. </span>%endfi<a class="headerlink" href="#endfi" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%endif</span></code> macro ends a conditional logic block.</p>
+</section>
+<section id="bconf-with">
+<h3><span class="section-number">15.5.8.28. </span>%bconf_with<a class="headerlink" href="#bconf-with" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%bconf_with</span></code> macro provides a way to test if the user has passed a
+specific option on the command line with the <code class="docutils literal notranslate"><span class="pre">--with-&lt;label&gt;</span></code> option.</p>
+</section>
+<section id="bconf-without">
+<h3><span class="section-number">15.5.8.29. </span>%bconf_without<a class="headerlink" href="#bconf-without" title="Permalink to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%bconf_without</span></code> macro provides a way to test if the user has passed a
+specific option on the command line with the <code class="docutils literal notranslate"><span class="pre">--without-&lt;label&gt;</span></code> option.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="commands.html" class="btn btn-neutral float-right" title="15.6. Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="third-party-packages.html" class="btn btn-neutral float-left" title="15.4. Third-Party Packages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

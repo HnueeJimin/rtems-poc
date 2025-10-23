@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Expected results &mdash; RTEMS SMP Software Review Plan 9 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="8. Review process" href="review_process.html" />
+    <link rel="prev" title="6. Review objectives" href="review_objectives.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS SMP Software Review Plan
+          </a>
+              <div class="version">
+                9
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_title_and_project.html">4. Review title and project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference_documents.html">5. Reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_objectives.html">6. Review objectives</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Expected results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#self-assessment">7.1. Self-assessment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#task-1">7.1.1. Task 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-2">7.1.2. Task 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-3">7.1.3. Task 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-4">7.1.4. Task 4</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="review_process.html">8. Review process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_schedule.html">9. Review schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_subject_review.html">10. Documentation subject to review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">11. Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logistics.html">12. Logistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_rid_form.html">13. Annex - RID form</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">14. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS SMP Software Review Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">7. </span>Expected results</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/expected_results.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="expected-results">
+<h1><span class="section-number">7. </span>Expected results<a class="headerlink" href="#expected-results" title="Permalink to this headline"></a></h1>
+<p>The review success criteria shall be:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Review objectives are met</p></li>
+<li><p>Actions agreed to be closed have been closed</p></li>
+<li><p>Reviews Items Discrepancy (RIDs) have been discussed, clarified, agreed or action items associated to it.</p></li>
+</ul>
+</div></blockquote>
+<p>The review conclusions could be:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Successful</strong>: review success criteria have been met. Authorisation to proceed with next life cycle phase is granted</p></li>
+<li><p><strong>Successful with rework to be done</strong>: review success criteria have been partially met. There are pending corrections.
+Corrections are to be done according to actions agreed. Authorisation to proceed with next life cycle phase is granted.
+Dates for closure of open actions are agreed in the review.</p></li>
+<li><p><strong>Not successful</strong>: review success criteria have not been met. Documents to be baseline at the review cannot be baseline.
+Authorisation to proceed with next life cycle phase is not granted.</p></li>
+</ul>
+</div></blockquote>
+<p>The expected results of the FR review are:</p>
+<ul class="simple">
+<li><p>The Qualification Toolchain documents and current software were reviewed and accepted as in a good status by ESA</p></li>
+<li><p>The QDP produced - approved FR artifact available via a dedicated project web-site hosted on gitlab.esa.int</p></li>
+<li><p>The Qualification Toolchain Test platform modules are correct and capable of running apllications/tests</p></li>
+<li><p>The work in formal methods artifacts was analysed and agreed</p></li>
+<li><p>The porting the RVS-3000 application to RTEMS SMP, with current QDP and test the application, using the Qualification Toolchain Test platforms was analysed and agreed.</p></li>
+<li><p>The known unsolved issues which can have major impacts were reviewed</p></li>
+<li><p>Ready to close the project</p></li>
+</ul>
+<section id="self-assessment">
+<h2><span class="section-number">7.1. </span>Self-assessment<a class="headerlink" href="#self-assessment" title="Permalink to this headline"></a></h2>
+<p>For each Task, the following activities were set for the FR.
+All tasks are marked as [x], meaning they are concluded.</p>
+<section id="task-1">
+<h3><span class="section-number">7.1.1. </span>Task 1<a class="headerlink" href="#task-1" title="Permalink to this headline"></a></h3>
+<ul class="simple">
+<li><p>[x] Implement functionality to allow RTEMS qualification (by end users) in the QDP</p></li>
+<li><p>[x] Correct SRS/ICD validation table</p></li>
+<li><p>[x] Correct Requirements to Design and Design to Code traceability</p></li>
+<li><p>[x] Correct performance specification and tests processing</p></li>
+<li><p>[x] Add versioning to the SDD</p></li>
+</ul>
+</section>
+<section id="task-2">
+<h3><span class="section-number">7.1.2. </span>Task 2<a class="headerlink" href="#task-2" title="Permalink to this headline"></a></h3>
+<ul class="simple">
+<li><p>[x] Get code coverage from 99% to 100% on gr740/smp.</p></li>
+<li><p>[x] ESA to provide code coverage from hardware</p></li>
+<li><p>[x] Get branch coverage from 93% to 100% gr740/smp.</p></li>
+<li><p>[x] Add justification for not 100% coverage on gr712rc/smp to SVR/SPAMR.</p></li>
+<li><p>[x] Finalize specification so that</p>
+<ul>
+<li><p>every interface of the pre-qualified feature set is specified and validated, and</p></li>
+<li><p>every interface not included in the pre-qualified feature set is marked as such with a constraint.</p></li>
+</ul>
+</li>
+<li><p>[x] Review code metrics, fix code or add a justification to the SPAMR.</p></li>
+<li><p>[x] Review Coverity findings, fix code or add a justification to the SPAMR.</p></li>
+<li><p>[x] CLANG Static Analyzer: fix one possible NULL-pointer or add a justification to the SPAMR.</p></li>
+<li><p>[x] Five open RTEMS tickets must be closed or explained in SPAMR.</p>
+<ul>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/3963">https://devel.rtems.org/ticket/3963</a></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4019">https://devel.rtems.org/ticket/4019</a></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4322">https://devel.rtems.org/ticket/4322</a></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4356">https://devel.rtems.org/ticket/4356</a></p></li>
+<li><p><a class="reference external" href="https://devel.rtems.org/ticket/4459">https://devel.rtems.org/ticket/4459</a></p></li>
+</ul>
+</li>
+<li><p>[x] CppCheck: fix one <code class="docutils literal notranslate"><span class="pre">prinf()</span></code> format error (SPAMR).</p></li>
+<li><p>[x] Specify and implement performance scenarios: #743.</p></li>
+<li><p>[x] Finalize ICD.</p></li>
+<li><p>[x] Finalize SRS.</p></li>
+<li><p>[x] Finalize SDD.</p></li>
+<li><p>[x] Finalize SVR.</p></li>
+<li><p>[x] Finalize SPAMR.</p></li>
+</ul>
+</section>
+<section id="task-3">
+<h3><span class="section-number">7.1.3. </span>Task 3<a class="headerlink" href="#task-3" title="Permalink to this headline"></a></h3>
+<ul class="simple">
+<li><p>[x] Finish Off Event Manager (conclusion - #576) see also RID #753</p></li>
+<li><p>[x] Thread Q Challenge (conclusion - #667)</p></li>
+<li><p>[x] Integration into RTEMS 6 workflow (#642)</p></li>
+</ul>
+</section>
+<section id="task-4">
+<h3><span class="section-number">7.1.4. </span>Task 4<a class="headerlink" href="#task-4" title="Permalink to this headline"></a></h3>
+<ul class="simple">
+<li><p>[x] Run the QDP qualification test-suite on GR712 qualification target</p></li>
+<li><p>[x] TN AP3-402: Report of the outcome of the porting activity (final version)</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="review_objectives.html" class="btn btn-neutral float-left" title="6. Review objectives" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="review_process.html" class="btn btn-neutral float-right" title="8. Review process" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

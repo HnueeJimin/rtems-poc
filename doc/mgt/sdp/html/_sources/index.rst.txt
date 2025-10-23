@@ -1,0 +1,152 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+.. include:: ../../common/git-hash.rst
+
+Software Development Plan
+*************************
+
+.. topic:: Identification, Copyrights and License
+
+    | © 2021 EDISOFT
+
+    .. include:: ../../common/license.rst
+
+.. list-table::
+    :widths: 12, 15, 20, 20, 48
+    :header-rows: 1
+    :class: longtable
+
+    * - Release
+      - Git hash
+      - Date
+      - Status
+      - Changes
+    * - 01
+      - 82dd6d9
+      - Jul 29, 2019 
+      - Replaced
+      - Initial version of the RTEMS Software Development Plan.
+    * - 02
+      - b2d86d4
+      - Sep 23, 2019
+      - Replaced
+      - Implementation of SRR RIDs: 27, 28, 29, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63 and 65. Reviewed to incorporate the Technical Note about Agile implementation. New ECSS-E40 compliance matrix from the Task 2 Technical Note.
+    * - 03
+      - b24fff0b
+      - Mar 23, 2020
+      - Replaced
+      - Implementation of PDR RIDs: PDR-MF-32, PDR-MF-20, PDR-MF-24, PDR-MF-01, PDR-MF-08, PDR-TT-03, PDR-TT-05, PDR-MV-18, PDR-MV-03, PDR-MV-02, PDR-MF-19
+    * - 04
+      - f78440bf
+      - Jun 23, 2020
+      - Replaced
+      - Implementation of RIDs:
+
+            * SRR-MF-28 #455
+            * PDR-MF-26 #241
+            * SRR-MF-32 #456
+            * Task 1: Adjust documentation due to the removal of Doorstop #477
+            * PDR-MF-06: #225
+    * - 05
+      - b622afa0
+      - Oct 19, 2020
+      - Replaced
+      - Implementation of RIDs:
+
+            * To be hired staff not updated #501
+            * Verification of software unit testing is not in scope of Cat C. / Cat D #506
+            * Comment not adequate #505
+            * ISVV is not in scope of Cat C / Cat. D #504
+            * Comment not adequate #503
+            * Comment from ESA not understood? #502
+            * Update document to be inline with the new updates of the project (including planning)
+    * - 06
+      - 1bb2526d
+      - Jan 07, 2021
+      - Replaced
+      - Applied the following changes:
+
+          * Update license according with issue
+            `#572 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/572>`_
+          * Add clarification in Annex E about the verification activities, according with issue
+            `#225 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/225>`_
+    * - 07
+      - d322b133
+      - Jun 24, 2021
+      - Replaced
+      - Applied the following changes:
+
+          * Updates due to project changes
+          * RID CDR-MV-08:
+            `#653 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/653>`_
+          * Correct finding
+            `#671 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/671>`_
+    * - 08
+      - |GitHash|
+      - |today|
+      - Approved
+      - Applied the following changes:
+
+          * RID CDR-MV-08: Section "9.3 Reviews Synchronisation" removed. Added explanation for changes on life cycle software process.
+            `#653 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues/653>`_
+          * Fig. 4.1: Gantt diagram updated
+          * Table 4.1: Reviews and Milestones updated
+
+.. comment-closed
+.. (Andrew Butterfield) date above needs fixing
+.. (Manuel Coutinho) done
+
+
+.. list-table::
+    :header-rows: 1
+    :widths: 20, 25 , 15, 40
+
+    * - 
+      - Name
+      - Company
+      - Signature
+
+    * - Written by
+      - Helder Silva
+      - EDISOFT
+      - 
+    * - Verified by
+      - Rute Mateus
+      - EDISOFT
+      - 
+    * - Approved by
+      - Nuno Ramos
+      - EDISOFT
+      - 
+
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30, 30 , 40
+
+    * - 
+      - Name
+      - Signature (if necessary)
+
+    * - Approved by customer (if necessary)
+      -
+      -
+
+
+.. toctree::
+    :maxdepth: 5
+    :numbered:
+
+    introduction
+    appl-ref-docs
+    glossary
+    software_management_approach
+    software_development_approach
+    annex_a
+    annex_b
+    annex_c
+    annex_d
+    annex_e
+    zreferences

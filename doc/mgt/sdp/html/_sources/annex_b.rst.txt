@@ -1,0 +1,393 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Annex B – Coding standard
+*************************
+
+This section describes the coding standard for RTEMS and the qualification toolchain.
+
+RTEMS source code
+=================
+
+The RTEMS is source code being produced for more than 30 years, following several Software Coding Standards over the time.
+It is not feasible to ask the RTEMS community to change RTEMS code to cope with a coding standard, specially in code that has many years and has been proven to be correctly functioning.
+For that reason, the RTEMS SMP project will not impose any Software Coding Standards to RTEMS.
+Nevertheless Static Analyzers will be run and the report will be provided, being up to the RTEMS community to decide whether or not to correct the findings of static analyzers in RTEMS.
+
+Qualification toolchain source code
+===================================
+
+This section contains the SCS for code written in python language. The following rules are verified using the Flake8 tool.
+
+.. 3 tools: Pylint, Pychecker, Pyflakes. None give a set of rules. PIP8 itself is not written as rules. How to associate an error message to the rule being violated?
+.. Another tool: Flake8 -> this one gives the set of rules verified.
+
+**Rule FLAKE8-E101**
+
+Indentation has has both tabs and spaces in it. Programmers should use either tabs or spaces, but not both.
+
+**Rule FLAKE8-E111**
+
+Code shall have an indentation by a multiple of four.
+
+**Rule FLAKE8-E112**
+
+Code shall be correctly indented.
+
+**Rule FLAKE8-E113**
+
+A line is indented when it shouldn’t be. Usually this will mean that multiple lines need to be indented at the same level.
+
+**Rule FLAKE8-E114**
+
+Comment indentation should be a multiple of four.
+
+**Rule FLAKE8-E115**
+
+An indented block comment was expected but a non-indented block comment was found instead.
+
+**Rule FLAKE8-E116**
+
+Comments should be indented relative to the code in the block they are in.
+
+**Rule FLAKE8-E121**
+
+A line is less indented than it should be for hanging indents.
+
+**Rule FLAKE8-E122**
+
+A continuation line is not indented as far as it should be or is indented too far.
+
+**Rule FLAKE8-E123**
+
+Closing brackets should match the same indentation level of the line that their opening bracket started on.
+
+**Rule FLAKE8-E124**
+
+Closing brackets should match the indentation of the opening bracket.
+
+**Rule FLAKE8-E125**
+
+Continuation lines should not be indented at the same level as the next logical line. Instead, they should be indented to one more level so as to distinguish them from the next line.
+
+**Rule FLAKE8-E126**
+
+A continuation line is indented farther than it should be for a hanging indent.
+
+**Rule FLAKE8-E127**
+
+A continuation line is indented farther than it should be for a visual indent.
+
+**Rule FLAKE8-E128**
+
+A continuation line is under-indented for a visual indentation.
+
+**Rule FLAKE8-E129**
+
+A visual indented line has the same indentation as the next logical line. This can make it hard to read.
+
+**Rule FLAKE8-E131**
+
+A continuation line is unaligned for hanging indent.
+
+**Rule FLAKE8-E133**
+
+A closing bracket is missing indentation. This error only occurs if the --hang-closing flag is used, switching the default behavior of closing brackets so that they require hanging indents.
+
+**Rule FLAKE8-E201**
+
+Open parentheses should not have any space before or after them.
+
+**Rule FLAKE8-E202**
+
+Closing parentheses should not have any before after them.
+
+**Rule FLAKE8-E203**
+
+Colons should not have any space before them.
+
+**Rule FLAKE8-E211**
+
+Open parentheses should not have any space before or after them.
+
+**Rule FLAKE8-E221**
+
+There should be only one space before an operator.
+
+**Rule FLAKE8-E222**
+
+There should be only one space after an operator.
+
+**Rule FLAKE8-E223**
+
+There should be only one space before or after operators.
+
+**Rule FLAKE8-E224**
+
+There should be only one space before or after operators.
+
+**Rule FLAKE8-E225**
+
+There should be one space before and after all operators.
+
+**Rule FLAKE8-E226**
+
+There should be one space before and after an arithmetic operator (\+, \-, \/, and \*).
+
+**Rule FLAKE8-E227**
+
+There should be one space before and after bitwise and shift operators (\<\<, \>\>, \&, \|, \^).
+
+**Rule FLAKE8-E228**
+
+The modulo operator (%) should have whitespace on either side of it.
+
+**Rule FLAKE8-E231**
+
+There should be whitespace after the characters \,, \;, and \:.
+
+**Rule FLAKE8-E241**
+
+There should be only one space after the , character.
+
+**Rule FLAKE8-E242**
+
+There should be only one tab after the , character.
+
+**Rule FLAKE8-E251**
+
+There should be no spaces before or after the = in a function definition.
+
+**Rule FLAKE8-E261**
+
+Inline comments should have two spaces before them. Often programmers will only include one space, which will trigger this warning.
+
+**Rule FLAKE8-E262**
+
+Inline comments should have one space before the pound sign (#) and the comment itself.
+
+**Rule FLAKE8-E265**
+
+Block comments should have one space before the pound sign (#) and the comment itself.
+
+**Rule FLAKE8-E266**
+
+There should be only one leading # for a block comment.
+
+**Rule FLAKE8-E271**
+
+There should be only one space after a keyword.
+
+**Rule FLAKE8-E272**
+
+There should be only one space before a keyword.
+
+**Rule FLAKE8-E273**
+
+There should be only one space after a keyword.
+
+**Rule FLAKE8-E274**
+
+There should be only one space before a keyword.
+
+**Rule FLAKE8-E275**
+
+There should be one space after keywords.
+
+**Rule FLAKE8-E301**
+
+One blank line is expected between the methods of a class.
+
+**Rule FLAKE8-E302**
+
+Two blank lines are expected between functions and classes.
+
+**Rule FLAKE8-E303**
+
+Two blank lines are expected between functions and classes and one blank line is expected between methods of a class.
+
+**Rule FLAKE8-E304**
+
+There should be no blank lines between a function decorator and the function it is decorating.
+
+**Rule FLAKE8-E305**
+
+Functions and classes should have two blank lines after them, separating them from other functions and classes.
+
+**Rule FLAKE8-E401**
+
+Imports from different modules should occur on different lines.
+
+**Rule FLAKE8-E402**
+
+All module level imports should be at the top of the file. This means that there should be no statements in between module level imports.
+
+**Rule FLAKE8-E501**
+
+Line lengths are recommended to be no greater than 79 characters. The reasoning for this comes from PEP8 itself:
+
+**Rule FLAKE8-E502**
+
+There is no need for backslashes between brackets.
+
+**Rule FLAKE8-E701**
+
+Multiple statements should be on their own separate lines. This improves readability.
+
+**Rule FLAKE8-E702**
+
+Multiple statements should not be on the same line separated by a semicolon. They should be on their own separate lines
+
+**Rule FLAKE8-E703**
+
+Unlike programming languages like Java and C#, statements in Python do not need to end with a semicolon. They can be removed.
+
+**Rule FLAKE8-E704**
+
+Multiple statements of a function definition should be on their own separate lines.
+
+**Rule FLAKE8-E711**
+
+Comparisons to the singleton objects, like True, False, and None, should be done with identity, not equality. Use “is” or “is not”
+
+**Rule FLAKE8-E712**
+
+When comparing a variable to True, you should use the form if x is True or simply if x. The most common incorrect form is if x == True.
+
+**Rule FLAKE8-E713**
+
+Tests for membership should use the form x not in the_list rather than not x in the_list. The former example is simply more readable.
+
+**Rule FLAKE8-E714**
+
+Tests for object identity should use the form x is not None rather than not x is None. The former example is simply more readable.
+
+**Rule FLAKE8-E721**
+
+A object should be be compared to a type by using isinstance. This is because isinstance can handle subclasses as well.
+
+**Rule FLAKE8-E731**
+
+Lambdas should not be assigned to a variable. Instead, they should be defined as functions.
+
+The primary reason for this is debugging. Lambdas show as <lambda> in tracebacks, where functions will display the function’s name.
+
+**Rule FLAKE8-E741**
+
+Variables named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.
+
+Change the names of these variables to something more descriptive.
+
+**Rule FLAKE8-E742**
+
+Classes named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.
+
+Change the names of these classes to something more descriptive.
+
+**Rule FLAKE8-E743**
+
+Functions named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.
+
+Change the names of these functions to something more descriptive.
+
+**Rule FLAKE8-W191**
+
+Indentation has tabs when only spaces are expected. Change all tabs to spaces.
+
+**Rule FLAKE8-W291**
+
+There should be no whitespace after the final character in a line.
+
+**Rule FLAKE8-W292**
+
+Files should end with a newline.
+
+**Rule FLAKE8-W293**
+
+Blank lines should not contain any tabs or spaces.
+
+**Rule FLAKE8-W391**
+
+There should be one, and only one, blank line at the end of each file. This warning will occur when there are zero, two, or more than two blank lines.
+
+**Rule FLAKE8-W503**
+
+Line breaks should occur after the binary operator to keep all variable names aligned.
+
+**Rule FLAKE8-W504**
+
+Line breaks should occur before the binary operator to keep all operators aligned.
+
+**Rule FLAKE8-W601**
+
+.has_key() was deprecated in Python 2. It is recommended to use the in operator instead.
+
+**Rule FLAKE8-W602**
+
+The raise Exception, message form of raising exceptions is deprecated. Use the new form.
+
+**Rule FLAKE8-W603**
+
+<> has been deprecated and removed in Python 3. Replace instances of <> with !=.
+
+**Rule FLAKE8-W604**
+
+Backticks were deprecated and removed in Python 3. Use the built-in function repr() instead.
+
+**Rule FLAKE8-W605**
+
+As of Python 3.6, a backslash-character pair that is not a valid escape sequence now generates a DeprecationWarning. Although this will eventually become a SyntaxError, that will not be for several Python releases.
+
+**Rule FLAKE8-F401**
+
+A module has been imported but is not used anywhere in the file. The module should either be used or the import should be removed.
+
+**Rule FLAKE8-F402**
+
+Loop variables should not redefine the name of modules that are imported.
+
+**Rule FLAKE8-F403**
+
+from module import * is discouraged because the programmer often won’t know where an imported object is defined. The imported module, class, or function should be explicitly defined.
+
+**Rule FLAKE8-F404**
+
+Imports from \_\_future\_\_ should be the first imports in a file.
+
+**Rule FLAKE8-F405**
+
+This warning occurs in conjunction with issue F403, \"from module import \*\"
+used. It means that the variable name could be undefined, but flake8
+cannot be sure because it also could also be imported in the star imports.
+
+Confirm that the variable is defined in the star imports. If it is, explicitly
+import it instead of importing \*. If not, then define the variable.
+
+**Rule FLAKE8-F811**
+
+A module has been imported twice, and the original import is unused. One of the imports should be removed and you should ensure that it is being used in the file.
+
+**Rule FLAKE8-F812**
+
+A list comprehension is using the same name as another variable defined in the module. Either change the variable name in the list comprehension or change it in the module.
+
+**Rule FLAKE8-F821**
+
+The variable name is not defined where it is used. Define it.
+
+**Rule FLAKE8-F822**
+
+An undefined module was specified in the \_\_all\_\_ list. Ensure that it is specified in your file or remove the variable from \_\_all\_\_.
+
+**Rule FLAKE8-F823**
+
+Local variables should be defined before the are referenced.
+
+**Rule FLAKE8-F831**
+
+Two or more parameters in a function definition have the same name. All names in the function definition should be distinct.
+
+**Rule FLAKE8-F841**
+
+A local variable in your function was defined but is not being used. This local variable should be removed.

@@ -1,0 +1,184 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Annex E - Software verification plan (SVerP)
+********************************************
+
+This annex contains the SVerP (Software verification plan) content.
+
+
+Software verification process overview
+======================================
+
+General
+-------
+
+The SVerP describes the approach and organization of the software verification activities. This includes the degree of independence of the verification activities.
+
+Organization
+------------
+
+The verification process requires the intervention of various stakeholders, including stakeholders from EDISOFT and EB. In general terms, the verification of the 
+engineering activities (e.g. Requirement Standard, Design Standard, Code Standard, Code coverage) is performed by EB while the verification of the process related
+activities (e.g. SPR tracking, higher level items are traced to lower level items, check that all envisaged verification's are performed and reported) is performed by EDISOFT.
+
+There is no level of independence envisaged for neither activity. That is, the same person that creates/maintains the requirements/code could be also the same
+person that creates the validation tests and/or verifies the code coverage metrics.
+
+Master Schedule
+---------------
+
+The master schedule is presented in section :numref:`%s <section_Master_schedule>`.
+
+Resource Summary
+----------------
+
+The main actors are described in section :numref:`%s <section_staffing_plan>`. 
+
+Responsibilities
+----------------
+
+Part of the responsibilities are described in table :numref:`%s <table_VerificationProcess>`. Furthermore, EDISOFT is responsible for the overall 
+Verification Report. EDISOFT is responsible for the process verification. For example:
+
+  - Performing the QA activities in the deliverables
+
+  - Verify that the traceability tables are complete (that is, that every higher level item is traced to at least one lower level item)
+
+  - Verify that inspections/analysis were done
+
+  - Verify that the inspections/analysis are more recent than the items being verified
+
+  - Verify that ECSS requirements were verified for the current version
+
+  - Verify that SRD requirements were verified for the current version
+
+  - Verify that the requirement standards reported violations have been justified
+
+  - Verify that the design standards reported violations have been justified
+
+  - Verify that the coding standards tool reported violations have been justified
+
+  - Verify that the C code coverage report is inline with the expected 100% statement and decision coverage and if not there is a corresponding justification
+
+  - Verify that the Assembly code coverage report (generated manually or by external tool) is inline with the expected 100% statement and decision coverage 
+
+The manual engineering verification activities related solely to RTEMS are performed by Embedded Brains. These engineering activities include (at least):
+
+  - verification of the source code and design according to the source code standard and design standard. 
+
+  - verification of the requirements according to the requirement standard. 
+
+  - verification of the code coverage according to the defined metrics
+
+  - verification of the source code according to the quality metrics defined in the SPAP and RTEMS Software Engineering Manual of the RTEMS Project.
+
+  - verification of the requirements. That is, creating validation tests and/or performing the respective verification by inspection/analysis/review of design/etc. This includes the respective documentation (SVS).
+
+  - verification of the interfaces. That is, creation of the integration tests and respective documentation (SUITP) according to the plan
+
+  - verification of the source code. That is, creation of the unit tests and respective documentation (SUITP) according to the plan
+
+These verifications include producing the justifications for the violations to respective standard.
+
+The manual engineering verification activities related solely to the Qualification toolchain are performed by EDISOFT. These engineering activities include (at least):
+
+  - verification of the source code and design according to the source code standard and design standard
+
+  - verification of the requirements according to the requirement standard
+
+  - verification of the code coverage according to the defined metrics
+
+  - verification of the source code according to the quality metrics defined in the SPAP
+
+  - verification of the requirements. That is, creating validation tests and/or performing the respective verifications by inspection/analysis/review of design/etc. This includes the respective documentation (SVS)
+
+  - verification of the source code. That is, creation of the unit tests and respective documentation (SUITP) according to the plan
+
+
+Identification of risks and level of independence
+-------------------------------------------------
+
+The level of independence is appropriate for the components developed in CAT-B-, CAT-C and CAT-D.
+
+Tools, techniques and methods
+-----------------------------
+
+Section :numref:`%s <section_Software_development_and_software_testing_environment>`. Describes the tools envisaged for the verification activities.
+
+Control Procedures for verification process
+===========================================
+
+For each verification activity there is a well-defined criteria to verify the given input against. The report of each verification is described in the corresponding
+deliverable (e.g. SPAMR, SVR, PR). 
+
+The PA ensure that the planned verification activities are adequate and furthermore that the verification activities followed that plan.
+
+The SPAMR deliverable includes a summary of the quality assurance activities performed.
+
+SPR/NCR/RFW management is described in the SCMP-001 deliverable.
+
+Verification activities
+=======================
+
+General
+-------
+
+This section describes the verification activities. In particular, the responsibility and planning for the verification activities.
+For RTEMS, the verification activities are detailed in QT-109, :cite:`RQT` in the Software Verification Report (SVR) and
+Software Product Assurance Milestone Report (SPAMR) Artifacts content description.
+
+Software process verification
+-----------------------------
+
+.. raw:: latex
+
+    \clearpage
+    \begin{landscape}
+    \begin{footnotesize}
+   
+.. _table_VerificationProcess:
+.. csv-table:: Verification process and responsibilities
+   :file: tables/verificationProcess.csv
+   :widths: 5, 5, 10, 5, 2, 2, 5, 2
+   :header-rows: 1
+   :class: longtable
+
+.. raw:: latex
+
+    \end{footnotesize}
+    \end{landscape}
+    \clearpage
+
+Software quality requirements verification
+------------------------------------------
+
+
+Activities
+^^^^^^^^^^
+
+The software quality requirements verification is composed by the following activities:
+
+    - collection and analysis of metrics defined in SPAP-002 deliverable
+    - quality review of the deliverables on each formal review
+
+These activities are already included in table :numref:`%s <table_VerificationProcess>`.
+
+Inputs
+^^^^^^
+
+The quality metrics inputs are defined in the SPAP-002 document for CAT-B, CAT-C and CAT-D components. The remaining inputs are the deliverables 
+for the source code, requirements and design (SFW, SRSs, SDD).
+
+Outputs
+^^^^^^^
+
+Metrics are collected at each review, violations to the limits are justified and 
+reported in the SPAMR deliverable.
+
+Methodology, tools and facilities
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The tools and facilities are defined in section :numref:`%s <section_Software_development_and_software_testing_environment>`, the methodology and tools for quality metrics is defined in the SPAP-002.
+

@@ -1,0 +1,2833 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2022 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _SoftwareValidationTestingSpecificationDesign:
+
+Software validation testing specification design
+************************************************
+
+.. _SpecTestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledBoot:
+
+spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-boot
+====================================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-boot.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-sparc-leon3-cache-snooping-disabled-boot.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledBoot";
+
+
+        #define FATAL_SYSINIT_RUN BspSparcLeon3ValFatalCacheSnoopingDisabledBoot_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/bsp/sparc/leon3/val/fatal-cache-snooping-disabled-boot
+  <SpecBspSparcLeon3ValFatalCacheSnoopingDisabledBoot>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-boot.exe
+
+.. _SpecTestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledSecondary:
+
+spec:/testsuites/bsps/fatal-sparc-leon3-cache-snooping-disabled-secondary
+=========================================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-sparc-leon3-cache-snooping-disabled-secondary.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesBspsFatalSparcLeon3CacheSnoopingDisabledSecondary";
+
+
+        #define FATAL_SYSINIT_RUN \
+          BspSparcLeon3ValFatalCacheSnoopingDisabledSecondary_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/bsp/sparc/leon3/val/fatal-cache-snooping-disabled-secondary
+  <SpecBspSparcLeon3ValFatalCacheSnoopingDisabledSecondary>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/bsps/ts-fatal-sparc-leon3-cache-snooping-disabled-secondary.exe
+
+.. _SpecTestsuitesBspsFatalSparcLeon3ClockInitialization:
+
+spec:/testsuites/bsps/fatal-sparc-leon3-clock-initialization
+============================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/bsps/ts-fatal-sparc-leon3-clock-initialization.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-sparc-leon3-clock-initialization.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesBspsFatalSparcLeon3ClockInitialization";
+
+
+        #define FATAL_SYSINIT_RUN BspSparcLeon3ValFatalClockInitialization_Run
+
+        #define CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/bsp/sparc/leon3/val/fatal-clock-initialization
+  <SpecBspSparcLeon3ValFatalClockInitialization>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/bsps/ts-fatal-sparc-leon3-clock-initialization.exe
+
+.. _SpecTestsuitesBspsFatalSparcLeon3Shutdown:
+
+spec:/testsuites/bsps/fatal-sparc-leon3-shutdown
+================================================
+
+This validation test suite provides an application configuration to perform a
+shutdown.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * ts-config.h
+    * tx-support.h
+
+test-includes:
+    * rtems.h
+    * rtems/bspIo.h
+    * rtems/test.h
+    * rtems/test-info.h
+    * rtems/testopts.h
+    * rtems/score/smpimpl.h
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesBspsFatalSparcLeon3Shutdown";
+
+
+        static char buffer[ 512 ];
+
+
+        static const T_action actions[] = {
+          T_report_hash_sha256
+        };
+
+
+        static const T_config test_config = {
+          .name = rtems_test_name,
+          .buf = buffer,
+          .buf_size = sizeof( buffer ),
+          .putchar = rtems_put_char,
+          .verbosity = RTEMS_TEST_VERBOSITY,
+          .now = T_now_tick,
+          .allocate = T_memory_allocate,
+          .deallocate = T_memory_deallocate,
+          .action_count = T_ARRAY_SIZE( actions ),
+          .actions = actions
+        };
+
+
+        void __real__CPU_Fatal_halt( uint32_t source, CPU_Uint32ptr code );
+
+
+        void __wrap__CPU_Fatal_halt( uint32_t source, CPU_Uint32ptr code );
+
+
+        void __wrap__CPU_Fatal_halt( uint32_t source, CPU_Uint32ptr code )
+        {
+          int exit_code;
+
+
+          T_register();
+
+          exit_code = T_main( &test_config );
+
+
+          if ( exit_code == 0 ) {
+            rtems_test_end( rtems_test_name );
+
+          }
+
+        #if defined(RTEMS_GCOV_COVERAGE)
+          rtems_test_gcov_dump_info();
+
+        #endif
+          __real__CPU_Fatal_halt( source, code );
+
+        }
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #if defined(RTEMS_SMP)
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )
+        #endif /* RTEMS_SMP */
+
+        #define CONFIGURE_MAXIMUM_FILE_DESCRIPTORS 0
+
+        #define CONFIGURE_MAXIMUM_USER_EXTENSIONS 1
+
+        #define CONFIGURE_DISABLE_NEWLIB_REENTRANCY
+
+        #define CONFIGURE_APPLICATION_DISABLE_FILESYSTEM
+
+        #define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION
+
+        static void *ShutdownIdleBody( uintptr_t arg )
+        {
+        #if defined(RTEMS_SMP)
+          if ( rtems_scheduler_get_processor() == 0 ) {
+            rtems_test_begin( rtems_test_name, TEST_STATE );
+
+            rtems_fatal( RTEMS_FATAL_SOURCE_SMP, SMP_FATAL_SHUTDOWN );
+
+          }
+
+          return _CPU_Thread_Idle_body( arg );
+
+        #else
+          rtems_test_begin( rtems_test_name, TEST_STATE );
+
+          rtems_fatal( RTEMS_FATAL_SOURCE_APPLICATION, 123 );
+
+        #endif
+        }
+
+        #define CONFIGURE_IDLE_TASK_BODY ShutdownIdleBody
+
+        #define CONFIGURE_INITIAL_EXTENSIONS { .fatal = FatalInitialExtension }
+
+        #define CONFIGURE_INIT
+
+        #include <rtems/confdefs.h>
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/bsp/sparc/leon3/val/fatal-shutdown-halt
+  <SpecBspSparcLeon3ValFatalShutdownHalt>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/bsps/ts-fatal-sparc-leon3-shutdown.exe
+
+.. _SpecTestsuitesBspsValidationBsp0:
+
+spec:/testsuites/bsps/validation-bsp-0
+======================================
+
+This general purpose validation test suite provides enough resources to run
+target-specific tests.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/bsps/ts-validation-bsp-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesBspsValidationBsp0";
+
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+No associated test cases.
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/bsps/ts-validation-bsp-0.exe
+
+.. _SpecTestsuitesFatalBootProcessorNotAssignedToScheduler:
+
+spec:/testsuites/fatal-boot-processor-not-assigned-to-scheduler
+===============================================================
+
+This validation test suite uses an application configuration which triggers a
+fatal error during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-boot-processor-not-assigned-to-scheduler.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalBootProcessorNotAssignedToScheduler";
+
+
+        #define FATAL_SYSINIT_RUN \
+          ScoreSmpValFatalBootProcessorNotAssignedToScheduler_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN_NO_SCHEDULER, \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL )
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal-boot-processor-not-assigned-to-scheduler
+  <SpecScoreSmpValFatalBootProcessorNotAssignedToScheduler>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.exe
+
+.. _SpecTestsuitesFatalIdleThreadCreateFailed:
+
+spec:/testsuites/fatal-idle-thread-create-failed
+================================================
+
+This validation test suite contains a test case which is triggered by a fatal
+error during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-idle-thread-create-failed.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-idle-thread-create-failed.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalIdleThreadCreateFailed";
+
+
+        static bool CreateTask( rtems_tcb *executing, rtems_tcb *created )
+        {
+          (void) executing;
+
+          (void) created;
+
+          return false;
+
+        }
+
+        #define FATAL_SYSINIT_RUN ScoreThreadValFatalIdleThreadCreateFailed_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION
+
+        #define FATAL_SYSINIT_INITIAL_EXTENSION { .thread_create = CreateTask }
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/thread/val/fatal-idle-thread-create-failed
+  <SpecScoreThreadValFatalIdleThreadCreateFailed>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-idle-thread-create-failed.exe
+
+.. _SpecTestsuitesFatalIdleThreadStackTooSmall:
+
+spec:/testsuites/fatal-idle-thread-stack-too-small
+==================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-idle-thread-stack-too-small.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-idle-thread-stack-too-small.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalIdleThreadStackTooSmall";
+
+
+        #define FATAL_SYSINIT_RUN ScoreThreadValFatalIdleThreadStackTooSmall_Run
+
+        static _Thread_local volatile uint8_t zero[ RTEMS_MINIMUM_STACK_SIZE ];
+
+
+        static void Init( rtems_task_argument arg )
+        {
+          (void) arg;
+
+          rtems_fatal( RTEMS_FATAL_SOURCE_EXIT, zero[ 0 ] + 1 );
+
+        }
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_TASKS 1
+
+        #define CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE 1
+
+        #define CONFIGURE_INIT_TASK_PRIORITY 0
+
+        #define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_RTEMS_INIT_TASKS_TABLE
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/thread/val/fatal-idle-thread-stack-too-small
+  <SpecScoreThreadValFatalIdleThreadStackTooSmall>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-idle-thread-stack-too-small.exe
+
+.. _SpecTestsuitesFatalInitTaskConstructFailed:
+
+spec:/testsuites/fatal-init-task-construct-failed
+=================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-init-task-construct-failed.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-init-task-construct-failed.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalInitTaskConstructFailed";
+
+
+        #define FATAL_SYSINIT_RUN AcfgValFatalInitTaskConstructFailed_Run
+
+        static void Init( rtems_task_argument arg )
+        {
+          (void) arg;
+
+          rtems_fatal( RTEMS_FATAL_SOURCE_EXIT, 1 );
+
+        }
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_TASKS 1
+
+        #define CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE 1
+
+        #define CONFIGURE_INIT_TASK_PRIORITY 0
+
+        #define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_RTEMS_INIT_TASKS_TABLE
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/fatal-init-task-construct-failed
+  <SpecAcfgValFatalInitTaskConstructFailed>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-init-task-construct-failed.exe
+
+.. _SpecTestsuitesFatalMandatoryProcessorNotPresent:
+
+spec:/testsuites/fatal-mandatory-processor-not-present
+======================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-mandatory-processor-not-present.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-mandatory-processor-not-present.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalMandatoryProcessorNotPresent";
+
+
+        #define FATAL_SYSINIT_RUN ScoreSmpValFatalMandatoryProcessorNotPresent_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 32
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal-mandatory-processor-not-present
+  <SpecScoreSmpValFatalMandatoryProcessorNotPresent>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-mandatory-processor-not-present.exe
+
+.. _SpecTestsuitesFatalSchedulerRequiresExactlyOneProcessor:
+
+spec:/testsuites/fatal-scheduler-requires-exactly-one-processor
+===============================================================
+
+This validation test suite uses an application configuration which triggers a
+fatal error during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-scheduler-requires-exactly-one-processor.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-scheduler-requires-exactly-one-processor.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalSchedulerRequiresExactlyOneProcessor";
+
+
+        #define FATAL_SYSINIT_RUN \
+          ScoreSmpValFatalSchedulerRequiresExactlyOneProcessor_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include <rtems/score/schedulerpriority.h>
+
+        #define CONFIGURE_SCHEDULER_PRIORITY
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_PRIORITY( a, 256 );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_PRIORITY( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal-scheduler-requires-exactly-one-processor
+  <SpecScoreSmpValFatalSchedulerRequiresExactlyOneProcessor>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-scheduler-requires-exactly-one-processor.exe
+
+.. _SpecTestsuitesFatalSmp:
+
+spec:/testsuites/fatal-smp
+==========================
+
+This validation test suite contains a test case which triggers
+SMP-specific fatal errors.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-smp.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-smp.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalSmp";
+
+
+        #define FATAL_SYSINIT_RUN ScoreSmpValFatal_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 3
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN_NO_SCHEDULER
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal <SpecScoreSmpValFatal>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-smp.exe
+
+.. _SpecTestsuitesFatalStartOfMandatoryProcessorFailed:
+
+spec:/testsuites/fatal-start-of-mandatory-processor-failed
+==========================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-start-of-mandatory-processor-failed.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-start-of-mandatory-processor-failed.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalStartOfMandatoryProcessorFailed";
+
+
+        #define FATAL_SYSINIT_RUN ScoreSmpValFatalStartOfMandatoryProcessorFailed_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY )
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal-start-of-mandatory-processor-failed
+  <SpecScoreSmpValFatalStartOfMandatoryProcessorFailed>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-start-of-mandatory-processor-failed.exe
+
+.. _SpecTestsuitesFatalStartOnNotOnlineProcessor:
+
+spec:/testsuites/fatal-start-on-not-online-processor
+====================================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-start-on-not-online-processor.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-start-on-not-online-processor.h
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalStartOnNotOnlineProcessor";
+
+
+        #define FATAL_SYSINIT_RUN ScoreSmpValFatalStartOnNotOnlineProcessor_Run
+
+        #define CONFIGURE_IDLE_TASK_BODY _CPU_Thread_Idle_body
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/fatal-start-on-not-online-processor
+  <SpecScoreSmpValFatalStartOnNotOnlineProcessor>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-start-on-not-online-processor.exe
+
+.. _SpecTestsuitesFatalTooLargeTlsSize:
+
+spec:/testsuites/fatal-too-large-tls-size
+=========================================
+
+This validation test suite contains a test case which triggers a fatal error
+during system initialization.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-fatal-too-large-tls-size.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-fatal-too-large-tls-size.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesFatalTooLargeTlsSize";
+
+
+        #define FATAL_SYSINIT_RUN AcfgValFatalTooLargeTlsSize_Run
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_THREAD_LOCAL_STORAGE_SIZE \
+          RTEMS_TASK_STORAGE_ALIGNMENT
+
+        #include "ts-fatal-sysinit.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/fatal-too-large-tls-size
+  <SpecAcfgValFatalTooLargeTlsSize>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-fatal-too-large-tls-size.exe
+
+.. _SpecTestsuitesModel0:
+
+spec:/testsuites/model-0
+========================
+
+This general purpose test suite provides enough resources to run basic tests
+for all specified managers and functions.  It is intended for model based
+testing.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-model-0.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesModel0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+No associated test cases.
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-model-0.exe
+
+.. _SpecTestsuitesPerformanceNoClock0:
+
+spec:/testsuites/performance-no-clock-0
+=======================================
+
+This general purpose performance test suite provides enough resources to run
+basic performance tests for all specified managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-performance-no-clock-0.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    * rtems/test-info.h
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesPerformanceNoClock0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/rtems/barrier/val/perf <SpecRtemsBarrierValPerf>`
+
+* :ref:`spec:/rtems/event/val/perf <SpecRtemsEventValPerf>`
+
+* :ref:`spec:/rtems/message/val/perf <SpecRtemsMessageValPerf>`
+
+* :ref:`spec:/rtems/part/val/perf <SpecRtemsPartValPerf>`
+
+* :ref:`spec:/rtems/sem/val/perf <SpecRtemsSemValPerf>`
+
+* :ref:`spec:/rtems/task/val/perf <SpecRtemsTaskValPerf>`
+
+* :ref:`spec:/score/cpu/val/perf <SpecScoreCpuValPerf>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-performance-no-clock-0.exe
+
+.. _SpecTestsuitesTerminate:
+
+spec:/testsuites/terminate
+==========================
+
+This validation test suite contains a test case for the system termination
+procedure.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-terminate.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tc-userext.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesTerminate";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #define CONFIGURE_INITIAL_EXTENSIONS \
+          { .fatal = FatalExtension0 }, \
+          { .fatal = FatalExtension1 }
+
+        #define CONFIGURE_DISABLE_BSP_SETTINGS
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/interr/val/terminate <SpecScoreInterrValTerminate>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-terminate.exe
+
+.. _SpecTestsuitesUserext:
+
+spec:/testsuites/userext
+========================
+
+This validation test suite contains a test cases related to the invocation of
+user extensions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-userext.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tc-userext.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesUserext";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #define CONFIGURE_INITIAL_EXTENSIONS \
+          { \
+            .thread_begin = ThreadBeginExtension0, \
+            .thread_create = ThreadCreateExtension0, \
+            .thread_delete = ThreadDeleteExtension0, \
+            .thread_exitted = ThreadExittedExtension0, \
+            .thread_restart = ThreadRestartExtension0, \
+            .thread_start = ThreadStartExtension0, \
+            .thread_switch = ThreadSwitchExtension0, \
+            .thread_terminate = ThreadTerminateExtension0 \
+          }, { \
+            .thread_begin = ThreadBeginExtension1, \
+            .thread_create = ThreadCreateExtension1, \
+            .thread_delete = ThreadDeleteExtension1, \
+            .thread_exitted = ThreadExittedExtension1, \
+            .thread_restart = ThreadRestartExtension1, \
+            .thread_start = ThreadStartExtension1, \
+            .thread_switch = ThreadSwitchExtension1, \
+            .thread_terminate = ThreadTerminateExtension1 \
+          }
+
+        #define CONFIGURE_IDLE_TASK_BODY IdleBody
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/rtems/userext/val/userext <SpecRtemsUserextValUserext>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-userext.exe
+
+.. _SpecTestsuitesValidation0:
+
+spec:/testsuites/validation-0
+=============================
+
+This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-0.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidation0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 5
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/appl-needs-clock-driver
+  <SpecAcfgValApplNeedsClockDriver>`
+
+* :ref:`spec:/rtems/event/val/send-receive <SpecRtemsEventValSendReceive>`
+
+* :ref:`spec:/rtems/event/val/system-send-receive
+  <SpecRtemsEventValSystemSendReceive>`
+
+* :ref:`spec:/score/thread/val/idle-body-no-return
+  <SpecScoreThreadValIdleBodyNoReturn>`
+
+* :ref:`spec:/c/req/posix-memalign <SpecCReqPosixMemalign>`
+
+* :ref:`spec:/rtems/event/req/send-receive <SpecRtemsEventReqSendReceive>`
+
+* :ref:`spec:/rtems/malloc/req/calloc <SpecRtemsMallocReqCalloc>`
+
+* :ref:`spec:/rtems/malloc/req/malloc <SpecRtemsMallocReqMalloc>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-0.exe
+
+.. _SpecTestsuitesValidation1:
+
+spec:/testsuites/validation-1
+=============================
+
+This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-1.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidation1";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 5
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/rtems/task/req/construct <SpecRtemsTaskReqConstruct>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-1.exe
+
+.. _SpecTestsuitesValidationAcfg0:
+
+spec:/testsuites/validation-acfg-0
+==================================
+
+This validation test suite is used to validate the default value of
+application configuration options taking the optional BSP provided settings
+into account.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-acfg-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * ts-acfg.h
+    * tx-support.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationAcfg0";
+
+
+        #define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION
+
+        void *IdleBody( uintptr_t ignored )
+        {
+          (void) ignored;
+
+          RunTestSuite();
+
+        }
+
+        #define CONFIGURE_IDLE_TASK_BODY IdleBody
+
+        #define CONFIGURE_INIT
+
+        #include <rtems/confdefs.h>
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/appl-does-not-need-clock-driver
+  <SpecAcfgValApplDoesNotNeedClockDriver>`
+
+* :ref:`spec:/acfg/val/default <SpecAcfgValDefault>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-acfg-0.exe
+
+.. _SpecTestsuitesValidationAcfg1:
+
+spec:/testsuites/validation-acfg-1
+==================================
+
+This validation test suite is used to validate the default value of
+application configuration options where all optional BSP provided settings
+are disabled.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-acfg-1.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * ts-acfg.h
+
+test-includes:
+    * bsp.h
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationAcfg1";
+
+
+        static void FatalExtension(
+          rtems_fatal_source source,
+          bool               always_set_to_false,
+          rtems_fatal_code   code
+        )
+        {
+          rtems_extensions_table bsp = BSP_INITIAL_EXTENSION;
+
+
+          ( *bsp.fatal )( source, always_set_to_false, code );
+
+        }
+
+        static void Init( rtems_task_argument arg )
+        {
+          (void) arg;
+
+          RunTestSuite();
+
+        }
+
+        #define CONFIGURE_INITIAL_EXTENSIONS { .fatal = FatalExtension }
+
+        #define CONFIGURE_DISABLE_BSP_SETTINGS
+
+        #define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_MAXIMUM_TASKS 1
+
+        #define CONFIGURE_RTEMS_INIT_TASKS_TABLE
+
+        #define CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE \
+          RTEMS_TASK_STORAGE_SIZE( \
+            RTEMS_MINIMUM_STACK_SIZE, \
+            RTEMS_DEFAULT_ATTRIBUTES \
+          )
+
+        #define CONFIGURE_INIT
+
+        #include <rtems/confdefs.h>
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/disabled-bsp-settings <SpecAcfgValDisabledBspSettings>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-acfg-1.exe
+
+.. _SpecTestsuitesValidationCache:
+
+spec:/testsuites/validation-cache
+=================================
+
+This validation test suite provides enough resources to run tests for the
+directives of the @ref RTEMSAPIClassicCache.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-cache.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationCache";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/rtems/cache/val/cache <SpecRtemsCacheValCache>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-cache.exe
+
+.. _SpecTestsuitesValidationIntr:
+
+spec:/testsuites/validation-intr
+================================
+
+This validation test suite provides enough resources to run tests for the
+interrupt controller related directives of the @ref RTEMSAPIClassicIntr.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-intr.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationIntr";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 5
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/isr/val/isr <SpecScoreIsrValIsr>`
+
+* :ref:`spec:/bsp/req/interrupt-handler-dispatch-unchecked
+  <SpecBspReqInterruptHandlerDispatchUnchecked>`
+
+* :ref:`spec:/rtems/intr/req/clear <SpecRtemsIntrReqClear>`
+
+* :ref:`spec:/rtems/intr/req/entry-install <SpecRtemsIntrReqEntryInstall>`
+
+* :ref:`spec:/rtems/intr/req/entry-remove <SpecRtemsIntrReqEntryRemove>`
+
+* :ref:`spec:/rtems/intr/req/get-affinity <SpecRtemsIntrReqGetAffinity>`
+
+* :ref:`spec:/rtems/intr/req/get-attributes <SpecRtemsIntrReqGetAttributes>`
+
+* :ref:`spec:/rtems/intr/req/handler-iterate <SpecRtemsIntrReqHandlerIterate>`
+
+* :ref:`spec:/rtems/intr/req/is-pending <SpecRtemsIntrReqIsPending>`
+
+* :ref:`spec:/rtems/intr/req/raise <SpecRtemsIntrReqRaise>`
+
+* :ref:`spec:/rtems/intr/req/raise-on <SpecRtemsIntrReqRaiseOn>`
+
+* :ref:`spec:/rtems/intr/req/set-affinity <SpecRtemsIntrReqSetAffinity>`
+
+* :ref:`spec:/rtems/intr/req/vector-disable <SpecRtemsIntrReqVectorDisable>`
+
+* :ref:`spec:/rtems/intr/req/vector-enable <SpecRtemsIntrReqVectorEnable>`
+
+* :ref:`spec:/rtems/intr/req/vector-is-enabled
+  <SpecRtemsIntrReqVectorIsEnabled>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-intr.exe
+
+.. _SpecTestsuitesValidationIoKernel:
+
+spec:/testsuites/validation-io-kernel
+=====================================
+
+This validation test suite contains test cases which test the kernel
+character input/output device provided by the BSP before
+the system initialization is performed.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-io-kernel.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * tr-io-kernel.h
+
+test-includes:
+    * bsp/bootcard.h
+    * rtems/test.h
+    * rtems/test-info.h
+    * rtems/testopts.h
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationIoKernel";
+
+
+        static char buffer[ 512 ];
+
+
+        static const T_action actions[] = {
+          T_report_hash_sha256
+        };
+
+
+        static const T_config test_config = {
+          .name = rtems_test_name,
+          .buf = buffer,
+          .buf_size = sizeof( buffer ),
+          .putchar = rtems_put_char,
+          .verbosity = RTEMS_TEST_VERBOSITY,
+          .now = T_now_tick,
+          .action_count = T_ARRAY_SIZE( actions ),
+          .actions = actions
+        };
+
+
+        void boot_card( const char *cmdline )
+        {
+          uint32_t exit_code;
+
+
+          (void) cmdline;
+
+
+          rtems_test_begin( rtems_test_name, TEST_STATE );
+
+          T_run_initialize( &test_config );
+
+          RtemsIoValKernel_Run();
+
+
+          if ( T_run_finalize() ) {
+            rtems_test_end( rtems_test_name );
+
+            exit_code = 0;
+
+          } else {
+            exit_code = 1;
+
+          }
+
+          rtems_fatal( RTEMS_FATAL_SOURCE_EXIT, exit_code );
+
+        }
+
+        static void *IdleBody( uintptr_t ignored )
+        {
+          (void) ignored;
+
+
+          while ( true ) {
+            /* Do nothing */
+          }
+
+          return NULL;
+
+        }
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_FILE_DESCRIPTORS 0
+
+        #define CONFIGURE_DISABLE_NEWLIB_REENTRANCY
+
+        #define CONFIGURE_APPLICATION_DISABLE_FILESYSTEM
+
+        #define CONFIGURE_SCHEDULER_USER
+
+        #define CONFIGURE_SCHEDULER
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES { }
+
+        #define CONFIGURE_IDLE_TASK_STORAGE_SIZE RTEMS_MINIMUM_STACK_SIZE
+
+        #define CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION
+
+        #define CONFIGURE_IDLE_TASK_BODY IdleBody
+
+        #define CONFIGURE_INIT
+
+        #include <rtems/confdefs.h>
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/rtems/io/val/kernel <SpecRtemsIoValKernel>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-io-kernel.exe
+
+.. _SpecTestsuitesValidationNoClock0:
+
+spec:/testsuites/validation-no-clock-0
+======================================
+
+This general purpose validation test suite provides enough resources to run
+basic tests without a Clock Driver for all specified
+managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-no-clock-0.c
+
+test-description:
+    In SMP configurations, up to three scheduler instances using the SMP EDF
+    scheduler are provided using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationNoClock0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 5
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/acfg <SpecAcfgValAcfg>`
+
+* :ref:`spec:/c/val/c <SpecCValC>`
+
+* :ref:`spec:/newlib/val/sys-lock <SpecNewlibValSysLock>`
+
+* :ref:`spec:/rtems/attr/val/attr <SpecRtemsAttrValAttr>`
+
+* :ref:`spec:/rtems/barrier/val/ident <SpecRtemsBarrierValIdent>`
+
+* :ref:`spec:/rtems/basedefs/val/basedefs <SpecRtemsBasedefsValBasedefs>`
+
+* :ref:`spec:/rtems/clock/val/clock <SpecRtemsClockValClock>`
+
+* :ref:`spec:/rtems/cpuuse/val/cpuuse <SpecRtemsCpuuseValCpuuse>`
+
+* :ref:`spec:/rtems/event/val/event-constant <SpecRtemsEventValEventConstant>`
+
+* :ref:`spec:/rtems/event/val/events <SpecRtemsEventValEvents>`
+
+* :ref:`spec:/rtems/intr/val/intr <SpecRtemsIntrValIntr>`
+
+* :ref:`spec:/rtems/message/val/ident <SpecRtemsMessageValIdent>`
+
+* :ref:`spec:/rtems/message/val/message-macros
+  <SpecRtemsMessageValMessageMacros>`
+
+* :ref:`spec:/rtems/mode/val/modes <SpecRtemsModeValModes>`
+
+* :ref:`spec:/rtems/object/val/object <SpecRtemsObjectValObject>`
+
+* :ref:`spec:/rtems/option/val/options <SpecRtemsOptionValOptions>`
+
+* :ref:`spec:/rtems/part/val/ident <SpecRtemsPartValIdent>`
+
+* :ref:`spec:/rtems/part/val/part <SpecRtemsPartValPart>`
+
+* :ref:`spec:/rtems/ratemon/val/ident <SpecRtemsRatemonValIdent>`
+
+* :ref:`spec:/rtems/scheduler/val/scheduler <SpecRtemsSchedulerValScheduler>`
+
+* :ref:`spec:/rtems/sem/val/ident <SpecRtemsSemValIdent>`
+
+* :ref:`spec:/rtems/signal/val/signal-constant
+  <SpecRtemsSignalValSignalConstant>`
+
+* :ref:`spec:/rtems/signal/val/signals <SpecRtemsSignalValSignals>`
+
+* :ref:`spec:/rtems/status/val/status <SpecRtemsStatusValStatus>`
+
+* :ref:`spec:/rtems/support/val/support <SpecRtemsSupportValSupport>`
+
+* :ref:`spec:/rtems/task/val/task <SpecRtemsTaskValTask>`
+
+* :ref:`spec:/rtems/timer/val/ident <SpecRtemsTimerValIdent>`
+
+* :ref:`spec:/rtems/timer/val/timer <SpecRtemsTimerValTimer>`
+
+* :ref:`spec:/rtems/type/val/type <SpecRtemsTypeValType>`
+
+* :ref:`spec:/rtems/userext/val/ident <SpecRtemsUserextValIdent>`
+
+* :ref:`spec:/score/thread/val/thread <SpecScoreThreadValThread>`
+
+* :ref:`spec:/score/tq/val/tq <SpecScoreTqValTq>`
+
+* :ref:`spec:/score/val/fatal <SpecScoreValFatal>`
+
+* :ref:`spec:/c/req/clock-nanosleep <SpecCReqClockNanosleep>`
+
+* :ref:`spec:/c/req/flsl <SpecCReqFlsl>`
+
+* :ref:`spec:/newlib/req/futex-wait <SpecNewlibReqFutexWait>`
+
+* :ref:`spec:/newlib/req/futex-wake <SpecNewlibReqFutexWake>`
+
+* :ref:`spec:/rtems/barrier/req/create <SpecRtemsBarrierReqCreate>`
+
+* :ref:`spec:/rtems/barrier/req/delete <SpecRtemsBarrierReqDelete>`
+
+* :ref:`spec:/rtems/barrier/req/release <SpecRtemsBarrierReqRelease>`
+
+* :ref:`spec:/rtems/barrier/req/wait <SpecRtemsBarrierReqWait>`
+
+* :ref:`spec:/rtems/clock/req/get-tod <SpecRtemsClockReqGetTod>`
+
+* :ref:`spec:/rtems/clock/req/get-uptime <SpecRtemsClockReqGetUptime>`
+
+* :ref:`spec:/rtems/clock/req/set <SpecRtemsClockReqSet>`
+
+* :ref:`spec:/rtems/io/req/getchark <SpecRtemsIoReqGetchark>`
+
+* :ref:`spec:/rtems/io/req/put-char <SpecRtemsIoReqPutChar>`
+
+* :ref:`spec:/rtems/io/req/putc <SpecRtemsIoReqPutc>`
+
+* :ref:`spec:/rtems/message/req/broadcast <SpecRtemsMessageReqBroadcast>`
+
+* :ref:`spec:/rtems/message/req/construct <SpecRtemsMessageReqConstruct>`
+
+* :ref:`spec:/rtems/message/req/delete <SpecRtemsMessageReqDelete>`
+
+* :ref:`spec:/rtems/message/req/flush-pending
+  <SpecRtemsMessageReqFlushPending>`
+
+* :ref:`spec:/rtems/message/req/receive <SpecRtemsMessageReqReceive>`
+
+* :ref:`spec:/rtems/message/req/urgent-send <SpecRtemsMessageReqUrgentSend>`
+
+* :ref:`spec:/rtems/part/req/create <SpecRtemsPartReqCreate>`
+
+* :ref:`spec:/rtems/part/req/delete <SpecRtemsPartReqDelete>`
+
+* :ref:`spec:/rtems/part/req/get-buffer <SpecRtemsPartReqGetBuffer>`
+
+* :ref:`spec:/rtems/part/req/return-buffer <SpecRtemsPartReqReturnBuffer>`
+
+* :ref:`spec:/rtems/ratemon/req/cancel <SpecRtemsRatemonReqCancel>`
+
+* :ref:`spec:/rtems/ratemon/req/create <SpecRtemsRatemonReqCreate>`
+
+* :ref:`spec:/rtems/ratemon/req/delete <SpecRtemsRatemonReqDelete>`
+
+* :ref:`spec:/rtems/ratemon/req/get-status <SpecRtemsRatemonReqGetStatus>`
+
+* :ref:`spec:/rtems/ratemon/req/period <SpecRtemsRatemonReqPeriod>`
+
+* :ref:`spec:/rtems/ratemon/req/timeout <SpecRtemsRatemonReqTimeout>`
+
+* :ref:`spec:/rtems/req/ident <SpecRtemsReqIdent>`
+
+* :ref:`spec:/rtems/req/ident-local <SpecRtemsReqIdentLocal>`
+
+* :ref:`spec:/rtems/scheduler/req/add-processor
+  <SpecRtemsSchedulerReqAddProcessor>`
+
+* :ref:`spec:/rtems/scheduler/req/get-maximum-priority
+  <SpecRtemsSchedulerReqGetMaximumPriority>`
+
+* :ref:`spec:/rtems/scheduler/req/get-processor-set
+  <SpecRtemsSchedulerReqGetProcessorSet>`
+
+* :ref:`spec:/rtems/scheduler/req/ident <SpecRtemsSchedulerReqIdent>`
+
+* :ref:`spec:/rtems/scheduler/req/ident-by-processor
+  <SpecRtemsSchedulerReqIdentByProcessor>`
+
+* :ref:`spec:/rtems/scheduler/req/ident-by-processor-set
+  <SpecRtemsSchedulerReqIdentByProcessorSet>`
+
+* :ref:`spec:/rtems/scheduler/req/remove-processor
+  <SpecRtemsSchedulerReqRemoveProcessor>`
+
+* :ref:`spec:/rtems/sem/req/create <SpecRtemsSemReqCreate>`
+
+* :ref:`spec:/rtems/sem/req/flush <SpecRtemsSemReqFlush>`
+
+* :ref:`spec:/rtems/sem/req/obtain <SpecRtemsSemReqObtain>`
+
+* :ref:`spec:/rtems/sem/req/release <SpecRtemsSemReqRelease>`
+
+* :ref:`spec:/rtems/sem/req/set-priority <SpecRtemsSemReqSetPriority>`
+
+* :ref:`spec:/rtems/sem/req/timeout <SpecRtemsSemReqTimeout>`
+
+* :ref:`spec:/rtems/signal/req/catch <SpecRtemsSignalReqCatch>`
+
+* :ref:`spec:/rtems/signal/req/send <SpecRtemsSignalReqSend>`
+
+* :ref:`spec:/rtems/status/req/is-equal <SpecRtemsStatusReqIsEqual>`
+
+* :ref:`spec:/rtems/status/req/is-successful <SpecRtemsStatusReqIsSuccessful>`
+
+* :ref:`spec:/rtems/status/req/text <SpecRtemsStatusReqText>`
+
+* :ref:`spec:/rtems/support/req/is-name-valid <SpecRtemsSupportReqIsNameValid>`
+
+* :ref:`spec:/rtems/task/req/create-errors <SpecRtemsTaskReqCreateErrors>`
+
+* :ref:`spec:/rtems/task/req/delete <SpecRtemsTaskReqDelete>`
+
+* :ref:`spec:/rtems/task/req/exit <SpecRtemsTaskReqExit>`
+
+* :ref:`spec:/rtems/task/req/get-affinity <SpecRtemsTaskReqGetAffinity>`
+
+* :ref:`spec:/rtems/task/req/get-priority <SpecRtemsTaskReqGetPriority>`
+
+* :ref:`spec:/rtems/task/req/get-scheduler <SpecRtemsTaskReqGetScheduler>`
+
+* :ref:`spec:/rtems/task/req/ident <SpecRtemsTaskReqIdent>`
+
+* :ref:`spec:/rtems/task/req/is-suspended <SpecRtemsTaskReqIsSuspended>`
+
+* :ref:`spec:/rtems/task/req/mode <SpecRtemsTaskReqMode>`
+
+* :ref:`spec:/rtems/task/req/restart <SpecRtemsTaskReqRestart>`
+
+* :ref:`spec:/rtems/task/req/resume <SpecRtemsTaskReqResume>`
+
+* :ref:`spec:/rtems/task/req/set-affinity <SpecRtemsTaskReqSetAffinity>`
+
+* :ref:`spec:/rtems/task/req/set-priority <SpecRtemsTaskReqSetPriority>`
+
+* :ref:`spec:/rtems/task/req/set-scheduler <SpecRtemsTaskReqSetScheduler>`
+
+* :ref:`spec:/rtems/task/req/start <SpecRtemsTaskReqStart>`
+
+* :ref:`spec:/rtems/task/req/storage-size <SpecRtemsTaskReqStorageSize>`
+
+* :ref:`spec:/rtems/task/req/suspend <SpecRtemsTaskReqSuspend>`
+
+* :ref:`spec:/rtems/task/req/wake-after <SpecRtemsTaskReqWakeAfter>`
+
+* :ref:`spec:/rtems/task/req/wake-when <SpecRtemsTaskReqWakeWhen>`
+
+* :ref:`spec:/rtems/timer/req/cancel <SpecRtemsTimerReqCancel>`
+
+* :ref:`spec:/rtems/timer/req/create <SpecRtemsTimerReqCreate>`
+
+* :ref:`spec:/rtems/timer/req/delete <SpecRtemsTimerReqDelete>`
+
+* :ref:`spec:/rtems/timer/req/fire-after <SpecRtemsTimerReqFireAfter>`
+
+* :ref:`spec:/rtems/timer/req/fire-when <SpecRtemsTimerReqFireWhen>`
+
+* :ref:`spec:/rtems/timer/req/initiate-server
+  <SpecRtemsTimerReqInitiateServer>`
+
+* :ref:`spec:/rtems/timer/req/reset <SpecRtemsTimerReqReset>`
+
+* :ref:`spec:/rtems/timer/req/server-fire-after
+  <SpecRtemsTimerReqServerFireAfter>`
+
+* :ref:`spec:/rtems/timer/req/server-fire-when
+  <SpecRtemsTimerReqServerFireWhen>`
+
+* :ref:`spec:/rtems/userext/req/create <SpecRtemsUserextReqCreate>`
+
+* :ref:`spec:/rtems/userext/req/delete <SpecRtemsUserextReqDelete>`
+
+* :ref:`spec:/score/mtx/req/seize-try <SpecScoreMtxReqSeizeTry>`
+
+* :ref:`spec:/score/mtx/req/seize-wait <SpecScoreMtxReqSeizeWait>`
+
+* :ref:`spec:/score/mtx/req/surrender <SpecScoreMtxReqSurrender>`
+
+* :ref:`spec:/score/sched/req/yield <SpecScoreSchedReqYield>`
+
+* :ref:`spec:/score/sem/req/seize-try <SpecScoreSemReqSeizeTry>`
+
+* :ref:`spec:/score/sem/req/seize-wait <SpecScoreSemReqSeizeWait>`
+
+* :ref:`spec:/score/sem/req/surrender <SpecScoreSemReqSurrender>`
+
+* :ref:`spec:/score/tq/req/enqueue-ceiling <SpecScoreTqReqEnqueueCeiling>`
+
+* :ref:`spec:/score/tq/req/enqueue-deadlock <SpecScoreTqReqEnqueueDeadlock>`
+
+* :ref:`spec:/score/tq/req/enqueue-fifo <SpecScoreTqReqEnqueueFifo>`
+
+* :ref:`spec:/score/tq/req/enqueue-priority <SpecScoreTqReqEnqueuePriority>`
+
+* :ref:`spec:/score/tq/req/enqueue-priority-inherit
+  <SpecScoreTqReqEnqueuePriorityInherit>`
+
+* :ref:`spec:/score/tq/req/flush-fifo <SpecScoreTqReqFlushFifo>`
+
+* :ref:`spec:/score/tq/req/flush-priority <SpecScoreTqReqFlushPriority>`
+
+* :ref:`spec:/score/tq/req/flush-priority-inherit
+  <SpecScoreTqReqFlushPriorityInherit>`
+
+* :ref:`spec:/score/tq/req/surrender <SpecScoreTqReqSurrender>`
+
+* :ref:`spec:/score/tq/req/surrender-priority-inherit
+  <SpecScoreTqReqSurrenderPriorityInherit>`
+
+* :ref:`spec:/score/tq/req/timeout <SpecScoreTqReqTimeout>`
+
+* :ref:`spec:/score/tq/req/timeout-priority-inherit
+  <SpecScoreTqReqTimeoutPriorityInherit>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-no-clock-0.exe
+
+.. _SpecTestsuitesValidationOneCpu0:
+
+spec:/testsuites/validation-one-cpu-0
+=====================================
+
+This general purpose validation test suite provides enough resources to run
+basic tests with exactly one processor and without a
+Clock Driver.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-one-cpu-0.c
+
+test-description:
+    Two test suites of this configuration are provided to limit test run
+    duration.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationOneCpu0";
+
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 1
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/one-cpu <SpecAcfgValOneCpu>`
+
+* :ref:`spec:/rtems/sem/val/uni <SpecRtemsSemValUni>`
+
+* :ref:`spec:/score/val/fatal <SpecScoreValFatal>`
+
+* :ref:`spec:/rtems/ratemon/req/cancel <SpecRtemsRatemonReqCancel>`
+
+* :ref:`spec:/rtems/ratemon/req/get-status <SpecRtemsRatemonReqGetStatus>`
+
+* :ref:`spec:/rtems/ratemon/req/period <SpecRtemsRatemonReqPeriod>`
+
+* :ref:`spec:/rtems/ratemon/req/timeout <SpecRtemsRatemonReqTimeout>`
+
+* :ref:`spec:/rtems/sem/req/delete <SpecRtemsSemReqDelete>`
+
+* :ref:`spec:/rtems/signal/req/catch <SpecRtemsSignalReqCatch>`
+
+* :ref:`spec:/rtems/signal/req/send <SpecRtemsSignalReqSend>`
+
+* :ref:`spec:/rtems/task/req/create-errors <SpecRtemsTaskReqCreateErrors>`
+
+* :ref:`spec:/rtems/task/req/mode <SpecRtemsTaskReqMode>`
+
+* :ref:`spec:/rtems/task/req/set-affinity <SpecRtemsTaskReqSetAffinity>`
+
+* :ref:`spec:/rtems/task/req/set-priority <SpecRtemsTaskReqSetPriority>`
+
+* :ref:`spec:/rtems/task/req/wake-after <SpecRtemsTaskReqWakeAfter>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-one-cpu-0.exe
+
+.. _SpecTestsuitesValidationOneCpu1:
+
+spec:/testsuites/validation-one-cpu-1
+=====================================
+
+This general purpose validation test suite provides enough resources to run
+basic tests with exactly one processor and without a
+Clock Driver.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-one-cpu-1.c
+
+test-description:
+    Two test suites of this configuration are provided to limit test run
+    duration.
+
+test-local-includes:
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationOneCpu1";
+
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 1
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_PRIORITY( a, TEST_SCHEDULER_A_NAME )
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/scheduler-table-entries-one-cpu
+  <SpecAcfgValSchedulerTableEntriesOneCpu>`
+
+* :ref:`spec:/rtems/task/req/construct <SpecRtemsTaskReqConstruct>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-one-cpu-1.exe
+
+.. _SpecTestsuitesValidationSmpOneCpu0:
+
+spec:/testsuites/validation-smp-one-cpu-0
+=========================================
+
+This general purpose validation test suite provides enough resources to run
+basic tests for all specified managers and functions in a configuration with
+exactly one processor and an uniprocessor scheduler.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-smp-one-cpu-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationSmpOneCpu0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 1
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/thread/val/smp-one-cpu <SpecScoreThreadValSmpOneCpu>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-smp-one-cpu-0.exe
+
+.. _SpecTestsuitesValidationSmpOnly0:
+
+spec:/testsuites/validation-smp-only-0
+======================================
+
+This test suite for SMP-only test cases provides enough resources to run
+basic tests for all specified managers and functions.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-smp-only-0.c
+
+test-description:
+    Up to three scheduler instances using the SMP EDF scheduler are provided
+    using up to four processors.
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationSmpOnly0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 5
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/acfg/val/scheduler-edf-smp <SpecAcfgValSchedulerEdfSmp>`
+
+* :ref:`spec:/rtems/intr/val/intr-smp-only <SpecRtemsIntrValIntrSmpOnly>`
+
+* :ref:`spec:/rtems/scheduler/val/smp-only <SpecRtemsSchedulerValSmpOnly>`
+
+* :ref:`spec:/rtems/sem/val/smp <SpecRtemsSemValSmp>`
+
+* :ref:`spec:/rtems/task/val/smp <SpecRtemsTaskValSmp>`
+
+* :ref:`spec:/score/sched/smp/edf/val/edf <SpecScoreSchedSmpEdfValEdf>`
+
+* :ref:`spec:/score/sched/smp/val/smp <SpecScoreSchedSmpValSmp>`
+
+* :ref:`spec:/score/smp/val/per-cpu-jobs <SpecScoreSmpValPerCpuJobs>`
+
+* :ref:`spec:/score/thread/val/smp <SpecScoreThreadValSmp>`
+
+* :ref:`spec:/score/tq/val/smp <SpecScoreTqValSmp>`
+
+* :ref:`spec:/rtems/sem/req/mrsp-obtain <SpecRtemsSemReqMrspObtain>`
+
+* :ref:`spec:/score/sched/smp/edf/req/set-affinity
+  <SpecScoreSchedSmpEdfReqSetAffinity>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-smp-only-0.exe
+
+.. _SpecTestsuitesValidationSmpOnly2:
+
+spec:/testsuites/validation-smp-only-2
+======================================
+
+This SMP-only test suite validates the clustered scheduler configuration
+through an application configuration with a processor maximum of two.  The
+second processor has a optional scheduler assigned and fails to start.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-smp-only-2.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    * ts-config.h
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationSmpOnly2";
+
+
+        bool __wrap__CPU_SMP_Start_processor( uint32_t cpu_index );
+
+
+        bool __wrap__CPU_SMP_Start_processor( uint32_t cpu_index )
+        {
+          (void) cpu_index;
+
+          return false;
+
+        }
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 2
+
+        #include <rtems/score/scheduleredfsmp.h>
+
+        #define CONFIGURE_SCHEDULER_EDF_SMP
+
+        #include <rtems/scheduler.h>
+
+        RTEMS_SCHEDULER_EDF_SMP( a );
+
+
+        #define CONFIGURE_SCHEDULER_TABLE_ENTRIES \
+          RTEMS_SCHEDULER_TABLE_EDF_SMP( a, TEST_SCHEDULER_A_NAME )
+
+        #define CONFIGURE_SCHEDULER_ASSIGNMENTS \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_MANDATORY ), \
+          RTEMS_SCHEDULER_ASSIGN( 0, RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL )
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/smp/val/start-of-optional-processor-failed
+  <SpecScoreSmpValStartOfOptionalProcessorFailed>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-smp-only-2.exe
+
+.. _SpecTestsuitesValidationTimecounter0:
+
+spec:/testsuites/validation-timecounter-0
+=========================================
+
+This validation test suite is intended test cases related to the installation
+of timecouters.  The Clock Driver is disabled.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-timecounter-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationTimecounter0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 1
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/timecounter/val/install <SpecScoreTimecounterValInstall>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-timecounter-0.exe
+
+.. _SpecTestsuitesValidationTimecounter1:
+
+spec:/testsuites/validation-timecounter-1
+=========================================
+
+This validation test suite is intended test cases related to the use of
+timecouters.  The Clock Driver is enabled.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-timecounter-1.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationTimecounter1";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/timecounter/val/get <SpecScoreTimecounterValGet>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-timecounter-1.exe
+
+.. _SpecTestsuitesValidationTimecounterSmp0:
+
+spec:/testsuites/validation-timecounter-smp-0
+=============================================
+
+This validation test suite is intended test cases related to the use of
+timecouters.  The Clock Driver is disabled.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-timecounter-smp-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationTimecounterSmp0";
+
+
+        #define CONFIGURE_MAXIMUM_PROCESSORS 4
+
+        #define CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/timecounter/val/get-smp <SpecScoreTimecounterValGetSmp>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-timecounter-smp-0.exe
+
+.. _SpecTestsuitesValidationTls0:
+
+spec:/testsuites/validation-tls-0
+=================================
+
+This validation test suite contains test cases related to the thread-local
+storage support.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-tls-0.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationTls0";
+
+
+        #define MAX_TLS_SIZE 1024
+
+        #include "ts-default.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/thread/val/tls <SpecScoreThreadValTls>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-tls-0.exe
+
+.. _SpecTestsuitesValidationTls1:
+
+spec:/testsuites/validation-tls-1
+=================================
+
+This validation test suite contains test cases related to the thread-local
+storage support.
+
+Features to be tested
+---------------------
+
+See associated test cases.
+
+Approach refinements
+--------------------
+
+test-target:
+    testsuites/validation/ts-validation-tls-1.c
+
+test-description:
+    N/A
+
+test-local-includes:
+    N/A
+
+test-includes:
+    N/A
+
+test-code:
+    .. code-block:: c
+
+        const char rtems_test_name[] = "TestsuitesValidationTls1";
+
+
+        #define CONFIGURE_IDLE_TASK_STORAGE_SIZE \
+          ( RTEMS_MINIMUM_STACK_SIZE + 4096 )
+
+        #include "ts-idle.h"
+
+Associated test cases
+---------------------
+
+* :ref:`spec:/score/thread/val/tls <SpecScoreThreadValTls>`
+
+* :ref:`spec:/score/thread/val/tls-max-zero <SpecScoreThreadValTlsMaxZero>`
+
+Associated test scripts
+-----------------------
+
+The test design was executed by the following test script:
+
+* testsuites/validation/ts-validation-tls-1.exe

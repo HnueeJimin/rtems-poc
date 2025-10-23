@@ -1,0 +1,1404 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>3. General Commands &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. File and Directory Commands" href="file_and_directory.html" />
+    <link rel="prev" title="2. Configuration and Initialization" href="configuration_and_init.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">3. </span>General Commands</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="general-commands">
+<h1><span class="section-number">3. </span>General Commands<a class="headerlink" href="#general-commands" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS shell has the following general commands:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#help">help</a> - Print command help</p></li>
+<li><p><a class="reference internal" href="#alias">alias</a> - Add alias for an existing command</p></li>
+<li><p><a class="reference internal" href="#cmdls">cmdls</a> - List commands</p></li>
+<li><p><a class="reference internal" href="#cmdchown">cmdchown</a> - Change user or owner of commands</p></li>
+<li><p><a class="reference internal" href="#cmdchmod">cmdchmod</a> - Change mode of commands</p></li>
+<li><p><a class="reference internal" href="#date">date</a> - Print or set current date and time</p></li>
+<li><p><a class="reference internal" href="#echo">echo</a> - Produce message in a shell script</p></li>
+<li><p><a class="reference internal" href="#sleep">sleep</a> - Delay for a specified amount of time</p></li>
+<li><p><a class="reference internal" href="#id">id</a> - show uid gid euid and egid</p></li>
+<li><p><a class="reference internal" href="#tty">tty</a> - show ttyname</p></li>
+<li><p><a class="reference internal" href="#whoami">whoami</a> - print effective user id</p></li>
+<li><p><a class="reference internal" href="#getenv">getenv</a> - print environment variable</p></li>
+<li><p><a class="reference internal" href="#setenv">setenv</a> - set environment variable</p></li>
+<li><p><a class="reference internal" href="#unsetenv">unsetenv</a> - unset environment variable</p></li>
+<li><p><a class="reference internal" href="#time">time</a> - time command execution</p></li>
+<li><p><a class="reference internal" href="#logoff">logoff</a> - logoff from the system</p></li>
+<li><p><a class="reference internal" href="#rtc">rtc</a> - RTC driver configuration</p></li>
+<li><p><a class="reference internal" href="#i2cdetect">i2cdetect</a> - detect I2C devices</p></li>
+<li><p><a class="reference internal" href="#i2cget">i2cget</a> - get data from an EEPROM like I2C device</p></li>
+<li><p><a class="reference internal" href="#i2cset">i2cset</a> - write data to an EEPROM like I2C device</p></li>
+<li><p><a class="reference internal" href="#spi">spi</a> - read and write simple data to an SPI bus</p></li>
+<li><p><a class="reference internal" href="#exit">exit</a> - alias for logoff command</p></li>
+</ul>
+</section>
+<section id="commands">
+<h2><span class="section-number">3.2. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section details the General Commands available.  A subsection is dedicated
+to each of the commands and describes the behavior and configuration of that
+command as well as providing an example usage.</p>
+<section id="help-print-command-help">
+<span id="help"></span><h3><span class="section-number">3.2.1. </span>help - Print command help<a class="headerlink" href="#help-print-command-help" title="Permalink to this heading">¶</a></h3>
+<dl id="index-0">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span>misc
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints the command help. Help without arguments prints a list
+of topics and help with a topic prints the help for that topic.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The help print will break the output up based on the environment variable
+SHELL_LINES. If this environment variable is not set the default is 16
+lines. If set the number of lines is set to that the value. If the shell
+lines is set 0 there will be no break.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">alias</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">help</span>
+help:<span class="w"> </span><span class="o">(</span><span class="s1">&#39;r&#39;</span><span class="w"> </span>repeat<span class="w"> </span>last<span class="w"> </span>cmd<span class="w"> </span>-<span class="w"> </span><span class="s1">&#39;e&#39;</span><span class="w"> </span>edit<span class="w"> </span>last<span class="w"> </span>cmd<span class="o">)</span>
+TOPIC?<span class="w"> </span>The<span class="w"> </span>topics<span class="w"> </span>are
+mem,<span class="w"> </span>misc,<span class="w"> </span>files,<span class="w"> </span>help,<span class="w"> </span>rtems,<span class="w"> </span>network,<span class="w"> </span>monitor
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">help</span><span class="w"> </span>misc
+help:<span class="w"> </span>list<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>topic<span class="w"> </span><span class="s1">&#39;misc&#39;</span>
+<span class="nb">alias</span><span class="w">        </span>-<span class="w"> </span><span class="nb">alias</span><span class="w"> </span>old<span class="w"> </span>new
+<span class="nb">time</span><span class="w">         </span>-<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">[</span>arguments...<span class="o">]</span>
+joel<span class="w">         </span>-<span class="w"> </span>joel<span class="w"> </span><span class="o">[</span>args<span class="o">]</span><span class="w"> </span>SCRIPT
+date<span class="w">         </span>-<span class="w"> </span>date<span class="w"> </span><span class="o">[</span>YYYY-MM-DD<span class="w"> </span>HH:MM:SS<span class="o">]</span>
+<span class="nb">echo</span><span class="w">         </span>-<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>args<span class="o">]</span>
+sleep<span class="w">        </span>-<span class="w"> </span>sleep<span class="w"> </span>seconds<span class="w"> </span><span class="o">[</span>nanoseconds<span class="o">]</span>
+id<span class="w">           </span>-<span class="w"> </span>show<span class="w"> </span>uid,<span class="w"> </span>gid,<span class="w"> </span>euid,<span class="w"> </span>and<span class="w"> </span>egid
+tty<span class="w">          </span>-<span class="w"> </span>show<span class="w"> </span>ttyname
+whoami<span class="w">       </span>-<span class="w"> </span>show<span class="w"> </span>current<span class="w"> </span>user
+logoff<span class="w">       </span>-<span class="w"> </span>logoff<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>system
+setenv<span class="w">       </span>-<span class="w"> </span>setenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span><span class="w"> </span><span class="o">[</span>string<span class="o">]</span>
+getenv<span class="w">       </span>-<span class="w"> </span>getenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span>
+unsetenv<span class="w">     </span>-<span class="w"> </span>unsetenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span>
+<span class="nb">umask</span><span class="w">        </span>-<span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="o">[</span>new_umask<span class="o">]</span>
+Press<span class="w"> </span>any<span class="w"> </span>key<span class="w"> </span>to<span class="w"> </span><span class="k">continue</span>...
+rtc<span class="w">          </span>-<span class="w"> </span>real<span class="w"> </span><span class="nb">time</span><span class="w"> </span>clock<span class="w"> </span><span class="nb">read</span><span class="w"> </span>and<span class="w"> </span><span class="nb">set</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>setenv<span class="w"> </span>SHELL_ENV<span class="w"> </span><span class="m">0</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">help</span><span class="w"> </span>misc
+help:<span class="w"> </span>list<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>topic<span class="w"> </span><span class="s1">&#39;misc&#39;</span>
+<span class="nb">alias</span><span class="w">        </span>-<span class="w"> </span><span class="nb">alias</span><span class="w"> </span>old<span class="w"> </span>new
+<span class="nb">time</span><span class="w">         </span>-<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">[</span>arguments...<span class="o">]</span>
+joel<span class="w">         </span>-<span class="w"> </span>joel<span class="w"> </span><span class="o">[</span>args<span class="o">]</span><span class="w"> </span>SCRIPT
+date<span class="w">         </span>-<span class="w"> </span>date<span class="w"> </span><span class="o">[</span>YYYY-MM-DD<span class="w"> </span>HH:MM:SS<span class="o">]</span>
+<span class="nb">echo</span><span class="w">         </span>-<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>args<span class="o">]</span>
+sleep<span class="w">        </span>-<span class="w"> </span>sleep<span class="w"> </span>seconds<span class="w"> </span><span class="o">[</span>nanoseconds<span class="o">]</span>
+id<span class="w">           </span>-<span class="w"> </span>show<span class="w"> </span>uid,<span class="w"> </span>gid,<span class="w"> </span>euid,<span class="w"> </span>and<span class="w"> </span>egid
+tty<span class="w">          </span>-<span class="w"> </span>show<span class="w"> </span>ttyname
+whoami<span class="w">       </span>-<span class="w"> </span>show<span class="w"> </span>current<span class="w"> </span>user
+logoff<span class="w">       </span>-<span class="w"> </span>logoff<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>system
+setenv<span class="w">       </span>-<span class="w"> </span>setenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span><span class="w"> </span><span class="o">[</span>string<span class="o">]</span>
+getenv<span class="w">       </span>-<span class="w"> </span>getenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span>
+unsetenv<span class="w">     </span>-<span class="w"> </span>unsetenv<span class="w"> </span><span class="o">[</span>var<span class="o">]</span>
+<span class="nb">umask</span><span class="w">        </span>-<span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="o">[</span>new_umask<span class="o">]</span>
+rtc<span class="w">          </span>-<span class="w"> </span>real<span class="w"> </span><span class="nb">time</span><span class="w"> </span>clock<span class="w"> </span><span class="nb">read</span><span class="w"> </span>and<span class="w"> </span><span class="nb">set</span>
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command has no configuration.</p>
+</dd>
+</dl>
+</section>
+<section id="alias-add-alias-for-an-existing-command">
+<span id="alias"></span><h3><span class="section-number">3.2.2. </span>alias - add alias for an existing command<a class="headerlink" href="#alias-add-alias-for-an-existing-command" title="Permalink to this heading">¶</a></h3>
+<dl id="index-1">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span>oldCommand<span class="w"> </span>newCommand
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command adds an alternate name for an existing command to the command
+set.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">alias</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>me
+shell:me<span class="w"> </span><span class="nb">command</span><span class="w"> </span>not<span class="w"> </span>found
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">alias</span><span class="w"> </span>whoami<span class="w"> </span>me
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>me
+rtems
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>whoami
+rtems
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-2"></span><dl id="index-3">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_ALIAS</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_ALIAS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-4">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">alias</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_alias</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">alias</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_ALIAS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cmdls-list-commands">
+<span id="cmdls"></span><h3><span class="section-number">3.2.3. </span>cmdls - List commands<a class="headerlink" href="#cmdls-list-commands" title="Permalink to this heading">¶</a></h3>
+<dl id="index-5">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cmdls<span class="w"> </span>COMMAND...
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command lists the visible commands of the command set.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The current user must have read permission to list a command.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cmdls</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdls help shutdown</span>
+r-xr-xr-x<span class="w">     </span><span class="m">0</span><span class="w">     </span><span class="m">0</span><span class="w"> </span><span class="nb">help</span>
+r-x------<span class="w">     </span><span class="m">0</span><span class="w">     </span><span class="m">0</span><span class="w"> </span>shutdown
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-6"></span><dl id="index-7">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CMDLS</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CMDLS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cmdls</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CMDLS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cmdchown-change-user-or-owner-of-commands">
+<span id="cmdchown"></span><h3><span class="section-number">3.2.4. </span>cmdchown - Change user or owner of commands<a class="headerlink" href="#cmdchown-change-user-or-owner-of-commands" title="Permalink to this heading">¶</a></h3>
+<dl id="index-8">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cmdchown<span class="w"> </span><span class="o">[</span>OWNER<span class="o">][</span>:<span class="o">[</span>GROUP<span class="o">]]</span><span class="w"> </span>COMMAND...
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command changes the user or owner of a command.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The current user must have an UID of zero or be the command owner to change
+the owner or group.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cmdchown</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdls help</span>
+r-xr-xr-x<span class="w">     </span><span class="m">0</span><span class="w">     </span><span class="m">0</span><span class="w"> </span><span class="nb">help</span>
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdchown 1:1 help</span>
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdls help</span>
+r--r--r--<span class="w">     </span><span class="m">1</span><span class="w">     </span><span class="m">1</span><span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-9"></span><dl id="index-10">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CMDCHOWN</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CMDCHOWN</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cmdchown</span></code> has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CMDCHOWN_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cmdchmod-change-mode-of-commands">
+<span id="cmdchmod"></span><h3><span class="section-number">3.2.5. </span>cmdchmod - Change mode of commands<a class="headerlink" href="#cmdchmod-change-mode-of-commands" title="Permalink to this heading">¶</a></h3>
+<dl id="index-11">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cmdchmod<span class="w"> </span>OCTAL-MODE<span class="w"> </span>COMMAND...
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command changes the mode of a command.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The current user must have an UID of zero or be the command owner to change
+the mode.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cmdchmod</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdls help</span>
+r-xr-xr-x<span class="w">     </span><span class="m">0</span><span class="w">     </span><span class="m">0</span><span class="w"> </span><span class="nb">help</span>
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdchmod 544 help</span>
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cmdls help</span>
+r-xr--r--<span class="w">     </span><span class="m">0</span><span class="w">     </span><span class="m">0</span><span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-12"></span><dl id="index-13">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CMDCHMOD</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CMDCHMOD</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cmdchmod</span></code> has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CMDCHMOD_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="date-print-or-set-current-date-and-time">
+<span id="date"></span><h3><span class="section-number">3.2.6. </span>date - print or set current date and time<a class="headerlink" href="#date-print-or-set-current-date-and-time" title="Permalink to this heading">¶</a></h3>
+<dl id="index-14">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>date
+date<span class="w"> </span>DATE<span class="w"> </span>TIME
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command operates one of two modes.  When invoked with no arguments, it
+prints the current date and time.  When invoked with both <code class="docutils literal notranslate"><span class="pre">date</span></code> and
+<code class="docutils literal notranslate"><span class="pre">time</span></code> arguments, it sets the current time.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">date</span></code> is specified in <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code> format.
+The <code class="docutils literal notranslate"><span class="pre">time</span></code> is specified in <code class="docutils literal notranslate"><span class="pre">HH:MM:SS</span></code> format.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">date</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>date
+Fri<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><span class="w"> </span><span class="m">00</span>:00:09<span class="w"> </span><span class="m">1988</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>date<span class="w"> </span><span class="m">2008</span>-02-29<span class="w"> </span><span class="m">06</span>:45:32
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>date
+Fri<span class="w"> </span>Feb<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">06</span>:45:35<span class="w"> </span><span class="m">2008</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-15"></span><dl id="index-16">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DATE</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DATE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-17">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">date</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_date</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">date</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DATE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="echo-produce-message-in-a-shell-script">
+<span id="echo"></span><h3><span class="section-number">3.2.7. </span>echo - produce message in a shell script<a class="headerlink" href="#echo-produce-message-in-a-shell-script" title="Permalink to this heading">¶</a></h3>
+<dl id="index-18">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>-e<span class="o">]</span><span class="w"> </span>args<span class="w"> </span>...
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>Echo prints its arguments on the standard output, separated by spaces.
+Unless the <em>-n</em> option is present, a newline is output following the
+arguments.  The <em>-e</em> option causes echo to treat the escape sequences
+specially, as described in the following paragraph.  The <em>-e</em> option is the
+default, and is provided solely for compatibility with other systems.  Only
+one of the options <em>-n</em> and <em>-e</em> may be given.</p>
+<p>If any of the following sequences of characters is encountered during
+output, the sequence is not output.  Instead, the specified action is
+performed:</p>
+<dl class="simple">
+<dt><em>b</em></dt><dd><p>A backspace character is output.</p>
+</dd>
+<dt><em>c</em></dt><dd><p>Subsequent output is suppressed.  This is normally used at the end of
+the last argument to suppress the trailing newline that echo would
+otherwise output.</p>
+</dd>
+<dt><em>f</em></dt><dd><p>Output a form feed.</p>
+</dd>
+<dt><em>n</em></dt><dd><p>Output a newline character.</p>
+</dd>
+<dt><em>r</em></dt><dd><p>Output a carriage return.</p>
+</dd>
+<dt><em>t</em></dt><dd><p>Output a (horizontal) tab character.</p>
+</dd>
+<dt><em>v</em></dt><dd><p>Output a vertical tab.</p>
+</dd>
+<dt><em>0digits</em></dt><dd><p>Output the character whose value is given by zero to three digits.  If
+there are zero digits, a nul character is output.</p>
+</dd>
+<dt><em>\</em></dt><dd><p>Output a backslash.</p>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The octal character escape mechanism (0digits) differs from the C language
+mechanism.</p>
+<p>There is no way to force <code class="docutils literal notranslate"><span class="pre">echo</span></code> to treat its arguments literally, rather
+than interpreting them as options and escape sequences.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">echo</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>a<span class="w"> </span>b<span class="w"> </span>c
+a<span class="w"> </span>b<span class="w"> </span>c
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">echo</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-19"></span><dl id="index-20">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_ECHO</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_ECHO</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-21">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">echo</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_echo</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">echo</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_ECHO_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+<dt>ORIGIN:</dt><dd><p>The implementation and portions of the documentation for this command are
+from NetBSD 4.0.</p>
+</dd>
+</dl>
+</section>
+<section id="sleep-delay-for-a-specified-amount-of-time">
+<span id="sleep"></span><h3><span class="section-number">3.2.8. </span>sleep - delay for a specified amount of time<a class="headerlink" href="#sleep-delay-for-a-specified-amount-of-time" title="Permalink to this heading">¶</a></h3>
+<dl id="index-22">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sleep<span class="w"> </span>seconds
+sleep<span class="w"> </span>seconds<span class="w"> </span>nanoseconds
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command causes the task executing the shell to block for the specified
+number of <code class="docutils literal notranslate"><span class="pre">seconds</span></code> and <code class="docutils literal notranslate"><span class="pre">nanoseconds</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This command is implemented using the <code class="docutils literal notranslate"><span class="pre">nanosleep()</span></code> method.</p>
+<p>The command line interface is similar to the <code class="docutils literal notranslate"><span class="pre">sleep</span></code> command found on
+POSIX systems but the addition of the <code class="docutils literal notranslate"><span class="pre">nanoseconds</span></code> parameter allows fine
+grained delays in shell scripts without adding another command such as
+<code class="docutils literal notranslate"><span class="pre">usleep</span></code>.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">sleep</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>sleep<span class="w"> </span><span class="m">10</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>sleep<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">5000000</span>
+</pre></div>
+</div>
+<p>It is not clear from the above but there is a ten second pause after
+executing the first command before the prompt is printed.  The second
+command completes very quickly from a human perspective and there is no
+noticeable delay in the prompt being printed.</p>
+</dd>
+</dl>
+<span class="target" id="index-23"></span><dl id="index-24">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_SLEEP</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_SLEEP</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-25">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">sleep</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_sleep</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">sleep</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_SLEEP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id">
+<span id="id-show-uid-gid-euid-and-egid"></span><h3><span class="section-number">3.2.9. </span>id - show uid gid euid and egid<a class="headerlink" href="#id" title="Permalink to this heading">¶</a></h3>
+<dl id="index-26">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>id
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints the user identity.  This includes the user id (uid),
+group id (gid), effective user id (euid), and effective group id (egid).</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Remember there is only one POSIX process in a single processor RTEMS
+application. Each thread may have its own user identity and that identity
+is used by the filesystem to enforce permissions.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The first example of the <code class="docutils literal notranslate"><span class="pre">id</span></code> command is from a session logged
+in as the normal user <code class="docutils literal notranslate"><span class="pre">rtems</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># id</span>
+<span class="nv">uid</span><span class="o">=</span><span class="m">1</span><span class="o">(</span>rtems<span class="o">)</span>,gid<span class="o">=</span><span class="m">1</span><span class="o">(</span>rtems<span class="o">)</span>,euid<span class="o">=</span><span class="m">1</span><span class="o">(</span>rtems<span class="o">)</span>,egid<span class="o">=</span><span class="m">1</span><span class="o">(</span>rtems<span class="o">)</span>
+</pre></div>
+</div>
+<p>The second example of the <code class="docutils literal notranslate"><span class="pre">id</span></code> command is from a session logged in as the
+<code class="docutils literal notranslate"><span class="pre">root</span></code> user:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># id</span>
+<span class="nv">uid</span><span class="o">=</span><span class="m">0</span><span class="o">(</span>root<span class="o">)</span>,gid<span class="o">=</span><span class="m">0</span><span class="o">(</span>root<span class="o">)</span>,euid<span class="o">=</span><span class="m">0</span><span class="o">(</span>root<span class="o">)</span>,egid<span class="o">=</span><span class="m">0</span><span class="o">(</span>root<span class="o">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-27"></span><dl id="index-28">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_ID</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_ID</span></code> when all shell commands have been configured.</p>
+</dd>
+</dl>
+<dl id="index-29">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">id</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_id</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">id</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_ID_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="tty-show-ttyname">
+<span id="tty"></span><h3><span class="section-number">3.2.10. </span>tty - show ttyname<a class="headerlink" href="#tty-show-ttyname" title="Permalink to this heading">¶</a></h3>
+<dl id="index-30">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tty
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints the file name of the device connected to standard
+input.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">tty</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>tty
+/dev/console
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-31"></span><dl id="index-32">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_TTY</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_TTY</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-33">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">tty</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_tty</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">tty</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_TTY_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="whoami-print-effective-user-id">
+<span id="whoami"></span><h3><span class="section-number">3.2.11. </span>whoami - print effective user id<a class="headerlink" href="#whoami-print-effective-user-id" title="Permalink to this heading">¶</a></h3>
+<dl id="index-34">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>whoami
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the user name associated with the current effective
+user
+id.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always succeeds.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">whoami</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>whoami
+rtems
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-35"></span><dl id="index-36">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_WHOAMI</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_WHOAMI</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-37">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">whoami</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_whoami</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">whoami</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_WHOAMI_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="getenv-print-environment-variable">
+<span id="getenv"></span><h3><span class="section-number">3.2.12. </span>getenv - print environment variable<a class="headerlink" href="#getenv-print-environment-variable" title="Permalink to this heading">¶</a></h3>
+<dl id="index-38">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>getenv<span class="w"> </span>variable
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to display the value of a <code class="docutils literal notranslate"><span class="pre">variable</span></code> in the set of
+environment variables.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command will return 1 and print a diagnostic message if a failure
+occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The entire RTEMS application shares a single set of environment variables.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">getenv</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>getenv<span class="w"> </span>BASEPATH
+/mnt/hda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-39"></span><dl id="index-40">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_GETENV</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_GETENV</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-41">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">getenv</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_getenv</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">getenv</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_GETENV_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="setenv-set-environment-variable">
+<span id="setenv"></span><h3><span class="section-number">3.2.13. </span>setenv - set environment variable<a class="headerlink" href="#setenv-set-environment-variable" title="Permalink to this heading">¶</a></h3>
+<dl id="index-42">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>variable<span class="w"> </span><span class="o">[</span>value<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to add a new <code class="docutils literal notranslate"><span class="pre">variable</span></code> to the set of environment
+variables or to modify the variable of an already existing <code class="docutils literal notranslate"><span class="pre">variable</span></code>.
+If the <code class="docutils literal notranslate"><span class="pre">value</span></code> is not provided, the <code class="docutils literal notranslate"><span class="pre">variable</span></code> will be set to the empty
+string.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command will return 1 and print a diagnostic message if a failure
+occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The entire RTEMS application shares a single set of environment variables.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">setenv</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>setenv<span class="w"> </span>BASEPATH<span class="w"> </span>/mnt/hda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-43"></span><dl id="index-44">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_SETENV</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_SETENV</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-45">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">setenv</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_setenv</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">setenv</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_SETENV_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="unsetenv-unset-environment-variable">
+<span id="unsetenv"></span><h3><span class="section-number">3.2.14. </span>unsetenv - unset environment variable<a class="headerlink" href="#unsetenv-unset-environment-variable" title="Permalink to this heading">¶</a></h3>
+<dl id="index-46">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unsetenv<span class="w"> </span>variable
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is remove to a <code class="docutils literal notranslate"><span class="pre">variable</span></code> from the set of environment
+variables.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command will return 1 and print a diagnostic message if a failure
+occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The entire RTEMS application shares a single set of environment variables.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">unsetenv</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>unsetenv<span class="w"> </span>BASEPATH
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-47"></span><dl id="index-48">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_UNSETENV</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_UNSETENV</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-49">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">unsetenv</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_unsetenv</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">unsetenv</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_UNSETENV_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="time-time-command-execution">
+<span id="time"></span><h3><span class="section-number">3.2.15. </span>time - time command execution<a class="headerlink" href="#time-time-command-execution" title="Permalink to this heading">¶</a></h3>
+<dl id="index-50">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">time</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">[</span>argument<span class="w"> </span>...<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The time command executes and times a command.  After the command finishes,
+time writes the total time elapsed.  Times are reported in seconds.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">time</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">time</span><span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>/nfs/directory<span class="w"> </span>/c
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-51"></span><dl id="index-52">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_TIME</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_TIME</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-53">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">time</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_time</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">time</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_TIME_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="logoff-logoff-from-the-system">
+<span id="logoff"></span><h3><span class="section-number">3.2.16. </span>logoff - logoff from the system<a class="headerlink" href="#logoff-logoff-from-the-system" title="Permalink to this heading">¶</a></h3>
+<dl id="index-54">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>logoff
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command logs the user out of the shell.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command does not return.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The system behavior when the shell is exited depends upon how the shell was
+initiated.  The typical behavior is that a login prompt will be displayed
+for the next login attempt or that the connection will be dropped by the
+RTEMS system.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">logoff</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>logoff
+logoff<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>system...
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-55"></span><dl id="index-56">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_LOGOFF</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_LOGOFF</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-57">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">logoff</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_logoff</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">logoff</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_LOGOFF_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="rtc-rtc-driver-configuration">
+<span id="rtc"></span><h3><span class="section-number">3.2.17. </span>rtc - RTC driver configuration<a class="headerlink" href="#rtc-rtc-driver-configuration" title="Permalink to this heading">¶</a></h3>
+<dl id="index-58">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rtc
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-59"></span><dl id="index-60">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_RTC</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_RTC</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="i2cdetect-detect-i2c-devices">
+<span id="i2cdetect"></span><h3><span class="section-number">3.2.18. </span>i2cdetect - detect I2C devices<a class="headerlink" href="#i2cdetect-detect-i2c-devices" title="Permalink to this heading">¶</a></h3>
+<dl id="index-61">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>i2cdetect<span class="w"> </span>&lt;I2C_BUS&gt;
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-62"></span><dl id="index-63">
+<dt>DESCRIPTION:</dt><dd><p>Tries to detect I2C devices connected to the I2C bus. To do that, write
+requests with the length of 0 are used.</p>
+<p>WARNING: This might confuse some I2C devices, so please use it only if you
+know what you are doing.</p>
+<p>The command supports a <code class="docutils literal notranslate"><span class="pre">-h</span></code> option to get usage details.</p>
+<p>The command works only with I2C bus drivers that use the Linux-Style API.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example where two I2C devices are detected. One on 0x1a
+and one on 0x1f:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># i2cdetect /dev/i2c1</span>
+<span class="w">    </span>x0<span class="w"> </span>x1<span class="w"> </span>x2<span class="w"> </span>x3<span class="w"> </span>x4<span class="w"> </span>x5<span class="w"> </span>x6<span class="w"> </span>x7<span class="w"> </span>x8<span class="w"> </span>x9<span class="w"> </span>xA<span class="w"> </span>xB<span class="w"> </span>xC<span class="w"> </span>xD<span class="w"> </span>xE<span class="w"> </span>xF
+0x<span class="w">     </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+1x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>1a<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>1f
+2x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+3x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+4x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+5x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+6x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+7x<span class="w">  </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1">#</span>
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_I2CDETECT</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_I2CDETECT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="i2cget-get-data-from-an-eeprom-like-i2c-device">
+<span id="i2cget"></span><h3><span class="section-number">3.2.19. </span>i2cget - get data from an EEPROM like I2C device<a class="headerlink" href="#i2cget-get-data-from-an-eeprom-like-i2c-device" title="Permalink to this heading">¶</a></h3>
+<dl id="index-64">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>i2cget<span class="w"> </span>&lt;I2C_BUS&gt;<span class="w"> </span>&lt;CHIP-ADDRESS&gt;<span class="w"> </span>&lt;DATA-ADDRESS&gt;<span class="w"> </span><span class="o">[</span>&lt;NR-BYTES&gt;<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-65"></span><dl id="index-66">
+<dt>DESCRIPTION:</dt><dd><p>Get one or multiple bytes from an EEPROM like I2C device. If &lt;NR-BYTES&gt; is
+not given the command defaults to reading one byte. If you read multiple
+bytes (&lt;NR-BYTES&gt; given and bigger then 1) the read will be done in one
+single request. An auto incrementing register pointer is assumed.</p>
+<p>The command supports a <code class="docutils literal notranslate"><span class="pre">-h</span></code> option to get usage details.</p>
+<p>All numbers can be entered in decimal form (normal digits; e.g. 16),
+hexadecimal form (with 0x prefix; e.g. 0x10) or octal form (with a leading
+zero; e.g. 020).</p>
+<p>The command works only with I2C bus drivers that use the Linux-Style API.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example how to read a one byte register at 0xd from the
+I2C device at 0x1f:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># i2cget /dev/i2c1 0x1f 0x0d</span>
+0xc7
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1">#</span>
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_I2CGET</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_I2CGET</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="i2cset-write-data-to-an-eeprom-like-i2c-device">
+<span id="i2cset"></span><h3><span class="section-number">3.2.20. </span>i2cset - write data to an EEPROM like I2C device<a class="headerlink" href="#i2cset-write-data-to-an-eeprom-like-i2c-device" title="Permalink to this heading">¶</a></h3>
+<dl id="index-67">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>i2cset<span class="w"> </span>&lt;I2C_BUS&gt;<span class="w"> </span>&lt;CHIP-ADDRESS&gt;<span class="w"> </span>&lt;DATA-ADDRESS&gt;<span class="w"> </span>&lt;VALUE&gt;<span class="w"> </span><span class="o">[</span>&lt;VALUE&gt;<span class="w"> </span><span class="o">[</span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-68"></span><dl id="index-69">
+<dt>DESCRIPTION:</dt><dd><p>Write one or multiple bytes to an EEPROM like I2C device. If you write
+multiple bytes (multiple &lt;VALUE&gt; given) the write will be done in one single
+request. An auto incrementing register pointer is assumed.</p>
+<p>The command supports a <code class="docutils literal notranslate"><span class="pre">-h</span></code> option to get usage details.</p>
+<p>All numbers can be entered in decimal form (normal digits; e.g. 16),
+hexadecimal form (with 0x prefix; e.g. 0x10) or octal form (with a leading
+zero; e.g. 020).</p>
+<p>The command works only with I2C bus drivers that use the Linux-Style API.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example how to write one byte of 0x00 to the register at
+0x11 of the I2C device at 0x1f:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># i2cset /dev/i2c1 0x1f 0x11 0x00</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1">#</span>
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_I2CSET</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_I2CSET</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="spi-read-and-write-simple-data-to-an-spi-bus">
+<span id="spi"></span><h3><span class="section-number">3.2.21. </span>spi - read and write simple data to an SPI bus<a class="headerlink" href="#spi-read-and-write-simple-data-to-an-spi-bus" title="Permalink to this heading">¶</a></h3>
+<dl id="index-70">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>spi<span class="w"> </span><span class="o">[</span>-loh<span class="o">]</span><span class="w"> </span><span class="o">[</span>-c<span class="w"> </span>&lt;cs&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="w"> </span>&lt;speed&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>&lt;mode&gt;<span class="o">]</span><span class="w"> </span>&lt;SPI_BUS&gt;<span class="w"> </span>xx<span class="w"> </span><span class="o">[</span>xx<span class="w"> </span><span class="o">[</span>..<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-71"></span><dl id="index-72">
+<dt>DESCRIPTION:</dt><dd><p>Write data to an SPI bus and read the responses.</p>
+<p>The command supports a <code class="docutils literal notranslate"><span class="pre">-h</span></code> option to get usage details.</p>
+<p>The data bytes (<code class="docutils literal notranslate"><span class="pre">xx</span></code> in the SYNOPSIS) are in hexadecimal form (e.g.
+<code class="docutils literal notranslate"><span class="pre">0x10</span></code> or <code class="docutils literal notranslate"><span class="pre">10</span></code> both have a value of decimal 16). This allows longer
+hex strings before the shell input limit is reached. All other numbers can
+be entered in decimal form (normal digits; e.g. 16), hexadecimal form (with
+0x prefix; e.g. 0x10) or octal form (with a leading zero; e.g. 020).</p>
+<p>The command works only with SPI bus drivers that use the Linux-Style API.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example how to write multiple bytes (0x4a 0x4b 0x4c) to
+the bus. The response is 0xa1 0xa2 0xa3 in this case. Chip select 1 will be
+used.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># spi /dev/spi1 -c 1 4a 4b 4c</span>
+received:<span class="w"> </span>a1<span class="w"> </span>a2<span class="w"> </span>a3
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1">#</span>
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_SPI</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_SPI</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="exit-exit-the-shell">
+<span id="exit"></span><h3><span class="section-number">3.2.22. </span>exit - exit the shell<a class="headerlink" href="#exit-exit-the-shell" title="Permalink to this heading">¶</a></h3>
+<dl id="index-73">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">exit</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command causes the shell interpreter to <code class="docutils literal notranslate"><span class="pre">exit</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command does not return.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>In contrast to <cite>logoff - logoff from the system</cite>, this command is built
+into the shell interpreter loop.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">exit</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">exit</span>
+Shell<span class="w"> </span>exiting
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is always present and cannot be disabled.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">exit</span></code> is implemented directly in the shell interpreter.  There is no
+C routine associated with it.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="file_and_directory.html" class="btn btn-neutral float-right" title="4. File and Directory Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="configuration_and_init.html" class="btn btn-neutral float-left" title="2. Configuration and Initialization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

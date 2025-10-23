@@ -1,0 +1,252 @@
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0:
+
+Test Suite - TestsuitesValidationSmpOnly0
+=========================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-smp-only-0.exe
+
+executable-sha512
+    _3gYSN5CHrrgwv9QP8TqF0ksgLdKLpFxXAivBd3HUNPpgfcyYgGdUVxl7pFIqXPB
+    RHcnldaHtzEIfMmv0u_XdQ==
+
+execution-start
+    2023-12-05T18:52:02.496767
+
+execution-duration
+    9.136581152997678
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-validation-smp-only-0.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreTqValSmp:
+
+Test Case - ScoreTqValSmp
+-------------------------
+
+In this test case 53 test steps were executed.
+All steps passed.
+The test case execution time was 0.003281s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreTqValSmp
+    E:ScoreTqValSmp:N:53:F:0:D:0.003281
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreThreadValSmp:
+
+Test Case - ScoreThreadValSmp
+-----------------------------
+
+In this test case 44 test steps were executed.
+All steps passed.
+The test case execution time was 0.003509s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreThreadValSmp
+    E:ScoreThreadValSmp:N:44:F:0:D:0.003509
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreSmpValPerCpuJobs:
+
+Test Case - ScoreSmpValPerCpuJobs
+---------------------------------
+
+In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.000203s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreSmpValPerCpuJobs
+    E:ScoreSmpValPerCpuJobs:N:2:F:0:D:0.000203
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreSchedSmpValSmp:
+
+Test Case - ScoreSchedSmpValSmp
+-------------------------------
+
+In this test case 177 test steps were executed.
+All steps passed.
+The test case execution time was 0.015756s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreSchedSmpValSmp
+    E:ScoreSchedSmpValSmp:N:177:F:0:D:0.015756
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreSchedSmpEdfValEdf:
+
+Test Case - ScoreSchedSmpEdfValEdf
+----------------------------------
+
+In this test case 1 test steps were executed.
+All steps passed.
+The test case execution time was 0.000491s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreSchedSmpEdfValEdf
+    E:ScoreSchedSmpEdfValEdf:N:1:F:0:D:0.000491
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0ScoreSchedSmpEdfReqSetAffinity:
+
+Test Case - ScoreSchedSmpEdfReqSetAffinity
+------------------------------------------
+
+In this test case 46444 test steps were executed.
+All steps passed.
+The test case execution time was 0.591623s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreSchedSmpEdfReqSetAffinity
+    E:ScoreSchedSmpEdfReqSetAffinity:N:46444:F:0:D:0.591623
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0RtemsTaskValSmp:
+
+Test Case - RtemsTaskValSmp
+---------------------------
+
+In this test case 5 test steps were executed.
+All steps passed.
+The test case execution time was 0.000526s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsTaskValSmp
+    E:RtemsTaskValSmp:N:5:F:0:D:0.000526
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0RtemsSemValSmp:
+
+Test Case - RtemsSemValSmp
+--------------------------
+
+In this test case 50 test steps were executed.
+All steps passed.
+The test case execution time was 0.002216s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSemValSmp
+    E:RtemsSemValSmp:N:50:F:0:D:0.002216
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0RtemsSemReqMrspObtain:
+
+Test Case - RtemsSemReqMrspObtain
+---------------------------------
+
+In this test case 1071 test steps were executed.
+All steps passed.
+The test case execution time was 0.029693s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSemReqMrspObtain
+    E:RtemsSemReqMrspObtain:N:1071:F:0:D:0.029693
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0RtemsSchedulerValSmpOnly:
+
+Test Case - RtemsSchedulerValSmpOnly
+------------------------------------
+
+In this test case 19 test steps were executed.
+All steps passed.
+The test case execution time was 0.000747s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsSchedulerValSmpOnly
+    E:RtemsSchedulerValSmpOnly:N:19:F:0:D:0.000747
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0RtemsIntrValIntrSmpOnly:
+
+Test Case - RtemsIntrValIntrSmpOnly
+-----------------------------------
+
+In this test case 27 test steps were executed.
+All steps passed.
+The test case execution time was 0.000202s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrValIntrSmpOnly
+    E:RtemsIntrValIntrSmpOnly:N:27:F:0:D:0.000202
+
+.. _simulatorstandardTestsuitesValidationSmpOnly0AcfgValSchedulerEdfSmp:
+
+Test Case - AcfgValSchedulerEdfSmp
+----------------------------------
+
+In this test case 2 test steps were executed.
+All steps passed.
+The test case execution time was 0.000172s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:AcfgValSchedulerEdfSmp
+    E:AcfgValSchedulerEdfSmp:N:2:F:0:D:0.000172
+.. _simulatorstandardTestsuitesValidationSmpOnly0ReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``6HthLcAHDGL7xdp3XYmhrhY01cqAEw7k-_bBl2_C5B0=``

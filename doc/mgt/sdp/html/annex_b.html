@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Annex B – Coding standard &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="8. Annex C - Sphinx Documentation Standard" href="annex_c.html" />
+    <link rel="prev" title="6. Annex A - SVaIP" href="annex_a.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_approach.html">5. Software development approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Annex B – Coding standard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rtems-source-code">7.1. RTEMS source code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qualification-toolchain-source-code">7.2. Qualification toolchain source code</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">7. </span>Annex B – Coding standard</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex_b.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annex-b-coding-standard">
+<h1><span class="section-number">7. </span>Annex B – Coding standard<a class="headerlink" href="#annex-b-coding-standard" title="Permalink to this headline"></a></h1>
+<p>This section describes the coding standard for RTEMS and the qualification toolchain.</p>
+<section id="rtems-source-code">
+<h2><span class="section-number">7.1. </span>RTEMS source code<a class="headerlink" href="#rtems-source-code" title="Permalink to this headline"></a></h2>
+<p>The RTEMS is source code being produced for more than 30 years, following several Software Coding Standards over the time.
+It is not feasible to ask the RTEMS community to change RTEMS code to cope with a coding standard, specially in code that has many years and has been proven to be correctly functioning.
+For that reason, the RTEMS SMP project will not impose any Software Coding Standards to RTEMS.
+Nevertheless Static Analyzers will be run and the report will be provided, being up to the RTEMS community to decide whether or not to correct the findings of static analyzers in RTEMS.</p>
+</section>
+<section id="qualification-toolchain-source-code">
+<h2><span class="section-number">7.2. </span>Qualification toolchain source code<a class="headerlink" href="#qualification-toolchain-source-code" title="Permalink to this headline"></a></h2>
+<p>This section contains the SCS for code written in python language. The following rules are verified using the Flake8 tool.</p>
+<p><strong>Rule FLAKE8-E101</strong></p>
+<p>Indentation has has both tabs and spaces in it. Programmers should use either tabs or spaces, but not both.</p>
+<p><strong>Rule FLAKE8-E111</strong></p>
+<p>Code shall have an indentation by a multiple of four.</p>
+<p><strong>Rule FLAKE8-E112</strong></p>
+<p>Code shall be correctly indented.</p>
+<p><strong>Rule FLAKE8-E113</strong></p>
+<p>A line is indented when it shouldn’t be. Usually this will mean that multiple lines need to be indented at the same level.</p>
+<p><strong>Rule FLAKE8-E114</strong></p>
+<p>Comment indentation should be a multiple of four.</p>
+<p><strong>Rule FLAKE8-E115</strong></p>
+<p>An indented block comment was expected but a non-indented block comment was found instead.</p>
+<p><strong>Rule FLAKE8-E116</strong></p>
+<p>Comments should be indented relative to the code in the block they are in.</p>
+<p><strong>Rule FLAKE8-E121</strong></p>
+<p>A line is less indented than it should be for hanging indents.</p>
+<p><strong>Rule FLAKE8-E122</strong></p>
+<p>A continuation line is not indented as far as it should be or is indented too far.</p>
+<p><strong>Rule FLAKE8-E123</strong></p>
+<p>Closing brackets should match the same indentation level of the line that their opening bracket started on.</p>
+<p><strong>Rule FLAKE8-E124</strong></p>
+<p>Closing brackets should match the indentation of the opening bracket.</p>
+<p><strong>Rule FLAKE8-E125</strong></p>
+<p>Continuation lines should not be indented at the same level as the next logical line. Instead, they should be indented to one more level so as to distinguish them from the next line.</p>
+<p><strong>Rule FLAKE8-E126</strong></p>
+<p>A continuation line is indented farther than it should be for a hanging indent.</p>
+<p><strong>Rule FLAKE8-E127</strong></p>
+<p>A continuation line is indented farther than it should be for a visual indent.</p>
+<p><strong>Rule FLAKE8-E128</strong></p>
+<p>A continuation line is under-indented for a visual indentation.</p>
+<p><strong>Rule FLAKE8-E129</strong></p>
+<p>A visual indented line has the same indentation as the next logical line. This can make it hard to read.</p>
+<p><strong>Rule FLAKE8-E131</strong></p>
+<p>A continuation line is unaligned for hanging indent.</p>
+<p><strong>Rule FLAKE8-E133</strong></p>
+<p>A closing bracket is missing indentation. This error only occurs if the –hang-closing flag is used, switching the default behavior of closing brackets so that they require hanging indents.</p>
+<p><strong>Rule FLAKE8-E201</strong></p>
+<p>Open parentheses should not have any space before or after them.</p>
+<p><strong>Rule FLAKE8-E202</strong></p>
+<p>Closing parentheses should not have any before after them.</p>
+<p><strong>Rule FLAKE8-E203</strong></p>
+<p>Colons should not have any space before them.</p>
+<p><strong>Rule FLAKE8-E211</strong></p>
+<p>Open parentheses should not have any space before or after them.</p>
+<p><strong>Rule FLAKE8-E221</strong></p>
+<p>There should be only one space before an operator.</p>
+<p><strong>Rule FLAKE8-E222</strong></p>
+<p>There should be only one space after an operator.</p>
+<p><strong>Rule FLAKE8-E223</strong></p>
+<p>There should be only one space before or after operators.</p>
+<p><strong>Rule FLAKE8-E224</strong></p>
+<p>There should be only one space before or after operators.</p>
+<p><strong>Rule FLAKE8-E225</strong></p>
+<p>There should be one space before and after all operators.</p>
+<p><strong>Rule FLAKE8-E226</strong></p>
+<p>There should be one space before and after an arithmetic operator (+, -, /, and *).</p>
+<p><strong>Rule FLAKE8-E227</strong></p>
+<p>There should be one space before and after bitwise and shift operators (&lt;&lt;, &gt;&gt;, &amp;, |, ^).</p>
+<p><strong>Rule FLAKE8-E228</strong></p>
+<p>The modulo operator (%) should have whitespace on either side of it.</p>
+<p><strong>Rule FLAKE8-E231</strong></p>
+<p>There should be whitespace after the characters ,, ;, and :.</p>
+<p><strong>Rule FLAKE8-E241</strong></p>
+<p>There should be only one space after the , character.</p>
+<p><strong>Rule FLAKE8-E242</strong></p>
+<p>There should be only one tab after the , character.</p>
+<p><strong>Rule FLAKE8-E251</strong></p>
+<p>There should be no spaces before or after the = in a function definition.</p>
+<p><strong>Rule FLAKE8-E261</strong></p>
+<p>Inline comments should have two spaces before them. Often programmers will only include one space, which will trigger this warning.</p>
+<p><strong>Rule FLAKE8-E262</strong></p>
+<p>Inline comments should have one space before the pound sign (#) and the comment itself.</p>
+<p><strong>Rule FLAKE8-E265</strong></p>
+<p>Block comments should have one space before the pound sign (#) and the comment itself.</p>
+<p><strong>Rule FLAKE8-E266</strong></p>
+<p>There should be only one leading # for a block comment.</p>
+<p><strong>Rule FLAKE8-E271</strong></p>
+<p>There should be only one space after a keyword.</p>
+<p><strong>Rule FLAKE8-E272</strong></p>
+<p>There should be only one space before a keyword.</p>
+<p><strong>Rule FLAKE8-E273</strong></p>
+<p>There should be only one space after a keyword.</p>
+<p><strong>Rule FLAKE8-E274</strong></p>
+<p>There should be only one space before a keyword.</p>
+<p><strong>Rule FLAKE8-E275</strong></p>
+<p>There should be one space after keywords.</p>
+<p><strong>Rule FLAKE8-E301</strong></p>
+<p>One blank line is expected between the methods of a class.</p>
+<p><strong>Rule FLAKE8-E302</strong></p>
+<p>Two blank lines are expected between functions and classes.</p>
+<p><strong>Rule FLAKE8-E303</strong></p>
+<p>Two blank lines are expected between functions and classes and one blank line is expected between methods of a class.</p>
+<p><strong>Rule FLAKE8-E304</strong></p>
+<p>There should be no blank lines between a function decorator and the function it is decorating.</p>
+<p><strong>Rule FLAKE8-E305</strong></p>
+<p>Functions and classes should have two blank lines after them, separating them from other functions and classes.</p>
+<p><strong>Rule FLAKE8-E401</strong></p>
+<p>Imports from different modules should occur on different lines.</p>
+<p><strong>Rule FLAKE8-E402</strong></p>
+<p>All module level imports should be at the top of the file. This means that there should be no statements in between module level imports.</p>
+<p><strong>Rule FLAKE8-E501</strong></p>
+<p>Line lengths are recommended to be no greater than 79 characters. The reasoning for this comes from PEP8 itself:</p>
+<p><strong>Rule FLAKE8-E502</strong></p>
+<p>There is no need for backslashes between brackets.</p>
+<p><strong>Rule FLAKE8-E701</strong></p>
+<p>Multiple statements should be on their own separate lines. This improves readability.</p>
+<p><strong>Rule FLAKE8-E702</strong></p>
+<p>Multiple statements should not be on the same line separated by a semicolon. They should be on their own separate lines</p>
+<p><strong>Rule FLAKE8-E703</strong></p>
+<p>Unlike programming languages like Java and C#, statements in Python do not need to end with a semicolon. They can be removed.</p>
+<p><strong>Rule FLAKE8-E704</strong></p>
+<p>Multiple statements of a function definition should be on their own separate lines.</p>
+<p><strong>Rule FLAKE8-E711</strong></p>
+<p>Comparisons to the singleton objects, like True, False, and None, should be done with identity, not equality. Use “is” or “is not”</p>
+<p><strong>Rule FLAKE8-E712</strong></p>
+<p>When comparing a variable to True, you should use the form if x is True or simply if x. The most common incorrect form is if x == True.</p>
+<p><strong>Rule FLAKE8-E713</strong></p>
+<p>Tests for membership should use the form x not in the_list rather than not x in the_list. The former example is simply more readable.</p>
+<p><strong>Rule FLAKE8-E714</strong></p>
+<p>Tests for object identity should use the form x is not None rather than not x is None. The former example is simply more readable.</p>
+<p><strong>Rule FLAKE8-E721</strong></p>
+<p>A object should be be compared to a type by using isinstance. This is because isinstance can handle subclasses as well.</p>
+<p><strong>Rule FLAKE8-E731</strong></p>
+<p>Lambdas should not be assigned to a variable. Instead, they should be defined as functions.</p>
+<p>The primary reason for this is debugging. Lambdas show as &lt;lambda&gt; in tracebacks, where functions will display the function’s name.</p>
+<p><strong>Rule FLAKE8-E741</strong></p>
+<p>Variables named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.</p>
+<p>Change the names of these variables to something more descriptive.</p>
+<p><strong>Rule FLAKE8-E742</strong></p>
+<p>Classes named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.</p>
+<p>Change the names of these classes to something more descriptive.</p>
+<p><strong>Rule FLAKE8-E743</strong></p>
+<p>Functions named I, O, and l can be very hard to read. This is because the letter I and the letter l are easily confused, and the letter O and the number 0 can be easily confused.</p>
+<p>Change the names of these functions to something more descriptive.</p>
+<p><strong>Rule FLAKE8-W191</strong></p>
+<p>Indentation has tabs when only spaces are expected. Change all tabs to spaces.</p>
+<p><strong>Rule FLAKE8-W291</strong></p>
+<p>There should be no whitespace after the final character in a line.</p>
+<p><strong>Rule FLAKE8-W292</strong></p>
+<p>Files should end with a newline.</p>
+<p><strong>Rule FLAKE8-W293</strong></p>
+<p>Blank lines should not contain any tabs or spaces.</p>
+<p><strong>Rule FLAKE8-W391</strong></p>
+<p>There should be one, and only one, blank line at the end of each file. This warning will occur when there are zero, two, or more than two blank lines.</p>
+<p><strong>Rule FLAKE8-W503</strong></p>
+<p>Line breaks should occur after the binary operator to keep all variable names aligned.</p>
+<p><strong>Rule FLAKE8-W504</strong></p>
+<p>Line breaks should occur before the binary operator to keep all operators aligned.</p>
+<p><strong>Rule FLAKE8-W601</strong></p>
+<p>.has_key() was deprecated in Python 2. It is recommended to use the in operator instead.</p>
+<p><strong>Rule FLAKE8-W602</strong></p>
+<p>The raise Exception, message form of raising exceptions is deprecated. Use the new form.</p>
+<p><strong>Rule FLAKE8-W603</strong></p>
+<p>&lt;&gt; has been deprecated and removed in Python 3. Replace instances of &lt;&gt; with !=.</p>
+<p><strong>Rule FLAKE8-W604</strong></p>
+<p>Backticks were deprecated and removed in Python 3. Use the built-in function repr() instead.</p>
+<p><strong>Rule FLAKE8-W605</strong></p>
+<p>As of Python 3.6, a backslash-character pair that is not a valid escape sequence now generates a DeprecationWarning. Although this will eventually become a SyntaxError, that will not be for several Python releases.</p>
+<p><strong>Rule FLAKE8-F401</strong></p>
+<p>A module has been imported but is not used anywhere in the file. The module should either be used or the import should be removed.</p>
+<p><strong>Rule FLAKE8-F402</strong></p>
+<p>Loop variables should not redefine the name of modules that are imported.</p>
+<p><strong>Rule FLAKE8-F403</strong></p>
+<p>from module import * is discouraged because the programmer often won’t know where an imported object is defined. The imported module, class, or function should be explicitly defined.</p>
+<p><strong>Rule FLAKE8-F404</strong></p>
+<p>Imports from __future__ should be the first imports in a file.</p>
+<p><strong>Rule FLAKE8-F405</strong></p>
+<p>This warning occurs in conjunction with issue F403, &quot;from module import *&quot;
+used. It means that the variable name could be undefined, but flake8
+cannot be sure because it also could also be imported in the star imports.</p>
+<p>Confirm that the variable is defined in the star imports. If it is, explicitly
+import it instead of importing *. If not, then define the variable.</p>
+<p><strong>Rule FLAKE8-F811</strong></p>
+<p>A module has been imported twice, and the original import is unused. One of the imports should be removed and you should ensure that it is being used in the file.</p>
+<p><strong>Rule FLAKE8-F812</strong></p>
+<p>A list comprehension is using the same name as another variable defined in the module. Either change the variable name in the list comprehension or change it in the module.</p>
+<p><strong>Rule FLAKE8-F821</strong></p>
+<p>The variable name is not defined where it is used. Define it.</p>
+<p><strong>Rule FLAKE8-F822</strong></p>
+<p>An undefined module was specified in the __all__ list. Ensure that it is specified in your file or remove the variable from __all__.</p>
+<p><strong>Rule FLAKE8-F823</strong></p>
+<p>Local variables should be defined before the are referenced.</p>
+<p><strong>Rule FLAKE8-F831</strong></p>
+<p>Two or more parameters in a function definition have the same name. All names in the function definition should be distinct.</p>
+<p><strong>Rule FLAKE8-F841</strong></p>
+<p>A local variable in your function was defined but is not being used. This local variable should be removed.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="annex_a.html" class="btn btn-neutral float-left" title="6. Annex A - SVaIP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="annex_c.html" class="btn btn-neutral float-right" title="8. Annex C - Sphinx Documentation Standard" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

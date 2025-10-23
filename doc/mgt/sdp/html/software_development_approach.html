@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Software development approach &mdash; RTEMS Software Development Plan 8 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Annex A - SVaIP" href="annex_a.html" />
+    <link rel="prev" title="4. Software Project Management Approach" href="software_management_approach.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Development Plan
+          </a>
+              <div class="version">
+                8
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_management_approach.html">4. Software Project Management Approach</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Software development approach</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#strategy-to-the-software-development">5.1. Strategy to the software development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-project-development-life-cycle">5.2. Software project development life cycle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#software-development-life-cycle-identification">5.2.1. Software development life cycle identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#relationship-with-the-system-development-cycle">5.2.2. Relationship with the system development cycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reviews-and-milestones-identification-and-associated-documentation">5.2.3. Reviews and milestones identification and associated documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-engineering-standards-and-techniques">5.3. Software engineering standards and techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-development-and-software-testing-environment">5.4. Software development and software testing environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-pre-qualification">5.4.1. RTEMS pre-qualification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qualification-toolchain">5.4.2. Qualification toolchain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-documentation-plan">5.5. Software documentation plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general">5.5.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-documentation-identification">5.5.2. Software documentation identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deliverable-items">5.5.3. Deliverable items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-documentation-standards">5.5.4. Software documentation standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#this-standards-tailoring-traceability">5.6. This Standard’s tailoring traceability</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#statement-of-compliance-ecss-e-st-40c">5.6.1. Statement of Compliance ECSS-E-ST-40C</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a.html">6. Annex A - SVaIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_b.html">7. Annex B – Coding standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_c.html">8. Annex C - Sphinx Documentation Standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_d.html">9. Annex D - Technical Note Agile Conclusions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_e.html">10. Annex E - Software verification plan (SVerP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">11. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Development Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">5. </span>Software development approach</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/software_development_approach.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-development-approach">
+<h1><span class="section-number">5. </span>Software development approach<a class="headerlink" href="#software-development-approach" title="Permalink to this headline"></a></h1>
+<section id="strategy-to-the-software-development">
+<span id="section-strategy-to-the-software-development"></span><h2><span class="section-number">5.1. </span>Strategy to the software development<a class="headerlink" href="#strategy-to-the-software-development" title="Permalink to this headline"></a></h2>
+<p>The pre-qualification of the RTEMS source code is to:</p>
+<ol class="arabic simple">
+<li><p>use the current source code of the community and perform a pull of the community repository, thus creating a separate repository on which the team will work on</p></li>
+<li><p>Update the source code as bugs are found, new features (if any) added, etc</p></li>
+<li><p>Create a new test suite for the pre-qualification</p></li>
+<li><p>Use a project specific repository to place the remaining deliverables (technical notes, SRS, SDD, etc)</p></li>
+<li><p>Finally, create a merge request to update the community source code with the findings on the project (note: there could be several merge requests as the source code and other deliverables are being produced)</p></li>
+</ol>
+<p>In order to facilitate the RTEMS pre-qualification a qualification toolchain will be developed.
+This toolchain is described in section <a class="reference internal" href="introduction.html#section-introduction"><span class="std std-numref">1</span></a>.</p>
+<p>The pre-qualification of RTEMS plus the qualification toolchain include the following deliverables:</p>
+<span id="table-deliverables"></span><table class="colwidths-given docutils align-default" id="id207">
+<caption><span class="caption-number">Table 5.1 </span><span class="caption-text">Deliverables R - Release, B - Baseline</span><a class="headerlink" href="#id207" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Deliverable title</p></th>
+<th class="head"><p>Identifier</p></th>
+<th class="head"><p>Proposal Id</p></th>
+<th class="head"><p>SRR / SwRR</p></th>
+<th class="head"><p>PDR</p></th>
+<th class="head"><p>DDR</p></th>
+<th class="head"><p>CDR</p></th>
+<th class="head"><p>QR</p></th>
+<th class="head"><p>FR / AR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Common deliverables</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Technical Note Space Profile</p></td>
+<td><p>tn-space-profile</p></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Tools Identification</p></td>
+<td><p>TI-003</p></td>
+<td><p>TC-TN-TI</p></td>
+<td><p>R</p></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Technical Note on Agile Process</p></td>
+<td><p>AP-005</p></td>
+<td><p>TC-TN-AP</p></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS SMP Qualification target Technical Note</p></td>
+<td><p>QT-109</p></td>
+<td><p>RS-TN-QT</p></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Software Development Plan, includes:</p>
+<ul class="simple">
+<li><p>Software validation plan (SvalP)</p></li>
+<li><p>Coding standards and description of tools</p></li>
+</ul>
+</td>
+<td><p>SDP-000</p></td>
+<td><p>RS-SDP</p></td>
+<td><p>R</p></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Software Configuration Management Plan</p></td>
+<td><p>SCMP-001</p></td>
+<td><p>RS-SCMP</p></td>
+<td><p>R</p></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Software Product Assurance Plan, includes:</p>
+<ul class="simple">
+<li><p>FMECA report (FMECA-015)</p></li>
+</ul>
+</td>
+<td><p>SPAP-002</p></td>
+<td><p>RS-SPAP</p></td>
+<td><p>R</p></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Review Plan</p></td>
+<td><p>SrevP-018</p></td>
+<td></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software Reuse File</p></td>
+<td><p>SRF-024</p></td>
+<td><p>TC-SRF</p></td>
+<td></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-even"><td><p>Technical Data Package</p></td>
+<td><p>TDP-007</p></td>
+<td><p>TDP</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brochure</p></td>
+<td><p>BR-008</p></td>
+<td><p>BR</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-even"><td><p>Abstract</p></td>
+<td><p>AB-009</p></td>
+<td><p>AB</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-odd"><td><p>Final Report</p></td>
+<td><p>FR-010</p></td>
+<td><p>FR</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+</tr>
+<tr class="row-even"><td><p>Progress Report</p></td>
+<td><p>PR-011</p></td>
+<td><p>PR</p></td>
+<td><p>Release
+Monthly</p></td>
+<td><p>Release
+Monthly</p></td>
+<td><p>Release
+Monthly</p></td>
+<td><p>Release
+Monthly</p></td>
+<td><p>Release
+Monthly</p></td>
+<td><p>Release
+Monthly</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Task 1 deliverables</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Qualification Toolchain Software Requirement Specification (with respect to TS)</p></td>
+<td><p>SRS-300</p></td>
+<td><p>TC-SRD</p></td>
+<td><p>R</p></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Qualification Toolchain Software Design Document</p></td>
+<td><p>SDD-301</p></td>
+<td><p>TC-ADD</p></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-even"><td><p>Qualification Toolchain Software User Manual</p></td>
+<td><p>SUM-303</p></td>
+<td><p>TC-SUM</p></td>
+<td></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qualification Toolchain Software Validation Specification</p></td>
+<td><p>SVS-304</p></td>
+<td><p>TC-VTS</p></td>
+<td></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-even"><td><p>Qualification Toolchain Software and Test suite</p></td>
+<td><p>SFW-305</p></td>
+<td><p>TC-SW-n</p></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qualification Toolchain Software Verification Report (includes validation test report with respect to TS)</p></td>
+<td><p>SVR-307</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-even"><td><p>Qualification Toolchain Software release document</p></td>
+<td><p>SRelD-014</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qualification Toolchain Software Product Assurance Milestone Report</p></td>
+<td><p>SPAMR-013</p></td>
+<td></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-even"><td><p>Qualification Toolchain Software Configuration File</p></td>
+<td><p>SCF-012</p></td>
+<td></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+<td><p>R</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Task 2 deliverables</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RTEMS Qualification data package issue n (tar xz archive), notes:</p>
+<ul class="simple">
+<li><p>The Qualification data package contents description (documents and software) is specified in <a class="bibtex reference internal" href="zreferences.html#rqt" id="id1">[eb19b]</a></p></li>
+<li><p>The meaning of the abbreviaions composing the name of the data package are the following:</p>
+<ul>
+<li><p>RV - RTEMS Version (for this project 6)</p></li>
+<li><p>ARCH - Architecture (for this project sparc)</p></li>
+<li><p>BSP - BSP (for this project either gr712rc or gr740)</p></li>
+<li><p>CONF - Build configuration (for this project smp or uni)</p></li>
+<li><p>QDPV - Qualification data package version (incremented each release)</p></li>
+</ul>
+</li>
+</ul>
+</td>
+<td><p>rtems-&lt;RV&gt;-&lt;ARCH&gt;-&lt;BSP&gt;-&lt;CONF&gt;-&lt;QDPV&gt;.tar.xz</p></td>
+<td><p>RS-DP-n</p></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTEMS Qualification Data Package Software Configuration File [&lt;ARCH&gt;/&lt;BSP&gt;/&lt;CONF&gt;]</p></td>
+<td><p>rtems-&lt;RV&gt;-&lt;ARCH&gt;-&lt;BSP&gt;-&lt;CONF&gt;-&lt;QDPV&gt;-scf</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+<td><p>Release
+Sprint</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Task 3 deliverables</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Formal Verification Plan (Algorithms, Requirements, Approach)</p></td>
+<td><p>FV1-200</p></td>
+<td><p>RS-TN-FV1</p></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Formal Verification Artefacts (Architecture, Models, Assumptions, Traceability, supporting Tests)</p></td>
+<td><p>FV2-201</p></td>
+<td><p>RS-TN-FV2</p></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Formal Verification Report</p></td>
+<td><p>FV3-202</p></td>
+<td><p>RS-TN-FV3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Task 4 deliverables</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Description of the ported application</p></td>
+<td><p>AP1-400</p></td>
+<td><p>RS-TN-AP1</p></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TN - Description of the porting process</p></td>
+<td><p>AP2-401</p></td>
+<td><p>RS-TN-AP2</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TN – Report of the outcome of the porting activity</p></td>
+<td><p>AP3-402</p></td>
+<td><p>RS-TN-AP3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>B</p></td>
+</tr>
+</tbody>
+</table>
+<p>The RTEMS pre-qualification will be validated in the following platforms:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="glossary.html#term-SIS"><span class="xref std std-term">SIS</span></a>, emulating gr712rc</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-SIS"><span class="xref std std-term">SIS</span></a>, emulating gr740</p></li>
+<li><p>gr712rc board</p></li>
+<li><p>gr740 board</p></li>
+</ul>
+<p>As explained in section <a class="reference internal" href="introduction.html#section-qualification-toolchain"><span class="std std-numref">1.2</span></a>, the TestManager component will run the executables using either one of two optional environments:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries">RemoteExecutionOfTestBinaries</a> - This is an environment prepared by ESA, which allows remotely, via git commands, to send executables to either gr712rc or gr740 boards and receive the execution logs.
+This environment is given to the consortium, due to unavailability of the boards at the consortium’s own premises.</p></li>
+<li><p>RTEMS Tester - This is the community test platform, which allows to run the RTEMS testsuite in any supported RTEMS platform, as long the user supports it. The rtems-tools contains the <a class="reference internal" href="glossary.html#term-SIS"><span class="xref std std-term">SIS</span></a> simulator, but the necessary boards shall be available to the user. This should be the default user-environment for running the testsuite.</p></li>
+</ul>
+</section>
+<section id="software-project-development-life-cycle">
+<h2><span class="section-number">5.2. </span>Software project development life cycle<a class="headerlink" href="#software-project-development-life-cycle" title="Permalink to this headline"></a></h2>
+<section id="software-development-life-cycle-identification">
+<h3><span class="section-number">5.2.1. </span>Software development life cycle identification<a class="headerlink" href="#software-development-life-cycle-identification" title="Permalink to this headline"></a></h3>
+<p>The V development process will be followed both for the RTEMS pre-qualification and for the creation of the qualification toolchain.
+The RB and acceptance stages have been descoped due to the required effort, the low additional gain (RTEMS is a subsystem of a satellite, not the full satellite) and the satellite and requirements are not known currently.</p>
+<p>Due to the close nature of the Qualification Toolchain development and the RTEMS qualification process, it is expected that during the Agile stage of the project both teams will
+work closely to solve minor issues that arise. Note that the SRS-300 (requirements for the Qualification Toolchain) is to be baselined at PDR so the major outline scope of the tool
+is defined at this stage and major changes to the tools (e.g. replace a tool, change requirements, etc) is subject to having to raise the appropriate SPR and go through the CCB process.</p>
+<p>Due to project difficulties and delay the usage of the foreseen Agile approach was abandoned and replaced by weekly meetings held to closely monitor the progress on the several tasks and to assure the coordination between the different teams.</p>
+</section>
+<section id="relationship-with-the-system-development-cycle">
+<h3><span class="section-number">5.2.2. </span>Relationship with the system development cycle<a class="headerlink" href="#relationship-with-the-system-development-cycle" title="Permalink to this headline"></a></h3>
+<p>The RTEMS pre-qualification and the qualification toolchain are designed to be re-used as generic libraries by complex systems.
+As such, there is no integration activity envisaged during the system development (apart from the survey of the required RTEMS features).</p>
+</section>
+<section id="reviews-and-milestones-identification-and-associated-documentation">
+<h3><span class="section-number">5.2.3. </span>Reviews and milestones identification and associated documentation<a class="headerlink" href="#reviews-and-milestones-identification-and-associated-documentation" title="Permalink to this headline"></a></h3>
+<p>Section <a class="reference internal" href="software_management_approach.html#section-master-schedule"><span class="std std-numref">4.2</span></a> describes the reviews and associated milestones. Section <a class="reference internal" href="#section-strategy-to-the-software-development"><span class="std std-numref">5.1</span></a> describes associated documentation.
+Documents can have three different states. The Replaced state when the document was replaced by a newer version of the same document. Draft state, when the document is under development and approved after being formally approved. All the documents approved shall be signed by the developer, verifier and by the approval. The release of the documents shall be made in the Git repository, deliverables folder and review (e.g. deliverables/PDR).
+The documents are passed to approved status after the formal review of the document.</p>
+</section>
+</section>
+<section id="software-engineering-standards-and-techniques">
+<h2><span class="section-number">5.3. </span>Software engineering standards and techniques<a class="headerlink" href="#software-engineering-standards-and-techniques" title="Permalink to this headline"></a></h2>
+<p>The RTEMS SMP project follows the ECSS standard with the Statement of Compliance (<a class="reference internal" href="glossary.html#term-SOC"><span class="xref std std-term">SOC</span></a>) as described in section <a class="reference internal" href="#section-this-standard-s-tailoring-traceability"><span class="std std-numref">5.6</span></a>.</p>
+<p>The qualification toolchain deliverables will be developed manually (traceabilities, content, etc) while the RTEMS pre-qualification data package will be developed using the qualification toolchain.
+Existing RTEMS source code and test suite will maintain the license notice (e.g. GPL).
+All new RTEMS code shall use the BSD-2-Clause license with the source code
+header template of the RTEMS project: <a class="reference external" href="https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause">https://git.rtems.org/rtems/tree/LICENSE.BSD-2-Clause</a>. Newly created documentation shall use the CC-BY-SA-4.0 license.
+RTEMS requirements shall use a dual license BSD-2-Clause and CC-BY-SA-4.0 (rationale: generator programs may produce source files and documentation sources from it). RTEMS source code file can use an SPDX license identifier.</p>
+<p>The qualification toolchain will be developed with the following licensing notice as a header of the source code (and testsuite):</p>
+<p># $Copyright: Edisoft S.A. - All Rights Reserved$</p>
+<p># $Company: Empresa de Servicos e Desenvolvimento de Software, Edisoft S.A,</p>
+<p># registered under the number 502 035 447 at Conservatoria do Registo</p>
+<p># Comercial de Almada, Portugal$</p>
+<p>#</p>
+<p># $License: This file is part of the Qualification Toolchain, which is</p>
+<p># distributed under the terms of the BSD-2-clause.</p>
+<p># You may not use this file except in compliance with the License.</p>
+<p># For more information refer to <a class="reference external" href="http://www.opensource.org/licenses/BSD-2">http://www.opensource.org/licenses/BSD-2</a>-Clause$</p>
+<p># $Project: RTEMS SMP - RFQ ref. XXXXXXXXXX $</p>
+<p>Following the licensing notice header of the source code file will be a description of the file contents.</p>
+<p>The qualification toolchain documentation shall be released under the same license as the qualification toolchain source code.
+For the definition of the requirements standards to be used in the development of the QDP, please refer to Technical Note: RTEMS SMP Qualification Target <a class="bibtex reference internal" href="zreferences.html#rqt" id="id2">[eb19b]</a></p>
+<p>Doxygen will be used for the design of RTEMS. Doxygen is standard tool to generate documentation and models (static) from annotations in the C source code. It generates on-line documentation (HTML) of the annotated code and also offline files (e.g. PDF). The source code will need to be annotated and by running doxygen online and offline files are created. The online can be placed in the <a class="reference external" href="https://docs.rtems.org/doxygen/branches/master/">https://docs.rtems.org/doxygen/branches/master/</a> and in the ESA GitLab (public ally available). The offline will be annexed to the design documentation of the Qualification RTEMS SMP project. Doxygen model has the relationship between components, dependency graphs, inheritance diagrams and collaboration diagrams. Each source code file may be annotated with:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>&#64;file, identification of the filename (e.g., &#64;file types.h)</p></li>
+<li><p>&#64;brief, brief description (e.g., &#64;brief Obtain Pointer to BSP Boot Command String)</p></li>
+<li><p>&#64;defgroup, to defined the group (e.g. &#64;defgroup RTEMSScoreBarrier Barrier Handler), the first argument is a unique label to identify the group and the second the title that will appear in the documentation</p></li>
+<li><p>&#64;ingroup, add element to the group (e.g. &#64;ingroup RTEMSScoreBarrier)</p></li>
+<li><p>&#64;addgroup, same as defgroup but not enforcing doxygen for unique labels.</p></li>
+<li><p>&#64;name, to specify the header of the group (e.g., &#64;name Interrupt Level Macros) <cite>/**&#64;{*/ … /**&#64;}*/</cite> <a class="footnote-reference brackets" href="#f1" id="id3">1</a></p></li>
+</ul>
+</div></blockquote>
+<p class="rubric">Footnotes</p>
+<dl class="footnote brackets">
+<dt class="label" id="f1"><span class="brackets"><a class="fn-backref" href="#id3">1</a></span></dt>
+<dd><p><cite>/**&#64;{*/ … /**&#64;}*/</cite> should be preferable for groups instead of ///&#64;{ … ///&#64;}</p>
+</dd>
+</dl>
+</section>
+<section id="software-development-and-software-testing-environment">
+<span id="section-software-development-and-software-testing-environment"></span><h2><span class="section-number">5.4. </span>Software development and software testing environment<a class="headerlink" href="#software-development-and-software-testing-environment" title="Permalink to this headline"></a></h2>
+<p>The software development and testing environment for the RTEMS pre-qualification and Qualification toolchain is different.
+However, some of the tools used are the same. The tools envisaged to be used are:</p>
+<ul class="simple">
+<li><p>Git &gt;= 2.11.0</p></li>
+<li><p>Doxygen &gt;= 1.8.13</p></li>
+<li><p>Sphinx</p></li>
+<li><p>GCC &gt; 6.0</p></li>
+<li><p>Python (&gt;= 3.6)</p></li>
+<li><p>GCOV (coverage for C)</p></li>
+<li><p>Coverity Tool (source code standard verification for RTEMS C source code)</p></li>
+<li><p>Coverity static analyser (MISRA-C 2004 and 2012) provided in ESA facility and accessible by this project.</p></li>
+<li><p>Coverity.py (coverage for python)</p></li>
+<li><p>Flake8 (source code standard verification for Qualification Toolchain python source code)</p></li>
+<li><p>Pylint and possibly the Mypy</p></li>
+</ul>
+<p>Each environment is further described on the following sections.</p>
+<section id="rtems-pre-qualification">
+<h3><span class="section-number">5.4.1. </span>RTEMS pre-qualification<a class="headerlink" href="#rtems-pre-qualification" title="Permalink to this headline"></a></h3>
+<p>The development environment of the RTEMS pre-qualification consists of a Linux PC/laptop able to run the Qualification toolchain (a dockerized solution is also possible) and the test environment consists of the environment described in section <a class="reference internal" href="#section-strategy-to-the-software-development"><span class="std std-numref">5.1</span></a>.</p>
+</section>
+<section id="qualification-toolchain">
+<h3><span class="section-number">5.4.2. </span>Qualification toolchain<a class="headerlink" href="#qualification-toolchain" title="Permalink to this headline"></a></h3>
+<p>The development environment of the qualification toolchain will be on a regular computer with Linux Debian 10 (a dockerized solution is also possible) and python3 installed.</p>
+<p>The test environment of the Qualification toolchain requires the same environment  for the development.
+The test environment will use pytest framework, which will run the tests which exercise the several modules
+of the Qualification toolchain.
+The mocking/simulation of inputs/outputs will be used to emulate the external tools which the Qualification toolchain depends on.</p>
+</section>
+</section>
+<section id="software-documentation-plan">
+<h2><span class="section-number">5.5. </span>Software documentation plan<a class="headerlink" href="#software-documentation-plan" title="Permalink to this headline"></a></h2>
+<section id="general">
+<h3><span class="section-number">5.5.1. </span>General<a class="headerlink" href="#general" title="Permalink to this headline"></a></h3>
+<p>All the deliverables, including the documentation deliverables, are described in <a class="reference internal" href="#table-deliverables"><span class="std std-numref">Table 5.1</span></a>.
+The deliverables will be produced according to the ECSS standard, with the deviations described on the SOC (section <a class="reference internal" href="#section-this-standard-s-tailoring-traceability"><span class="std std-numref">5.6</span></a>).</p>
+</section>
+<section id="software-documentation-identification">
+<h3><span class="section-number">5.5.2. </span>Software documentation identification<a class="headerlink" href="#software-documentation-identification" title="Permalink to this headline"></a></h3>
+<p>The identification of the documentation is described in <a class="reference internal" href="#table-deliverables"><span class="std std-numref">Table 5.1</span></a>.</p>
+</section>
+<section id="deliverable-items">
+<h3><span class="section-number">5.5.3. </span>Deliverable items<a class="headerlink" href="#deliverable-items" title="Permalink to this headline"></a></h3>
+<p>The list of deliverables and their releases/baseline status is described in <a class="reference internal" href="#table-deliverables"><span class="std std-numref">Table 5.1</span></a>.</p>
+</section>
+<section id="software-documentation-standards">
+<h3><span class="section-number">5.5.4. </span>Software documentation standards<a class="headerlink" href="#software-documentation-standards" title="Permalink to this headline"></a></h3>
+<p>The deliverables will be produced according to the ECSS standard, with the deviations described on the SOC (section <a class="reference internal" href="#section-this-standard-s-tailoring-traceability"><span class="std std-numref">5.6</span></a>).</p>
+</section>
+</section>
+<section id="this-standards-tailoring-traceability">
+<span id="section-this-standard-s-tailoring-traceability"></span><h2><span class="section-number">5.6. </span>This Standard’s tailoring traceability<a class="headerlink" href="#this-standards-tailoring-traceability" title="Permalink to this headline"></a></h2>
+<p>The following table contains the standard tailoring with respect to
+ECSS-E-ST-40C of three independent components.</p>
+<p>Firstly, the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a>.
+Secondly, the Qualification Toolchain Test-Manager (QT-TST) which belongs to
+criticality category C.  Thirdly, all Managers of the Qualification Toolchain
+except the Test-Manager (QT-NTST) which belong to criticality category D.  For
+the tailoring justification of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> see <a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id4">[eb19a]</a>.</p>
+<p>The following notation will be used:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Y: The product is fully compliant to the clause.</p></li>
+<li><p>Ye: The product is compliant to the clause with exceptions.</p></li>
+<li><p>N: The product is not compliant at all to the clause.</p></li>
+<li><p>N/A: The clause is not applicable to the product.</p></li>
+<li><p>US: User-Specified (US) indicates that compliance to this clause/requirement needs to be specified by the end user and was not covered by the Qualification RTEMS SMP project. The user shall decide and ensure the requirement applicability to the final space mission.</p></li>
+</ul>
+</div></blockquote>
+<section id="statement-of-compliance-ecss-e-st-40c">
+<h3><span class="section-number">5.6.1. </span>Statement of Compliance ECSS-E-ST-40C<a class="headerlink" href="#statement-of-compliance-ecss-e-st-40c" title="Permalink to this headline"></a></h3>
+<table class="docutils align-default" id="id208">
+<caption><span class="caption-number">Table 5.2 </span><span class="caption-text">Statement of Compliance ECSS-E-ST-40C</span><a class="headerlink" href="#id208" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Clause</p></th>
+<th class="head"><p>Subject</p></th>
+<th class="head"><p>QDP Status</p></th>
+<th class="head"><p>QDP Comments</p></th>
+<th class="head"><p>QT-TST Status</p></th>
+<th class="head"><p>QT-TST Comments</p></th>
+<th class="head"><p>QT-NTST Status</p></th>
+<th class="head"><p>QT-NTST Comments</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>5.2.2.1a</p></td>
+<td><p>Specification of system requirements allocated to software</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id5">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Considering SSS the requirements from ESA SOW to the Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>Considering SSS the requirements from ESA SOW to the Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.2.2a</p></td>
+<td><p>Identification of observability requirements</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id6">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.2.3a</p></td>
+<td><p>Specification of HMI requirements</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id7">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.3.1a</p></td>
+<td><p>Verification and validation process requirements</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id8">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Validation of the Qualification Toolchain-TestManager will be performed using the tools testsuite and RTEMS SMP qualification</p></td>
+<td><p>Y</p></td>
+<td><p>Validation of the Qualification Toolchain will be performed using the tools testsuite and RTEMS SMP qualification</p></td>
+</tr>
+<tr class="row-even"><td><p>5.2.3.2a</p></td>
+<td><p>System input for software validation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id9">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Validation of the Qualification Toolchain-TestManager will be performed using the tools testsuite and RTEMS SMP qualification</p></td>
+<td><p>Y</p></td>
+<td><p>Validation of the Qualification Toolchain will be performed using the tools testsuite and RTEMS SMP qualification</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.3.3a</p></td>
+<td><p>System input for software installation and acceptance</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id10">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.4.1a</p></td>
+<td><p>Identification of software versions for software integration into the system</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id11">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.4.1b</p></td>
+<td><p>Identification of software versions for software integration into the system</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id12">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.4.2a</p></td>
+<td><p>Supplier support to system integration</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id13">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.4.3a</p></td>
+<td><p>Interface requirement specification</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id14">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Considering the IRD as the ESA SOW for the Qualification Toolchain-TestManager. External interfaces will be mapped to SRR document instead ICD.</p></td>
+<td><p>Y</p></td>
+<td><p>Considering the IRD as the ESA SOW for the Qualification Toolchain. External interfaces will be mapped to SRR document instead ICD.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.2.4.4a</p></td>
+<td><p>System database</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id15">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>No system database is foreseen for the Qualification Toolchain-TestManager.</p></td>
+<td><p>N/A</p></td>
+<td><p>No system database is foreseen for the Qualification Toolchain.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.4.5a</p></td>
+<td><p>Development constraints</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id16">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.4.6a</p></td>
+<td><p>On board control procedures</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id17">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain-TestManager is not on-board software.</p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not on-board software.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.4.7a</p></td>
+<td><p>Development of software to be reused</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id18">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.4.8a</p></td>
+<td><p>Software safety and dependability requirements</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id19">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>No safety and dependability analysis was performed at system level.</p></td>
+<td><p>N/A</p></td>
+<td><p>No safety and dependability analysis was performed at system level.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.2.4.9a</p></td>
+<td><p>Format and data medium</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id20">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.2.5a</p></td>
+<td><p>System requirements review</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id21">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.1a</p></td>
+<td><p>Software life cycle identification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id22">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>Agile methodology will be used and defined in task 1.3. The software life cycle may include modifications</p></td>
+<td><p>Ye</p></td>
+<td><p>Agile methodology will be used and defined in task 1.3. The software life cycle may include modifications</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.1b</p></td>
+<td><p>Software life cycle identification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id23">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>Agile methodology will be used and defined in task 1.3. The software life cycle may include modifications</p></td>
+<td><p>Ye</p></td>
+<td><p>Agile methodology will be used and defined in task 1.3. The software life cycle may include modifications</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.1c</p></td>
+<td><p>Software life cycle identification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id24">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.1d</p></td>
+<td><p>Software life cycle identification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id25">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.2a</p></td>
+<td><p>Identification of interfaces between development and maintenance</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id26">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Maintenance of Qualification Toolchain-TestManager is not in the cope of this project.</p></td>
+<td><p>N</p></td>
+<td><p>Maintenance of Qualification Toolchain is not in the cope of this project.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.3a</p></td>
+<td><p>Software procurement process implementation</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id27">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>No items are foreseen to be procured.</p></td>
+<td><p>N</p></td>
+<td><p>No items are foreseen to be procured.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.4a</p></td>
+<td><p>Automatic code generation</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id28">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.4b</p></td>
+<td><p>Automatic code generation</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id29">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.4c</p></td>
+<td><p>Automatic code generation</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id30">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.4d</p></td>
+<td><p>Automatic code generation</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id31">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.2.4e</p></td>
+<td><p>Automatic code generation</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id32">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>No autocode generation foreseen in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.2.5a</p></td>
+<td><p>Changes to baselines</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id33">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.3.1a</p></td>
+<td><p>Joint reviews</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id34">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.3.2a</p></td>
+<td><p>Software project reviews</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id35">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.3.2b</p></td>
+<td><p>Software project reviews</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id36">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.3.3a</p></td>
+<td><p>Software technical reviews</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id37">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.3.3b</p></td>
+<td><p>Software technical reviews</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id38">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.3.3c</p></td>
+<td><p>Software technical reviews</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id39">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.4.1a</p></td>
+<td><p>System requirement review</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id40">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.4.2a</p></td>
+<td><p>Preliminary design review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id41">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.4.2b</p></td>
+<td><p>Preliminary design review</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id42">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.4.3a</p></td>
+<td><p>Critical design review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id43">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.4.3b</p></td>
+<td><p>Critical design review</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id44">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Software Budget will not de delivered in the Qualification Toolchain-TestManager</p></td>
+<td><p>Y</p></td>
+<td><p>Software Budget will not de delivered in the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.4.4a</p></td>
+<td><p>Qualification review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id45">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.4.5a</p></td>
+<td><p>Acceptance review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id46">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.5.1a</p></td>
+<td><p>Test readiness reviews</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id47">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>TRR will not be performed. Agile will be used and continuous testing will be used.</p></td>
+<td><p>N</p></td>
+<td><p>TRR will not be performed. Agile will be used and continuous testing will be used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.5.2a</p></td>
+<td><p>Test review board</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id48">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Same as above</p></td>
+<td><p>N</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.6.1a</p></td>
+<td><p>Review phasing for flight software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id49">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not flight software</p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not flight software</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.6.1b</p></td>
+<td><p>Review phasing for flight software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id50">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not flight software</p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not flight software</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.6.2a</p></td>
+<td><p>Review phasing for ground software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id51">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.7.1a</p></td>
+<td><p>Interface management procedures</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id52">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.3.8.1a</p></td>
+<td><p>Software technical budget and margin philosophy definition</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id53">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not to be considered in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>Not to be considered in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.8.2a</p></td>
+<td><p>Technical budget and margin computation</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id54">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not to be considered in the development of the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>Not to be considered in the development of the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.3.9.1a</p></td>
+<td><p>Compliance matrix</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id55">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.3.9.2a</p></td>
+<td><p>Documentation compliance</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id56">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.2.1a</p></td>
+<td><p>Establishment and documentation of software requirements</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id57">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.2.2a</p></td>
+<td><p>Definition of functional and performance requirements for in flight modification</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id58">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain-TestManager is not flight software</p></td>
+<td><p>N/A</p></td>
+<td><p>Qualification Toolchain is not flight software</p></td>
+</tr>
+<tr class="row-even"><td><p>5.4.2.3a</p></td>
+<td><p>Construction of a software logical model</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id59">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.2.3b</p></td>
+<td><p>Construction of a software logical model</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id60">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.2.3c</p></td>
+<td><p>Construction of a software logical model</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id61">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.2.4a</p></td>
+<td><p>Conducting a software requirement review</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id62">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.3.1a</p></td>
+<td><p>Transformation of software requirements into a software architecture</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id63">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.3.2a</p></td>
+<td><p>Software design method</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id64">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.3.3a</p></td>
+<td><p>Selection of a computational model for real-time software</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id65">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>No computational model will be used in the qualification toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>No computational model will be used in the qualification toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.3.4a</p></td>
+<td><p>Description of software behaviour</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id66">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.3.5a</p></td>
+<td><p>Development and documentation of the software interfaces</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id67">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>ICD will be included in the SRR.</p></td>
+<td><p>Y</p></td>
+<td><p>ICD will be included in the SRR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.3.6a</p></td>
+<td><p>Definition of methods and tools for software intended for reuse</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id68">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.4.3.6b</p></td>
+<td><p>Definition of methods and tools for software intended for reuse</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id69">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.3.6c</p></td>
+<td><p>Definition of methods and tools for software intended for reuse</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id70">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Possibly in XML</p></td>
+<td><p>Y</p></td>
+<td><p>Possibly in XML</p></td>
+</tr>
+<tr class="row-even"><td><p>5.4.3.7a</p></td>
+<td><p>Reuse of existing software</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id71">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.4.3.8a</p></td>
+<td><p>Definition and documentation of the software integration requirements and plan</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id72">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>No SUITP will be produced for the qualification toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>No SUITP will be produced for the qualification toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.4.4a</p></td>
+<td><p>Conducting a preliminary design review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id73">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.1a</p></td>
+<td><p>Detailed design of each software component</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id74">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>Only the architectural design document will be produced</p></td>
+<td><p>Ye</p></td>
+<td><p>Only the architectural design document will be produced</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.1b</p></td>
+<td><p>Detailed design of each software component</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id75">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.1c</p></td>
+<td><p>Detailed design of each software component</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id76">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.2a</p></td>
+<td><p>Development and documentation of the software interfaces detailed design</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id77">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.3a</p></td>
+<td><p>Production of the detailed design model</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id78">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+<td><p>Ye</p></td>
+<td><p>As above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.4a</p></td>
+<td><p>Software detail design method</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id79">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.5a</p></td>
+<td><p>Detailed design of real-time software</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id80">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.5b</p></td>
+<td><p>Detailed design of real-time software</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id81">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.5c</p></td>
+<td><p>Detailed design of real-time software</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id82">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.5d</p></td>
+<td><p>Detailed design of real-time software</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id83">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.5e</p></td>
+<td><p>Detailed design of real-time software</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id84">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+<td><p>N</p></td>
+<td><p>Not real-time software</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.6a</p></td>
+<td><p>Utilization of description techniques for the software behaviour</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id85">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>In the architecture and not to be performed internally in the tools selected.</p></td>
+<td><p>Ye</p></td>
+<td><p>In the architecture and not to be performed internally in the tools selected.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.7a</p></td>
+<td><p>Determination of design method consistency for real-time software</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id86">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>This is not real-time SW</p></td>
+<td><p>N</p></td>
+<td><p>This is not real-time SW</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.8a</p></td>
+<td><p>Development and documentation of the software user manual</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id87">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.2.9a</p></td>
+<td><p>Definition and documentation of the software unit test requirements and plan</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id88">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>SUTP will be merged in the SVS. Unit tests shall be performed the following classes of the TestExecutor component: “TargetPlatform”, “Board”, “Simulator”, “GR712”, “GR740”, “TsimLeon2” and “TsimLeon3”. SVS will contain a reduced traceability matrix from unit test to solely the classes being tested (that is, the traceability matrix will not contain the remaining classes not unit tested). The unit test reports will be included in the Verification Report.</p></td>
+<td><p>N</p></td>
+<td><p>SUITP not to be produced for the Qualification Toolchain.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.2.10a</p></td>
+<td><p>Conducting a detailed design review</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id89">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Ye</p></td>
+<td><p>DDR only for the Architectural Design for the Qualification Toolchain. Detailed Design will not be performed</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.3.1a</p></td>
+<td><p>Development and documentation of the software units</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id90">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.5.3.2a</p></td>
+<td><p>Software unit testing</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id91">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>Unit tests for the Test Executor lower components “TargetPlatform”, Board, Simulator, GR712, GR740, TSIM LEON 2 and TSIM LEON 3.</p></td>
+<td><p>N</p></td>
+<td><p>No testing of units is foreseen for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.3.2b</p></td>
+<td><p>Software unit testing</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id92">[eb19a]</a></p></td>
+<td><p>Ye</p></td>
+<td><p>For the validation of the Toolchain-TestManager.</p></td>
+<td><p>Ye</p></td>
+<td><p>For the validation of the Toolchain.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.3.2c</p></td>
+<td><p>Software unit testing</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id93">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>N</p></td>
+<td><p>No testing of units is foreseen for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.5.4.1a</p></td>
+<td><p>Software integration test plan development</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id94">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>No integration tests are forecasted for the Qualification Toolchain</p></td>
+<td><p>N</p></td>
+<td><p>No integration tests are forecasted for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.5.4.2a</p></td>
+<td><p>Software units and software component integration and testing</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id95">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.2.1a</p></td>
+<td><p>Establishment of a software validation process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id96">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.2.1b</p></td>
+<td><p>Establishment of a software validation process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id97">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Validation plan merged with the SDP.</p></td>
+<td><p>Y</p></td>
+<td><p>Validation plan merged with the SDP.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.2.1c</p></td>
+<td><p>Establishment of a software validation process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id98">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>The following approach is followed:</p>
+<ul class="simple">
+<li><p>CISTER is in charge of the development of the software modules</p></li>
+<li><p>EDISOFT is in the charge of the validation of the software modules</p></li>
+</ul>
+</td>
+<td><p>Y</p></td>
+<td><p>The following approach is followed:</p>
+<ul class="simple">
+<li><p>The same person may develop and validate the software modules</p></li>
+<li><p>However, the work of a person is reviewed, before it gets integrated
+into the main branch. This is done, since a developer works on its
+own branch and when the work is finished, a gitlab merge request is
+submitted, which shall be reviewed by another different person.</p></li>
+<li><p>Additionally, for more complex software modules, they are are
+submitted to additonal checks, to make sure that they are correctly
+implemented.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>5.6.2.2a</p></td>
+<td><p>Selection of an ISVV organization</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id99">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.2.2b</p></td>
+<td><p>Selection of an ISVV organization</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id100">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+</tr>
+<tr class="row-even"><td><p>5.6.3.1a</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the technical specification</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id101">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.3.1b</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the technical specification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id102">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.3.1c</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the technical specification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id103">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.3.2a</p></td>
+<td><p>Conducting the validation with respect to the technical specification</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id104">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.3.3a</p></td>
+<td><p>Updating the software user manual</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id105">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.3.4a</p></td>
+<td><p>Conducting a critical design review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id106">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.4.1a</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id107">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>SSS is considered ESA SOW TC requirements. Proposal to make the acceptance with the validation tests or ESA to define the acceptance</p></td>
+<td><p>Y</p></td>
+<td><p>SSS is considered ESA SOW TC requirements. Proposal to make the acceptance with the validation tests or ESA to define the acceptance</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.4.1b</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id108">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.6.4.1c</p></td>
+<td><p>Development and documentation of a software validation specification with respect to the requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id109">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.4.2a</p></td>
+<td><p>Conducting the validation with respect to the requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id110">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.4.2b</p></td>
+<td><p>Conducting the validation with respect to the requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id111">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.6.4.3a</p></td>
+<td><p>Updating the software user manual</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id112">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.6.4.4a</p></td>
+<td><p>Conducting a qualification review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id113">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.2.1a</p></td>
+<td><p>Preparation of the software product</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id114">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.7.2.2a</p></td>
+<td><p>Supplier’s provision of training and support</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id115">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Training to be provided in EDISOFT and during the timeline (24 months) of the project.</p></td>
+<td><p>Y</p></td>
+<td><p>Training to be provided in EDISOFT and during the timeline (24 months) of the project.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.2.3a</p></td>
+<td><p>Installation procedures</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id116">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.7.2.4a</p></td>
+<td><p>Installation activities reporting</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id117">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.2.4b</p></td>
+<td><p>Installation activities reporting</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id118">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Assistance shall be performed remotely from EDISOFT premises.</p></td>
+<td><p>Y</p></td>
+<td><p>Assistance shall be performed remotely from EDISOFT premises.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.7.2.4c</p></td>
+<td><p>Installation activities reporting</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id119">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Installation plan to be included in the User Manual</p></td>
+<td><p>Y</p></td>
+<td><p>Installation plan to be included in the User Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.2.4d</p></td>
+<td><p>Installation activities reporting</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id120">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>In the software configuration file</p></td>
+<td><p>Y</p></td>
+<td><p>In the software configuration file</p></td>
+</tr>
+<tr class="row-even"><td><p>5.7.3.1a</p></td>
+<td><p>Acceptance test planning</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id121">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>ESA to define if necessary. See comment above</p></td>
+<td><p>Y</p></td>
+<td><p>ESA to define if necessary. See comment above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.3.2a</p></td>
+<td><p>Acceptance test execution</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id122">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.7.3.3a</p></td>
+<td><p>Executable code generation and installation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id123">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.3.4a</p></td>
+<td><p>Supplier’s support to customer’s acceptance</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id124">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Acceptance assistance to be performed remotely, if necessary</p></td>
+<td><p>Y</p></td>
+<td><p>Acceptance assistance to be performed remotely, if necessary</p></td>
+</tr>
+<tr class="row-even"><td><p>5.7.3.4b</p></td>
+<td><p>Supplier’s support to customer’s acceptance</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id125">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.7.3.5a</p></td>
+<td><p>Evaluation of acceptance testing</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id126">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.7.3.6a</p></td>
+<td><p>Conducting an acceptance review</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id127">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.2.1a</p></td>
+<td><p>Establishment of the software verification process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id128">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Verification Plan to be included in SDP.</p></td>
+<td><p>Y</p></td>
+<td><p>Verification Plan to be included in SDP.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.2.1b</p></td>
+<td><p>Establishment of the software verification process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id129">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.2.1c</p></td>
+<td><p>Establishment of the software verification process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id130">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.2.1d</p></td>
+<td><p>Establishment of the software verification process</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id131">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.2.2a</p></td>
+<td><p>Selection of the organization responsible for conducting the verification</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id132">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.2.2b</p></td>
+<td><p>Selection of the organization responsible for conducting the verification</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id133">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.1a</p></td>
+<td><p>Verification of requirements baseline</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id134">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>RB are considered the SOW requirements. RB verification is made when we trace the SOW requirements to SRS requirements.</p></td>
+<td><p>Y</p></td>
+<td><p>RB are considered the SOW requirements. RB verification is made when we trace the SOW requirements to SRS requirements.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.2a</p></td>
+<td><p>Verification of the technical specification</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id135">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.3a</p></td>
+<td><p>Verification of the software architectural design</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id136">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.4a</p></td>
+<td><p>Verification of the software detailed design</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id137">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>N</p></td>
+<td><p>No detailed design foreseen for Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.5a</p></td>
+<td><p>Verification of code</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id138">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.5b</p></td>
+<td><p>Verification of code</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id139">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>Statement Coverage of 90% of the total developed code (Development Assurance level C). Decision coverage will not be considered. Tools selected for the toolchain will not be considered in this metric.</p></td>
+<td><p>Y</p></td>
+<td><p>Statement Coverage of 75% of the total developed code (Development Assurance level D). Decision coverage will not be considered. Tools selected for the toolchain will not be considered in this metric.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.5c</p></td>
+<td><p>Verification of code</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id140">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+<td><p>Y</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.5d</p></td>
+<td><p>Verification of code</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id141">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.5e</p></td>
+<td><p>Verification of code</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id142">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td><p>Not criticality level A.</p></td>
+<td><p>N/A</p></td>
+<td><p>Not criticality level A.</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.5f</p></td>
+<td><p>Verification of code</p></td>
+<td><p>Y</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id143">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td><p>For python code the Pylint and Mypy will be used.</p></td>
+<td><p>Y</p></td>
+<td><p>For python code, the Pylint and Mypy will be used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.6a</p></td>
+<td><p>Verification of software unit testing (plan and results)</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id144">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+<td><p>N</p></td>
+<td><p>ISVV not in scope of Cat C. / Cat D</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.7a</p></td>
+<td><p>Verification of software integration</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id145">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td></td>
+<td><p>N</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.8a</p></td>
+<td><p>Verification of software validation with respect to the technical specifications and the requirements baseline</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id146">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.8b</p></td>
+<td><p>Verification of software validation with respect to the technical specifications and the requirements baseline</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id147">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.9a</p></td>
+<td><p>Evaluation of validation: complementary system level validation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id148">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.10a</p></td>
+<td><p>Verification of software documentation</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id149">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.11a</p></td>
+<td><p>Schedulability analysis for real-time software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id150">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td></td>
+<td><p>N/A</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.11b</p></td>
+<td><p>Schedulability analysis for real-time software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id151">[eb19a]</a></p></td>
+<td><p>N/A</p></td>
+<td></td>
+<td><p>N/A</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.11c</p></td>
+<td><p>Schedulability analysis for real-time software</p></td>
+<td><p>N/A</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id152">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>No need schedulability analysis for the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>No need schedulability analysis for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.12a</p></td>
+<td><p>Technical budgets management</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id153">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.12b</p></td>
+<td><p>Technical budgets management</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id154">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.12c</p></td>
+<td><p>Technical budgets management</p></td>
+<td><p>Ye</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id155">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain-TestManager</p></td>
+<td><p>N</p></td>
+<td><p>Technical budgets not to be done and verified for the Qualification Toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.13a</p></td>
+<td><p>Behaviour modelling verification</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id156">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>5.8.3.13b</p></td>
+<td><p>Behaviour modelling verification</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id157">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>Y</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>5.8.3.13c</p></td>
+<td><p>Behaviour modelling verification</p></td>
+<td><p>N</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id158">[eb19a]</a></p></td>
+<td><p>Y</p></td>
+<td></td>
+<td><p>N</p></td>
+<td><p>No detailed design</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.2.1a</p></td>
+<td><p>Operational testing definition</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id159">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.2.2a</p></td>
+<td><p>Software operation support plans and procedures development</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id160">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.2.3a</p></td>
+<td><p>Problem handling procedures definition</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id161">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.3.1a</p></td>
+<td><p>Operational testing execution</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id162">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.3.2a</p></td>
+<td><p>Software operational requirements demonstration</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id163">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.3.3a</p></td>
+<td><p>Software release</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id164">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.4.1a</p></td>
+<td><p>Software operation support performance</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id165">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.4.2a</p></td>
+<td><p>Problem handling</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id166">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.5.1a</p></td>
+<td><p>Assistance to the user</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id167">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.5.1b</p></td>
+<td><p>Assistance to the user</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id168">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.5.2a</p></td>
+<td><p>Handling of user’s requests</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id169">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.5.2b</p></td>
+<td><p>Handling of user’s requests</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id170">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.5.2c</p></td>
+<td><p>Handling of user’s requests</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id171">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.9.5.3a</p></td>
+<td><p>Provisions of work-around solutions</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id172">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-even"><td><p>5.9.5.3b</p></td>
+<td><p>Provisions of work-around solutions</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id173">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain-TestManager within this project</p></td>
+<td><p>N</p></td>
+<td><p>Operations are outside of scope for the Qualification Toolchain within this project</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.2.1a</p></td>
+<td><p>Establishment of the software maintenance process</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id174">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>Maintenance of Qualification Toolchain-TestManager not in the scope of this activity</p></td>
+<td><p>N</p></td>
+<td><p>Maintenance of Qualification Toolchain not in the scope of this activity</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.2.1b</p></td>
+<td><p>Establishment of the software maintenance process</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id175">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.2.1c</p></td>
+<td><p>Establishment of the software maintenance process</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id176">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.2.1d</p></td>
+<td><p>Establishment of the software maintenance process</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id177">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.2.1e</p></td>
+<td><p>Establishment of the software maintenance process</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id178">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.2.2a</p></td>
+<td><p>Long term maintenance for flight software</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id179">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.3.1a</p></td>
+<td><p>Problem analysis</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id180">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.3.1b</p></td>
+<td><p>Problem analysis</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id181">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.3.1c</p></td>
+<td><p>Problem analysis</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id182">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.3.1d</p></td>
+<td><p>Problem analysis</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id183">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.3.1e</p></td>
+<td><p>Problem analysis</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id184">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.4.1a</p></td>
+<td><p>Analysis and documentation of product modification</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id185">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.4.2a</p></td>
+<td><p>Documentation of software product changes</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id186">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.4.3a</p></td>
+<td><p>Invoking of software engineering processes for modification implementation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id187">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.4.3b</p></td>
+<td><p>Invoking of software engineering processes for modification implementation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id188">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.4.3c</p></td>
+<td><p>Invoking of software engineering processes for modification implementation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id189">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.4.3d</p></td>
+<td><p>Invoking of software engineering processes for modification implementation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id190">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.4.3e</p></td>
+<td><p>Invoking of software engineering processes for modification implementation</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id191">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.5.1a</p></td>
+<td><p>Maintenance reviews</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id192">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.5.2a</p></td>
+<td><p>Baseline for change</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id193">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.6.1a</p></td>
+<td><p>Applicability of this Standard to software migration</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id194">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.6.2a</p></td>
+<td><p>Migration planning and execution</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id195">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.6.3a</p></td>
+<td><p>Contribution to the migration plan</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id196">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.6.4a</p></td>
+<td><p>Preparation for migration</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id197">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.6.5a</p></td>
+<td><p>Notification of transition to migrated system</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id198">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.6.5b</p></td>
+<td><p>Notification of transition to migrated system</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id199">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.6.6a</p></td>
+<td><p>Post-operation review</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id200">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.6.6b</p></td>
+<td><p>Post-operation review</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id201">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.6.7a</p></td>
+<td><p>Maintenance and accessibility of data of former system</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id202">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.7.1a</p></td>
+<td><p>Retirement planning</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id203">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.7.2a</p></td>
+<td><p>Notification of retirement plan</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id204">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-even"><td><p>5.10.7.3a</p></td>
+<td><p>Identification of requirements for software retirement</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id205">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+<tr class="row-odd"><td><p>5.10.7.4a</p></td>
+<td><p>Maintenance and accessibility to data of the retired product</p></td>
+<td><p>US</p></td>
+<td><p><a class="bibtex reference internal" href="zreferences.html#rqt-r2" id="id206">[eb19a]</a></p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+<td><p>N</p></td>
+<td><p>See above</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="software_management_approach.html" class="btn btn-neutral float-left" title="4. Software Project Management Approach" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="annex_a.html" class="btn btn-neutral float-right" title="6. Annex A - SVaIP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) Trinity College Dublin
+
+.. _section_APPENDIX:
+
+APPENDIX
+********
+
+.. _subsection_CEATelecon:
+
+Conference Call with CEA
+========================
+
+A conference call was held with Frama-C project members,
+working for CEA-LIST (http://www-list.cea.fr),
+on Wed 18th September 2019, 3pm IST,
+regarding prospects for its use with RTEMS-SMP.
+Here are some notes covering the key points.
+
+Attendance
+----------
+
+Andrew  Butterfield, Lero@TCD, Leading Formal Verification task of RTEMS-SMP
+
+Florent Kirchner, CEA-LIST Head of Lab developing Frama-C.
+(software verification & analysis, abstract interpretation, cyber-security).
+
+Loic Correnson, CEA-LIST, Proof team (focus on the WP plugin).
+
+Summary
+-------
+
+The Frama-C team has about 10 people on projects,
+most of them funded by contracts.
+
+After some introductions and sharing of biographies,
+I gave a short overview of the RTEMS-SMP project,
+and how we hoped to deploy formal techniques.
+The Frama-C team expressed a lot of interest in the project,
+and agreed that its unusual mix of
+traditional safety critical software development with both agile techniques
+and open-source community would produce some interesting challenges.
+They recommended that we keep in touch with them as we explored the use
+of Frama-C, as they could advise us regarding practical uses when trying to
+use their tools.
+
+A number of discussions ensured regarding various aspects of how Frama-C
+might be used.
+The focus was on the WP plugin of Frama-C,
+which is the plugin that uses the ACSL annotations,
+and which connects to a range of theorem provers.
+In no particular order:
+
+    1. They said that they had applied WP to a range of code types,
+       including the kernel of an operating system called ConTiki.
+
+    2. They have ongoing work looking at how best to integrate Frama-C
+       into CI systems.
+
+    3. Airbus re-run the WP tool to check code proofs on a nightly basis
+       over their code.
+
+    4. Regarding keeping ACSL annotations separate from the code (like TAG),
+       they said that this could be managed by a Frama-C plugin
+       (which would have to be written in OCaml).
+
+    5. When asked why their "pathcrawler" plugin
+       to do automatic test generation was not easily available,
+       they explained that it was because DO178C forbids the use
+       of a high-level design artifact to generate tests
+       for a low-level one.
+       They require that all tests be developed independently.
+       Given that restriction they decided not to put too much effort
+       into it.
+       An online demo version is available
+       (http://pathcrawler-online.com:8080).
+
+    6. There was an M.Sc. thesis that applied Frama-C/WP to RTEMS
+       back in 2009
+       :cite:`SilvaCarloto:2010:FVOS`,
+       but they said that there had been many
+       improvements to the tool since.
+
+    7. Regarding C11 support in general, and C11 Atomics in particular,
+    they didn't see any issue
+
+While they are keen to work with us in some capacity as this activity
+moves on, they did point out that they have limited resources
+to devote to addressing issues we raise.
+
+Follow-Up
+---------
+
+An email has been sent on October 14th to the Frama-C people
+to enquire about WP usage at Airbus,
+as suggested by RID PDR-TT-02.
+
+We got a reply indicating that a paper on this topic
+was published at ERTS2 2018 :cite:`Brahmi:2018:FM`,
+which can be found  at
+
+https://www.erts2018.org/authors_detail_inverted_Brahmi%20Abderrahmane.html
+
+and which contains contact details for all the authors,
+including three from Airbus.
+These are
+
+   Abderrahmane Brahmi, David Delmas, Mohamed Habib Essoussi
+
+accessible using email addresses of the form First.Last@airbus.com
+
+
+
+.. _subsection_CSASM:
+
+Context-Switch Assembler
+========================
+
+The following assembly files have been suggested for consideration:
+
+https://git.rtems.org/rtems/tree/bsps/sparc/shared/start/start.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/cpu_asm.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/syscall.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/window.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-access.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-volatile-clobber.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-counter-asm.S
+
+https://git.rtems.org/rtems/tree/cpukit/score/cpu/sparc/sparc-context-validate.S
+
+https://git.rtems.org/rtems/tree/bsps/sparc/leon3/start/bspidle.S
+
+.. _subsection_ATOMICUSE:
+
+Sources Using Atomics
+=====================
+
+
+The source files that use Atomics are:
+
+    https://git.rtems.org/rtems/tree/cpukit/libtrace/record/record.c
+
+    https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c
+
+    https://git.rtems.org/rtems/tree/cpukit/posix/src/mutexunlock.c
+
+    https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/open.c
+
+    https://git.rtems.org/rtems/tree/cpukit/libcsupport/src/close.c
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/record.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/test.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpimpl.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threaddispatch.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smpbarrier.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadqimpl.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockmcs.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockticket.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/threadimpl.h
+
+    https://git.rtems.org/rtems/tree/cpukit/include/rtems/score/smplockseq.h
+
+    `https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio_.h <https://git.rtems.org/rtems/tree/cpukit/include/rtems/libio_.h>`_.
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/libatomic.c
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/once.c
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/smpmulticastaction.c
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/smpbarrierwait.c
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/smp.c
+
+    https://git.rtems.org/rtems/tree/cpukit/score/src/kern_tc.c
+
+    https://git.rtems.org/rtems/tree/cpukit/libtest/testparallel.c
+
+.. _subsection_CODEANNOTEAPP:
+
+Code Annotations
+================
+
+
+.. code-block::
+
+    Dear RTEMS developers,
+
+    as some of you may be aware, I am leading a task as part of the RTEMS
+    Qualification activity that explores the use of formal methods to assist with
+    code verifications.
+
+    Some of these techniques work best if annotations are added to source code, but
+    these annotations are *not* lightweight.
+
+    I am fairly sure that having these annotations in code is not going to be
+    viable, and neither is maintaining two code versions, one with annotations, and
+    one without.
+
+    PROPOSAL (part 1):
+
+    Lightweight annotation - that just identifies the relevant code point, with a
+    separate file that provides the full annotation. We add an annotation
+    pre-processor step that merges the two before handing off to the relevant tool.
+    (part 2 shows how this might work in an example below: `max_seq`)
+
+    We would all be very interested in your feedback.
+
+    The rest of this email shows some concrete examples to give you some idea of
+    what is involved (based on a tool called Frama-C that has been used by Airbus,
+    among others).
+
+    A header file with pre-/post condition annotations:
+     swap.h:
+           /*@ requires \valid(a) && \valid(b);
+           @ ensures A: *a == \old(*b) ;
+           @ ensures B: *b == \old(*a) ;
+           @ assigns *a,*b ;
+           @*/
+         void swap(int *a,int *b) ;
+
+    The implementation, *in this case*,  needs no further annotations
+
+     swap.c:
+         #include "swap.h"
+
+         void swap(int *a,int *b)
+         {
+           int tmp = *a ;
+           *a = *b ;
+           *b = tmp ;
+           return ;
+         }
+
+    It illustrates that annotations associated with a C function (pre- and
+    post-conditions) can be put in the header file, which is where you currently use
+    Doxygen to document the function call. This is probably fairly low impact from
+    your perspective.
+
+    However, if the implementation code contains loops, then we need annotations in
+    the code at those loops. The following, from the Frama-C ACSL Tutorial
+    (https://frama-c.com/acsl_tutorial_index.html) shows the annotations required to
+    verify the correctness of a function that finds the maximum of a sequence of
+    integers.
+
+     maxseq.c:
+           int max_seq(int* p, int n) {
+             int res = *p;
+             //@ ghost int e = 0;
+             /*@ loop invariant \forall integer j;
+                      0 <= j < i ==> res >= \at(p[j],Pre);
+                 loop invariant
+                      \valid(\at(p,Pre)+e) && \at(p,Pre)[e] == res;
+                 loop invariant 0<=i<=n;
+                 loop invariant p==\at(p,Pre)+i;
+                 loop invariant 0<=e<n;
+             */
+             for(int i = 0; i < n; i++) {
+               if (res < *p) {
+                 res = *p;
+                 //@ ghost e = i;
+               }
+               p++;
+             }
+             return res;
+           }
+
+    20 lines of code, of which 10 are annotations.
+
+    PROPOSAL (part 2):
+
+    We have maxseq.a:
+       maxseq.loop
+       //@ ghost int e = 0;
+       /*@ loop invariant \forall integer j;
+               0 <= j < i ==> res >= \at(p[j],Pre);
+          loop invariant
+               \valid(\at(p,Pre)+e) && \at(p,Pre)[e] == res;
+          loop invariant 0<=i<=n;
+          loop invariant p==\at(p,Pre)+i;
+          loop invariant 0<=e<n;
+       */
+       maxseq.body
+         //@ ghost e = i;
+
+    and maxseq.c looks like:
+           int max_seq(int* p, int n) {
+             int res = *p;
+             //@ maxseq.loop
+             for(int i = 0; i < n; i++) {
+               if (res < *p) {
+                 res = *p;
+                 //@ maxseq.body
+               }
+               p++;
+             }
+             return res;
+           }
+
+    Again, feedback would be much appreciated!

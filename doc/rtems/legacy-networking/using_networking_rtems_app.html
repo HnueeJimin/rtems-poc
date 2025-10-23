@@ -1,0 +1,1064 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>5. Using Networking in an RTEMS Application &mdash; RTEMS Legacy Networking User Manual 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Testing the Driver" href="testing_the_driver.html" />
+    <link rel="prev" title="4. Networking Driver" href="networking_driver.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Legacy Networking User Manual
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">2. Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network_task_structure.html">3. Network Task Structure and Data Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="networking_driver.html">4. Networking Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#learn-about-the-network-device">4.2. Learn about the network device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#understand-the-network-scheduling-conventions">4.3. Understand the network scheduling conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#network-driver-makefile">4.4. Network Driver Makefile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-attach-function">4.5. Write the Driver Attach Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-start-function">4.6. Write the Driver Start Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-initialization-function">4.7. Write the Driver Initialization Function.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-transmit-task">4.8. Write the Driver Transmit Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-receive-task">4.9. Write the Driver Receive Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-interrupt-handler">4.10. Write the Driver Interrupt Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-ioctl-function">4.11. Write the Driver IOCTL Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking_driver.html#write-the-driver-statistic-printing-function">4.12. Write the Driver Statistic-Printing Function</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Using Networking in an RTEMS Application</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#makefile-changes">5.1. Makefile changes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#including-the-required-managers">5.1.1. Including the required managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#increasing-the-size-of-the-heap">5.1.2. Increasing the size of the heap</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#system-configuration">5.2. System Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#initialization">5.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#additional-include-files">5.3.1. Additional include files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network-configuration">5.3.2. Network Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network-device-configuration">5.3.3. Network device configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network-initialization">5.3.4. Network initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#application-programming-interface">5.4. Application Programming Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#network-statistics">5.4.1. Network Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tapping-into-an-interface">5.4.2. Tapping Into an Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#socket-options">5.4.3. Socket Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-an-ip-alias">5.4.4. Adding an IP Alias</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-a-default-route">5.4.5. Adding a Default Route</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#time-synchronization-using-ntp">5.4.6. Time Synchronization Using NTP</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing_the_driver.html">6. Testing the Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#preliminary-setup">6.1. Preliminary Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#debug-output">6.2. Debug Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#monitor-commands">6.3. Monitor Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#driver-basic-operation">6.4. Driver basic operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#bootp-dhcp-operation">6.5. BOOTP/DHCP operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing_the_driver.html#stress-tests">6.6. Stress Tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#giant-packets">6.6.1. Giant packets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#resource-exhaustion">6.6.2. Resource Exhaustion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#cable-faults">6.6.3. Cable Faults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_the_driver.html#throughput">6.6.4. Throughput</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_servers.html">7. Network Servers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_servers.html#rtems-ftp-daemon">7.1. RTEMS FTP Daemon</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#configuration-parameters">7.1.1. Configuration Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#initializing-ftpd-starting-the-daemon">7.1.2. Initializing FTPD (Starting the daemon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_servers.html#using-hooks">7.1.3. Using Hooks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dec_21140.html">8. DEC 21140 Driver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#dec-21240-driver-introduction">8.1. DEC 21240 Driver Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#document-revision-history">8.2. Document Revision History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#dec21140-pci-board-generalities">8.3. DEC21140 PCI Board Generalities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#rtems-driver-software-architecture">8.4. RTEMS Driver Software Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#initialization-phase">8.4.1. Initialization phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#memory-buffer">8.4.2. Memory Buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#receiver-thread">8.4.3. Receiver Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dec_21140.html#transmitter-thread">8.4.4. Transmitter Thread</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#encountered-problems">8.5. Encountered Problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#netboot-dec-driver">8.6. Netboot DEC driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dec_21140.html#list-of-ethernet-cards-using-the-dec-chip">8.7. List of Ethernet cards using the DEC chip</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">9. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Legacy Networking User Manual</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">5. </span>Using Networking in an RTEMS Application</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="using-networking-in-an-rtems-application">
+<h1><span class="section-number">5. </span>Using Networking in an RTEMS Application<a class="headerlink" href="#using-networking-in-an-rtems-application" title="Permalink to this heading">¶</a></h1>
+<section id="makefile-changes">
+<h2><span class="section-number">5.1. </span>Makefile changes<a class="headerlink" href="#makefile-changes" title="Permalink to this heading">¶</a></h2>
+<section id="including-the-required-managers">
+<h3><span class="section-number">5.1.1. </span>Including the required managers<a class="headerlink" href="#including-the-required-managers" title="Permalink to this heading">¶</a></h3>
+<p>The FreeBSD networking code requires several RTEMS managers in the application:</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">MANAGERS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>io<span class="w"> </span>event<span class="w"> </span>semaphore
+</pre></div>
+</div>
+</section>
+<section id="increasing-the-size-of-the-heap">
+<h3><span class="section-number">5.1.2. </span>Increasing the size of the heap<a class="headerlink" href="#increasing-the-size-of-the-heap" title="Permalink to this heading">¶</a></h3>
+<p>The networking tasks allocate a lot of memory.  For most applications the heap
+should be at least 256 kbytes.  The amount of memory set aside for the heap can
+be adjusted by setting the <code class="docutils literal notranslate"><span class="pre">CFLAGS_LD</span></code> definition as shown below:</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS_LD</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-Wl,--defsym<span class="w"> </span>-Wl,HeapSize<span class="o">=</span>0x80000
+</pre></div>
+</div>
+<p>This sets aside 512 kbytes of memory for the heap.</p>
+</section>
+</section>
+<section id="system-configuration">
+<h2><span class="section-number">5.2. </span>System Configuration<a class="headerlink" href="#system-configuration" title="Permalink to this heading">¶</a></h2>
+<p>The networking tasks allocate some RTEMS objects.  These must be accounted for
+in the application configuration table.  The following lists the requirements.</p>
+<dl class="simple">
+<dt><em>TASKS</em></dt><dd><p>One network task plus a receive and transmit task for each device.</p>
+</dd>
+<dt><em>SEMAPHORES</em></dt><dd><p>One network semaphore plus one syslog mutex semaphore if the application
+uses openlog/syslog.</p>
+</dd>
+<dt><em>EVENTS</em></dt><dd><p>The network stack uses <code class="docutils literal notranslate"><span class="pre">RTEMS_EVENT_24</span></code> and <code class="docutils literal notranslate"><span class="pre">RTEMS_EVENT_25</span></code>.  This has
+no effect on the application configuration, but application tasks which
+call the network functions should not use these events for other purposes.</p>
+</dd>
+</dl>
+</section>
+<section id="initialization">
+<h2><span class="section-number">5.3. </span>Initialization<a class="headerlink" href="#initialization" title="Permalink to this heading">¶</a></h2>
+<section id="additional-include-files">
+<h3><span class="section-number">5.3.1. </span>Additional include files<a class="headerlink" href="#additional-include-files" title="Permalink to this heading">¶</a></h3>
+<p>The source file which declares the network configuration structures and calls
+the network initialization function must include</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rtems/rtems_bsdnet.h&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="network-configuration">
+<h3><span class="section-number">5.3.2. </span>Network Configuration<a class="headerlink" href="#network-configuration" title="Permalink to this heading">¶</a></h3>
+<p>The network configuration is specified by declaring and initializing the
+<code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_config</span></code> structure.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_bsdnet_config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * This entry points to the head of the ifconfig chain.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_bsdnet_ifconfig</span><span class="w"> </span><span class="o">*</span><span class="n">ifconfig</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/*</span>
+<span class="cm">     * This entry should be rtems_bsdnet_do_bootp if BOOTP</span>
+<span class="cm">     * is being used to configure the network, and NULL</span>
+<span class="cm">     * if BOOTP is not being used.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">                          </span><span class="p">(</span><span class="o">*</span><span class="n">bootp</span><span class="p">)(</span><span class="kt">void</span><span class="p">);</span>
+<span class="w">     </span><span class="cm">/*</span>
+<span class="cm">      * The remaining items can be initialized to 0, in</span>
+<span class="cm">      * which case the default value will be used.</span>
+<span class="cm">      */</span>
+<span class="w">    </span><span class="n">rtems_task_priority</span><span class="w">           </span><span class="n">network_task_priority</span><span class="p">;</span><span class="w">  </span><span class="cm">/* 100        */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">mbuf_bytecount</span><span class="p">;</span><span class="w">         </span><span class="cm">/* 64 kbytes  */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">mbuf_cluster_bytecount</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 128 kbytes */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">hostname</span><span class="p">;</span><span class="w">              </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">domainname</span><span class="p">;</span><span class="w">            </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">gateway</span><span class="p">;</span><span class="w">               </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">log_host</span><span class="p">;</span><span class="w">              </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">name_server</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span><span class="w">        </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">                          </span><span class="o">*</span><span class="n">ntp_server</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span><span class="w">         </span><span class="cm">/* BOOTP      */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">sb_efficiency</span><span class="p">;</span><span class="w">          </span><span class="cm">/* 2          */</span>
+<span class="w">    </span><span class="cm">/* UDP TX: 9216 bytes */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">udp_tx_buf_size</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* UDP RX: 40 * (1024 + sizeof(struct sockaddr_in)) */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">udp_rx_buf_size</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* TCP TX: 16 * 1024 bytes */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">tcp_tx_buf_size</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* TCP TX: 16 * 1024 bytes */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w">                 </span><span class="n">tcp_rx_buf_size</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* Default Network Tasks CPU Affinity */</span>
+<span class="w">    </span><span class="cp">#ifdef RTEMS_SMP</span>
+<span class="w">         </span><span class="k">const</span><span class="w"> </span><span class="kt">cpu_set_t</span><span class="w">         </span><span class="o">*</span><span class="n">network_task_cpuset</span><span class="p">;</span>
+<span class="w">         </span><span class="kt">size_t</span><span class="w">                   </span><span class="n">network_task_cpuset_size</span><span class="p">;</span>
+<span class="w">    </span><span class="cp">#endif</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The structure entries are described in the following table.  If your
+application uses BOOTP/DHCP to obtain network configuration information and if
+you are happy with the default values described below, you need to provide only
+the first two entries in this structure.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">rtems_bsdnet_ifconfig</span> <span class="pre">*ifconfig</span></code></dt><dd><p>A pointer to the first configuration structure of the first network device.
+This structure is described in the following section.  You must provide a
+value for this entry since there is no default value for it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">(*bootp)(void)</span></code></dt><dd><p>This entry should be set to <code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_do_bootp</span></code> if your application
+by default uses the BOOTP/DHCP client protocol to obtain network
+configuration information.  It should be set to <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if your
+application does not use BOOTP/DHCP.  You can also use
+<code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_do_bootp_rootfs</span></code> to have a set of standard files created
+with the information return by the BOOTP/DHCP protocol. The IP address is
+added to <code class="file docutils literal notranslate"><span class="pre">/etc/hosts</span></code> with the host name and domain returned. If no
+host name or domain is returned <code class="docutils literal notranslate"><span class="pre">me.mydomain</span></code> is used. The BOOTP/DHCP
+server’s address is also added to <code class="file docutils literal notranslate"><span class="pre">/etc/hosts</span></code>. The domain name
+server listed in the BOOTP/DHCP information are added to
+<code class="file docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code>. A``search`` record is also added if a domain is
+returned. The files are created if they do not exist.  The default
+<code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_do_bootp</span></code> and <code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_do_bootp_rootfs</span></code> handlers
+will loop for-ever waiting for a BOOTP/DHCP server to respond. If an error
+is detected such as not valid interface or valid hardware address the
+target will reboot allowing any hardware reset to correct itself.  You can
+provide your own custom handler which allows you to perform an
+initialization that meets your specific system requirements. For example
+you could try BOOTP/DHCP then enter a configuration tool if no server is
+found allowing the user to switch to a static configuration.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">network_task_priority</span></code></dt><dd><p>The priority at which the network task and network device
+receive and transmit tasks will run.
+If a value of 0 is specified the tasks will run at priority 100.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">mbuf_bytecount</span></code></dt><dd><p>The number of bytes to allocate from the heap for use as mbufs.
+If a value of 0 is specified, 64 kbytes will be allocated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">mbuf_cluster_bytecount</span></code></dt><dd><p>The number of bytes to allocate from the heap for use as mbuf clusters.
+If a value of 0 is specified, 128 kbytes will be allocated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*hostname</span></code></dt><dd><p>The host name of the system.
+If this, or any of the following, entries are <code class="docutils literal notranslate"><span class="pre">NULL</span></code> the value
+may be obtained from a BOOTP/DHCP server.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*domainname</span></code></dt><dd><p>The name of the Internet domain to which the system belongs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*gateway</span></code></dt><dd><p>The Internet host number of the network gateway machine, specified in
+‘dotted decimal’ (<code class="docutils literal notranslate"><span class="pre">129.128.4.1</span></code>) form.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*log_host</span></code></dt><dd><p>The Internet host number of the machine to which <code class="docutils literal notranslate"><span class="pre">syslog</span></code> messages will
+be sent.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*name_server[3]</span></code></dt><dd><p>The Internet host numbers of up to three machines to be used as Internet
+Domain Name Servers.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*ntp_server[3]</span></code></dt><dd><p>The Internet host numbers of up to three machines to be used as
+Network Time Protocol (NTP) Servers.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">sb_efficiency</span></code></dt><dd><p>This is the first of five configuration parameters related to the amount of
+memory each socket may consume for buffers.  The TCP/IP stack reserves
+buffers (e.g. mbufs) for each open socket.  The TCP/IP stack has different
+limits for the transmit and receive buffers associated with each TCP and
+UDP socket.  By tuning these parameters, the application developer can make
+trade-offs between memory consumption and performance.  The default
+parameters favor performance over memory consumption.  See
+<a class="reference external" href="http://www.rtems.org/ml/rtems-users/2004/february/msg00200.html">http://www.rtems.org/ml/rtems-users/2004/february/msg00200.html</a> for more
+details but note that after the RTEMS 4.8 release series, the
+<code class="docutils literal notranslate"><span class="pre">sb_efficiency</span></code> default was changed from <code class="docutils literal notranslate"><span class="pre">8</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span></code>.  The user should
+also be aware of the <code class="docutils literal notranslate"><span class="pre">SO_SNDBUF</span></code> and <code class="docutils literal notranslate"><span class="pre">SO_RCVBUF</span></code> IO control operations.
+These can be used to specify the send and receive buffer sizes for a
+specific socket.  There is no standard IO control to change the
+<code class="docutils literal notranslate"><span class="pre">sb_efficiency</span></code> factor.  The <code class="docutils literal notranslate"><span class="pre">sb_efficiency</span></code> parameter is a buffering
+factor used in the implementation of the TCP/IP stack.  The default is
+<code class="docutils literal notranslate"><span class="pre">2</span></code> which indicates double buffering.  When allocating memory for each
+socket, this number is multiplied by the buffer sizes for that socket.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">udp_tx_buf_size</span></code></dt><dd><p>This configuration parameter specifies the maximum amount of buffer memory
+which may be used for UDP sockets to transmit with.  The default size is
+9216 bytes which corresponds to the maximum datagram size.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">udp_rx_buf_size</span></code></dt><dd><p>This configuration parameter specifies the maximum amount of buffer memory
+which may be used for UDP sockets to receive into.  The default size is the
+following length in bytes:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">40</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1024</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">tcp_tx_buf_size</span></code></dt><dd><p>This configuration parameter specifies the maximum amount of buffer memory
+which may be used for TCP sockets to transmit with.  The default size is
+sixteen kilobytes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">tcp_rx_buf_size</span></code></dt><dd><p>This configuration parameter specifies the maximum amount of buffer memory
+which may be used for TCP sockets to receive into.  The default size is
+sixteen kilobytes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">cpu_set_t</span> <span class="pre">*network_task_cpuset</span></code></dt><dd><p>This configuration parameter specifies the CPU affinity of the network
+task. If set to <code class="docutils literal notranslate"><span class="pre">0</span></code> the network task can be scheduled on any CPU. Only
+available in SMP configurations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">network_task_cpuset_size</span></code></dt><dd><p>This configuration parameter specifies the size of the
+<code class="docutils literal notranslate"><span class="pre">network_task_cpuset</span></code> used. Only available in SMP configurations.</p>
+</dd>
+</dl>
+<p>In addition, the following fields in the <code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_ifconfig</span></code> are of
+interest.</p>
+<dl class="simple">
+<dt><em>int port</em></dt><dd><p>The I/O port number (ex: 0x240) on which the external Ethernet can be
+accessed.</p>
+</dd>
+<dt><em>int irno</em></dt><dd><p>The interrupt number of the external Ethernet controller.</p>
+</dd>
+<dt><em>int bpar</em></dt><dd><p>The address of the shared memory on the external Ethernet controller.</p>
+</dd>
+</dl>
+</section>
+<section id="network-device-configuration">
+<h3><span class="section-number">5.3.3. </span>Network device configuration<a class="headerlink" href="#network-device-configuration" title="Permalink to this heading">¶</a></h3>
+<p>Network devices are specified and configured by declaring and initializing a
+<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">rtems_bsdnet_ifconfig</span></code> structure for each network device.</p>
+<p>The structure entries are described in the following table.  An application
+which uses a single network interface, gets network configuration information
+from a BOOTP/DHCP server, and uses the default values for all driver parameters
+needs to initialize only the first two entries in the structure.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*name</span></code></dt><dd><p>The full name of the network device.  This name consists of the driver name
+and the unit number (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;scc1&quot;</span></code>).  The <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code> include file usually
+defines <code class="docutils literal notranslate"><span class="pre">RTEMS_BSP_NETWORK_DRIVER_NAME</span></code> as the name of the primary (or
+only) network driver.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(*attach)(struct</span> <span class="pre">rtems_bsdnet_ifconfig</span> <span class="pre">*conf)</span></code></p>
+<blockquote>
+<div><p>The address of the driver <code class="docutils literal notranslate"><span class="pre">attach</span></code> function.  The network initialization
+function calls this function to configure the driver and attach it to the
+network stack.  The <code class="docutils literal notranslate"><span class="pre">bsp.h</span></code> include file usually defines
+<code class="docutils literal notranslate"><span class="pre">RTEMS_BSP_NETWORK_DRIVER_ATTACH</span></code> as the name of the attach function of
+the primary (or only) network driver.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">rtems_bsdnet_ifconfig</span> <span class="pre">*next</span></code></dt><dd><p>A pointer to the network device configuration structure for the next
+network interface, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if this is the configuration structure of
+the last network interface.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*ip_address</span></code></dt><dd><p>The Internet address of the device, specified in ‘dotted decimal’
+(<code class="docutils literal notranslate"><span class="pre">129.128.4.2</span></code>) form, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the device configuration information
+is being obtained from a BOOTP/DHCP server.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*ip_netmask</span></code></dt><dd><p>The Internet inetwork mask of the device, specified in ‘dotted decimal’
+(<code class="docutils literal notranslate"><span class="pre">255.255.255.0</span></code>) form, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the device configuration
+information is being obtained from a BOOTP/DHCP server.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*hardware_address</span></code></dt><dd><p>The hardware address of the device, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the driver is to obtain
+the hardware address in some other way (usually by reading it from the
+device or from the bootstrap ROM).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">ignore_broadcast</span></code></dt><dd><p>Zero if the device is to accept broadcast packets, non-zero if the device
+is to ignore broadcast packets.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">mtu</span></code></dt><dd><p>The maximum transmission unit of the device, or zero if the driver is to
+choose a default value (typically 1500 for Ethernet devices).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">rbuf_count</span></code></dt><dd><p>The number of receive buffers to use, or zero if the driver is to choose a
+default value</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">xbuf_count</span></code></dt><dd><p>The number of transmit buffers to use, or zero if the driver is to choose a
+default value Keep in mind that some network devices may use 4 or more
+transmit descriptors for a single transmit buffer.</p>
+</dd>
+</dl>
+<p>A complete network configuration specification can be as simple as the one
+shown in the following example.  This configuration uses a single network
+interface, gets network configuration information from a BOOTP/DHCP server, and
+uses the default values for all driver parameters.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">rtems_bsdnet_ifconfig</span><span class="w"> </span><span class="n">netdriver_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">RTEMS_BSP_NETWORK_DRIVER_NAME</span><span class="p">,</span>
+<span class="w">    </span><span class="n">RTEMS_BSP_NETWORK_DRIVER_ATTACH</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">rtems_bsdnet_config</span><span class="w"> </span><span class="n">rtems_bsdnet_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">netdriver_config</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rtems_bsdnet_do_bootp</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="network-initialization">
+<h3><span class="section-number">5.3.4. </span>Network initialization<a class="headerlink" href="#network-initialization" title="Permalink to this heading">¶</a></h3>
+<p>The networking tasks must be started before any network I/O operations can be
+performed. This is done by calling:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_bsdnet_initialize_network</span><span class="w"> </span><span class="p">();</span>
+</pre></div>
+</div>
+<p>This function is declared in <code class="docutils literal notranslate"><span class="pre">rtems/rtems_bsdnet.h</span></code>.  t returns 0 on success
+and -1 on failure with an error code in <code class="docutils literal notranslate"><span class="pre">errno</span></code>.  It is not possible to undo
+the effects of a partial initialization, though, so the function can be called
+only once irregardless of the return code.  Consequently, if the condition for
+the failure can be corrected, the system must be reset to permit another
+network initialization attempt.</p>
+</section>
+</section>
+<section id="application-programming-interface">
+<h2><span class="section-number">5.4. </span>Application Programming Interface<a class="headerlink" href="#application-programming-interface" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS network package provides almost a complete set of BSD network
+services.  The network functions work like their BSD counterparts with the
+following exceptions:</p>
+<ul>
+<li><p>A given socket can be read or written by only one task at a time.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">select</span></code> function only works for file descriptors associated with
+sockets.</p></li>
+<li><p>You must call <code class="docutils literal notranslate"><span class="pre">openlog</span></code> before calling any of the <code class="docutils literal notranslate"><span class="pre">syslog</span></code> functions.</p></li>
+<li><p><em>Some of the network functions are not thread-safe.</em> For example the
+following functions return a pointer to a static buffer which remains valid
+only until the next call:</p>
+<p><code class="docutils literal notranslate"><span class="pre">gethostbyaddr</span></code>
+<code class="docutils literal notranslate"><span class="pre">gethostbyname</span></code>
+<code class="docutils literal notranslate"><span class="pre">inet_ntoa</span></code> (<code class="docutils literal notranslate"><span class="pre">inet_ntop</span></code> is thread-safe, though).</p>
+</li>
+<li><p>The RTEMS network package gathers statistics.</p></li>
+<li><p>Addition of a mechanism to “tap onto” an interface and monitor every packet
+received and transmitted.</p></li>
+<li><p>Addition of <code class="docutils literal notranslate"><span class="pre">SO_SNDWAKEUP</span></code> and <code class="docutils literal notranslate"><span class="pre">SO_RCVWAKEUP</span></code> socket options.</p></li>
+</ul>
+<p>Some of the new features are discussed in more detail in the following
+sections.</p>
+<section id="network-statistics">
+<h3><span class="section-number">5.4.1. </span>Network Statistics<a class="headerlink" href="#network-statistics" title="Permalink to this heading">¶</a></h3>
+<p>There are a number of functions to print statistics gathered by the network
+stack.  These function are declared in <code class="docutils literal notranslate"><span class="pre">rtems/rtems_bsdnet.h</span></code>.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_if_stats</span></code></dt><dd><p>Display statistics gathered by network interfaces.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_ip_stats</span></code></dt><dd><p>Display IP packet statistics.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_icmp_stats</span></code></dt><dd><p>Display ICMP packet statistics.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_tcp_stats</span></code></dt><dd><p>Display TCP packet statistics.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_udp_stats</span></code></dt><dd><p>Display UDP packet statistics.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_mbuf_stats</span></code></dt><dd><p>Display mbuf statistics.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_show_inet_routes</span></code></dt><dd><p>Display the routing table.</p>
+</dd>
+</dl>
+</section>
+<section id="tapping-into-an-interface">
+<h3><span class="section-number">5.4.2. </span>Tapping Into an Interface<a class="headerlink" href="#tapping-into-an-interface" title="Permalink to this heading">¶</a></h3>
+<p>RTEMS add two new ioctls to the BSD networking code, <code class="docutils literal notranslate"><span class="pre">SIOCSIFTAP</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SIOCGIFTAP</span></code>.  These may be used to set and get a <em>tap function</em>.  The tap
+function will be called for every Ethernet packet received by the interface.</p>
+<p>These are called like other interface ioctls, such as <code class="docutils literal notranslate"><span class="pre">SIOCSIFADDR</span></code>.  When
+setting the tap function with <code class="docutils literal notranslate"><span class="pre">SIOCSIFTAP</span></code>, set the ifr_tap field of the
+ifreq struct to the tap function.  When retrieving the tap function with
+<code class="docutils literal notranslate"><span class="pre">SIOCGIFTAP</span></code>, the current tap function will be returned in the ifr_tap field.
+To stop tapping packets, call <code class="docutils literal notranslate"><span class="pre">SIOCSIFTAP</span></code> with a <code class="docutils literal notranslate"><span class="pre">ifr_tap</span></code> field of <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p>The tap function is called like this:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">tap</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">ifnet</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ether_header</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">mbuf</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The tap function should return <code class="docutils literal notranslate"><span class="pre">1</span></code> if the packet was fully handled, in which
+case the caller will simply discard the mbuf.  The tap function should return
+<code class="docutils literal notranslate"><span class="pre">0</span></code> if the packet should be passed up to the higher networking layers.</p>
+<p>The tap function is called with the network semaphore locked.  It must not make
+any calls on the application levels of the networking level itself.  It is safe
+to call other non-networking RTEMS functions.</p>
+</section>
+<section id="socket-options">
+<h3><span class="section-number">5.4.3. </span>Socket Options<a class="headerlink" href="#socket-options" title="Permalink to this heading">¶</a></h3>
+<p>RTEMS adds two new <code class="docutils literal notranslate"><span class="pre">SOL_SOCKET</span></code> level options for <code class="docutils literal notranslate"><span class="pre">setsockopt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">getsockopt</span></code>: <code class="docutils literal notranslate"><span class="pre">SO_SNDWAKEUP</span></code> and <code class="docutils literal notranslate"><span class="pre">SO_RCVWAKEUP</span></code>.  For both, the option
+value should point to a sockwakeup structure.  The sockwakeup structure has the
+following fields:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w">    </span><span class="p">(</span><span class="o">*</span><span class="n">sw_pfn</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">socket</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">caddr_t</span><span class="p">);</span>
+<span class="n">caddr_t</span><span class="w"> </span><span class="n">sw_arg</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>These options are used to set a callback function to be called when, for
+example, there is data available from the socket (<code class="docutils literal notranslate"><span class="pre">SO_RCVWAKEUP</span></code>) and when
+there is space available to accept data written to the socket
+(<code class="docutils literal notranslate"><span class="pre">SO_SNDWAKEUP</span></code>).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">setsockopt</span></code> is called with the <code class="docutils literal notranslate"><span class="pre">SO_RCVWAKEUP</span></code> option, and the
+<code class="docutils literal notranslate"><span class="pre">sw_pfn</span></code> field is not zero, then when there is data available to be read from
+the socket, the function pointed to by the <code class="docutils literal notranslate"><span class="pre">sw_pfn</span></code> field will be called.  A
+pointer to the socket structure will be passed as the first argument to the
+function.  The <code class="docutils literal notranslate"><span class="pre">sw_arg</span></code> field set by the <code class="docutils literal notranslate"><span class="pre">SO_RCVWAKEUP</span></code> call will be passed
+as the second argument to the function.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">setsockopt</span></code> is called with the <code class="docutils literal notranslate"><span class="pre">SO_SNDWAKEUP</span></code> function, and the
+<code class="docutils literal notranslate"><span class="pre">sw_pfn</span></code> field is not zero, then when there is space available to accept data
+written to the socket, the function pointed to by the <code class="docutils literal notranslate"><span class="pre">sw_pfn</span></code> field will be
+called.  The arguments passed to the function will be as with <code class="docutils literal notranslate"><span class="pre">SO_SNDWAKEUP</span></code>.</p>
+<p>When the function is called, the network semaphore will be locked and the
+callback function runs in the context of the networking task.  The function
+must be careful not to call any networking functions.  It is OK to call an
+RTEMS function; for example, it is OK to send an RTEMS event.</p>
+<p>The purpose of these callback functions is to permit a more efficient
+alternative to the select call when dealing with a large number of sockets.</p>
+<p>The callbacks are called by the same criteria that the select function uses for
+indicating “ready” sockets. In Stevens <em>Unix Network Programming</em> on page
+153-154 in the section “Under what Conditions Is a Descriptor Ready?” you will
+find the definitive list of conditions for readable and writable that also
+determine when the functions are called.</p>
+<p>When the number of received bytes equals or exceeds the socket receive buffer
+“low water mark” (default 1 byte) you get a readable callback. If there are 100
+bytes in the receive buffer and you only read 1, you will not immediately get
+another callback. However, you will get another callback after you read the
+remaining 99 bytes and at least 1 more byte arrives. Using a non-blocking
+socket you should probably read until it produces error <code class="docutils literal notranslate"><span class="pre">EWOULDBLOCK</span></code> and
+then allow the readable callback to tell you when more data has arrived.
+(Condition 1.a.)</p>
+<p>For sending, when the socket is connected and the free space becomes at or
+above the “low water mark” for the send buffer (default 4096 bytes) you will
+receive a writable callback. You don’t get continuous callbacks if you don’t
+write anything. Using a non-blocking write socket, you can then call write
+until it returns a value less than the amount of data requested to be sent or
+it produces error <code class="docutils literal notranslate"><span class="pre">EWOULDBLOCK</span></code> (indicating buffer full and no longer
+writable). When this happens you can try the write again, but it is often
+better to go do other things and let the writable callback tell you when space
+is available to send again. You only get a writable callback when the free
+space transitions to above the “low water mark” and not every time you write to
+a non-full send buffer. (Condition 2.a.)</p>
+<p>The remaining conditions enumerated by Stevens handle the fact that sockets
+become readable and/or writable when connects, disconnects and errors occur,
+not just when data is received or sent. For example, when a server “listening”
+socket becomes readable it indicates that a client has connected and accept can
+be called without blocking, not that network data was received (Condition 1.c).</p>
+</section>
+<section id="adding-an-ip-alias">
+<h3><span class="section-number">5.4.4. </span>Adding an IP Alias<a class="headerlink" href="#adding-an-ip-alias" title="Permalink to this heading">¶</a></h3>
+<p>The following code snippet adds an IP alias:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">addAlias</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pName</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pAddr</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pMask</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">ifaliasreq</span><span class="w">   </span><span class="n">aliasreq</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="o">*</span><span class="n">in</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* initialize alias request */</span>
+<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">aliasreq</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">aliasreq</span><span class="p">));</span>
+<span class="w">    </span><span class="n">sprintf</span><span class="p">(</span><span class="n">aliasreq</span><span class="p">.</span><span class="n">ifra_name</span><span class="p">,</span><span class="w"> </span><span class="n">pName</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* initialize alias address */</span>
+<span class="w">    </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">aliasreq</span><span class="p">.</span><span class="n">ifra_addr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_len</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">aliasreq</span><span class="p">.</span><span class="n">ifra_addr</span><span class="p">);</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_addr</span><span class="p">.</span><span class="n">s_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inet_addr</span><span class="p">(</span><span class="n">pAddr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* initialize alias mask */</span>
+<span class="w">    </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">aliasreq</span><span class="p">.</span><span class="n">ifra_mask</span><span class="p">;</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_len</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">aliasreq</span><span class="p">.</span><span class="n">ifra_mask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">in</span><span class="o">-&gt;</span><span class="n">sin_addr</span><span class="p">.</span><span class="n">s_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inet_addr</span><span class="p">(</span><span class="n">pMask</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* call to setup the alias */</span>
+<span class="w">    </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">pName</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCAIFADDR</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aliasreq</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Thanks to Mike Seirs &lt;<a class="reference external" href="mailto:mikes&#37;&#52;&#48;poliac&#46;com">mailto:mikes<span>&#64;</span>poliac<span>&#46;</span>com</a>&gt; for this example code.</p>
+</section>
+<section id="adding-a-default-route">
+<h3><span class="section-number">5.4.5. </span>Adding a Default Route<a class="headerlink" href="#adding-a-default-route" title="Permalink to this heading">¶</a></h3>
+<p>The function provided in this section is functionally equivalent to the command
+<code class="docutils literal notranslate"><span class="pre">route</span> <span class="pre">add</span> <span class="pre">default</span> <span class="pre">gw</span> <span class="pre">yyy.yyy.yyy.yyy</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">mon_ifconfig</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[],</span><span class="w">  </span><span class="n">unsigned32</span><span class="w"> </span><span class="n">command_arg</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">verbose</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w">  </span><span class="n">ipaddr</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w">  </span><span class="n">dstaddr</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w">  </span><span class="n">netmask</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w">  </span><span class="n">broadcast</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">               </span><span class="o">*</span><span class="n">iface</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_ip</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_ptp</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_netmask</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_up</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_down</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">f_bcast</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">cur_idx</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">rc</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">flags</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">bzero</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ipaddr</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">ipaddr</span><span class="p">));</span>
+<span class="w">    </span><span class="n">bzero</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dstaddr</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">dstaddr</span><span class="p">));</span>
+<span class="w">    </span><span class="n">bzero</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">netmask</span><span class="p">));</span>
+<span class="w">    </span><span class="n">bzero</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="n">broadcast</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">broadcast</span><span class="p">));</span>
+<span class="w">    </span><span class="n">ipaddr</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">ipaddr</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ipaddr</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dstaddr</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">dstaddr</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dstaddr</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">netmask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">broadcast</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">broadcast</span><span class="p">);</span>
+<span class="w">    </span><span class="n">broadcast</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* display all interfaces */</span>
+<span class="w">        </span><span class="n">iface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">iface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isdigit</span><span class="p">(</span><span class="o">*</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ipaddr</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;bad ip address: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">f_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">f_down</span><span class="w"> </span><span class="o">!=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">f_ip</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f_up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">cur_idx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;up&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">f_up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_down</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Can&#39;t make interface up and down</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;down&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">f_down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_up</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Can&#39;t make interface up and down</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;netmask&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;No netmask address</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;bad netmask: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">]);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">f_netmask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;broadcast&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;No broadcast address</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">broadcast</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;bad broadcast: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">]);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">           </span><span class="n">f_bcast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">           </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;pointopoint&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;No pointopoint address</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dstaddr</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;bad pointopoint: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">]);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">f_ptp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Bad parameter: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">]);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;ifconfig &quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">iface</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">iface</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_ip</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">str</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">            </span><span class="n">inet_ntop</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ipaddr</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_netmask</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">str</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">            </span><span class="n">inet_ntop</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;netmask %s &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_bcast</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">str</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">            </span><span class="n">inet_ntop</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">broadcast</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;broadcast %s &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_ptp</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">str</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">            </span><span class="n">inet_ntop</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dstaddr</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;pointopoint %s &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_up</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;up</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_down</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;down</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">iface</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">((</span><span class="n">f_ip</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">f_down</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">f_up</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rtems_bsdnet_show_if_stats</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_netmask</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">iface</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCSIFNETMASK</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Could not set netmask: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">errno</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_bcast</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">iface</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCSIFBRDADDR</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">broadcast</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Could not set broadcast: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">errno</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_ptp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">iface</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCSIFDSTADDR</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dstaddr</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Could not set destination address: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">errno</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">flags</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">IFF_POINTOPOINT</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/* This must come _after_ setting the netmask, broadcast addresses */</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_ip</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">iface</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCSIFADDR</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ipaddr</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Could not set IP address: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">errno</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_up</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">flags</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">IFF_UP</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_down</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Warning: taking interfaces down is not supported</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_ifconfig</span><span class="p">(</span><span class="n">iface</span><span class="p">,</span><span class="w"> </span><span class="n">SIOCSIFFLAGS</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Could not set interface flags: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strerror</span><span class="p">(</span><span class="n">errno</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">mon_route</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[],</span><span class="w">  </span><span class="n">unsigned32</span><span class="w"> </span><span class="n">command_arg</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">verbose</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">cmd</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="n">dst</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="n">gw</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sockaddr_in</span><span class="w"> </span><span class="n">netmask</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">f_host</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">f_gw</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">cur_idx</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">flags</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">                </span><span class="n">rc</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">dst</span><span class="p">));</span>
+<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">gw</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">gw</span><span class="p">));</span>
+<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">netmask</span><span class="p">));</span>
+<span class="w">    </span><span class="n">dst</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">dst</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dst</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dst</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">.</span><span class="n">s_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inet_addr</span><span class="p">(</span><span class="s">&quot;0.0.0.0&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gw</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">gw</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gw</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gw</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">.</span><span class="n">s_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inet_addr</span><span class="p">(</span><span class="s">&quot;0.0.0.0&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">netmask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AF_INET</span><span class="p">;</span>
+<span class="w">    </span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">.</span><span class="n">s_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inet_addr</span><span class="p">(</span><span class="s">&quot;255.255.255.0&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rtems_bsdnet_show_inet_routes</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;add&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTM_ADD</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;del&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTM_DELETE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;invalid command: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\t</span><span class="s">it should be &#39;add&#39; or &#39;del&#39;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;not enough arguments</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;-host&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;-net&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Invalid type: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\t</span><span class="s">it should be &#39;-host&#39; or &#39;-net&#39;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;not enough arguments</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dst</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;gw&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;no gateway address</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">f_gw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gw</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">);</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;netmask&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">argc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;no netmask address</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">f_gw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">inet_pton</span><span class="p">(</span><span class="n">AF_INET</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">.</span><span class="n">sin_addr</span><span class="p">);</span>
+<span class="w">            </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Unknown argument</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">cur_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTF_STATIC</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_gw</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">flags</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">RTF_GATEWAY</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f_host</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">flags</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">RTF_HOST</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_bsdnet_rtrequest</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gw</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">netmask</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Error adding route</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Thanks to Jay Monkman &lt;<a class="reference external" href="mailto:jtm&#37;&#52;&#48;smoothmsmoothie&#46;com">mailto:jtm<span>&#64;</span>smoothmsmoothie<span>&#46;</span>com</a>&gt; for this example
+code.</p>
+</section>
+<section id="time-synchronization-using-ntp">
+<h3><span class="section-number">5.4.6. </span>Time Synchronization Using NTP<a class="headerlink" href="#time-synchronization-using-ntp" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_bsdnet_synchronize_ntp</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">interval</span><span class="p">,</span><span class="w"> </span><span class="n">rtems_task_priority</span><span class="w"> </span><span class="n">priority</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>If the interval argument is <code class="docutils literal notranslate"><span class="pre">0</span></code> the routine synchronizes the RTEMS
+time-of-day clock with the first NTP server in the <code class="docutils literal notranslate"><span class="pre">rtems_bsdnet_ntpserve</span></code>
+array and returns.  The priority argument is ignored.</p>
+<p>If the interval argument is greater than 0, the routine also starts an RTEMS
+task at the specified priority and polls the NTP server every ‘interval’
+seconds.  NOTE: This mode of operation has not yet been implemented.</p>
+<p>On successful synchronization of the RTEMS time-of-day clock the routine
+returns <code class="docutils literal notranslate"><span class="pre">0</span></code>.  If an error occurs a message is printed and the routine returns
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> with an error code in errno.  There is no timeout - if there is no
+response from an NTP server the routine will wait forever.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="testing_the_driver.html" class="btn btn-neutral float-right" title="6. Testing the Driver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="networking_driver.html" class="btn btn-neutral float-left" title="4. Networking Driver" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

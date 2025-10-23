@@ -1,0 +1,1563 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>6. RTEMS Specific Commands &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Dynamic Loader" href="dl_commands.html" />
+    <link rel="prev" title="5. Memory Commands" href="memory_commands.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="file_and_directory.html">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_and_directory.html#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_and_directory.html#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">6. </span>RTEMS Specific Commands</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="rtems-specific-commands">
+<h1><span class="section-number">6. </span>RTEMS Specific Commands<a class="headerlink" href="#rtems-specific-commands" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">6.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS shell has the following RTEMS specific commands:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#rtems">rtems</a> - Display RTEMS specific detail</p></li>
+<li><p><a class="reference internal" href="#shutdown">shutdown</a> - Shutdown the system</p></li>
+<li><p><a class="reference internal" href="#cpuinfo">cpuinfo</a> - print per-processor information</p></li>
+<li><p><a class="reference internal" href="#cpuuse">cpuuse</a> - print or reset per thread cpu usage</p></li>
+<li><p><a class="reference internal" href="#stackuse">stackuse</a> - print per thread stack usage</p></li>
+<li><p><a class="reference internal" href="#perioduse">perioduse</a> - print or reset per period usage</p></li>
+<li><p><a class="reference internal" href="#profreport">profreport</a> - print a profiling report</p></li>
+<li><p><a class="reference internal" href="#wkspace">wkspace</a> - Display information on Executive Workspace</p></li>
+<li><p><a class="reference internal" href="#config">config</a> - Show the system configuration.</p></li>
+<li><p><a class="reference internal" href="#itask">itask</a> - List init tasks for the system</p></li>
+<li><p><a class="reference internal" href="#extension">extension</a> - Display information about extensions</p></li>
+<li><p><a class="reference internal" href="#task">task</a> - Display information about tasks</p></li>
+<li><p><a class="reference internal" href="#queue">queue</a> - Display information about message queues</p></li>
+<li><p><a class="reference internal" href="#sema">sema</a> - display information about semaphores</p></li>
+<li><p><a class="reference internal" href="#region">region</a> - display information about regions</p></li>
+<li><p><a class="reference internal" href="#part">part</a> - display information about partitions</p></li>
+<li><p><a class="reference internal" href="#object">object</a> - Display information about RTEMS objects</p></li>
+<li><p><a class="reference internal" href="#driver">driver</a> - Display the RTEMS device driver table</p></li>
+<li><p><a class="reference internal" href="#dname">dname</a> - Displays information about named drivers</p></li>
+<li><p><a class="reference internal" href="#pthread">pthread</a> - Displays information about POSIX threads</p></li>
+</ul>
+</section>
+<section id="commands">
+<h2><span class="section-number">6.2. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section details the RTEMS Specific Commands available.  A subsection is
+dedicated to each of the commands and describes the behavior and configuration
+of that command as well as providing an example usage.</p>
+<section id="rtems-rtems-details">
+<span id="rtems"></span><h3><span class="section-number">6.2.1. </span>rtems - RTEMS Details<a class="headerlink" href="#rtems-rtems-details" title="Permalink to this heading">¶</a></h3>
+<dl id="index-0">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rtems
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command reports various RTEMS specific details such as a the
+version, CPU and CPU module, BSP name, version of tools and the
+build options.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The following commands are supported:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ver</span></code>:
+Version of RTEMS running</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code>:
+CPU name and model</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp</span></code>:
+Name of the BSP</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tools</span></code>:
+Version of the tools used to build RTEMS</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opts</span></code>:
+RTEMS build options</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code>:
+All of the available commands</p></li>
+</ul>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">rtems</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># rtems</span>
+RTEMS:<span class="w"> </span><span class="m">6</span>.0.0<span class="w"> </span><span class="o">(</span>071640d310b432d15350188c2ebf086653a0d578<span class="o">)</span>
+</pre></div>
+</div>
+<p>The version of RTEMS running is displayed. To see the CPU name and
+moduel enter:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># rtems cpu</span>
+CPU:<span class="w"> </span>SPARC<span class="w"> </span><span class="o">(</span>w/FPU<span class="o">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">help</span></code> command will list all available commands. The <code class="docutils literal notranslate"><span class="pre">all</span></code>
+command will display all avalable output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># rtems all</span>
+RTEMS:<span class="w"> </span><span class="m">6</span>.0.0<span class="w"> </span><span class="o">(</span>071640d310b432d15350188c2ebf086653a0d578<span class="o">)</span>
+CPU:<span class="w"> </span>SPARC<span class="w"> </span><span class="o">(</span>w/FPU<span class="o">)</span>
+BSP:<span class="w"> </span>erc32
+Tools:<span class="w"> </span><span class="m">12</span>.1.1<span class="w"> </span><span class="m">20220622</span><span class="w"> </span><span class="o">(</span>RTEMS<span class="w"> </span><span class="m">6</span>,<span class="w"> </span>RSB<span class="w"> </span>f4f5d43a98051f7562103aaa2ec7723c628c6947,<span class="w"> </span>Newlib<span class="w"> </span>ea99f21<span class="o">)</span>
+Options:<span class="w"> </span>DEBUG<span class="w"> </span>POSIX
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-1"></span><dl id="index-2">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_RTEMS</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_RTEMS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">rtems</span></code> has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_RTEMS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="shutdown-shutdown-the-system">
+<span id="shutdown"></span><h3><span class="section-number">6.2.2. </span>shutdown - Shutdown the system<a class="headerlink" href="#shutdown-shutdown-the-system" title="Permalink to this heading">¶</a></h3>
+<dl id="index-3">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>shutdown
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to shutdown the RTEMS application.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command does not return.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">shutdown</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>shutdown
+System<span class="w"> </span>shutting<span class="w"> </span>down<span class="w"> </span>at<span class="w"> </span>user<span class="w"> </span>request
+</pre></div>
+</div>
+<p>The user will not see another prompt and the system will shutdown.</p>
+</dd>
+</dl>
+<span class="target" id="index-4"></span><dl id="index-5">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_SHUTDOWN</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_SHUTDOWN</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_SHUTDOWN_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cpuinfo-print-per-processor-information">
+<span id="cpuinfo"></span><h3><span class="section-number">6.2.3. </span>cpuinfo - print per-processor information<a class="headerlink" href="#cpuinfo-print-per-processor-information" title="Permalink to this heading">¶</a></h3>
+<dl id="index-6">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cpuinfo
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command may be used to print per-processor information.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cpuinfo</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>cpuinfo
+-------------------------------------------------------------------------------
+<span class="w">                            </span>PER<span class="w"> </span>PROCESSOR<span class="w"> </span>INFORMATION
+-------+--------+--------------+-----------------------------------------------
+<span class="w"> </span>INDEX<span class="w"> </span><span class="p">|</span><span class="w"> </span>ONLINE<span class="w"> </span><span class="p">|</span><span class="w"> </span>SCHEDULER<span class="w"> </span>ID<span class="w"> </span><span class="p">|</span><span class="w"> </span>SCHEDULER<span class="w"> </span>NAME
+-------+--------+--------------+-----------------------------------------------
+<span class="w">     </span><span class="m">0</span><span class="w"> </span><span class="p">|</span><span class="w">      </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w">   </span>0x0f010001<span class="w"> </span><span class="p">|</span><span class="w"> </span>UPD
+</pre></div>
+</div>
+<p>In the above example, the system has only one processor.  This processor
+has the index zero and is online.  It is owned by the scheduler with the
+identifier <code class="docutils literal notranslate"><span class="pre">0x0f010001</span></code> and name <code class="docutils literal notranslate"><span class="pre">UPD</span></code>.</p>
+</dd>
+</dl>
+<span class="target" id="index-7"></span><dl id="index-8">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CPUINFO</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CPUINFO</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-9">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">cpuinfo</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_cpu_info_report</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">rtems_printer</span><span class="w"> </span><span class="o">*</span><span class="n">printer</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cpuinfo</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CPUINFO_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cpuuse-print-or-reset-per-thread-cpu-usage">
+<span id="cpuuse"></span><h3><span class="section-number">6.2.4. </span>cpuuse - print or reset per thread cpu usage<a class="headerlink" href="#cpuuse-print-or-reset-per-thread-cpu-usage" title="Permalink to this heading">¶</a></h3>
+<dl id="index-10">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cpuuse<span class="w"> </span><span class="o">[</span>-r<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command may be used to print a report on the per thread cpu usage or
+to reset the per thread CPU usage statistics. When invoked with the <code class="docutils literal notranslate"><span class="pre">-r</span></code>
+option, the CPU usage statistics are reset.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The granularity of the timing information reported is dependent upon the
+BSP and the manner in which RTEMS was built.  In the default RTEMS
+configuration, if the BSP supports nanosecond granularity timestamps, then
+the information reported will be highly accurate. Otherwise, the accuracy
+of the information reported is limited by the clock tick quantum.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cpuuse</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>cpuuse
+-------------------------------------------------------------------------------
+<span class="w">                              </span>CPU<span class="w"> </span>USAGE<span class="w"> </span>BY<span class="w"> </span>THREAD
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>ID<span class="w">         </span><span class="p">|</span><span class="w"> </span>NAME<span class="w">                                   </span><span class="p">|</span><span class="w"> </span>SECONDS<span class="w">       </span><span class="p">|</span><span class="w"> </span>PERCENT
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>0x09010001<span class="w"> </span><span class="p">|</span><span class="w"> </span>IDLE<span class="w">                                   </span><span class="p">|</span><span class="w">     </span><span class="m">11</span>.444381<span class="w"> </span><span class="p">|</span><span class="w">  </span><span class="m">73</span>.938
+<span class="w"> </span>0x0a010001<span class="w"> </span><span class="p">|</span><span class="w"> </span>UI1<span class="w">                                    </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.206754<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">1</span>.335
+<span class="w"> </span>0x0a010002<span class="w"> </span><span class="p">|</span><span class="w"> </span>BSWP<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.008277<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.053
+<span class="w"> </span>0x0a010003<span class="w"> </span><span class="p">|</span><span class="w"> </span>BRDA<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000952<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.006
+<span class="w"> </span>0x0a010004<span class="w"> </span><span class="p">|</span><span class="w"> </span>MDIA<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000334<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.002
+<span class="w"> </span>0x0a010005<span class="w"> </span><span class="p">|</span><span class="w"> </span>TIME<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.912809<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">5</span>.895
+<span class="w"> </span>0x0a010006<span class="w"> </span><span class="p">|</span><span class="w"> </span>IRQS<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.004810<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.031
+<span class="w"> </span>0x0a010007<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi1:<span class="w"> </span>netisr<span class="w"> </span><span class="m">0</span><span class="w">                         </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.002593<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.016
+<span class="w"> </span>0x0a010008<span class="w"> </span><span class="p">|</span><span class="w"> </span>kqueue_ctx<span class="w"> </span>task<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000663<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.004
+<span class="w"> </span>0x0a010009<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi5:<span class="w"> </span>fast<span class="w"> </span>task<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000059<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000a<span class="w"> </span><span class="p">|</span><span class="w"> </span>thread<span class="w"> </span>taskq<span class="w">                           </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000057<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000b<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi6:<span class="w"> </span>task<span class="w"> </span>queu<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.003063<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.019
+<span class="w"> </span>0x0a01000c<span class="w"> </span><span class="p">|</span><span class="w"> </span>DHCP<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">1</span>.391745<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">8</span>.986
+<span class="w"> </span>0x0a01000d<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPa<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.002203<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.014
+<span class="w"> </span>0x0a01000e<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPb<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000233<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.001
+<span class="w"> </span>0x0a01000f<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPc<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000226<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.001
+<span class="w"> </span>0x0a010010<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPd<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000228<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.001
+<span class="w"> </span>0x0a010011<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPD<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.002959<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.019
+<span class="w"> </span>0x0a010012<span class="w"> </span><span class="p">|</span><span class="w"> </span>TNTD<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.001111<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.007
+<span class="w"> </span>0x0a010013<span class="w"> </span><span class="p">|</span><span class="w"> </span>SHLL<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">1</span>.508445<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">9</span>.736
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>TIME<span class="w"> </span>SINCE<span class="w"> </span>LAST<span class="w"> </span>CPU<span class="w"> </span>USAGE<span class="w"> </span>RESET<span class="w"> </span>IN<span class="w"> </span>SECONDS:<span class="w">                         </span><span class="m">15</span>.492171
+-------------------------------------------------------------------------------
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cpuuse -r</span>
+Resetting<span class="w"> </span>CPU<span class="w"> </span>Usage<span class="w"> </span>information
+<span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cpuuse</span>
+-------------------------------------------------------------------------------
+<span class="w">                              </span>CPU<span class="w"> </span>USAGE<span class="w"> </span>BY<span class="w"> </span>THREAD
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>ID<span class="w">         </span><span class="p">|</span><span class="w"> </span>NAME<span class="w">                                   </span><span class="p">|</span><span class="w"> </span>SECONDS<span class="w">       </span><span class="p">|</span><span class="w"> </span>PERCENT
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>0x09010001<span class="w"> </span><span class="p">|</span><span class="w"> </span>IDLE<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010001<span class="w"> </span><span class="p">|</span><span class="w"> </span>UI1<span class="w">                                    </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010002<span class="w"> </span><span class="p">|</span><span class="w"> </span>BSWP<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010003<span class="w"> </span><span class="p">|</span><span class="w"> </span>BRDA<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010004<span class="w"> </span><span class="p">|</span><span class="w"> </span>MDIA<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010005<span class="w"> </span><span class="p">|</span><span class="w"> </span>TIME<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010006<span class="w"> </span><span class="p">|</span><span class="w"> </span>IRQS<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010007<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi1:<span class="w"> </span>netisr<span class="w"> </span><span class="m">0</span><span class="w">                         </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010008<span class="w"> </span><span class="p">|</span><span class="w"> </span>kqueue_ctx<span class="w"> </span>task<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010009<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi5:<span class="w"> </span>fast<span class="w"> </span>task<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000a<span class="w"> </span><span class="p">|</span><span class="w"> </span>thread<span class="w"> </span>taskq<span class="w">                           </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000b<span class="w"> </span><span class="p">|</span><span class="w"> </span>swi6:<span class="w"> </span>task<span class="w"> </span>queu<span class="w">                        </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000c<span class="w"> </span><span class="p">|</span><span class="w"> </span>DHCP<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000d<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPa<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000e<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPb<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a01000f<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPc<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010010<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPd<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010011<span class="w"> </span><span class="p">|</span><span class="w"> </span>FTPD<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010012<span class="w"> </span><span class="p">|</span><span class="w"> </span>TNTD<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.000000<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">0</span>.000
+<span class="w"> </span>0x0a010013<span class="w"> </span><span class="p">|</span><span class="w"> </span>SHLL<span class="w">                                   </span><span class="p">|</span><span class="w">      </span><span class="m">0</span>.016503<span class="w"> </span><span class="p">|</span><span class="w">  </span><span class="m">99</span>.962
+------------+----------------------------------------+---------------+---------
+<span class="w"> </span>TIME<span class="w"> </span>SINCE<span class="w"> </span>LAST<span class="w"> </span>CPU<span class="w"> </span>USAGE<span class="w"> </span>RESET<span class="w"> </span>IN<span class="w"> </span>SECONDS:<span class="w">                          </span><span class="m">0</span>.016509
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p>In the above example, the system did something for roughly 15 seconds when the
+first report was generated.  The <code class="docutils literal notranslate"><span class="pre">cpuuse</span> <span class="pre">-r</span></code> and <code class="docutils literal notranslate"><span class="pre">cpuuse</span></code> commands were
+pasted from another window so were executed with no gap between.  In the
+second report, only the <code class="docutils literal notranslate"><span class="pre">SHLL</span></code> thread has run since the CPU Usage was
+reset.  It has consumed approximately 16.509 milliseconds of CPU time
+processing the two commands and generating the output.</p>
+</dd>
+</dl>
+<span class="target" id="index-11"></span><dl id="index-12">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CPUUSE</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CPUUSE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-13">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">cpuuse</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_cpuuse</span><span class="p">(</span>
+<span class="w">   </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">   </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cpuuse</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CPUUSE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="stackuse-print-per-thread-stack-usage">
+<span id="stackuse"></span><h3><span class="section-number">6.2.5. </span>stackuse - print per thread stack usage<a class="headerlink" href="#stackuse-print-per-thread-stack-usage" title="Permalink to this heading">¶</a></h3>
+<dl id="index-14">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>stackuse
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints a Stack Usage Report for all of the tasks and threads
+in the system.  On systems which support it, the usage of the interrupt
+stack is also included in the report.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always succeeds and returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">CONFIGURE_STACK_CHECKER_ENABLED</span></code> <code class="docutils literal notranslate"><span class="pre">confdefs.h</span></code> constant must be
+defined when the application is configured for this command to have any
+information to report.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">stackuse</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># stackuse</span>
+<span class="w">                             </span>STACK<span class="w"> </span>USAGE<span class="w"> </span>BY<span class="w"> </span>THREAD
+ID<span class="w">         </span>NAME<span class="w">                  </span>LOW<span class="w">        </span>HIGH<span class="w">       </span>CURRENT<span class="w">    </span>AVAIL<span class="w">  </span>USED
+0x09010001<span class="w"> </span>IDLE<span class="w">                  </span>0x03559960<span class="w"> </span>0x03564055<span class="w"> </span>0x03563728<span class="w">   </span><span class="m">4080</span><span class="w">    </span><span class="m">584</span>
+0x0a010001<span class="w"> </span>UI1<span class="w">                   </span>0x03564664<span class="w"> </span>0x03597431<span class="w"> </span>0x03596976<span class="w">  </span><span class="m">32752</span><span class="w">   </span><span class="m">4168</span>
+0x0a010002<span class="w"> </span>BSWP<span class="w">                  </span>0x03714576<span class="w"> </span>0x03718671<span class="w"> </span>0x03718408<span class="w">   </span><span class="m">4080</span><span class="w">    </span><span class="m">564</span>
+0x0a010003<span class="w"> </span>BRDA<span class="w">                  </span>0x03718680<span class="w"> </span>0x03722775<span class="w"> </span>0x03722480<span class="w">   </span><span class="m">4080</span><span class="w">    </span><span class="m">596</span>
+0x0a010004<span class="w"> </span>MDIA<span class="w">                  </span>0x03722808<span class="w"> </span>0x03755575<span class="w"> </span>0x03755288<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">588</span>
+0x0a010005<span class="w"> </span>TIME<span class="w">                  </span>0x03755664<span class="w"> </span>0x03788431<span class="w"> </span>0x03788168<span class="w">  </span><span class="m">32752</span><span class="w">   </span><span class="m">1448</span>
+0x0a010006<span class="w"> </span>IRQS<span class="w">                  </span>0x03788440<span class="w"> </span>0x03821207<span class="w"> </span>0x03820952<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">608</span>
+0x0a010007<span class="w"> </span>swi1:<span class="w"> </span>netisr<span class="w"> </span><span class="m">0</span><span class="w">        </span>0x03896880<span class="w"> </span>0x03929647<span class="w"> </span>0x03929376<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">820</span>
+0x0a010008<span class="w"> </span>kqueue_ctx<span class="w"> </span>task<span class="w">       </span>0x03929872<span class="w"> </span>0x03962639<span class="w"> </span>0x03962392<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">580</span>
+0x0a010009<span class="w"> </span>swi5:<span class="w"> </span>fast<span class="w"> </span>task<span class="w">       </span>0x03963088<span class="w"> </span>0x03995855<span class="w"> </span>0x03995584<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">572</span>
+0x0a01000a<span class="w"> </span>thread<span class="w"> </span>taskq<span class="w">          </span>0x03996080<span class="w"> </span>0x04028847<span class="w"> </span>0x04028600<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">548</span>
+0x0a01000b<span class="w"> </span>swi6:<span class="w"> </span>task<span class="w"> </span>queu<span class="w">       </span>0x04029296<span class="w"> </span>0x04062063<span class="w"> </span>0x04061792<span class="w">  </span><span class="m">32752</span><span class="w">   </span><span class="m">1364</span>
+0x0a01000c<span class="w"> </span>DHCP<span class="w">                  </span>0x04250192<span class="w"> </span>0x04258383<span class="w"> </span>0x04257288<span class="w">   </span><span class="m">8176</span><span class="w">   </span><span class="m">2764</span>
+0x0a01000d<span class="w"> </span>FTPa<span class="w">                  </span>0x04258792<span class="w"> </span>0x04266983<span class="w"> </span>0x04265792<span class="w">   </span><span class="m">8176</span><span class="w">   </span><span class="m">1548</span>
+0x0a01000e<span class="w"> </span>FTPb<span class="w">                  </span>0x04267120<span class="w"> </span>0x04275311<span class="w"> </span>0x04274120<span class="w">   </span><span class="m">8176</span><span class="w">   </span><span class="m">1496</span>
+0x0a01000f<span class="w"> </span>FTPc<span class="w">                  </span>0x04275448<span class="w"> </span>0x04283639<span class="w"> </span>0x04282448<span class="w">   </span><span class="m">8176</span><span class="w">   </span><span class="m">1496</span>
+0x0a010010<span class="w"> </span>FTPd<span class="w">                  </span>0x04283776<span class="w"> </span>0x04291967<span class="w"> </span>0x04290776<span class="w">   </span><span class="m">8176</span><span class="w">   </span><span class="m">1496</span>
+0x0a010011<span class="w"> </span>FTPD<span class="w">                  </span>0x04292104<span class="w"> </span>0x04296199<span class="w"> </span>0x04295784<span class="w">   </span><span class="m">4080</span><span class="w">    </span><span class="m">772</span>
+0x0a010012<span class="w"> </span>TNTD<span class="w">                  </span>0x04297088<span class="w"> </span>0x04329855<span class="w"> </span>0x04329368<span class="w">  </span><span class="m">32752</span><span class="w">    </span><span class="m">804</span>
+0x0a010013<span class="w"> </span>SHLL<span class="w">                  </span>0x04329976<span class="w"> </span>0x04346359<span class="w"> </span>0x04344576<span class="w">  </span><span class="m">16368</span><span class="w">   </span><span class="m">3616</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-15"></span><dl id="index-16">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_STACKUSE</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_STACKUSE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-17">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">stackuse</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_stackuse</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">stackuse</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_STACKUSE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="perioduse-print-or-reset-per-period-usage">
+<span id="perioduse"></span><h3><span class="section-number">6.2.6. </span>perioduse - print or reset per period usage<a class="headerlink" href="#perioduse-print-or-reset-per-period-usage" title="Permalink to this heading">¶</a></h3>
+<dl id="index-18">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>perioduse<span class="w"> </span><span class="o">[</span>-r<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command may be used to print a statistics report on the rate monotonic
+periods in the application or to reset the rate monotonic period usage
+statistics. When invoked with the <code class="docutils literal notranslate"><span class="pre">-r</span></code> option, the usage statistics are
+reset.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The granularity of the timing information reported is dependent upon the
+BSP and the manner in which RTEMS was built.  In the default RTEMS
+configuration, if the BSP supports nanosecond granularity timestamps, then
+the information reported will be highly accurate. Otherwise, the accuracy
+of the information reported is limited by the clock tick quantum.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">perioduse</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>perioduse
+Period<span class="w"> </span>information<span class="w"> </span>by<span class="w"> </span>period
+---<span class="w"> </span>CPU<span class="w"> </span><span class="nb">times</span><span class="w"> </span>are<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span>---
+---<span class="w"> </span>Wall<span class="w"> </span><span class="nb">times</span><span class="w"> </span>are<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span>---
+ID<span class="w">     </span>OWNER<span class="w"> </span>COUNT<span class="w"> </span>MISSED<span class="w">          </span>CPU<span class="w"> </span>TIME<span class="w">                  </span>WALL<span class="w"> </span>TIME
+MIN/MAX/AVG<span class="w">                </span>MIN/MAX/AVG
+0x42010001<span class="w"> </span>TA1<span class="w">    </span><span class="m">502</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>:000039/0:042650/0:004158<span class="w"> </span><span class="m">0</span>:000039/0:020118/0:002848
+0x42010002<span class="w"> </span>TA2<span class="w">    </span><span class="m">502</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>:000041/0:042657/0:004309<span class="w"> </span><span class="m">0</span>:000041/0:020116/0:002848
+0x42010003<span class="w"> </span>TA3<span class="w">    </span><span class="m">501</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>:000041/0:041564/0:003653<span class="w"> </span><span class="m">0</span>:000041/0:020003/0:002814
+0x42010004<span class="w"> </span>TA4<span class="w">    </span><span class="m">501</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>:000043/0:044075/0:004911<span class="w"> </span><span class="m">0</span>:000043/0:020004/0:002814
+0x42010005<span class="w"> </span>TA5<span class="w">     </span><span class="m">10</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>:000065/0:005413/0:002739<span class="w"> </span><span class="m">0</span>:000065/1:000457/0:041058
+MIN/MAX/AVG<span class="w">                </span>MIN/MAX/AVG
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>perioduse<span class="w"> </span>-r
+Resetting<span class="w"> </span>Period<span class="w"> </span>Usage<span class="w"> </span>information
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>perioduse
+---<span class="w"> </span>CPU<span class="w"> </span><span class="nb">times</span><span class="w"> </span>are<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span>---
+---<span class="w"> </span>Wall<span class="w"> </span><span class="nb">times</span><span class="w"> </span>are<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span>---
+ID<span class="w">     </span>OWNER<span class="w"> </span>COUNT<span class="w"> </span>MISSED<span class="w">          </span>CPU<span class="w"> </span>TIME<span class="w">                  </span>WALL<span class="w"> </span>TIME
+MIN/MAX/AVG<span class="w">                </span>MIN/MAX/AVG
+0x42010001<span class="w"> </span>TA1<span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+0x42010002<span class="w"> </span>TA2<span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+0x42010003<span class="w"> </span>TA3<span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+0x42010004<span class="w"> </span>TA4<span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+0x42010005<span class="w"> </span>TA5<span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-19"></span><dl id="index-20">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_PERIODUSE</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_PERIODUSE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-21">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">perioduse</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_perioduse</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">perioduse</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_PERIODUSE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="profreport-print-a-profiling-report">
+<span id="profreport"></span><h3><span class="section-number">6.2.7. </span>profreport - print a profiling report<a class="headerlink" href="#profreport-print-a-profiling-report" title="Permalink to this heading">¶</a></h3>
+<dl id="index-22">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>profreport
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command may be used to print a profiling report if profiling is built
+into the RTEMS kernel.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>Profiling must be enabled at build configuration time to get profiling
+information.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">profreport</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>profreport
+&lt;ProfilingReport<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;Shell&quot;</span>&gt;
+&lt;PerCPUProfilingReport<span class="w"> </span><span class="nv">processorIndex</span><span class="o">=</span><span class="s2">&quot;0&quot;</span>&gt;
+&lt;MaxThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;10447&lt;/MaxThreadDispatchDisabledTime&gt;
+&lt;MeanThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;2&lt;/MeanThreadDispatchDisabledTime&gt;
+&lt;TotalThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;195926627&lt;/TotalThreadDispatchDisabledTime&gt;
+&lt;ThreadDispatchDisabledCount&gt;77908688&lt;/ThreadDispatchDisabledCount&gt;
+&lt;MaxInterruptDelay<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;0&lt;/MaxInterruptDelay&gt;
+&lt;MaxInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;688&lt;/MaxInterruptTime&gt;
+&lt;MeanInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;127&lt;/MeanInterruptTime&gt;
+&lt;TotalInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;282651157&lt;/TotalInterruptTime&gt;
+&lt;InterruptCount&gt;2215855&lt;/InterruptCount&gt;
+&lt;/PerCPUProfilingReport&gt;
+&lt;PerCPUProfilingReport<span class="w"> </span><span class="nv">processorIndex</span><span class="o">=</span><span class="s2">&quot;1&quot;</span>&gt;
+&lt;MaxThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;9053&lt;/MaxThreadDispatchDisabledTime&gt;
+&lt;MeanThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;41&lt;/MeanThreadDispatchDisabledTime&gt;
+&lt;TotalThreadDispatchDisabledTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;3053830335&lt;/TotalThreadDispatchDisabledTime&gt;
+&lt;ThreadDispatchDisabledCount&gt;73334202&lt;/ThreadDispatchDisabledCount&gt;
+&lt;MaxInterruptDelay<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;0&lt;/MaxInterruptDelay&gt;
+&lt;MaxInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;57&lt;/MaxInterruptTime&gt;
+&lt;MeanInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;35&lt;/MeanInterruptTime&gt;
+&lt;TotalInterruptTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;76980203&lt;/TotalInterruptTime&gt;
+&lt;InterruptCount&gt;2141179&lt;/InterruptCount&gt;
+&lt;/PerCPUProfilingReport&gt;
+&lt;SMPLockProfilingReport<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;SMP lock stats&quot;</span>&gt;
+&lt;MaxAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;608&lt;/MaxAcquireTime&gt;
+&lt;MaxSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;1387&lt;/MaxSectionTime&gt;
+&lt;MeanAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;112&lt;/MeanAcquireTime&gt;
+&lt;MeanSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;338&lt;/MeanSectionTime&gt;
+&lt;TotalAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;119031&lt;/TotalAcquireTime&gt;
+&lt;TotalSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;357222&lt;/TotalSectionTime&gt;
+&lt;UsageCount&gt;1055&lt;/UsageCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;0&quot;</span>&gt;1055&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;1&quot;</span>&gt;0&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;2&quot;</span>&gt;0&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;3&quot;</span>&gt;0&lt;/ContentionCount&gt;
+&lt;/SMPLockProfilingReport&gt;
+&lt;SMPLockProfilingReport<span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;Giant&quot;</span>&gt;
+&lt;MaxAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;4186&lt;/MaxAcquireTime&gt;
+&lt;MaxSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;7575&lt;/MaxSectionTime&gt;
+&lt;MeanAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;160&lt;/MeanAcquireTime&gt;
+&lt;MeanSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;183&lt;/MeanSectionTime&gt;
+&lt;TotalAcquireTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;1772793111&lt;/TotalAcquireTime&gt;
+&lt;TotalSectionTime<span class="w"> </span><span class="nv">unit</span><span class="o">=</span><span class="s2">&quot;ns&quot;</span>&gt;2029733879&lt;/TotalSectionTime&gt;
+&lt;UsageCount&gt;11039140&lt;/UsageCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;0&quot;</span>&gt;11037655&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;1&quot;</span>&gt;1485&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;2&quot;</span>&gt;0&lt;/ContentionCount&gt;
+&lt;ContentionCount<span class="w"> </span><span class="nv">initialQueueLength</span><span class="o">=</span><span class="s2">&quot;3&quot;</span>&gt;0&lt;/ContentionCount&gt;
+&lt;/SMPLockProfilingReport&gt;
+&lt;/ProfilingReport&gt;
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-23"></span><dl id="index-24">
+<dt>CONFIGURATION:</dt><dd><p>When building a custom command set, define
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_PROFREPORT</span></code> to have this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_PROFREPORT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">profreport</span></code> has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_PROFREPORT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="wkspace-display-information-on-executive-workspace">
+<span id="wkspace"></span><h3><span class="section-number">6.2.8. </span>wkspace - display information on executive workspace<a class="headerlink" href="#wkspace-display-information-on-executive-workspace" title="Permalink to this heading">¶</a></h3>
+<dl id="index-25">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wkspace
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints information on the current state of the RTEMS Executive
+Workspace reported.  This includes the following information:</p>
+<ul class="simple">
+<li><p>Number of free blocks</p></li>
+<li><p>Largest free block</p></li>
+<li><p>Total bytes free</p></li>
+<li><p>Number of used blocks</p></li>
+<li><p>Largest used block</p></li>
+<li><p>Total bytes used</p></li>
+</ul>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always succeeds and returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">wkspace</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>wkspace
+Number<span class="w"> </span>of<span class="w"> </span>free<span class="w"> </span>blocks:<span class="w"> </span><span class="m">1</span>
+Largest<span class="w"> </span>free<span class="w"> </span>block:<span class="w">    </span><span class="m">132336</span>
+Total<span class="w"> </span>bytes<span class="w"> </span>free:<span class="w">      </span><span class="m">132336</span>
+Number<span class="w"> </span>of<span class="w"> </span>used<span class="w"> </span>blocks:<span class="w"> </span><span class="m">36</span>
+Largest<span class="w"> </span>used<span class="w"> </span>block:<span class="w">    </span><span class="m">16408</span>
+Total<span class="w"> </span>bytes<span class="w"> </span>used:<span class="w">      </span><span class="m">55344</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-26"></span><dl id="index-27">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_WKSPACE</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_WKSPACE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-28">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">wkspace</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_wkspace</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">wkspace</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_WKSPACE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="config-show-the-system-configuration">
+<span id="config"></span><h3><span class="section-number">6.2.9. </span>config - show the system configuration.<a class="headerlink" href="#config-show-the-system-configuration" title="Permalink to this heading">¶</a></h3>
+<dl id="index-29">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>config
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command display information about the RTEMS Configuration.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always succeeds and returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>At this time, it does not report every configuration parameter.  This is an
+area in which user submissions or sponsorship of a developer would be
+appreciated.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">config</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>config
+INITIAL<span class="w"> </span><span class="o">(</span>startup<span class="o">)</span><span class="w"> </span>Configuration<span class="w"> </span>Info
+
+WORKSPACE<span class="w">      </span>start:<span class="w"> </span>0x23d22e0<span class="p">;</span><span class="w">  </span>size:<span class="w"> </span>0x2dd20
+TIME<span class="w">           </span>usec/tick:<span class="w"> </span><span class="m">10000</span><span class="p">;</span><span class="w">  </span>tick/timeslice:<span class="w"> </span><span class="m">50</span><span class="p">;</span><span class="w">  </span>tick/sec:<span class="w"> </span><span class="m">100</span>
+MAXIMUMS<span class="w">       </span>tasks:<span class="w"> </span><span class="m">20</span><span class="p">;</span><span class="w">  </span>timers:<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w">  </span>sems:<span class="w"> </span><span class="m">50</span><span class="p">;</span><span class="w">  </span>que<span class="s1">&#39;s: 20;  ext&#39;</span>s:<span class="w"> </span><span class="m">1</span>
+partitions:<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w">  </span>regions:<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w">  </span>ports:<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w">  </span>periods:<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-30"></span><dl id="index-31">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CONFIG</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CONFIG</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-32">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">config</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_config</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">config</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CONFIG_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="itask-list-init-tasks-for-the-system">
+<span id="itask"></span><h3><span class="section-number">6.2.10. </span>itask - list init tasks for the system<a class="headerlink" href="#itask-list-init-tasks-for-the-system" title="Permalink to this heading">¶</a></h3>
+<dl id="index-33">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>itask
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints a report on the set of initialization tasks and threads
+in the system.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command always succeeds and returns 0.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>At this time, it includes only Classic API Initialization Tasks.  This is an
+area in which user submissions or sponsorship of a developer would be
+appreciated.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">itask</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>itask
+<span class="c1">#    NAME   ENTRY        ARGUMENT    PRIO   MODES  ATTRIBUTES   STACK SIZE</span>
+------------------------------------------------------------------------------
+<span class="m">0</span><span class="w">   </span>UI1<span class="w">    </span><span class="o">[</span>0x2002258<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">[</span>0x0<span class="o">]</span><span class="w">        </span><span class="m">1</span><span class="w">    </span>nP<span class="w">      </span>DEFAULT<span class="w">     </span><span class="m">4096</span><span class="w"> </span><span class="o">[</span>0x1000<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-34"></span><dl id="index-35">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_ITASK</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_ITASK</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-36">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">itask</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_itask</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">itask</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_ITASK_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="extension-display-information-about-extensions">
+<span id="extension"></span><h3><span class="section-number">6.2.11. </span>extension - display information about extensions<a class="headerlink" href="#extension-display-information-about-extensions" title="Permalink to this heading">¶</a></h3>
+<dl id="index-37">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>extension<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of User Extensions currently active in the system.</p>
+<p>If invoked with a set of ids as arguments, then just those objects are
+included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of using the <code class="docutils literal notranslate"><span class="pre">extension</span></code> command on a system
+with no user extensions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>extension
+ID<span class="w">       </span>NAME
+------------------------------------------------------------------------------
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-38"></span><dl id="index-39">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_EXTENSION</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_EXTENSION</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-40">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">extension</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_extension</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">extension</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_EXTENSION_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="task-display-information-about-tasks">
+<span id="task"></span><h3><span class="section-number">6.2.12. </span>task - display information about tasks<a class="headerlink" href="#task-display-information-about-tasks" title="Permalink to this heading">¶</a></h3>
+<dl id="index-41">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>task<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Classic API Tasks currently active in the system.</p>
+<p>If invoked with a set of ids as arguments, then just those objects are
+included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use the <code class="docutils literal notranslate"><span class="pre">task</span></code> on an application
+with just two Classic API tasks:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># task</span>
+ID<span class="w">       </span>NAME<span class="w">                 </span>SHED<span class="w"> </span>PRI<span class="w"> </span>STATE<span class="w">  </span>MODES<span class="w">    </span>EVENTS<span class="w"> </span>WAITINFO
+------------------------------------------------------------------------------
+0a010001<span class="w"> </span>UI1<span class="w">                  </span>UPD<span class="w">  </span><span class="m">254</span><span class="w"> </span>EV<span class="w">     </span>P:T:nA<span class="w">   </span>NONE
+0a010002<span class="w"> </span>SHLL<span class="w">                 </span>UPD<span class="w">  </span><span class="m">100</span><span class="w"> </span>READY<span class="w">  </span>P:T:nA<span class="w">   </span>NONE
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-42"></span><dl id="index-43">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_TASK</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_TASK</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-44">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">task</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>int<span class="w"> </span>rtems_shell_rtems_main_task<span class="o">(</span>
+<span class="w">    </span>int<span class="w">    </span>argc,
+<span class="w">    </span>char<span class="w"> </span>**argv
+<span class="o">)</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">task</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_TASK_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="queue-display-information-about-message-queues">
+<span id="queue"></span><h3><span class="section-number">6.2.13. </span>queue - display information about message queues<a class="headerlink" href="#queue-display-information-about-message-queues" title="Permalink to this heading">¶</a></h3>
+<dl id="index-45">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>queue<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="w"> </span><span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Classic API Message Queues currently active in the system.</p>
+<p>If invoked with a set of ids as arguments, then just those objects are
+included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of using the <code class="docutils literal notranslate"><span class="pre">queue</span></code> command on a system with
+no Classic API Message Queues.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>queue
+ID<span class="w">       </span>NAME<span class="w">   </span>ATTRIBUTES<span class="w">   </span>PEND<span class="w">   </span>MAXPEND<span class="w">  </span>MAXSIZE
+------------------------------------------------------------------------------
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-46"></span><dl id="index-47">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_QUEUE</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_QUEUE</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-48">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">queue</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_queue</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">queue</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_QUEUE_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="sema-display-information-about-semaphores">
+<span id="sema"></span><h3><span class="section-number">6.2.14. </span>sema - display information about semaphores<a class="headerlink" href="#sema-display-information-about-semaphores" title="Permalink to this heading">¶</a></h3>
+<dl id="index-49">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sema<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="w"> </span><span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Classic API Semaphores currently active in the system.</p>
+<p>If invoked with a set of objects ids as arguments, then just those objects
+are included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">sema</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>sema
+ID<span class="w">       </span>NAME<span class="w">   </span>ATTR<span class="w">        </span>PRICEIL<span class="w"> </span>CURR_CNT<span class="w"> </span>HOLDID
+------------------------------------------------------------------------------
+1a010001<span class="w">   </span>LBIO<span class="w">   </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010002<span class="w">   </span>TRmi<span class="w">   </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010003<span class="w">   </span>LBI00<span class="w">  </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010004<span class="w">   </span>TRia<span class="w">   </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010005<span class="w">   </span>TRoa<span class="w">   </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010006<span class="w">   </span>TRxa<span class="w">   </span>&lt;assoc.c:<span class="w"> </span>BAD<span class="w"> </span>NAME&gt;<span class="w">   </span><span class="m">0</span><span class="w">    </span><span class="m">0</span><span class="w"> </span><span class="m">09010001</span>
+1a010007<span class="w">   </span>LBI01<span class="w">  </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+1a010008<span class="w">   </span>LBI02<span class="w">  </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-50"></span><dl id="index-51">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_SEMA</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_SEMA</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-52">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">sema</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_sema</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">sema</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_SEMA_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="region-display-information-about-regions">
+<span id="region"></span><h3><span class="section-number">6.2.15. </span>region - display information about regions<a class="headerlink" href="#region-display-information-about-regions" title="Permalink to this heading">¶</a></h3>
+<dl id="index-53">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>region<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="w"> </span><span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Classic API Regions currently active in the system.</p>
+<p>If invoked with a set of object ids as arguments, then just those object
+are included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of using the <code class="docutils literal notranslate"><span class="pre">region</span></code> command on a system
+with no user extensions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>region
+ID<span class="w">       </span>NAME<span class="w">   </span>ATTR<span class="w">        </span>STARTADDR<span class="w"> </span>LENGTH<span class="w">    </span>PAGE_SIZE<span class="w"> </span>USED_BLOCKS
+------------------------------------------------------------------------------
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-54"></span><dl id="index-55">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_REGION</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_REGION</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-56">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">region</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_region</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">region</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_REGION_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="part-display-information-about-partitions">
+<span id="part"></span><h3><span class="section-number">6.2.16. </span>part - display information about partitions<a class="headerlink" href="#part-display-information-about-partitions" title="Permalink to this heading">¶</a></h3>
+<dl id="index-57">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>part<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="w"> </span><span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Classic API Partitions currently active in the system.</p>
+<p>If invoked with a set of object ids as arguments, then just those objects
+are included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of using the <code class="docutils literal notranslate"><span class="pre">part</span></code> command on a system with
+no user extensions.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>part
+ID<span class="w">       </span>NAME<span class="w">   </span>ATTR<span class="w">        </span>STARTADDR<span class="w"> </span>LENGTH<span class="w">    </span>BUF_SIZE<span class="w">  </span>USED_BLOCKS
+------------------------------------------------------------------------------
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-58"></span><dl id="index-59">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_PART</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_PART</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-60">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">part</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_part</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">part</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_PART_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="object-display-information-about-rtems-objects">
+<span id="object"></span><h3><span class="section-number">6.2.17. </span>object - display information about RTEMS objects<a class="headerlink" href="#object-display-information-about-rtems-objects" title="Permalink to this heading">¶</a></h3>
+<dl id="index-61">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>object<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with a set of object ids as arguments, then a report on those
+objects is printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">object</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>object<span class="w"> </span>0a010001<span class="w"> </span>1a010002
+ID<span class="w">       </span>NAME<span class="w">   </span>PRIO<span class="w">   </span>STAT<span class="w">   </span>MODES<span class="w">  </span>EVENTS<span class="w">   </span>WAITID<span class="w">  </span>WAITARG<span class="w">  </span>NOTES
+------------------------------------------------------------------------------
+0a010001<span class="w">   </span>UI1<span class="w">      </span><span class="m">1</span><span class="w">   </span>SUSP<span class="w">   </span>P:T:nA<span class="w">  </span>NONE
+ID<span class="w">       </span>NAME<span class="w">   </span>ATTR<span class="w">        </span>PRICEIL<span class="w"> </span>CURR_CNT<span class="w"> </span>HOLDID
+------------------------------------------------------------------------------
+1a010002<span class="w">   </span>TRmi<span class="w">   </span>PR:BI:IN<span class="w">      </span><span class="m">0</span><span class="w">        </span><span class="m">1</span><span class="w">     </span><span class="m">00000000</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-62"></span><dl id="index-63">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_OBJECT</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_OBJECT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-64">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">object</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_object</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">object</span></code> has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_OBJECT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="driver-display-the-rtems-device-driver-table">
+<span id="driver"></span><h3><span class="section-number">6.2.18. </span>driver - display the RTEMS device driver table<a class="headerlink" href="#driver-display-the-rtems-device-driver-table" title="Permalink to this heading">¶</a></h3>
+<dl id="index-65">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>driver<span class="w"> </span><span class="o">[</span>major<span class="w"> </span><span class="o">[</span>major<span class="w"> </span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of Device Drivers currently active in the system.</p>
+<p>If invoked with a set of major numbers as arguments, then just those Device
+Drivers are included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">driver</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>driver
+Major<span class="w">      </span>Entry<span class="w"> </span>points
+------------------------------------------------------------------------------
+<span class="m">0</span><span class="w">          </span>init:<span class="w"> </span><span class="o">[</span>0x200256c<span class="o">]</span><span class="p">;</span><span class="w">  </span>control:<span class="w"> </span><span class="o">[</span>0x20024c8<span class="o">]</span>
+open:<span class="w"> </span><span class="o">[</span>0x2002518<span class="o">]</span><span class="p">;</span><span class="w">  </span>close:<span class="w"> </span><span class="o">[</span>0x2002504<span class="o">]</span>
+read:<span class="w"> </span><span class="o">[</span>0x20024f0<span class="o">]</span><span class="p">;</span><span class="w">  </span>write:<span class="w"> </span><span class="o">[</span>0x20024dc<span class="o">]</span>
+<span class="m">1</span><span class="w">          </span>init:<span class="w"> </span><span class="o">[</span>0x20023fc<span class="o">]</span><span class="p">;</span><span class="w">  </span>control:<span class="w"> </span><span class="o">[</span>0x2002448<span class="o">]</span>
+open:<span class="w"> </span><span class="o">[</span>0x0<span class="o">]</span><span class="p">;</span><span class="w">  </span>close:<span class="w"> </span><span class="o">[</span>0x0<span class="o">]</span>
+read:<span class="w"> </span><span class="o">[</span>0x0<span class="o">]</span><span class="p">;</span><span class="w">  </span>write:<span class="w"> </span><span class="o">[</span>0x0<span class="o">]</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-66"></span><dl id="index-67">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DRIVER</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DRIVER</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-68">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">driver</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_driver</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">driver</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DRIVER_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="dname-displays-information-about-named-drivers">
+<span id="dname"></span><h3><span class="section-number">6.2.19. </span>dname - displays information about named drivers<a class="headerlink" href="#dname-displays-information-about-named-drivers" title="Permalink to this heading">¶</a></h3>
+<dl id="index-69">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>dname
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>WARNING! This command does not appear to work as of 27 February 2008.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">dname</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>EXAMPLE_TBD
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-70"></span><dl id="index-71">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DNAME</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DNAME</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-72">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">dname</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_dname</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">dname</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DNAME_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="pthread-display-information-about-posix-threads">
+<span id="pthread"></span><h3><span class="section-number">6.2.20. </span>pthread - display information about POSIX threads<a class="headerlink" href="#pthread-display-information-about-posix-threads" title="Permalink to this heading">¶</a></h3>
+<dl id="index-73">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pthread<span class="w"> </span><span class="o">[</span>id<span class="w"> </span><span class="o">[</span>id<span class="w"> </span>...<span class="o">]]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>When invoked with no arguments, this command prints information on the set
+of POSIX API threads currently active in the system.</p>
+<p>If invoked with a set of ids as arguments, then just those objects are
+included in the information printed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This command is only available when the POSIX API is configured.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use the <code class="docutils literal notranslate"><span class="pre">task</span></code> on an application
+with four POSIX threads:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>pthread
+ID<span class="w">       </span>NAME<span class="w">           </span>PRI<span class="w">  </span>STATE<span class="w"> </span>MODES<span class="w">   </span>EVENTS<span class="w">    </span>WAITID<span class="w">  </span>WAITARG<span class="w">  </span>NOTES
+------------------------------------------------------------------------------
+0b010002<span class="w">   </span>Main<span class="w">           </span><span class="m">133</span><span class="w"> </span>READY<span class="w">  </span>P:T:nA<span class="w">    </span>NONE<span class="w">   </span><span class="m">43010001</span><span class="w"> </span>0x7b1148
+0b010003<span class="w">   </span>ISR<span class="w">            </span><span class="m">133</span><span class="w"> </span>Wcvar<span class="w">  </span>P:T:nA<span class="w">    </span>NONE<span class="w">   </span><span class="m">43010003</span><span class="w"> </span>0x7b1148
+0b01000c<span class="w">                  </span><span class="m">133</span><span class="w"> </span>READY<span class="w">  </span>P:T:nA<span class="w">    </span>NONE<span class="w">   </span><span class="m">33010002</span><span class="w"> </span>0x7b1148
+0b01000d<span class="w">                  </span><span class="m">133</span><span class="w"> </span>Wmutex<span class="w"> </span>P:T:nA<span class="w">    </span>NONE<span class="w">   </span><span class="m">33010002</span><span class="w"> </span>0x7b1148
+</pre></div>
+</div>
+</dd>
+<dt>CONFIGURATION:</dt><dd><p>This command is part of the monitor commands which are always available in
+the shell.</p>
+</dd>
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>This command is not directly available for invocation.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="dl_commands.html" class="btn btn-neutral float-right" title="7. Dynamic Loader" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="memory_commands.html" class="btn btn-neutral float-left" title="5. Memory Commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

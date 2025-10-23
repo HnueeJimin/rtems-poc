@@ -1,0 +1,312 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. |ZSPC|  unicode:: U+200B .. ZERO WIDTH SPACE
+
+Software Process assurance
+**************************
+
+Software Development cycle
+==========================
+
+Concerning the software development life cycle, please refer to :cite:`SDP`, management objectives and priorities.
+
+Project Plans
+=============
+
+During the Planning Phase, the PA Manager shall establish a Product Assurance Plan, compliant with the ECSS, and that plan must be maintained during the whole project life-cycle.
+This document is the plan and constitutes the evidence of the requirement implementation.
+
+The compliance of the project with respect to the ECSS requirements is stated on the delivered Statement of Compliance to ECSS.
+The evidence of the performance is stated on the Verification Report and Product Assurance Report, which will be updated through the different deliveries with phase by phase evidence.
+
+Phase Independent Activities
+----------------------------
+
+There are verification tasks dependent and independent from the phase, this subsection describes the activities that shall be performed on every phase.
+
+The PA Manager shall ensure the quality of the formal documents delivered.
+
+The PA Manager shall participate to all software project reviews and ensure that objectives and success criteria are met.
+It has to be reported in the Software Product Assurance Report, but direct evidence is the Minutes of Meeting signed.
+
+The PA Manager shall ensure that procured software is in conformance with ECSS and/or accepted to be used by ESA.
+
+At the start of the related phases the PA Manager will verify that development and test environment is inline with the provisions in the Software Development Plan, :cite:`SDP`, and that the configuration is recorded.
+
+The inputs are the Software Development Plan, :cite:`SDP`, tools readiness and methods (defined and known by the users).
+Those responsible to prepare the environment are the Development Team and the V&V Team, the PA Manager only verifies it.
+
+The output of this requirement is the corresponding verification stated in the Software Product Assurance Report.
+Tests, validation and acceptance are performed according to the procedures (in each phase).
+
+Inputs to this activity are the Software Development Plan, the test plans (VTS and SIP), the Verification Report and the Generic Test Report.
+
+The output is the corresponding verification stated in Software Product Assurance Report.
+
+The PA Manager shall verify that documents and Software items are under configuration control according to the Qualification RTEMS SMP Configuration Management Plan :cite:`SCMP`.
+The input to this activity is the set of documents produced by the team, and the set of documents that are output of Configuration Management area.
+The activity consists of:
+
+* Verifying in general the inputs to this task to check compliance with the ECSS requirements
+* Verifying requirements concerning Configuration Items
+* Verifying requirements concerning Software Change Control Board, SPRs and NCRs
+* Verifying the Configuration (FCV and PCV)
+* Others: tools and deliveries
+
+The evidence is the corresponding verification stated in Software Product Assurance Report, the records from the CCB meetings and the Audit results on configuration management.
+
+Software Dependability and safety
+=================================
+
+The Qualification RTEMS SMP project is classified as category level -B- for the RTEMS source code whereas the Qualification toolchain is partially developed at category level C and partially at category level D.
+Category level reduction techniques (e.g. combine sub-systems with lower level of criticality) are not envisaged. 
+In the RTEMS Improvement, a SFW FMECA was produced. The table below presents the requirements raised in the FMECA and a view how they could be or not applicable to the Qualification RTEMS SMP.
+
+.. raw:: latex
+
+    \clearpage
+    \begin{landscape}
+    \begin{tiny}
+
+.. _table_SWFMECA2:
+.. csv-table:: RTEMS Improvement FMECA applied to Qualification RTEMS SMP
+   :file: tables/SWFMECA2.csv
+   :widths: 10, 10, 10, 10, 10, 25, 10, 5, 10,15
+   :header-rows: 1
+   :class: longtable
+
+.. _table_FMECA:
+.. csv-table:: RTEMS Improvement FMECA results applied to Qualification RTEMS SMP
+   :file: tables/FMECA.csv
+   :widths: 10, 10, 30, 30, 30, 10
+   :header-rows: 1
+   :class: longtable
+
+.. raw:: latex
+
+    \end{tiny}
+    \end{landscape}
+    \clearpage
+
+
+Software documentation and configuration management
+===================================================
+
+The deliverable documents to be produced during the course of the project are described in the Software Development Plan, :cite:`SDP`.
+
+All documents will be checked for adequacy through:
+
+* Verification of compliance with the applicable standards (ECSS)
+* Verification of compliance with the applicable Document Requirements Description
+* Verification of its completeness
+
+All deliverable documents are subject to internal review, prior to delivery.
+The purpose of these reviews is to ensure that the quality of the deliverables meets their defined criteria.
+
+The draft deliverable is reviewed against the set criteria.
+Observations are documented and, after approval by the PA Manager, included in an update of the deliverable.
+The update will be checked for completeness by the reviewer.
+
+To support the reviews, checklists will be made available.
+This will increase the chances that errors will be found.
+Categorizing errors will support the identification of guidelines for improvement, making future activities more efficient.
+
+A Quality Report is created with the findings of each deliverable review.
+
+.. _section_Process_metrics:
+
+Process metrics
+===============
+
+Software process metrics will be collected on a regular basis and summarized in the :term:`SPAMRs <SPAMR>`.
+
+..  comment-closed
+..  (Andrew Butterfield)
+    I now realise that perhaps SPAMR is a thing, distinct from SPAR.
+    Again, please clarify the meaning of these acronyms at first use (at least)
+..  (Manuel Coutinho) done
+
+For metrics that are out of bounds a justification shall be provided on the :term:`SPAMR <SPAMR>` and a corrective action must be applied when possible.
+
+The following metrics will be reported:
+
+* duration: how phases and tasks are being completed versus the planned schedule
+* number of problems detected during verification
+* number of problems detected during integration and validation testing and use
+
+These metrics are applicable for category level B, category level C and category level D components.
+
+Reuse of software
+=================
+
+External software is used in RTEMS compilation such as some functions used from the compiler, some libraries (OpenMP and MTAPI, which are out of scope of the project) and red-black tree (from freeBSD). These libraries and functions were already selected by the community.
+The Qualification Toolchain will use external libraries but the Qualification Toolchain is not used to generate RTEMS Software or flight software.
+This project will not consider any reuse software.
+
+..  comment-closed
+..  (Andrew Butterfield)
+    What is "reuse software"? Should this be "reuse of software"?
+    In either case, what software exactly is being discussed here?
+..  (Helder Silva) Sentence updated.
+
+
+Product Assurance planning for individual processes and activities
+==================================================================
+
+Activities for the Software Specification Phase
+-----------------------------------------------
+
+The specific activities for this phase are mainly related to the verification of the adequacy of the current document as described in the Software Development Plan.
+
+The PA Manager shall verify:
+
+* The compliance of the requirements document with SOW to be verified by sampling. Requirements are unambiguous and complete. The non-functional requirements are included.
+* Requirements Documents are subject to Configuration Control
+* Delta SFW FMECA requirements were analysed by engineering and included, if applicable, in the requirements documents
+* The V&V methods are consistent with the methods defined in the Software Development Plan
+
+The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.
+
+Activities for the Software Design Phase
+----------------------------------------
+
+The specific activities for this phase are mainly related to the Software Design Document.
+
+The PA Manager shall verify:
+
+* The compliance of the SDD with the Software Design Standards shall be verified by sampling.
+* The SDD is subject to Configuration Control.
+* Doxygen model will be fully verified.
+* Analyse the complexity and modularity comply with the quality model requirements and identify corrective actions.
+
+The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.
+
+Activities for the Software Implementation Phase
+------------------------------------------------
+
+The requirements for this phase are directly verified by the PA Manager through the review process of the documents.
+
+Some of the outputs are from the development team and others are outputs from the V&V Team.
+
+The PA Manager will verify:
+
+* Verification that the source code complies with the SCS and is consistent with the quality requirements and metrics thresholds.
+* Corrective actions are identified and transmitted to the development team.
+* The source code is subject to configuration control.
+* That the whole documentation requested has been done, through random samples of the V&V tasks.
+* Verify the coverage and correctness of the test plans, and assure that the test methods planned are performed by the V&V team, through their outputs
+
+The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.
+
+Verification of Source and Executable Object Code
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The source code and executable code are verified by test and source code inspections.
+
+The PA verification is from a Process Assurance view, it’s not the verification of the product, but verification of the process.
+
+The embedded brains V&V Team is requested to verify the code and the PA Manager must verify that the verification has been done according to Software Development Plan.
+
+Compliance with Software Coding Standards shall be performed (the tool(s) used are reported in the SDP document) and the findings will be reported in the SVR.
+Outputs shall be recorded in the excel like sheets (CSV format) prepared for this activity and the findings will be reported in the SVR.
+
+The PA Manager shall assure that code inspections are performed covering at least:
+
+* Accuracy and consistency of the source code shall be verified;
+* Compliance of the source code with the detailed design shall be verified;
+* Code shall be analysed or inspected to ensure that there is no unreachable code if statement coverage is not 100% (for the RTEMS SMP source code). For unreachable code the traceability between Design components and source code guarantees the confidence of not existence of unreachable code. 
+* Code shall be analysed or inspected to ensure that there is no deactivated code (the executable shall be checked with objdump to verify that the deactivated code is not in the executable);
+
+..  comment-closed
+..  (Andrew Butterfield)
+    In the glossary, source code is defined as that entered by a human using a text
+    based editor. However when targeting a specific platform, I expect that code
+    specific to other platforms will be "deactivated". However I assume the
+    platform build process will remove such code, leaving only the generic code
+    and code specific to that platform. From my experience with Xtratum
+    (which may not apply here), this may mean that some of the code being analysed
+    has been generated in some way (fancy macros, file combining,..).
+    Is this consistent with the definition above for source code?
+    I guess my real question/query here is precisely *what* code gets analysed?
+..  (Helder Silva) The BSPs code from the not used platforms are removed by the 
+    compiler/linker when compiling RTEMS. The final library will not contain source code 
+    from different platforms. The source code defined in the space profile, including the 
+    BSPs selected is the only being analysed in Qualification RTEMS SMP.
+
+* Compliance of source code with the coding standard shall be verified for all source code if verification is done automatically;
+* Compliance of source code with the coding standard shall be verified for at least a source code file from any SW programmer if verification is done manually;
+* Absence of Trojan horses or backdoors in software products concerned by security shall be verified;
+* Compatibility of the executable object code with the target computer shall be verified;
+* Robustness of executable object code against the detailed design shall be verified.
+
+The output of this verification is reported in the SPAMR. SVR will include the verification performed by the engineering team.
+
+Activities for the Software Integration, Validation and Testing
+---------------------------------------------------------------
+
+The PA Manager must verify that:
+
+* Test Tools have been planned
+* Tests were performed with the strategy identified
+* Analysis of Test Coverage
+* Analysis that the test procedures (in different configurations) and data are adequate (plans and tests)
+* Analysis of the TRR
+* Verification of SPRs and NCRs (no major NCR/SPR open), including boards decision and Modifications Reports
+* Tests are subject of Configuration Control
+* Verify that the tests are reproducible and the results are correct. Deactivated code shall be checked to guarantee it is deactivated (the executable shall be checked with objdump to verify that the deactivated code is not in the executable).
+* Verify the regression approach was followed
+* Validation was correctly performed before sending to customer
+
+Additionally the PA Manager has to perform the FCV and the PCV audits. The FCV and PCV are performed from CDR onwards.
+Findings are reported on the SPAMR.
+
+In addition to these common verifications for the three phases, there are some specific ones, described in the following sections
+
+Related to the Acceptance Data Package (ADP)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The PA Manager shall ensure the preparation of the final ADP and that the ADP is under configuration management control.
+
+The activity is the verification of the document:
+
+* It is under CM control
+* The installation is in accordance with the installation procedure
+* The QDP is validated and in accordance with the contract
+* All changes are implemented
+* NCRs are resolved and closed
+* Its contents are correct
+
+Findings are reported on the SPAMR.
+
+Related to Certificate of Conformance
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The PA Manager will verify and sign the Certificate of Conformance according to the EDISOFT Quality System, including a list of all project deliverables, RFWs, RFDs, and NCRs/SPRs open that are the only restrictions to the specification or the requirements of the contract.
+
+Procedures and standards
+========================
+
+It is the responsibility of the PA Manager to assure that the defined standards, practices and conventions are applied and followed.
+
+* The project will follow closely the ECSS standards, category level B- (without ISVV) for RTEMS SMP and category level D/C for the qualification toolchain.
+* The deliverables, when applicable, will follow the DRDs defined in both ECSS E40 and Q80.
+* Any non-compliance with the applicable documents will be identified and justified in the Verification Report or Product Assurance Report.
+* Analysis of the GSWS, RTCA DO-333/330 and 178-C, IEC 60158 and ISO 26262 to guaranteed and identify issues with future qualifications. 
+* The Doxygen will be used for the design of the RTEMS SMP.
+* RTEMS source code will take into consideration the guidelines of the MISRA C Software Coding Standard, as defined in :cite:`SDP`.
+
+The standards, practices and procedures to be used in the are:
+ * Project Management, Software Development Plan, :cite:`SDP`, section 4
+ * Risk Management, Software Development Plan, :cite:`SDP`, section 4.5
+ * Configuration and Documentation Management, Software Configuration Management Plan, :cite:`SCMP`, sections 5 and 6
+ * Verification and Validation, Software Development Plan, :cite:`SDP`, annexes A and E
+ * Requirements Engineering, Software Development Plan, :cite:`SDP`, section 5.3
+ * Design, Software Development Plan, :cite:`SDP`, section 5.3
+ * Coding, Doxygen, Software Development Plan, :cite:`SDP`, section 5.3
+ * Metrication, this document, section 5.3
+ * Non-conformance Control, Software Configuration Management Plan, :cite:`SCMP`, section 5.3
+ * Audits, Software Configuration Management Plan, :cite:`SCMP`, section 5.8
+ * Use of methods and tools, Software Development Plan, :cite:`SDP`, sections 5.4 and 6.1.6
+ * Delivery, installation and acceptance, in the future QDP User Manuat. RB and acceptance stages have been descoped.

@@ -1,0 +1,2452 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>4. File and Directory Commands &mdash; RTEMS Shell Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Memory Commands" href="memory_commands.html" />
+    <link rel="prev" title="3. General Commands" href="general_commands.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Shell Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_and_init.html">2. Configuration and Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#configuration">2.2. Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#customizing-the-command-set">2.2.1. Customizing the Command Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#adding-custom-commands">2.2.2. Adding Custom Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#initialization">2.3. Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-serial-port">2.3.1. Attached to a Serial Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#attached-to-a-socket">2.3.2. Attached to a Socket</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#access-control">2.4. Access Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#login-checks">2.4.1. Login Checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#configuration-files">2.4.2. Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#command-visibility-and-execution-permission">2.4.3. Command Visibility and Execution Permission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#add-crypt-3-formats">2.4.4. Add CRYPT(3) Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration_and_init.html#functions">2.5. Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-init-initialize-the-shell">2.5.1. rtems_shell_init - Initialize the shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_and_init.html#rtems-shell-login-check-default-login-check-handler">2.5.2. rtems_shell_login_check - Default login check handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="general_commands.html">3. General Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="general_commands.html#commands">3.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#help-print-command-help">3.2.1. help - Print command help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#alias-add-alias-for-an-existing-command">3.2.2. alias - add alias for an existing command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdls-list-commands">3.2.3. cmdls - List commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchown-change-user-or-owner-of-commands">3.2.4. cmdchown - Change user or owner of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#cmdchmod-change-mode-of-commands">3.2.5. cmdchmod - Change mode of commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#date-print-or-set-current-date-and-time">3.2.6. date - print or set current date and time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#echo-produce-message-in-a-shell-script">3.2.7. echo - produce message in a shell script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#sleep-delay-for-a-specified-amount-of-time">3.2.8. sleep - delay for a specified amount of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#id">3.2.9. id - show uid gid euid and egid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#tty-show-ttyname">3.2.10. tty - show ttyname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#whoami-print-effective-user-id">3.2.11. whoami - print effective user id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#getenv-print-environment-variable">3.2.12. getenv - print environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#setenv-set-environment-variable">3.2.13. setenv - set environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#unsetenv-unset-environment-variable">3.2.14. unsetenv - unset environment variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#time-time-command-execution">3.2.15. time - time command execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#logoff-logoff-from-the-system">3.2.16. logoff - logoff from the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#rtc-rtc-driver-configuration">3.2.17. rtc - RTC driver configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cdetect-detect-i2c-devices">3.2.18. i2cdetect - detect I2C devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cget-get-data-from-an-eeprom-like-i2c-device">3.2.19. i2cget - get data from an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#i2cset-write-data-to-an-eeprom-like-i2c-device">3.2.20. i2cset - write data to an EEPROM like I2C device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#spi-read-and-write-simple-data-to-an-spi-bus">3.2.21. spi - read and write simple data to an SPI bus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="general_commands.html#exit-exit-the-shell">3.2.22. exit - exit the shell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. File and Directory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">4.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#blksync-sync-the-block-driver">4.2.1. blksync - sync the block driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cat-display-file-contents">4.2.2. cat - display file contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cd-alias-for-chdir">4.2.3. cd - alias for chdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#chdir-change-the-current-directory">4.2.4. chdir - change the current directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#chmod-change-permissions-of-a-file">4.2.5. chmod - change permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#chroot-change-the-root-directory">4.2.6. chroot - change the root directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cp-copy-files">4.2.7. cp - copy files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dd-convert-and-copy-a-file">4.2.8. dd - convert and copy a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#debugrfs-debug-rfs-file-system">4.2.9. debugrfs - debug RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#df-display-file-system-disk-space-usage">4.2.10. df - display file system disk space usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dir-alias-for-ls">4.2.11. dir - alias for ls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fdisk-format-disk">4.2.12. fdisk - format disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hexdump-ascii-dec-hex-octal-dump">4.2.13. hexdump - ascii/dec/hex/octal dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ln-make-links">4.2.14. ln - make links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ls-list-files-in-the-directory">4.2.15. ls - list files in the directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#md5-compute-the-md5-hash-of-a-file-or-list-of-files">4.2.16. md5 - compute the Md5 hash of a file or list of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mkdir-create-a-directory">4.2.17. mkdir - create a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mkdos-dosfs-file-system-format">4.2.18. mkdos - DOSFS file system format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mknod-make-device-special-file">4.2.19. mknod - make device special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mkrfs-format-rfs-file-system">4.2.20. mkrfs - format RFS file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mount-mount-disk">4.2.21. mount - mount disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mv-move-files">4.2.22. mv - move files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pwd-print-work-directory">4.2.23. pwd - print work directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rmdir-remove-empty-directories">4.2.24. rmdir - remove empty directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rm-remove-files">4.2.25. rm - remove files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#umask-set-file-mode-creation-mask">4.2.26. umask - set file mode creation mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unmount-unmount-disk">4.2.27. unmount - unmount disk</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_commands.html">5. Memory Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_commands.html#commands">5.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mdump-display-contents-of-memory">5.2.1. mdump - display contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#wdump-display-contents-of-memory-word">5.2.2. wdump - display contents of memory (word)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#ldump-display-contents-of-memory-longword">5.2.3. ldump - display contents of memory (longword)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#medit-modify-contents-of-memory">5.2.4. medit - modify contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mfill-file-memory-with-pattern">5.2.5. mfill - file memory with pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#mmove-move-contents-of-memory">5.2.6. mmove - move contents of memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_commands.html#malloc-obtain-information-on-c-program-heap">5.2.7. malloc - obtain information on C program heap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rtems_specific_commands.html">6. RTEMS Specific Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rtems_specific_commands.html#commands">6.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#rtems-rtems-details">6.2.1. rtems - RTEMS Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#shutdown-shutdown-the-system">6.2.2. shutdown - Shutdown the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuinfo-print-per-processor-information">6.2.3. cpuinfo - print per-processor information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#cpuuse-print-or-reset-per-thread-cpu-usage">6.2.4. cpuuse - print or reset per thread cpu usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#stackuse-print-per-thread-stack-usage">6.2.5. stackuse - print per thread stack usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#perioduse-print-or-reset-per-period-usage">6.2.6. perioduse - print or reset per period usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#profreport-print-a-profiling-report">6.2.7. profreport - print a profiling report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#wkspace-display-information-on-executive-workspace">6.2.8. wkspace - display information on executive workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#config-show-the-system-configuration">6.2.9. config - show the system configuration.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#itask-list-init-tasks-for-the-system">6.2.10. itask - list init tasks for the system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#extension-display-information-about-extensions">6.2.11. extension - display information about extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#task-display-information-about-tasks">6.2.12. task - display information about tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#queue-display-information-about-message-queues">6.2.13. queue - display information about message queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#sema-display-information-about-semaphores">6.2.14. sema - display information about semaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#region-display-information-about-regions">6.2.15. region - display information about regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#part-display-information-about-partitions">6.2.16. part - display information about partitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#object-display-information-about-rtems-objects">6.2.17. object - display information about RTEMS objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#driver-display-the-rtems-device-driver-table">6.2.18. driver - display the RTEMS device driver table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#dname-displays-information-about-named-drivers">6.2.19. dname - displays information about named drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rtems_specific_commands.html#pthread-display-information-about-posix-threads">6.2.20. pthread - display information about POSIX threads</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dl_commands.html">7. Dynamic Loader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dl_commands.html#commands">7.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dl_commands.html#rtl-manager-the-rtl">7.2.1. rtl - Manager the RTL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="network_commands.html">8. Network Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network_commands.html#commands">8.2. Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#netstats-obtain-network-statistics">8.2.1. netstats - obtain network statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ifconfig-configure-a-network-interface">8.2.2. ifconfig - configure a network interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#route-show-or-manipulate-the-ip-routing-table">8.2.3. route - show or manipulate the ip routing table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_commands.html#ping-ping-a-host-or-ip-address">8.2.4. ping - ping a host or IP address</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="function_and_variable.html">9. Function and Variable Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">10. Concept Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Shell Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">4. </span>File and Directory Commands</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="file-and-directory-commands">
+<h1><span class="section-number">4. </span>File and Directory Commands<a class="headerlink" href="#file-and-directory-commands" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">4.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The RTEMS shell has the following file and directory commands:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#blksync">blksync</a> - sync the block driver</p></li>
+<li><p><a class="reference internal" href="#cat">cat</a> - display file contents</p></li>
+<li><p><a class="reference internal" href="#cd">cd</a> - alias for chdir</p></li>
+<li><p><a class="reference internal" href="#chdir">chdir</a> - change the current directory</p></li>
+<li><p><a class="reference internal" href="#chmod">chmod</a> - change permissions of a file</p></li>
+<li><p><a class="reference internal" href="#chroot">chroot</a> - change the root directory</p></li>
+<li><p><a class="reference internal" href="#cp">cp</a> - copy files</p></li>
+<li><p><a class="reference internal" href="#dd">dd</a> - convert and copy a file</p></li>
+<li><p><a class="reference internal" href="#debugrfs">debugrfs</a> - debug RFS file system</p></li>
+<li><p><a class="reference internal" href="#df">df</a> - display file system disk space usage</p></li>
+<li><p><a class="reference internal" href="#dir">dir</a> - alias for <a class="reference internal" href="#ls">ls</a></p></li>
+<li><p><a class="reference internal" href="#fdisk">fdisk</a> - format disks</p></li>
+<li><p><a class="reference internal" href="#hexdump">hexdump</a> - format disks</p></li>
+<li><p><a class="reference internal" href="#ln">ln</a> - make links</p></li>
+<li><p><a class="reference internal" href="#ls">ls</a> - list files in the directory</p></li>
+<li><p><a class="reference internal" href="#md5">md5</a> - display file system disk space usage</p></li>
+<li><p><a class="reference internal" href="#mkdir">mkdir</a> - create a directory</p></li>
+<li><p><a class="reference internal" href="#mkdos">mkdos</a> - DOSFS disk format</p></li>
+<li><p><a class="reference internal" href="#mknod">mknod</a> - make device special file</p></li>
+<li><p><a class="reference internal" href="#mkrfs">mkrfs</a> - format RFS file system</p></li>
+<li><p><a class="reference internal" href="#mount">mount</a> - mount disk</p></li>
+<li><p><a class="reference internal" href="#mv">mv</a> - move files</p></li>
+<li><p><a class="reference internal" href="#pwd">pwd</a> - print work directory</p></li>
+<li><p><a class="reference internal" href="#rmdir">rmdir</a> - remove empty directories</p></li>
+<li><p><a class="reference internal" href="#rm">rm</a> - remove files</p></li>
+<li><p><a class="reference internal" href="#umask">umask</a> - Set file mode creation mask</p></li>
+<li><p><a class="reference internal" href="#unmount">unmount</a> - unmount disk</p></li>
+</ul>
+</section>
+<section id="commands">
+<h2><span class="section-number">4.2. </span>Commands<a class="headerlink" href="#commands" title="Permalink to this heading">¶</a></h2>
+<p>This section details the File and Directory Commands available.  A subsection
+is dedicated to each of the commands and describes the behavior and
+configuration of that command as well as providing an example usage.</p>
+<section id="blksync-sync-the-block-driver">
+<span id="blksync"></span><h3><span class="section-number">4.2.1. </span>blksync - sync the block driver<a class="headerlink" href="#blksync-sync-the-block-driver" title="Permalink to this heading">¶</a></h3>
+<dl id="index-0">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>blksync<span class="w"> </span>driver
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command issues a block driver sync call to the driver. The driver is a
+path to a device node. The sync call will flush all pending writes in the
+cache to the media and block until the writes have completed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">blksync</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>blksync<span class="w"> </span>/dev/hda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-1"></span><dl id="index-2">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_BLKSYNC</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_BLKSYNC</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-3">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">blksync</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_blksync</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">blksync</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_BLKSYNC_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cat-display-file-contents">
+<span id="cat"></span><h3><span class="section-number">4.2.2. </span>cat - display file contents<a class="headerlink" href="#cat-display-file-contents" title="Permalink to this heading">¶</a></h3>
+<dl id="index-4">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>file1<span class="w"> </span><span class="o">[</span>file2<span class="w"> </span>..<span class="w"> </span>fileN<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the contents of the specified files.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>It is possible to read the input from a device file using <code class="docutils literal notranslate"><span class="pre">cat</span></code>.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cat</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cat /etc/passwd</span>
+root:*:0:0:root::/:/bin/sh
+rtems:*:1:1:RTEMS<span class="w"> </span>Application::/:/bin/sh
+tty:!:2:2:tty<span class="w"> </span>owner::/:/bin/false
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-5"></span><dl id="index-6">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CAT</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CAT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-7">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">cat</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_cat</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cat</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CAT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cd-alias-for-chdir">
+<span id="cd"></span><h3><span class="section-number">4.2.3. </span>cd - alias for chdir<a class="headerlink" href="#cd-alias-for-chdir" title="Permalink to this heading">¶</a></h3>
+<dl id="index-8">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>directory
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is an alias or alternate name for the <code class="docutils literal notranslate"><span class="pre">chdir</span></code>.  See <cite>ls -
+list files in the directory</cite> for more information.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cd</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>etc
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/etc
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/etc
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>etc
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-9"></span><dl id="index-10">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CD</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CD</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-11">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">cd</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_cd</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cd</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CD_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="chdir-change-the-current-directory">
+<span id="chdir"></span><h3><span class="section-number">4.2.4. </span>chdir - change the current directory<a class="headerlink" href="#chdir-change-the-current-directory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-12">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>chdir<span class="w"> </span><span class="o">[</span>dir<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is used to change the current working directory to the
+specified directory.  If no arguments are given, the current working
+directory will be changed to <code class="docutils literal notranslate"><span class="pre">/</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">chdir</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>chdir<span class="w"> </span>etc
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/etc
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-13"></span><dl id="index-14">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CHDIR</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CHDIR</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-15">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">chdir</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_chdir</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">chdir</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CHDIR_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="chmod-change-permissions-of-a-file">
+<span id="chmod"></span><h3><span class="section-number">4.2.5. </span>chmod - change permissions of a file<a class="headerlink" href="#chmod-change-permissions-of-a-file" title="Permalink to this heading">¶</a></h3>
+<dl id="index-16">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>permissions<span class="w"> </span>file1<span class="w"> </span><span class="o">[</span>file2...<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command changes the permissions on the files specified to the
+indicated <code class="docutils literal notranslate"><span class="pre">permissions</span></code>.  The permission values are POSIX based with
+owner, group, and world having individual read, write, and executive
+permission bits.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">chmod</span></code> command only takes numeric representations of the
+permissions.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">chmod</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cd etc</span>
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># chmod 0777 passwd</span>
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+-rwxrwxrwx<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># chmod 0322 passwd</span>
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+--wx-w--w-<span class="w">   </span><span class="m">1</span><span class="w"> </span>nouser<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w"> </span>nouser<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w"> </span>nouser<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w"> </span>nouser<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># chmod 0644 passwd</span>
+SHLL<span class="w"> </span><span class="o">[</span>/etc<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-17"></span><dl id="index-18">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CHMOD</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CHMOD</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-19">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">chmod</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_chmod</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">chmod</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CHMOD_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="chroot-change-the-root-directory">
+<span id="chroot"></span><h3><span class="section-number">4.2.6. </span>chroot - change the root directory<a class="headerlink" href="#chroot-change-the-root-directory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-20">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>chroot<span class="w"> </span><span class="o">[</span>dir<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command changes the root directory to <code class="docutils literal notranslate"><span class="pre">dir</span></code> for subsequent commands.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+<p>The destination directory <code class="docutils literal notranslate"><span class="pre">dir</span></code> must exist.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">chroot</span></code> and the impact it has
+on the environment for subsequent command invocations:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>passwd
+cat:<span class="w"> </span>passwd:<span class="w"> </span>No<span class="w"> </span>such<span class="w"> </span>file<span class="w"> </span>or<span class="w"> </span>directory
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>chroot<span class="w"> </span>etc
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>passwd
+root:*:0:0:root::/:/bin/sh
+rtems:*:1:1:RTEMS<span class="w"> </span>Application::/:/bin/sh
+tty:!:2:2:tty<span class="w"> </span>owner::/:/bin/false
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>/etc/passwd
+cat:<span class="w"> </span>/etc/passwd:<span class="w"> </span>No<span class="w"> </span>such<span class="w"> </span>file<span class="w"> </span>or<span class="w"> </span>directory
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-21"></span><dl id="index-22">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_CHROOT</span></code> to have this
+command included. Additional to that you have to add one POSIX key value
+pair for each thread where you want to use the command.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CHROOT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-23">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">chroot</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_chroot</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">chroot</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CHROOT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="cp-copy-files">
+<span id="cp"></span><h3><span class="section-number">4.2.7. </span>cp - copy files<a class="headerlink" href="#cp-copy-files" title="Permalink to this heading">¶</a></h3>
+<dl id="index-24">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span><span class="o">[</span>-R<span class="w"> </span><span class="o">[</span>-H<span class="w"> </span><span class="p">|</span><span class="w"> </span>-L<span class="w"> </span><span class="p">|</span><span class="w"> </span>-P<span class="o">]]</span><span class="w"> </span><span class="o">[</span>-f<span class="w"> </span><span class="p">|</span><span class="w"> </span>-i<span class="o">]</span><span class="w"> </span><span class="o">[</span>-pv<span class="o">]</span><span class="w"> </span>src<span class="w"> </span>target
+cp<span class="w"> </span><span class="o">[</span>-R<span class="w"> </span><span class="o">[</span>-H<span class="w"> </span><span class="p">|</span><span class="w"> </span>-L<span class="o">]</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span>-f<span class="w"> </span><span class="p">|</span><span class="w"> </span>-i<span class="o">]</span><span class="w"> </span><span class="o">[</span>-NpPv<span class="o">]</span><span class="w"> </span>source_file<span class="w"> </span>...<span class="w"> </span>target_directory
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>In the first synopsis form, the cp utility copies the contents of the
+source_file to the target_file. In the second synopsis form, the contents
+of each named source_file is copied to the destination
+target_directory. The names of the files themselves are not changed. If cp
+detects an attempt to copy a file to itself, the copy will fail.</p>
+<p>The following options are available:</p>
+<dl class="simple">
+<dt><em>-f</em></dt><dd><p>For each existing destination pathname, attempt to overwrite it. If
+permissions do not allow copy to succeed, remove it and create a new
+file, without prompting for confirmation. (The -i option is ignored if
+the -f option is specified.)</p>
+</dd>
+<dt><em>-H</em></dt><dd><p>If the -R option is specified, symbolic links on the command line are
+followed.  (Symbolic links encountered in the tree traversal are not
+followed.)</p>
+</dd>
+<dt><em>-i</em></dt><dd><p>Causes cp to write a prompt to the standard error output before copying
+a file that would overwrite an existing file. If the response from the
+standard input begins with the character ‘y’, the file copy is
+attempted.</p>
+</dd>
+<dt><em>-L</em></dt><dd><p>If the -R option is specified, all symbolic links are followed.</p>
+</dd>
+<dt><em>-N</em></dt><dd><p>When used with -p, do not copy file flags.</p>
+</dd>
+<dt><em>-P</em></dt><dd><p>No symbolic links are followed.</p>
+</dd>
+<dt><em>-p</em></dt><dd><p>Causes cp to preserve in the copy as many of the modification time,
+access time, file flags, file mode, user ID, and group ID as allowed by
+permissions.  If the user ID and group ID cannot be preserved, no error
+message is displayed and the exit value is not altered.  If the source
+file has its set user ID bit on and the user ID cannot be preserved,
+the set user ID bit is not preserved in the copy’s permissions. If the
+source file has its set group ID bit on and the group ID cannot be
+preserved, the set group ID bit is not preserved in the copy’s
+permissions. If the source file has both its set user ID and set group
+ID bits on, and either the user ID or group ID cannot be preserved,
+neither the set user ID or set group ID bits are preserved in the
+copy’s permissions.</p>
+</dd>
+<dt><em>-R</em></dt><dd><p>If source_file designates a directory, cp copies the directory and the
+entire subtree connected at that point. This option also causes
+symbolic links to be copied, rather than indirected through, and for cp
+to create special files rather than copying them as normal
+files. Created directories have the same mode as the corresponding
+source directory, unmodified by the process’s umask.</p>
+</dd>
+<dt><em>-v</em></dt><dd><p>Cause cp to be verbose, showing files as they are copied.</p>
+</dd>
+</dl>
+<p>For each destination file that already exists, its contents are overwritten
+if permissions allow, but its mode, user ID, and group ID are unchanged.</p>
+<p>In the second synopsis form, target_directory must exist unless there is
+only one named source_file which is a directory and the -R flag is
+specified.</p>
+<p>If the destination file does not exist, the mode of the source file is used
+as modified by the file mode creation mask (umask, see csh(1)). If the
+source file has its set user ID bit on, that bit is removed unless both the
+source file and the destination file are owned by the same user. If the
+source file has its set group ID bit on, that bit is removed unless both
+the source file and the destination file are in the same group and the user
+is a member of that group.  If both the set user ID and set group ID bits
+are set, all of the above conditions must be fulfilled or both bits are
+removed.</p>
+<p>Appropriate permissions are required for file creation or overwriting.</p>
+<p>Symbolic links are always followed unless the -R flag is set, in which case
+symbolic links are not followed, by default. The -H or -L flags (in
+conjunction with the -R flag), as well as the -P flag cause symbolic links
+to be followed as described above. The -H and -L options are ignored unless
+the -R option is specified. In addition, these options override
+eachsubhedading other and the command’s actions are determined by the last
+one specified.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cp</span></code> to copy a file to a new
+name in the current directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cat joel</span>
+cat:<span class="w"> </span>joel:<span class="w"> </span>No<span class="w"> </span>such<span class="w"> </span>file<span class="w"> </span>or<span class="w"> </span>directory
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cp etc/passwd joel</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cat joel</span>
+root:*:0:0:root::/:/bin/sh
+rtems:*:1:1:RTEMS<span class="w"> </span>Application::/:/bin/sh
+tty:!:2:2:tty<span class="w"> </span>owner::/:/bin/false
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">536</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>dev/
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">        </span><span class="m">1072</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>etc/
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>joel
+<span class="m">3</span><span class="w"> </span>files<span class="w"> </span><span class="m">1710</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+</pre></div>
+</div>
+<p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">cp</span></code> to copy one or more files
+to a destination directory and use the same <code class="docutils literal notranslate"><span class="pre">basename</span></code> in the destination
+directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># mkdir tmp</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls tmp</span>
+<span class="m">0</span><span class="w"> </span>files<span class="w"> </span><span class="m">0</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cp /etc/passwd tmp</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls /tmp</span>
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:01<span class="w"> </span>passwd
+<span class="m">1</span><span class="w"> </span>files<span class="w"> </span><span class="m">102</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cp /etc/passwd /etc/group /tmp</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls /tmp</span>
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:01<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:01<span class="w"> </span>group
+<span class="m">2</span><span class="w"> </span>files<span class="w"> </span><span class="m">144</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1">#</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-25"></span><dl id="index-26">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define``CONFIGURE_SHELL_COMMAND_CP`` to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_CP</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-27">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">cp</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_main_cp</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">cp</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_CP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+<dt>ORIGIN:</dt><dd><p>The implementation and portions of the documentation for this command are
+from NetBSD 4.0.</p>
+</dd>
+</dl>
+</section>
+<section id="dd-convert-and-copy-a-file">
+<span id="dd"></span><h3><span class="section-number">4.2.8. </span>dd - convert and copy a file<a class="headerlink" href="#dd-convert-and-copy-a-file" title="Permalink to this heading">¶</a></h3>
+<dl id="index-28">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>dd<span class="w"> </span><span class="o">[</span>operands<span class="w"> </span>...<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The dd utility copies the standard input to the standard output.  Input
+data is read and written in 512-byte blocks.  If input reads are short,
+input from multiple reads are aggregated to form the output block.  When
+finished, dd displays the number of complete and partial input and output
+blocks and truncated input records to the standard error output.</p>
+<p>The following operands are available:</p>
+<dl>
+<dt><em>bs=n</em></dt><dd><p>Set both input and output block size, superseding the ibs and obs
+operands.  If no conversion values other than noerror, notrunc or sync
+are specified, then each input block is copied to the output as a
+single block without any aggregation of short blocks.</p>
+</dd>
+<dt><em>cbs=n</em></dt><dd><p>Set the conversion record size to n bytes.  The conversion record size
+is required by the record oriented conversion values.</p>
+</dd>
+<dt><em>count=n</em></dt><dd><p>Copy only n input blocks.</p>
+</dd>
+<dt><em>files=n</em></dt><dd><p>Copy n input files before terminating.  This operand is only applicable
+when the input device is a tape.</p>
+</dd>
+<dt><em>ibs=n</em></dt><dd><p>Set the input block size to n bytes instead of the default 512.</p>
+</dd>
+<dt><em>if=file</em></dt><dd><p>Read input from file instead of the standard input.</p>
+</dd>
+<dt><em>obs=n</em></dt><dd><p>Set the output block size to n bytes instead of the default 512.</p>
+</dd>
+<dt><em>of=file</em></dt><dd><p>Write output to file instead of the standard output.  Any regular
+output file is truncated unless the notrunc conversion value is
+specified.  If an initial portion of the output file is skipped (see
+the seek operand) the output file is truncated at that point.</p>
+</dd>
+<dt><em>seek=n</em></dt><dd><p>Seek n blocks from the beginning of the output before copying.  On
+non-tape devices, a <em>lseek</em> operation is used.  Otherwise, existing
+blocks are read and the data discarded.  If the seek operation is past
+the end of file, space from the current end of file to the specified
+offset is filled with blocks of NUL bytes.</p>
+</dd>
+<dt><em>skip=n</em></dt><dd><p>Skip n blocks from the beginning of the input before copying.  On input
+which supports seeks, a <em>lseek</em> operation is used.  Otherwise, input
+data is read and discarded.  For pipes, the correct number of bytes is
+read.  For all other devices, the correct number of blocks is read
+without distinguishing between a partial or complete block being read.</p>
+</dd>
+<dt><em>progress=n</em></dt><dd><p>Switch on display of progress if n is set to any non-zero value.  This
+will cause a “.” to be printed (to the standard error output) for every
+n full or partial blocks written to the output file.</p>
+</dd>
+<dt><em>conv=value[,value…]</em></dt><dd><p>Where value is one of the symbols from the following list.</p>
+<dl class="simple">
+<dt><em>ascii, oldascii</em></dt><dd><p>The same as the unblock value except that characters are translated
+from EBCDIC to ASCII before the records are converted.  (These
+values imply unblock if the operand cbs is also specified.)  There
+are two conversion maps for ASCII.  The value ascii specifies the
+recom- mended one which is compatible with AT&amp;T System V UNIX.  The
+value oldascii specifies the one used in historic AT&amp;T and pre
+4.3BSD-Reno systems.</p>
+</dd>
+<dt><em>block</em></dt><dd><p>Treats the input as a sequence of newline or end-of-file terminated
+variable length records independent of input and output block
+boundaries.  Any trailing newline character is discarded.  Each
+input record is converted to a fixed length output record where the
+length is specified by the cbs operand.  Input records shorter than
+the conversion record size are padded with spaces.  Input records
+longer than the conversion record size are truncated.  The number
+of truncated input records, if any, are reported to the standard
+error output at the completion of the copy.</p>
+</dd>
+<dt><em>ebcdic, ibm, oldebcdic, oldibm</em></dt><dd><p>The same as the block value except that characters are translated
+from ASCII to EBCDIC after the records are converted.  (These
+values imply block if the operand cbs is also specified.)  There
+are four conversion maps for EBCDIC.  The value ebcdic specifies
+the recommended one which is compatible with AT&amp;T System V UNIX.
+The value ibm is a slightly different mapping, which is compatible
+with the AT&amp;T System V UNIX ibm value.  The values oldebcdic and
+oldibm are maps used in historic AT&amp;T and pre 4.3BSD-Reno systems.</p>
+</dd>
+<dt><em>lcase</em></dt><dd><p>Transform uppercase characters into lowercase characters.</p>
+</dd>
+<dt><em>noerror</em></dt><dd><p>Do not stop processing on an input error.  When an input error
+occurs, a diagnostic message followed by the current input and
+output block counts will be written to the standard error output in
+the same format as the standard completion message.  If the sync
+conversion is also specified, any missing input data will be
+replaced with NUL bytes (or with spaces if a block oriented
+conversion value was specified) and processed as a normal input
+buffer.  If the sync conversion is not specified, the input block
+is omitted from the output.  On input files which are not tapes or
+pipes, the file offset will be positioned past the block in which
+the error occurred using lseek(2).</p>
+</dd>
+<dt><em>notrunc</em></dt><dd><p>Do not truncate the output file.  This will preserve any blocks in
+the output file not explicitly written by dd.  The notrunc value is
+not supported for tapes.</p>
+</dd>
+<dt><em>osync</em></dt><dd><p>Pad the final output block to the full output block size.  If the
+input file is not a multiple of the output block size after
+conversion, this conversion forces the final output block to be the
+same size as preceding blocks for use on devices that require
+regularly sized blocks to be written.  This option is incompatible
+with use of the bs=n block size specification.</p>
+</dd>
+<dt><em>sparse</em></dt><dd><p>If one or more non-final output blocks would consist solely of NUL
+bytes, try to seek the output file by the required space instead of
+filling them with NULs.  This results in a sparse file on some file
+systems.</p>
+</dd>
+<dt><em>swab</em></dt><dd><p>Swap every pair of input bytes.  If an input buffer has an odd
+number of bytes, the last byte will be ignored during swapping.</p>
+</dd>
+<dt><em>sync</em></dt><dd><p>Pad every input block to the input buffer size.  Spaces are used
+for pad bytes if a block oriented conversion value is specified,
+otherwise NUL bytes are used.</p>
+</dd>
+<dt><em>ucase</em></dt><dd><p>Transform lowercase characters into uppercase characters.</p>
+</dd>
+<dt><em>unblock</em></dt><dd><p>Treats the input as a sequence of fixed length records independent
+of input and output block boundaries.  The length of the input
+records is specified by the cbs operand.  Any trailing space
+characters are discarded and a newline character is appended.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>Where sizes are specified, a decimal number of bytes is expected.  Two or
+more numbers may be separated by an “x” to indicate a product.  Each number
+may have one of the following optional suffixes:</p>
+<dl class="simple">
+<dt><em>b</em></dt><dd><p>Block; multiply by 512</p>
+</dd>
+<dt><em>k</em></dt><dd><p>Kibi; multiply by 1024 (1 KiB)</p>
+</dd>
+<dt><em>m</em></dt><dd><p>Mebi; multiply by 1048576 (1 MiB)</p>
+</dd>
+<dt><em>g</em></dt><dd><p>Gibi; multiply by 1073741824 (1 GiB)</p>
+</dd>
+<dt><em>t</em></dt><dd><p>Tebi; multiply by 1099511627776 (1 TiB)</p>
+</dd>
+<dt><em>w</em></dt><dd><p>Word; multiply by the number of bytes in an integer</p>
+</dd>
+</dl>
+<p>When finished, dd displays the number of complete and partial input and
+output blocks, truncated input records and odd-length byte-swapping ritten.
+Partial output blocks to tape devices are considered fatal errors.
+Otherwise, the rest of the block will be written.  Partial output blocks to
+character devices will produce a warning message.  A truncated input block
+is one where a variable length record oriented conversion value was
+specified and the input line was too long to fit in the conversion record
+or was not newline terminated.</p>
+<p>Normally, data resulting from input or conversion or both are aggregated
+into output blocks of the specified size.  After the end of input is
+reached, any remaining output is written as a block.  This means that the
+final output block may be shorter than the output block size.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">dd</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/nfs/boot-image<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/hda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-29"></span><dl id="index-30">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DD</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by
+defining``CONFIGURE_SHELL_NO_COMMAND_DD`` when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-31">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">dd</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_dd</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">dd</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DD_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="debugrfs-debug-rfs-file-system">
+<span id="debugrfs"></span><h3><span class="section-number">4.2.9. </span>debugrfs - debug RFS file system<a class="headerlink" href="#debugrfs-debug-rfs-file-system" title="Permalink to this heading">¶</a></h3>
+<dl id="index-32">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>debugrfs<span class="w"> </span><span class="o">[</span>-hl<span class="o">]</span><span class="w"> </span>path<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The command provides debugging information for the RFS file system.</p>
+<p>The options are:</p>
+<dl class="simple">
+<dt><em>-h</em></dt><dd><p>Print a help message.</p>
+</dd>
+<dt><em>-l</em></dt><dd><p>List the commands.</p>
+</dd>
+<dt><em>path</em></dt><dd><p>Path to the mounted RFS file system. The file system has to be mounted
+to view to use this command.</p>
+</dd>
+</dl>
+<p>The commands are:</p>
+<dl>
+<dt><em>block start [end]</em></dt><dd><p>Display the contents of the blocks from start to end.</p>
+</dd>
+<dt><em>data</em></dt><dd><p>Display the file system data and configuration.</p>
+</dd>
+<dt><em>dir bno</em></dt><dd><p>Process the block as a directory displaying the entries.</p>
+</dd>
+<dt><em>group start [end]</em></dt><dd><p>Display the group data from the start group to the end group.</p>
+</dd>
+<dt><em>inode [-aef] [start] [end]</em></dt><dd><p>Display the inodes between start and end. If no start and end is
+provides all inodes are displayed.</p>
+<dl class="simple">
+<dt><em>-a</em></dt><dd><p>Display all inodes. That is allocated and unallocated inodes.</p>
+</dd>
+<dt><em>-e</em></dt><dd><p>Search and display on inodes that have an error.</p>
+</dd>
+<dt><em>-f</em></dt><dd><p>Force display of inodes, even when in error.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">debugrfs</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>debugrfs<span class="w"> </span>/c<span class="w"> </span>data
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-33"></span><dl id="index-34">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DEBUGRFS</span></code> to have
+this command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DEBUGRFS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-35">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">debugrfs</span></code> command is implemented by a C language function which has
+the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_debugrfs</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for <code class="docutils literal notranslate"><span class="pre">debugrfs</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DEBUGRFS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="df-display-file-system-disk-space-usage">
+<span id="df"></span><h3><span class="section-number">4.2.10. </span>df - display file system disk space usage<a class="headerlink" href="#df-display-file-system-disk-space-usage" title="Permalink to this heading">¶</a></h3>
+<dl id="index-36">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>df<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>-B<span class="w"> </span>block_size<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command print disk space usage for mounted file systems.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">df</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>df<span class="w"> </span>-B<span class="w"> </span>4K
+Filesystem<span class="w">     </span>4K-blocks<span class="w">        </span>Used<span class="w">   </span>Available<span class="w">       </span>Use%<span class="w">     </span>Mounted<span class="w"> </span>on
+/dev/rda<span class="w">               </span><span class="m">124</span><span class="w">         </span><span class="m">1</span><span class="w">         </span><span class="m">124</span><span class="w">         </span><span class="m">0</span>%<span class="w">   </span>/mnt/ramdisk
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>df
+Filesystem<span class="w">     </span>1K-blocks<span class="w">        </span>Used<span class="w">   </span>Available<span class="w">       </span>Use%<span class="w">     </span>Mounted<span class="w"> </span>on
+/dev/rda<span class="w">               </span><span class="m">495</span><span class="w">         </span><span class="m">1</span><span class="w">         </span><span class="m">494</span><span class="w">         </span><span class="m">0</span>%<span class="w">   </span>/mnt/ramdisk
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>df<span class="w"> </span>-h
+Filesystem<span class="w">     </span>Size<span class="w">             </span>Used<span class="w">   </span>Available<span class="w">       </span>Use%<span class="w">     </span>Mounted<span class="w"> </span>on
+/dev/rda<span class="w">              </span>495K<span class="w">        </span>1K<span class="w">        </span>494K<span class="w">         </span><span class="m">0</span>%<span class="w">   </span>/mnt/ramdisk
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-37"></span><dl id="index-38">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_DF</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DF</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-39">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">df</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_main_df</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">df</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DF_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="dir-alias-for-ls">
+<span id="dir"></span><h3><span class="section-number">4.2.11. </span>dir - alias for ls<a class="headerlink" href="#dir-alias-for-ls" title="Permalink to this heading">¶</a></h3>
+<dl id="index-40">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>dir<span class="w"> </span><span class="o">[</span>dir<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command is an alias or alternate name for the <code class="docutils literal notranslate"><span class="pre">ls</span></code>.  See <cite>ls - list
+files in the directory</cite> for more information.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">dir</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>dir
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">536</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>dev/
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">        </span><span class="m">1072</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>etc/
+<span class="m">2</span><span class="w"> </span>files<span class="w"> </span><span class="m">1608</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>dir<span class="w"> </span>etc
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-41"></span><dl id="index-42">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define``CONFIGURE_SHELL_COMMAND_DIR`` to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_DIR</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-43">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">dir</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_dir</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">dir</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_DIR_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="fdisk-format-disk">
+<span id="fdisk"></span><h3><span class="section-number">4.2.12. </span>fdisk - format disk<a class="headerlink" href="#fdisk-format-disk" title="Permalink to this heading">¶</a></h3>
+<dl id="index-44">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fdisk
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-45"></span><dl id="index-46">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_FDISK</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_FDISK</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+</section>
+<section id="hexdump-ascii-dec-hex-octal-dump">
+<span id="hexdump"></span><h3><span class="section-number">4.2.13. </span>hexdump - ascii/dec/hex/octal dump<a class="headerlink" href="#hexdump-ascii-dec-hex-octal-dump" title="Permalink to this heading">¶</a></h3>
+<dl id="index-47">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hexdump<span class="w"> </span><span class="o">[</span>-bcCdovx<span class="o">]</span><span class="w"> </span><span class="o">[</span>-e<span class="w"> </span>format_string<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f<span class="w"> </span>format_file<span class="o">]</span><span class="w"> </span><span class="o">[</span>-n<span class="w"> </span>length<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="w"> </span>skip<span class="o">]</span><span class="w"> </span>file<span class="w"> </span>...
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The hexdump utility is a filter which displays the specified files, or the
+standard input, if no files are specified, in a user specified format.</p>
+<p>The options are as follows:</p>
+<dl class="simple">
+<dt><em>-b</em></dt><dd><p>One-byte octal display.  Display the input offset in hexadecimal,
+followed by sixteen space-separated, three column, zero-filled, bytes
+of input data, in octal, per line.</p>
+</dd>
+<dt><em>-c</em></dt><dd><p>One-byte character display.  Display the input offset in hexadecimal,
+followed by sixteen space-separated, three column, space-filled,
+characters of input data per line.</p>
+</dd>
+<dt><em>-C</em></dt><dd><p>Canonical hex+ASCII display.  Display the input offset in hexadecimal,
+followed by sixteen space-separated, two column, hexadecimal bytes,
+followed by the same sixteen bytes in %_p format enclosed in “|”
+characters.</p>
+</dd>
+<dt><em>-d</em></dt><dd><p>Two-byte decimal display.  Display the input offset in hexadecimal,
+followed by eight space-separated, five column, zero-filled, two-byte
+units of input data, in unsigned decimal, per line.</p>
+</dd>
+<dt><em>-e format_string</em></dt><dd><p>Specify a format string to be used for displaying data.</p>
+</dd>
+<dt><em>-f format_file</em></dt><dd><p>Specify a file that contains one or more newline separated format
+strings.  Empty lines and lines whose first non-blank character is a
+hash mark (#) are ignored.</p>
+</dd>
+<dt><em>-n length</em></dt><dd><p>Interpret only length bytes of input.</p>
+</dd>
+<dt><em>-o</em></dt><dd><p>Two-byte octal display.  Display the input offset in hexadecimal,
+followed by eight space-separated, six column, zerofilled, two byte
+quantities of input data, in octal, per line.</p>
+</dd>
+<dt><em>-s offset</em></dt><dd><p>Skip offset bytes from the beginning of the input.  By default, offset
+is interpreted as a decimal number.  With a leading 0x or 0X, offset is
+interpreted as a hexadecimal number, otherwise, with a leading 0,
+offset is interpreted as an octal number.  Appending the character b,
+k, or m to offset causes it to be interpreted as a multiple of 512,
+1024, or 1048576, respectively.</p>
+</dd>
+<dt><em>-v</em></dt><dd><p>The -v option causes hexdump to display all input data.  Without the -v
+option, any number of groups of output lines, which would be identical
+to the immediately preceding group of output lines (except for the
+input offsets), are replaced with a line containing a single asterisk.</p>
+</dd>
+<dt><em>-x</em></dt><dd><p>Two-byte hexadecimal display.  Display the input offset in hexadecimal,
+followed by eight, space separated, four column, zero-filled, two-byte
+quantities of input data, in hexadecimal, per line.</p>
+</dd>
+</dl>
+<p>For each input file, hexdump sequentially copies the input to standard
+output, transforming the data according to the format strings specified by
+the -e and -f options, in the order that they were specified.</p>
+<p><em>Formats</em></p>
+<p>A format string contains any number of format units, separated by
+whitespace.  A format unit contains up to three items: an iteration count,
+a byte count, and a format.</p>
+<p>The iteration count is an optional positive integer, which defaults to one.
+Each format is applied iteration count times.</p>
+<p>The byte count is an optional positive integer.  If specified it defines
+the number of bytes to be interpreted by each iteration of the format.</p>
+<p>If an iteration count and/or a byte count is specified, a single slash must
+be placed after the iteration count and/or before the byte count to
+disambiguate them.  Any whitespace before or after the slash is ignored.</p>
+<p>The format is required and must be surrounded by double quote (” “) marks.
+It is interpreted as a fprintf-style format string (see*fprintf*), with the
+following exceptions:</p>
+<ul>
+<li><p>An asterisk (*) may not be used as a field width or precision.</p></li>
+<li><p>A byte count or field precision is required for each “s” con- version
+character (unlike the fprintf(3) default which prints the entire string
+if the precision is unspecified).</p></li>
+<li><p>The conversion characters “h”, “l”, “n”, “p” and “q” are not supported.</p></li>
+<li><p>The single character escape sequences described in the C standard are
+supported:</p>
+<blockquote>
+<div><p>NUL                  0
+&lt;alert character&gt;    a
+&lt;backspace&gt;          b
+&lt;form-feed&gt;          f
+&lt;newline&gt;            n
+&lt;carriage return&gt;    r
+&lt;tab&gt;                t
+&lt;vertical tab&gt;       v</p>
+</div></blockquote>
+</li>
+</ul>
+<p>Hexdump also supports the following additional conversion strings:</p>
+<dl>
+<dt><em>_a[dox]</em></dt><dd><p>Display the input offset, cumulative across input files, of the next
+byte to be displayed.  The appended characters d, o, and x specify the
+display base as decimal, octal or hexadecimal respectively.</p>
+</dd>
+<dt><em>_A[dox]</em></dt><dd><p>Identical to the _a conversion string except that it is only performed
+once, when all of the input data has been processed.</p>
+</dd>
+<dt><em>_c</em></dt><dd><p>Output characters in the default character set.  Nonprinting characters
+are displayed in three character, zero-padded octal, except for those
+representable by standard escape notation (see above), which are
+displayed as two character strings.</p>
+</dd>
+<dt><em>_p</em></dt><dd><p>Output characters in the default character set.  Nonprinting characters
+are displayed as a single “.”.</p>
+</dd>
+<dt><em>_u</em></dt><dd><p>Output US ASCII characters, with the exception that control characters
+are displayed using the following, lower-case, names.  Characters
+greater than 0xff, hexadecimal, are displayed as hexadecimal strings.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">000</span></code> nul</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">001</span></code> soh</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">002</span></code> stx</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">003</span></code> etx</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">004</span></code> eot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">005</span></code> enq</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">006</span></code> ack</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">007</span></code> bel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">008</span></code> bs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">009</span></code> ht</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00A</span></code> lf</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00B</span></code> vt</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">00C</span></code> ff</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00D</span></code> cr</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00E</span></code> so</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00F</span></code> si</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">010</span></code> dle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">011</span></code> dc1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">012</span></code> dc2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">013</span></code> dc3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">014</span></code> dc4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">015</span></code> nak</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">016</span></code> syn</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">017</span></code> etb</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">018</span></code> can</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">019</span></code> em</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01A</span></code> sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01B</span></code> esc</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01C</span></code> fs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01D</span></code> gs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">01E</span></code> rs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01F</span></code> us</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07F</span></code> del</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</dd>
+</dl>
+<p>The default and supported byte counts for the conversion characters are as
+follows:</p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 60%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>%_c, %_p, %_u, %c</p></td>
+<td><p>One byte counts only.</p></td>
+</tr>
+<tr class="row-even"><td><p>%d, %i, %o, %u, %X, %x</p></td>
+<td><p>Four byte default, one, two, four
+and eight byte counts supported.</p></td>
+</tr>
+<tr class="row-odd"><td><p>%E, %e, %f, %G, %g</p></td>
+<td><p>Eight byte default, four byte
+counts supported.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>The amount of data interpreted by each format string is the sum of the data
+required by each format unit, which is the iteration count times the byte
+count, or the iteration count times the number of bytes required by the
+format if the byte count is not specified.</p>
+<p>The input is manipulated in “blocks”, where a block is defined as the
+largest amount of data specified by any format string.  Format strings
+interpreting less than an input block’s worth of data, whose last format
+unit both interprets some number of bytes and does not have a specified
+iteration count, have the iteration count incremented until the entire
+input block has been processed or there is not enough data remaining in the
+block to satisfy the format string.</p>
+<p>If, either as a result of user specification or hexdump modifying the
+iteration count as described above, an iteration count is greater than one,
+no trailing whitespace characters are output during the last iteration.</p>
+<p>It is an error to specify a byte count as well as multiple conversion
+characters or strings unless all but one of the conversion characters or
+strings is _a or _A.</p>
+<p>If, as a result of the specification of the -n option or end-of-file being
+reached, input data only partially satisfies a format string, the input
+block is zero-padded sufficiently to display all available data (i.e. any
+format units overlapping the end of data will display some num- ber of the
+zero bytes).</p>
+<p>Further output by such format strings is replaced by an equivalent number
+of spaces.  An equivalent number of spaces is defined as the number of
+spaces output by an s conversion character with the same field width and
+precision as the original conversion character or conversion string but
+with any “+”, ” “, “#” conversion flag characters removed, and ref-
+erencing a NULL string.</p>
+<p>If no format strings are specified, the default display is equivalent to
+specifying the -x option.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>NONE</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">hexdump</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>hexdump<span class="w"> </span>-C<span class="w"> </span>-n<span class="w"> </span><span class="m">512</span><span class="w"> </span>/dev/hda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-48"></span><dl id="index-49">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_HEXDUMP</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by
+defining``CONFIGURE_SHELL_NO_COMMAND_HEXDUMP`` when all shell commands have
+been configured.</p>
+</dd>
+</dl>
+<dl id="index-50">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">hexdump</span></code> command is implemented by a C language function which has
+the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_hexdump</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">hexdump</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_HEXDUMP_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="ln-make-links">
+<span id="ln"></span><h3><span class="section-number">4.2.14. </span>ln - make links<a class="headerlink" href="#ln-make-links" title="Permalink to this heading">¶</a></h3>
+<dl id="index-51">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span><span class="o">[</span>-fhinsv<span class="o">]</span><span class="w"> </span>source_file<span class="w"> </span><span class="o">[</span>target_file<span class="o">]</span>
+ln<span class="w"> </span><span class="o">[</span>-fhinsv<span class="o">]</span><span class="w"> </span>source_file<span class="w"> </span>...<span class="w"> </span>target_dir
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The ln utility creates a new directory entry (linked file) which has the
+same modes as the original file.  It is useful for maintaining multiple
+copies of a file in many places at once without using up storage for the
+“copies”; instead, a link “points” to the original copy.  There are two
+types of links; hard links and symbolic links.  How a link “points” to a
+file is one of the differences between a hard or symbolic link.</p>
+<p>The options are as follows:</p>
+<dl class="simple">
+<dt><em>-f</em></dt><dd><p>Unlink any already existing file, permitting the link to occur.</p>
+</dd>
+<dt><em>-h</em></dt><dd><p>If the target_file or target_dir is a symbolic link, do not follow it.
+This is most useful with the -f option, to replace a symlink which may
+point to a directory.</p>
+</dd>
+<dt><em>-i</em></dt><dd><p>Cause ln to write a prompt to standard error if the target file exists.
+If the response from the standard input begins with the character ‘y’
+or ‘Y’, then unlink the target file so that the link may occur.
+Otherwise, do not attempt the link.  (The -i option overrides any
+previous -f options.)</p>
+</dd>
+<dt><em>-n</em></dt><dd><p>Same as -h, for compatibility with other ln implementations.</p>
+</dd>
+<dt><em>-s</em></dt><dd><p>Create a symbolic link.</p>
+</dd>
+<dt><em>-v</em></dt><dd><p>Cause ln to be verbose, showing files as they are processed.</p>
+</dd>
+</dl>
+<p>By default ln makes hard links.  A hard link to a file is indistinguishable
+from the original directory entry; any changes to a file are effective
+independent of the name used to reference the file.  Hard links may not
+normally refer to directories and may not span file systems.</p>
+<p>A symbolic link contains the name of the file to which it is linked.  The
+referenced file is used when an <em>open</em> operation is performed on the link.
+A <em>stat</em> on a symbolic link will return the linked-to file; an <em>lstat</em> must
+be done to obtain information about the link.  The <em>readlink</em> call may be
+used to read the contents of a symbolic link.  Symbolic links may span file
+systems and may refer to directories.</p>
+<p>Given one or two arguments, ln creates a link to an existing file
+source_file.  If target_file is given, the link has that name; target_file
+may also be a directory in which to place the link; otherwise it is placed
+in the current directory.  If only the directory is specified, the link
+will be made to the last component of source_file.</p>
+<p>Given more than two arguments, ln makes links in target_dir to all the
+named source files.  The links made will have the same name as the files
+being linked to.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">ln</span></code> utility exits 0 on success, and &gt;0 if an error occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/dev/console<span class="w"> </span>/dev/con1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-52"></span><dl id="index-53">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_LN</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_LN</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-54">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">ln</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_ln</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">ln</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_LN_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+<dt>ORIGIN:</dt><dd><p>The implementation and portions of the documentation for this command are
+from NetBSD 4.0.</p>
+</dd>
+</dl>
+</section>
+<section id="ls-list-files-in-the-directory">
+<span id="ls"></span><h3><span class="section-number">4.2.15. </span>ls - list files in the directory<a class="headerlink" href="#ls-list-files-in-the-directory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-55">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="o">[</span>dir<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command displays the contents of the specified directory.  If no
+arguments are given, then it displays the contents of the current working
+directory.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This command currently does not display information on a set of files like
+the POSIX ls(1).  It only displays the contents of entire directories.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">ls</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>ls
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">536</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>dev/
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">        </span><span class="m">1072</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>etc/
+<span class="m">2</span><span class="w"> </span>files<span class="w"> </span><span class="m">1608</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>ls<span class="w"> </span>etc
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>passwd
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">42</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>group
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">30</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">          </span><span class="m">28</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>issue.net
+<span class="m">4</span><span class="w"> </span>files<span class="w"> </span><span class="m">202</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>ls<span class="w"> </span>dev<span class="w"> </span>etc
+-rwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">  </span>rtems<span class="w">   </span>root<span class="w">           </span><span class="m">0</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>console
+-rwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">           </span><span class="m">0</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>console_b
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-56"></span><dl id="index-57">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_LS</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_LS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-58">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">ls</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_ls</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_LS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="md5-compute-the-md5-hash-of-a-file-or-list-of-files">
+<span id="md5"></span><h3><span class="section-number">4.2.16. </span>md5 - compute the Md5 hash of a file or list of files<a class="headerlink" href="#md5-compute-the-md5-hash-of-a-file-or-list-of-files" title="Permalink to this heading">¶</a></h3>
+<dl id="index-59">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>md5<span class="w"> </span>&lt;files&gt;
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints the MD5 of a file. You can provide one or more files on
+the command line and a hash for each file is printed in a single line of
+output.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">md5</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>md5<span class="w"> </span>shell-init
+MD5<span class="w"> </span><span class="o">(</span>shell-init<span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>43b4d2e71b47db79eae679a2efeacf31
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-60"></span><dl id="index-61">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define``CONFIGURE_SHELL_COMMAND_MD5`` to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MD5</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-62">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">md5</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_main_md5</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">md5</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MD5_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mkdir-create-a-directory">
+<span id="mkdir"></span><h3><span class="section-number">4.2.17. </span>mkdir - create a directory<a class="headerlink" href="#mkdir-create-a-directory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-63">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w">  </span>dir<span class="w"> </span><span class="o">[</span>dir1<span class="w"> </span>..<span class="w"> </span>dirN<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command creates the set of directories in the order they are specified
+on the command line.  If an error is encountered making one of the
+directories, the command will continue to attempt to create the remaining
+directories on the command line.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>If this command is invoked with no arguments, nothing occurs.</p>
+<p>The user must have sufficient permissions to create the directory.  For the
+<code class="docutils literal notranslate"><span class="pre">fileio</span></code> test provided with RTEMS, this means the user must login as
+<code class="docutils literal notranslate"><span class="pre">root</span></code> not <code class="docutils literal notranslate"><span class="pre">rtems</span></code>.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">mkdir</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls</span>
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">536</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>dev/
+drwxr-xr-x<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">        </span><span class="m">1072</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:00<span class="w"> </span>etc/
+<span class="m">2</span><span class="w"> </span>files<span class="w"> </span><span class="m">1608</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># mkdir joel</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls joel</span>
+<span class="m">0</span><span class="w"> </span>files<span class="w"> </span><span class="m">0</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cp etc/passwd joel</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls joel</span>
+-rw-r--r--<span class="w">   </span><span class="m">1</span><span class="w">   </span>root<span class="w">   </span>root<span class="w">         </span><span class="m">102</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">00</span>:02<span class="w"> </span>passwd
+<span class="m">1</span><span class="w"> </span>files<span class="w"> </span><span class="m">102</span><span class="w"> </span>bytes<span class="w"> </span>occupied
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-64"></span><dl id="index-65">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MKDIR</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MKDIR</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-66">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mkdir</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MKDIR_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mkdos-dosfs-file-system-format">
+<span id="mkdos"></span><h3><span class="section-number">4.2.18. </span>mkdos - DOSFS file system format<a class="headerlink" href="#mkdos-dosfs-file-system-format" title="Permalink to this heading">¶</a></h3>
+<dl id="index-67">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdos<span class="w"> </span><span class="o">[</span>-V<span class="w"> </span>label<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="w"> </span>sectors/cluster<span class="o">]</span><span class="w"> </span><span class="o">[</span>-r<span class="w"> </span>size<span class="o">]</span><span class="w"> </span><span class="o">[</span>-v<span class="o">]</span><span class="w"> </span>path
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command formats a block device entry with the DOSFS file system.</p>
+<dl class="simple">
+<dt><em>-V label</em></dt><dd><p>Specify the volume label.</p>
+</dd>
+<dt><em>-s sectors/cluster</em></dt><dd><p>Specify the number of sectors per cluster.</p>
+</dd>
+<dt><em>-r size</em></dt><dd><p>Specify the number  of entries in the root directory.</p>
+</dd>
+<dt><em>-v</em></dt><dd><p>Enable verbose output mode.</p>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">mkdos</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mkdos<span class="w"> </span>/dev/rda1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-68"></span><dl id="index-69">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MKDOS</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MKDOS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-70">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mkdos</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mkdos</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mkdos</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MKDOS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mknod-make-device-special-file">
+<span id="mknod"></span><h3><span class="section-number">4.2.19. </span>mknod - make device special file<a class="headerlink" href="#mknod-make-device-special-file" title="Permalink to this heading">¶</a></h3>
+<dl id="index-71">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mknod<span class="w"> </span><span class="o">[</span>-rR<span class="o">]</span><span class="w"> </span><span class="o">[</span>-F<span class="w"> </span>fmt<span class="o">]</span><span class="w"> </span><span class="o">[</span>-g<span class="w"> </span>gid<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>mode<span class="o">]</span><span class="w"> </span><span class="o">[</span>-u<span class="w"> </span>uid<span class="o">]</span><span class="w"> </span>name<span class="w"> </span><span class="o">[</span>c<span class="w"> </span><span class="p">|</span><span class="w"> </span>b<span class="o">]</span><span class="w"> </span><span class="o">[</span>driver<span class="w"> </span><span class="p">|</span><span class="w"> </span>major<span class="o">]</span><span class="w"> </span>minor
+mknod<span class="w"> </span><span class="o">[</span>-rR<span class="o">]</span><span class="w"> </span><span class="o">[</span>-F<span class="w"> </span>fmt<span class="o">]</span><span class="w"> </span><span class="o">[</span>-g<span class="w"> </span>gid<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>mode<span class="o">]</span><span class="w"> </span><span class="o">[</span>-u<span class="w"> </span>uid<span class="o">]</span><span class="w"> </span>name<span class="w"> </span><span class="o">[</span>c<span class="w"> </span><span class="p">|</span><span class="w"> </span>b<span class="o">]</span><span class="w"> </span>major<span class="w"> </span>unit<span class="w"> </span>subunit
+mknod<span class="w"> </span><span class="o">[</span>-rR<span class="o">]</span><span class="w"> </span><span class="o">[</span>-g<span class="w"> </span>gid<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>mode<span class="o">]</span><span class="w"> </span><span class="o">[</span>-u<span class="w"> </span>uid<span class="o">]</span><span class="w"> </span>name<span class="w"> </span><span class="o">[</span>c<span class="w"> </span><span class="p">|</span><span class="w"> </span>b<span class="o">]</span><span class="w"> </span>number
+mknod<span class="w"> </span><span class="o">[</span>-rR<span class="o">]</span><span class="w"> </span><span class="o">[</span>-g<span class="w"> </span>gid<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>mode<span class="o">]</span><span class="w"> </span><span class="o">[</span>-u<span class="w"> </span>uid<span class="o">]</span><span class="w"> </span>name<span class="w"> </span>p
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The mknod command creates device special files, or fifos.  Normally the
+shell script /dev/MAKEDEV is used to create special files for commonly
+known devices; it executes mknod with the appropriate arguments and can
+make all the files required for the device.</p>
+<p>To make nodes manually, the arguments are:</p>
+<dl class="simple">
+<dt><em>-r</em></dt><dd><p>Replace an existing file if its type is incorrect.</p>
+</dd>
+<dt><em>-R</em></dt><dd><p>Replace an existing file if its type is incorrect.  Correct the mode,
+user and group.</p>
+</dd>
+<dt><em>-g gid</em></dt><dd><p>Specify the group for the device node.  The gid operand may be a
+numeric group ID or a group name.  If a group name is also a numeric
+group ID, the operand is used as a group name.  Precede a numeric group
+ID with a # to stop it being treated as a name.</p>
+</dd>
+<dt><em>-m mode</em></dt><dd><p>Specify the mode for the device node.  The mode may be absolute or
+symbolic, see <em>chmod</em>.</p>
+</dd>
+<dt><em>-u uid</em></dt><dd><p>Specify the user for the device node.  The uid operand may be a numeric
+user ID or a user name.  If a user name is also a numeric user ID, the
+operand is used as a user name.  Precede a numeric user ID with a # to
+stop it being treated as a name.</p>
+</dd>
+<dt><em>name</em></dt><dd><p>Device name, for example “tty” for a termios serial device or “hd” for
+a disk.</p>
+</dd>
+<dt><em>b | c | p</em></dt><dd><p>Type of device.  If the device is a block type device such as a tape or
+disk drive which needs both cooked and raw special files, the type
+is b.  All other devices are character type devices, such as terminal
+and pseudo devices, and are type c.  Specifying p creates fifo files.</p>
+</dd>
+<dt><em>driver | major</em></dt><dd><p>The major device number is an integer number which tells the kernel
+which device driver entry point to use.  If the device driver is
+configured into the current kernel it may be specified by driver name
+or major number.</p>
+</dd>
+<dt><em>minor</em></dt><dd><p>The minor device number tells the kernel which one of several similar
+devices the node corresponds to; for example, it may be a specific
+serial port or pty.</p>
+</dd>
+<dt><em>unit and subunit</em></dt><dd><p>The unit and subunit numbers select a subset of a device; for example,
+the unit may specify a particular disk, and the subunit a partition on
+that disk.  (Currently this form of specification is only supported by
+the bsdos format, for compatibility with the BSD/OS mknod).</p>
+</dd>
+<dt><em>number</em></dt><dd><p>A single opaque device number.  Useful for netbooted computers which
+require device numbers packed in a format that isn’t supported by -F.</p>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mknod</span></code> utility exits 0 on success, and &gt;0 if an error occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>mknod<span class="w"> </span>c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>/dev/ttyS10
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-72"></span><dl id="index-73">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MKNOD</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MKNOD</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-74">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mknod</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mknod</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mknod</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MKNOD_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+<dt>ORIGIN:</dt><dd><p>The implementation and portions of the documentation for this command are
+from NetBSD 4.0.</p>
+</dd>
+</dl>
+</section>
+<section id="mkrfs-format-rfs-file-system">
+<span id="mkrfs"></span><h3><span class="section-number">4.2.20. </span>mkrfs - format RFS file system<a class="headerlink" href="#mkrfs-format-rfs-file-system" title="Permalink to this heading">¶</a></h3>
+<dl id="index-75">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkrfs<span class="w"> </span><span class="o">[</span>-vsbiIo<span class="o">]</span><span class="w"> </span>device
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>Format the block device with the RTEMS File System (RFS). The default
+configuration with not parameters selects a suitable block size based on
+the size of the media being formatted.</p>
+<p>The media is broken up into groups of blocks. The number of blocks in a
+group is based on the number of bits a block contains. The large a block
+the more blocks a group contains and the fewer groups in the file system.</p>
+<p>The following options are provided:</p>
+<dl class="simple">
+<dt><em>-v</em></dt><dd><p>Display configuration and progress of the format.</p>
+</dd>
+<dt><em>-s</em></dt><dd><p>Set the block size in bytes.</p>
+</dd>
+<dt><em>-b</em></dt><dd><p>The number of blocks in a group. The block count must be equal or less
+than the number of bits in a block.</p>
+</dd>
+<dt><em>-i</em></dt><dd><p>Number of inodes in a group. The inode count must be equal or less than
+the number of bits in a block.</p>
+</dd>
+<dt><em>-I</em></dt><dd><p>Initialise the inodes. The default is not to initialise the inodes and
+to rely on the inode being initialised when allocated. Initialising the
+inode table helps recovery if a problem appears.</p>
+</dd>
+<dt><em>-o</em></dt><dd><p>Integer percentage of the media used by inodes. The default is 1%.</p>
+</dd>
+<dt><em>device</em></dt><dd><p>Path of the device to format.</p>
+</dd>
+</dl>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">mkrfs</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mkrfs<span class="w"> </span>/dev/fdda
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-76"></span><dl id="index-77">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MKRFS</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MKRFS</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-78">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mkrfs</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mkrfs</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for <code class="docutils literal notranslate"><span class="pre">mkrfs</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MKRFS_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mount-mount-disk">
+<span id="mount"></span><h3><span class="section-number">4.2.21. </span>mount - mount disk<a class="headerlink" href="#mount-mount-disk" title="Permalink to this heading">¶</a></h3>
+<dl id="index-79">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mount<span class="w"> </span><span class="o">[</span>-t<span class="w"> </span>fstype<span class="o">]</span><span class="w"> </span><span class="o">[</span>-r<span class="o">]</span><span class="w"> </span><span class="o">[</span>-L<span class="o">]</span><span class="w"> </span>device<span class="w"> </span>path
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mount</span></code> command will mount a block device to a mount point using the
+specified file system. The files systems are:</p>
+<ul class="simple">
+<li><p>msdos - MSDOS File System</p></li>
+<li><p>tftp  - TFTP Network File System</p></li>
+<li><p>ftp   - FTP Network File System</p></li>
+<li><p>nfs   - Network File System</p></li>
+<li><p>rfs   - RTEMS File System</p></li>
+</ul>
+<p>When the file system type is ‘msdos’ or ‘rfs’ the driver is a “block device
+driver” node present in the file system. The driver is ignored with the
+‘tftp’ and ‘ftp’ file systems. For the ‘nfs’ file system the driver is the
+‘host:/path’ string that described NFS host and the exported file system
+path.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>The mount point must exist.</p>
+<p>The services offered by each file-system vary. For example you cannot list
+the directory of a TFTP file-system as this server is not provided in the
+TFTP protocol. You need to check each file-system’s documentation for the
+services provided.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>Mount the Flash Disk driver to the ‘/fd’ mount point:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>msdos<span class="w"> </span>/dev/flashdisk0<span class="w"> </span>/fd
+</pre></div>
+</div>
+<p>Mount the NFS file system exported path ‘bar’ by host ‘foo’:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>nfs<span class="w"> </span>foo:/bar<span class="w"> </span>/nfs
+</pre></div>
+</div>
+<p>Mount the TFTP file system on ‘/tftp’:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>tftp<span class="w"> </span>/tftp
+</pre></div>
+</div>
+<p>To access the TFTP files on server ‘10.10.10.10’:
+.. code-block:: shell</p>
+<blockquote>
+<div><p>$ cat /tftp/10.10.10.10/test.txt</p>
+</div></blockquote>
+</dd>
+</dl>
+<span class="target" id="index-80"></span><dl id="index-81">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MOUNT</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MOUNT</span></code> when all shell commands have been
+configured.</p>
+<p>The mount command includes references to file-system code. If you do not
+wish to include file-system that you do not use do not define the mount
+command support for that file-system. The file-system mount command defines
+are:</p>
+<ul class="simple">
+<li><p>msdos - CONFIGURE_SHELL_MOUNT_MSDOS</p></li>
+<li><p>tftp - CONFIGURE_SHELL_MOUNT_TFTP</p></li>
+<li><p>ftp - CONFIGURE_SHELL_MOUNT_FTP</p></li>
+<li><p>nfs - CONFIGURE_SHELL_MOUNT_NFS</p></li>
+<li><p>rfs - CONFIGURE_SHELL_MOUNT_RFS</p></li>
+</ul>
+<p>An example configuration is:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CONFIGURE_SHELL_MOUNT_MSDOS</span>
+<span class="cp">#ifdef RTEMS_NETWORKING</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_TFTP</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_FTP</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_NFS</span>
+<span class="cp">#define CONFIGURE_SHELL_MOUNT_RFS</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<dl id="index-82">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mount</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_mount</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mount</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MOUNT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mv-move-files">
+<span id="mv"></span><h3><span class="section-number">4.2.22. </span>mv - move files<a class="headerlink" href="#mv-move-files" title="Permalink to this heading">¶</a></h3>
+<dl id="index-83">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mv<span class="w"> </span><span class="o">[</span>-fiv<span class="o">]</span><span class="w"> </span>source_file<span class="w"> </span>target_file
+mv<span class="w"> </span><span class="o">[</span>-fiv<span class="o">]</span><span class="w"> </span>source_file...<span class="w"> </span>target_file
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>In its first form, the mv utility renames the file named by the source
+operand to the destination path named by the target operand.  This form is
+assumed when the last operand does not name an already existing directory.</p>
+<p>In its second form, mv moves each file named by a source operand to a
+destination file in the existing directory named by the directory operand.
+The destination path for each operand is the pathname produced by the
+concatenation of the last operand, a slash, and the final pathname
+component of the named file.</p>
+<p>The following options are available:</p>
+<dl class="simple">
+<dt><em>-f</em></dt><dd><p>Do not prompt for confirmation before overwriting the destination path.</p>
+</dd>
+<dt><em>-i</em></dt><dd><p>Causes mv to write a prompt to standard error before moving a file that
+would overwrite an existing file.  If the response from the standard
+input begins with the character ‘y’, the move is attempted.</p>
+</dd>
+<dt><em>-v</em></dt><dd><p>Cause mv to be verbose, showing files as they are processed.</p>
+</dd>
+</dl>
+<p>The last of any -f or -i options is the one which affects mv’s behavior.</p>
+<p>It is an error for any of the source operands to specify a nonexistent file
+or directory.</p>
+<p>It is an error for the source operand to specify a directory if the target
+exists and is not a directory.</p>
+<p>If the destination path does not have a mode which permits writing, mv
+prompts the user for confirmation as specified for the -i option.</p>
+<p>Should the <em>rename</em> call fail because source and target are on different
+file systems, <code class="docutils literal notranslate"><span class="pre">mv</span></code> will remove the destination file, copy the source file
+to the destination, and then remove the source.  The effect is roughly
+equivalent to:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-f<span class="w"> </span>destination_path<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+cp<span class="w"> </span>-PRp<span class="w"> </span>source_file<span class="w"> </span>destination_path<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>source_file
+</pre></div>
+</div>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mv</span></code> utility exits 0 on success, and &gt;0 if an error occurs.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>mv<span class="w"> </span>/dev/console<span class="w"> </span>/dev/con1
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-84"></span><dl id="index-85">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_MV</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_MV</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-86">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">mv</span></code> command is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_main_mv</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">mv</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_MV_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+<dt>ORIGIN:</dt><dd><p>The implementation and portions of the documentation for this command are
+from NetBSD 4.0.</p>
+</dd>
+</dl>
+</section>
+<section id="pwd-print-work-directory">
+<span id="pwd"></span><h3><span class="section-number">4.2.23. </span>pwd - print work directory<a class="headerlink" href="#pwd-print-work-directory" title="Permalink to this heading">¶</a></h3>
+<dl id="index-87">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command prints the fully qualified filename of the current working
+directory.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">pwd</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>dev
+SHLL<span class="w"> </span><span class="o">[</span>/dev<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">pwd</span>
+/dev
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-88"></span><dl id="index-89">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_PWD</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_PWD</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-90">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">pwd</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_pwd</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">pwd</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<p>extern rtems_shell_cmd_t rtems_shell_PWD_Command;</p>
+</dd>
+</dl>
+</section>
+<section id="rmdir-remove-empty-directories">
+<span id="rmdir"></span><h3><span class="section-number">4.2.24. </span>rmdir - remove empty directories<a class="headerlink" href="#rmdir-remove-empty-directories" title="Permalink to this heading">¶</a></h3>
+<dl id="index-91">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rmdir<span class="w">  </span><span class="o">[</span>dir1<span class="w"> </span>..<span class="w"> </span>dirN<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command removes the specified set of directories.  If no directories
+are provided on the command line, no actions are taken.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This command is a implemented using the <code class="docutils literal notranslate"><span class="pre">rmdir(2)</span></code> system call and all
+reasons that call may fail apply to this command.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">rmdir</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># mkdir joeldir</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># rmdir joeldir</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># ls joeldir</span>
+joeldir:<span class="w"> </span>No<span class="w"> </span>such<span class="w"> </span>file<span class="w"> </span>or<span class="w"> </span>directory.
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-92"></span><dl id="index-93">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_RMDIR</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_RMDIR</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-94">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">rmdir</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_rmdir</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">rmdir</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_RMDIR_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="rm-remove-files">
+<span id="rm"></span><h3><span class="section-number">4.2.25. </span>rm - remove files<a class="headerlink" href="#rm-remove-files" title="Permalink to this heading">¶</a></h3>
+<dl id="index-95">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>file1<span class="w"> </span><span class="o">[</span>file2<span class="w"> </span>...<span class="w"> </span>fileN<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command deletes a name from the filesystem.  If the specified file
+name was the last link to a file and there are no <code class="docutils literal notranslate"><span class="pre">open</span></code> file descriptor
+references to that file, then it is deleted and the associated space in the
+file system is made available for subsequent use.</p>
+<p>If the filename specified was the last link to a file but there are open
+file descriptor references to it, then the file will remain in existence
+until the last file descriptor referencing it is closed.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>None.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">rm</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cp /etc/passwd tmpfile</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cat tmpfile</span>
+root:*:0:0:root::/:/bin/sh
+rtems:*:1:1:RTEMS<span class="w"> </span>Application::/:/bin/sh
+tty:!:2:2:tty<span class="w"> </span>owner::/:/bin/false
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># rm tmpfile</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span><span class="c1"># cat tmpfile</span>
+cat:<span class="w"> </span>tmpfile:<span class="w"> </span>No<span class="w"> </span>such<span class="w"> </span>file<span class="w"> </span>or<span class="w"> </span>directory
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-96"></span><dl id="index-97">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_RM</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_RM</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-98">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">rm</span></code> is implemented by a C language function which has the following
+prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_main_rm</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">rm</span></code> has the
+following prototype:
+.. code-block:: c</p>
+<blockquote>
+<div><p>extern rtems_shell_cmd_t rtems_shell_RM_Command;</p>
+</div></blockquote>
+</dd>
+</dl>
+</section>
+<section id="umask-set-file-mode-creation-mask">
+<span id="umask"></span><h3><span class="section-number">4.2.26. </span>umask - set file mode creation mask<a class="headerlink" href="#umask-set-file-mode-creation-mask" title="Permalink to this heading">¶</a></h3>
+<dl id="index-99">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">umask</span><span class="w"> </span><span class="o">[</span>new_umask<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command sets the user file creation mask to <code class="docutils literal notranslate"><span class="pre">new_umask</span></code>.  The
+argument <code class="docutils literal notranslate"><span class="pre">new_umask</span></code> may be octal, hexadecimal, or decimal.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>This command does not currently support symbolic mode masks.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">umask</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">umask</span>
+<span class="m">022</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="m">0666</span>
+<span class="m">0666</span>
+SHLL<span class="w"> </span><span class="o">[</span>/<span class="o">]</span><span class="w"> </span>$<span class="w"> </span><span class="nb">umask</span>
+<span class="m">0666</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-100"></span><dl id="index-101">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_UMASK</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_UMASK</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-102">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">umask</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_umask</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">umask</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_UMASK_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="unmount-unmount-disk">
+<span id="unmount"></span><h3><span class="section-number">4.2.27. </span>unmount - unmount disk<a class="headerlink" href="#unmount-unmount-disk" title="Permalink to this heading">¶</a></h3>
+<dl id="index-103">
+<dt>SYNOPSYS:</dt><dd><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unmount<span class="w"> </span>path
+</pre></div>
+</div>
+</dd>
+<dt>DESCRIPTION:</dt><dd><p>This command unmounts the device at the specified <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+</dd>
+<dt>EXIT STATUS:</dt><dd><p>This command returns 0 on success and non-zero if an error is encountered.</p>
+</dd>
+<dt>NOTES:</dt><dd><p>TBD - Surely there must be some warnings to go here.</p>
+</dd>
+<dt>EXAMPLES:</dt><dd><p>The following is an example of how to use <code class="docutils literal notranslate"><span class="pre">unmount</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># unmount /mnt</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<span class="target" id="index-104"></span><dl id="index-105">
+<dt>CONFIGURATION:</dt><dd><p>This command is included in the default shell command set.  When building a
+custom command set, define <code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_COMMAND_UNMOUNT</span></code> to have this
+command included.</p>
+<p>This command can be excluded from the shell command set by defining
+<code class="docutils literal notranslate"><span class="pre">CONFIGURE_SHELL_NO_COMMAND_UNMOUNT</span></code> when all shell commands have been
+configured.</p>
+</dd>
+</dl>
+<dl id="index-106">
+<dt>PROGRAMMING INFORMATION:</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">unmount</span></code> is implemented by a C language function which has the
+following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rtems_shell_rtems_main_unmount</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">argc</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The configuration structure for the <code class="docutils literal notranslate"><span class="pre">unmount</span></code> has the following prototype:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="n">rtems_shell_cmd_t</span><span class="w"> </span><span class="n">rtems_shell_UNMOUNT_Command</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="memory_commands.html" class="btn btn-neutral float-right" title="5. Memory Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="general_commands.html" class="btn btn-neutral float-left" title="3. General Commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Introduction &mdash; RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Applicable and Reference Documents" href="appl-ref-docs.html" />
+    <link rel="prev" title="RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unit_integration_testing.html">5. Software unit testing and software integration testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control_procedures.html">6. Control procedures for software unit testing / integration testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing_approach.html">7. Software unit testing and integration testing approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">8. Software unit test / integration test design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">9. Software unit and integration test case specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">10. Software unit and integration test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software test plan additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/introduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<span id="id1"></span><h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h1>
+<p>The Software Unit Test Plan and the Software Integration Test Plan are parts of
+the Design Justification File (DJF) as required by ECSS-E-ST-40C
+<span id="id2">[<a class="reference internal" href="zreferences.html#id112" title="ECSS. ECSS-E-ST-40C - Software general requirements. European Cooperation for Space Standardization, 2009. URL: https://ecss.nl/standard/ecss-e-st-40c-software-general-requirements/.">ECS09</a>]</span> and ECSS-Q-ST-80C Rev.1 <span id="id3">[<a class="reference internal" href="zreferences.html#id130" title="ECSS. ECSS-Q-ST-80C Rev.1 - Software product assurance. European Cooperation for Space Standardization, 2017. URL: https://ecss.nl/standard/ecss-q-st-80c-rev-1-software-product-assurance-15-february-2017/.">ECS17</a>]</span>.  The
+document is intended to be used by reviewers and qualification authorities.
+For users of the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> and <a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a> it is
+recommended to get started by reading the Software Configuration File
+<span id="id4">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  For using RTEMS in general, please refer to the RTEMS User
+Manual <span id="id5">[<a class="reference internal" href="zreferences.html#id232" title="The RTEMS Project contributors. RTEMS User Manual, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/user/user.pdf.">con21d</a>]</span> and the RTEMS Classic API Guide
+<span id="id6">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>.</p>
+<p>The specification of RTEMS is done using so called specification items.  For an
+overview of the specification approach see the
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/index.html">Software Requirements Engineering</a>
+chapter in RTEMS Software Engineering manual <span id="id7">[<a class="reference internal" href="zreferences.html#id231" title="The RTEMS Project contributors. RTEMS Software Engineering, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng.pdf.">con21c</a>]</span>.  The test suites and test cases
+presented in this document are specified using specification items.  The items
+contain source code fragments which are used to generate source files for test
+suites and test cases.</p>
+<p><a class="reference internal" href="glossary.html#term-ECSS"><span class="xref std std-term">ECSS</span></a> requires separate documents for the plans, one for the
+unit tests and one for the integration tests.  The first deviation from ECSS is
+that this activity provides a combined unit and integration test plan.  The
+boundaries between unit and integration tests for a fully developed and mature
+software product which ships in the form of two static libraries
+(<code class="docutils literal notranslate"><span class="pre">librtemsbsp.a</span></code> and <code class="docutils literal notranslate"><span class="pre">librtemscpu.a</span></code>) are vague. To avoid the trouble of
+giving a precise definition of what unit and integration tests are with respect
+to each other they are combined into one set of tests.</p>
+<p>The second deviation from ECSS is that unit and integration tests are not
+provided in general.  They may be provided on demand.  The RTEMS design and
+development started in the 1980s.  The software industry discovered the value
+of unit tests after this decade.  The initial RTEMS test suite contained no
+unit tests and currently there are only a couple of unit tests in the RTEMS
+test suite.  The approach of the RTEMS Project was always to do the testing at
+the <a class="reference internal" href="glossary.html#term-API"><span class="xref std std-term">API</span></a> level even for tests which target internal
+implementation functions, see for example this discussion on the RTEMS
+development mailing list: <a class="reference external" href="https://lists.rtems.org/pipermail/devel/2014-June/035043.html">[PATCH 3/3] smpschedsem01: New test Test to verify
+task priority is inherited from a semaphore.</a> The main
+reason for this is to find code which is not used by an API through code
+coverage analysis.  The purpose of RTEMS is to provide an API.  All code which
+is not needed by an API is superfluous and should be removed or deactivated.</p>
+<p>The spirit of the RTEMS test suite is to do unit tests of internal functions
+through API level calls.  This is also the benchmark for the validation tests
+developed by this activity.  The
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/items.html#spectypeactionrequirementitemtype">Action Requirement Item Type</a>
+specification items allow a very detailed specification of functions.  See also
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/howto.html#action-requirements">How-To - Action Requirements</a>.
+For directives, not only the function parameters are considered, but also
+states of the system relevant to the directive call.  Examples are the state of
+threads which are affected by the directive, the execution context and mode of
+the caller, interrupts which happen during the directive call, activity on
+other processors during the directive call, and the state of the object
+accessed by the directive.  The RTEMS Test Framework which was developed for
+this activity provides support for
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/test-framework.html#interrupt-tests">Interrupt Tests</a>.</p>
+<p>The goal of this activity is to reach 100% statement and branch coverage
+through validation tests.  Once this is achieved, this will show that
+everything in the implementation serves a purpose defined at API level.  One
+problem with this approach is that it is not immediately clear for a given
+software unit to which requirements it belongs.  It would be very labour
+intensive to explicitly link each unit to a set of requirements.  It would be
+also hard to maintain this information.  For a given unit, the source code and
+<a class="reference internal" href="glossary.html#term-SDD"><span class="xref std std-term">SDD</span></a> could be used to manually get this information.  A
+verification activity could do this for a random sample set of units.</p>
+<p>For an operating system, there are some difficulties if unit tests for all
+units should be carried out.  Some units change the state of the processor at
+register level.  This makes mocking difficult.  The inputs to units are no only
+passed as parameters, there is a considerable amount of global state in the
+system.  The test execution may be controlled by the system under test.  For an
+operation system which is developed from scratch it would make sense to write a
+mocking framework to do unit tests right from the beginning of the development.
+However, RTEMS is a fully designed, developed, and tested software product.  In
+this case, it is more efficient to avoid any mocking and instead set up the
+pre-conditions for tests through the already existing API level functions.
+This is what we do for the validation tests.</p>
+<p>Unit and integration tests will only be performed on a subset of units in case
+validation tests are difficult to carry out or insufficient.  For example, unit
+tests may be done for the chain and red-black tree data structures.</p>
+<p>The systematic specification and validation approach through
+<a class="reference external" href="/opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/eng/req/items.html#spectypeactionrequirementitemtype">Action Requirement Item Type</a>
+specification items has proven by example that it is capable to find
+shortcomings in the RTEMS code base which were not surfaced by the existing
+RTEMS test suite, for example:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4230">#4230: Timeout for automatic barriers is broken</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4244">#4244: Possible infinite recursion in Classic API Signal handling</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4270">#4270: A failing task extension produces zombi objects and resource leaks</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4338">#4338: rtems_clock_set(): Cannot set future dates later than approximately 2105</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4390">#4390: Make zero size allocation result consistent accross directives</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4401">#4401: rtems: Change rtems_scheduler_get_processor_set() status</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4403">#4403: rtems_timer_fire_when() returns wrong status code when wall_time argument is NULL</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4410">#4410: rtems_task_start() does not check that the entry point is not equal to NULL</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4411">#4411: rtems_task_restart() should set the real priority to the initial priority</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4412">#4412: Unexpected rtems_task_restart() behaviour if called from within interrrupt context</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4414">#4414: Return RTEMS_CALLED_FROM_ISR in rtems_task_delete()</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4426">#4426: clock_nanosleep() may use wrong clock for relative times</a></p></li>
+<li><p><a class="reference external" href="http://devel.rtems.org/ticket/4435">#4435: Thread cancellation may produce ready threads with an active thread timer</a></p></li>
+</ul>
+<p>This list is not complete and may grow if more managers are specified and
+validated.  Some of these issues may also exist in previous pre-qualified RTEMS
+versions.</p>
+<p>As an example how through the specification and validation is please have a
+look at the action requirement item for the <code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_task_set_scheduler()</span></code>
+directive:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="nf">rtems_task_set_scheduler</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rtems_id</span><span class="w">            </span><span class="n">task_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_id</span><span class="w">            </span><span class="n">scheduler_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rtems_task_priority</span><span class="w"> </span><span class="n">priority</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>This directive has only three parameters which are obviously covered by the
+pre-conditions of the item.  The return status is a post-condition.  In
+addition to these obvious conditions, the item also covers internal states of
+the associated task and scheduler.  This results in a transition map which has
+1535 transition entries:</p>
+<table class="longtable docutils align-default">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 6%" />
+<col style="width: 9%" />
+<col style="width: 13%" />
+<col style="width: 4%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>TaskId</p></th>
+<th class="head"><p>Scheduler</p></th>
+<th class="head"><p>SchedulerHasCPU</p></th>
+<th class="head"><p>SchedulerId</p></th>
+<th class="head"><p>Priority</p></th>
+<th class="head"><p>HomePriority</p></th>
+<th class="head"><p>EligiblePriorities</p></th>
+<th class="head"><p>Pinned</p></th>
+<th class="head"><p>TaskState</p></th>
+<th class="head"><p>AffinitySupported</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Scheduler</p></th>
+<th class="head"><p>Priority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Ready</p></td>
+<td><p>Yes</p></td>
+<td><p>InUse</p></td>
+<td><p>Nop</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Ready</p></td>
+<td><p>No</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Blocked</p></td>
+<td><p>Yes</p></td>
+<td><p>InUse</p></td>
+<td><p>Nop</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Blocked</p></td>
+<td><p>No</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Enqueued</p></td>
+<td><p>Yes</p></td>
+<td><p>InUse</p></td>
+<td><p>Nop</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>Yes</p></td>
+<td><p>Enqueued</p></td>
+<td><p>No</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>No</p></td>
+<td><p>Ready</p></td>
+<td><p>Yes</p></td>
+<td><p>Ok</p></td>
+<td><p>Set</p></td>
+<td><p>Set</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>No</p></td>
+<td><p>Ready</p></td>
+<td><p>No</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>No</p></td>
+<td><p>Blocked</p></td>
+<td><p>Yes</p></td>
+<td><p>Ok</p></td>
+<td><p>Set</p></td>
+<td><p>Set</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>No</p></td>
+<td><p>Blocked</p></td>
+<td><p>No</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Task</p></td>
+<td><p>Home</p></td>
+<td><p>Yes</p></td>
+<td><p>Scheduler</p></td>
+<td><p>Valid</p></td>
+<td><p>Real</p></td>
+<td><p>OnlyOne</p></td>
+<td><p>No</p></td>
+<td><p>Enqueued</p></td>
+<td><p>Yes</p></td>
+<td><p>InUse</p></td>
+<td><p>Nop</p></td>
+<td><p>Nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+</tr>
+<tr class="row-even"><td><p>1535</p></td>
+<td><p>Invalid</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>Invalid</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>InvId</p></td>
+<td><p>Nop</p></td>
+<td><p>Nop</p></td>
+</tr>
+</tbody>
+</table>
+<p>This approach provides path and MC/DC coverage of the internal
+<code class="xref c c-func docutils literal notranslate"><span class="pre">_Scheduler_Set()</span></code> function which is called by the
+<code class="xref c c-func docutils literal notranslate"><span class="pre">rtems_task_set_scheduler()</span></code> directive.  Adding unit tests for
+<code class="xref c c-func docutils literal notranslate"><span class="pre">_Scheduler_Set()</span></code> on top of such a validation test is just a waste of
+time and budget.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appl-ref-docs.html" class="btn btn-neutral float-right" title="2. Applicable and Reference Documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

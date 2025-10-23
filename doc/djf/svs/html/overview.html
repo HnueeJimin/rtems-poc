@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Software Overview &mdash; RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Software validation specification task identification" href="task_identification.html" />
+    <link rel="prev" title="3. Terms, definitions and abbreviated terms" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Software Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#function-and-purpose">4.1. Function and Purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#environmental-considerations">4.2. Environmental Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relation-to-other-systems">4.3. Relation to Other Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#constraints">4.4. Constraints</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="task_identification.html">5. Software validation specification task identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">6. Software validation testing specification design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_case_specification.html">7. Software validation test case specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">8. Software validation test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_analysis.html">9. Software validation analysis, inspection, review of design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform_requirements.html">10. Validation test platform requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software validation specification additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Validation Specification [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Software Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-overview">
+<span id="softwareoverview"></span><h1><span class="section-number">4. </span>Software Overview<a class="headerlink" href="#software-overview" title="Permalink to this heading"></a></h1>
+<section id="function-and-purpose">
+<h2><span class="section-number">4.1. </span>Function and Purpose<a class="headerlink" href="#function-and-purpose" title="Permalink to this heading"></a></h2>
+<p>The Real-Time Executive for Multiprocessor Systems (<a class="reference internal" href="glossary.html#term-RTEMS"><span class="xref std std-term">RTEMS</span></a>)
+is a multi-threaded, single address-space, real-time operating system with no
+kernel-space/user-space separation.  RTEMS is a reusable software component.
+Its purpose is to provide an <a class="reference internal" href="glossary.html#term-API"><span class="xref std std-term">API</span></a> to make services of an
+real-time operating system available to application developers.  The
+pre-qualified feature set of RTEMS provided by the <a class="reference internal" href="glossary.html#term-QDP"><span class="xref std std-term">QDP</span></a> is
+only a subset of features provided by mainline RTEMS.</p>
+<p>The pre-qualified feature set of RTEMS provided by the QDP is mostly limited to
+services of the Classic API, see RTEMS Classic API Guide
+<span id="id1">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>.  The programming languages <a class="reference internal" href="glossary.html#term-C11"><span class="xref std std-term">C11</span></a>
+and <a class="reference internal" href="glossary.html#term-C-14"><span class="xref std std-term">C++14</span></a> are supported, however, not all functions of the
+corresponding standard libraries are available.  In general, third-party
+libraries are not covered by the pre-qualification activity.</p>
+<p>The following features are provided by the pre-qualified RTEMS of the QDP:</p>
+<ul>
+<li><p>Thread synchronization and communication</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Mutexes with and without locking protocols</p></li>
+<li><p>Counting semaphores</p></li>
+<li><p>Binary semaphores</p></li>
+<li><p>Events</p></li>
+<li><p>Message queues</p></li>
+<li><p>Barriers</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-Futex"><span class="xref std std-term">Futex</span></a> (used by <a class="reference internal" href="glossary.html#term-OpenMP"><span class="xref std std-term">OpenMP</span></a> barriers)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Locking protocols</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Transitive Priority Inheritance</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-OMIP"><span class="xref std std-term">OMIP</span></a> (SMP feature)</p></li>
+<li><p>Priority Ceiling</p></li>
+<li><p><a class="reference internal" href="glossary.html#term-MrsP"><span class="xref std std-term">MrsP</span></a> (SMP feature)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Scalable timer and timeout support</p></li>
+<li><p>Lock-free timestamps (FreeBSD timecounters)</p></li>
+<li><p>Responsive interrupt management</p></li>
+<li><p>C11/C++11 <a class="reference internal" href="glossary.html#term-TLS"><span class="xref std std-term">TLS</span></a></p></li>
+<li><p>Link-time configurable schedulers</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Fixed-priority</p></li>
+<li><p>Job-level fixed-priority (<a class="reference internal" href="glossary.html#term-EDF"><span class="xref std std-term">EDF</span></a>)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Clustered scheduling (SMP feature)</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Flexible link-time configuration</p></li>
+<li><p>Job-level fixed-priority scheduler (<a class="reference internal" href="glossary.html#term-EDF"><span class="xref std std-term">EDF</span></a>) with support
+for one-to-one and one-to-all thread to processor affinities (default SMP
+scheduler)</p></li>
+<li><p>Fixed-priority scheduler</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Focus on link-time application-specific configuration</p></li>
+<li><p>Linker-set based initialization (similar to global C++ constructors)</p></li>
+<li><p>Operating system uses fine-grained locking (SMP feature)</p></li>
+<li><p>Thread pinning (SMP feature)</p></li>
+<li><p>Dynamic memory allocator</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>First-fit allocation, <strong>no deallocation</strong></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Clock driver</p></li>
+<li><p>Serial input/output driver for test programs</p></li>
+<li><p>Application runs in kernel-space and can access hardware directly</p></li>
+</ul>
+</section>
+<section id="environmental-considerations">
+<h2><span class="section-number">4.2. </span>Environmental Considerations<a class="headerlink" href="#environmental-considerations" title="Permalink to this heading"></a></h2>
+<p>The execution environment is defined by the <a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a> and the
+boot loader which started the executable.  The executable consists of the
+application and the RTEMS services used by the application.</p>
+</section>
+<section id="relation-to-other-systems">
+<h2><span class="section-number">4.3. </span>Relation to Other Systems<a class="headerlink" href="#relation-to-other-systems" title="Permalink to this heading"></a></h2>
+<p>In the Technical Specification the relation of RTEMS components to other
+systems is defined by interfaces in interface domains.  The main interface
+domain is the Application Programming Interface.  It contains all interfaces
+which an application developer may use to access services provided by RTEMS.
+Other interface domains are used by the API (implementation, devices, compiler
+extensions) or alter the API (user-provided defines, build options).  RTEMS
+implements interfaces specified externally, for example <a class="reference internal" href="glossary.html#term-C11"><span class="xref std std-term">C11</span></a>
+and <a class="reference internal" href="glossary.html#term-POSIX"><span class="xref std std-term">POSIX</span></a>.  The interface domains are specified in the
+Interface Control Document.</p>
+</section>
+<section id="constraints">
+<span id="id2"></span><h2><span class="section-number">4.4. </span>Constraints<a class="headerlink" href="#constraints" title="Permalink to this heading"></a></h2>
+<p>The constraints in using RTEMS belong to roughly four categories.  Firstly, the
+application developer using RTEMS needs a host computer to run the software
+development tools.  It is recommended to do the software development on a
+modern Linux distribution.  For the details, see the Software Configuration
+File <span id="id3">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  Secondly, the executable consisting of the application
+and the used RTEMS services must fit into the memory provided by the
+<a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a> system, for example the GR712RC
+<span id="id4">[<a class="reference internal" href="zreferences.html#id89" title="Cobham Gaisler AB. GR712RC, User's Manual, Version 2.13. Cobham Gaisler AB, 2020. URL: https://www.gaisler.com/doc/gr712rc-usermanual.pdf.">AB20a</a>]</span> or the GR740 <span id="id5">[<a class="reference internal" href="zreferences.html#id92" title="Cobham Gaisler AB. GR740, Data Sheet and User's Manual, Version 2.4. Cobham Gaisler AB, 2020. URL: https://www.gaisler.com/doc/gr740/GR740-UM-DS-2-4.pdf.">AB20b</a>]</span>.  For an overview of
+the memory usage of RTEMS components, see the Software Configuration File
+<span id="id6">[<a class="reference internal" href="zreferences.html#id220" title="Sebastian Huber, Rute Mateus, Sofia Pacheco, José Valdez, and others. RTEMS Qualification, Software Configuration File [sparc/gr740/smp/6], Release 7. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023.">HMP+23</a>]</span>.  Thirdly, the runtime performance of the RTMES services used
+by the application must meet the application performance requirements.  For an
+overview of performance characteristics of RTEMS services, see the Software
+Verification Report <span id="id7">[<a class="reference internal" href="zreferences.html#id224" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Software Verification Report [sparc/gr740/smp/6], Release 8. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/djf/svr/svr.pdf.">HK+23c</a>]</span>.  Fourthly, the application developer must
+meet the usage constraints of the API.</p>
+<p>The usage constraints of the API are documented in the RTEMS Classic API Guide
+<span id="id8">[<a class="reference internal" href="zreferences.html#id229" title="The RTEMS Project contributors. RTEMS Classic API Guide, Git Commit fb1caee76676112b2d23226f79c5cb548d4cb877. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2021. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/rtems/c-user.pdf.">con21b</a>]</span>, documented the Interface Control Document (ICD) <span id="id9">[<a class="reference internal" href="zreferences.html#id217" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Interface Control Document [sparc/gr740/smp/6], Release 4. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/icd/icd.pdf.">HK+23a</a>]</span>, and listed in
+the Software Requirement Specification (SRS) <span id="id10">[<a class="reference internal" href="zreferences.html#id219" title="Sebastian Huber, Frank Kühndel, and others. RTEMS Qualification, Software Requirement Specification [sparc/gr740/smp/6], Release 5. embedded brains GmbH &amp; Co. KG, Dornierstraße 4, 82178 Puchheim, Germany, 2023. URL: /opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ts/srs/srs.pdf.">HK+23b</a>]</span>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="3. Terms, definitions and abbreviated terms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="task_identification.html" class="btn btn-neutral float-right" title="5. Software validation specification task identification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

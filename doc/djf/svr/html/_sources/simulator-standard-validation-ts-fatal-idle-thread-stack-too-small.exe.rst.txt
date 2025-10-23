@@ -1,0 +1,84 @@
+
+.. _simulatorstandardTestsuitesFatalIdleThreadStackTooSmall:
+
+Test Suite - TestsuitesFatalIdleThreadStackTooSmall
+===================================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-fatal-idle-thread-stack-too-small.exe
+
+executable-sha512
+    _7KlC_1PRwYcCZKPN_XKkKpFUgodOXTnCPEWCHsztvlXTfzgoV5vKy3jNz4gFDKv
+    _nQUIcLe5INllBKBzW8h1w==
+
+execution-start
+    2023-12-05T18:51:30.249348
+
+execution-duration
+    0.018568600993603468
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/sparc-rtems6/gr740-qual-only/tests/ts-fatal-idle-thread-stack-too-small.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorstandardTestsuitesFatalIdleThreadStackTooSmallScoreThreadValFatalIdleThreadStackTooSmall:
+
+Test Case - ScoreThreadValFatalIdleThreadStackTooSmall
+------------------------------------------------------
+
+In this test case 3 test steps were executed.
+All steps passed.
+The test case execution time was 0.000016s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreThreadValFatalIdleThreadStackTooSmall
+    E:ScoreThreadValFatalIdleThreadStackTooSmall:N:3:F:0:D:0.000016
+.. _simulatorstandardTestsuitesFatalIdleThreadStackTooSmallReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``0SGizgWYOMil4GKeB18dE9Z9UsvIbC1tV2qFIH-6p4M=``

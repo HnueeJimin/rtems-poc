@@ -1,0 +1,421 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Presentation_of_the_software_intended_to_be_reused:
+
+Presentation of the software intended to be reused
+**************************************************
+
+Qualification Toolchain
+=======================
+
+The reused software in the Qualification Toolchain falls into 3 categories:
+
+* Software packages part of Debian 10, installed via *apt-get*. They are presented below, including the link for the correspondent debian package and, when existent, the official web page for the software. Note that the Debian packages version typically do not correspond to the most updated version, available in the package's official website. The project will keep up to date to the latest Debian package as explained in section :numref:`%s <section_Configuration_status>`.
+
+  * gcc: `debian package <https://packages.debian.org/buster/gcc-8>`__, see also the `official web page <https://gcc.gnu.org/>`__
+  * python3-pip: `debian package <https://packages.debian.org/buster/python3-pip>`__, see also the `official web page <https://docs.python.org/3/installing/index.html/>`__
+  * python3-sphinx: `debian package <https://packages.debian.org/buster/python3-sphinx>`__, see also the `official web page <https://www.sphinx-doc.org/en/master/>`__
+  * texlive: `debian package <https://packages.debian.org/buster/texlive>`__, see also the `official web page <https://tug.org/texlive/>`__
+  * texlive-latex-extra: `debian package <https://packages.debian.org/buster/texlive-latex-extra>`__
+  * texlive-fonts-extra: `debian package <https://packages.debian.org/buster/texlive-fonts-extra>`__
+  * pdftk: `debian package <https://packages.debian.org/buster/pdftk>`__, see also the `official web page <https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/>`__
+  * doxygen: `debian package <https://packages.debian.org/buster/doxygen>`__, see also the `official web page <https://www.doxygen.nl/index.html>`__
+  * python3-xlrd: `debian package <https://packages.debian.org/buster/python3-xlrd>`__, see also the `official web page <https://pypi.org/project/xlrd/>`__
+  * git: `debian package <https://packages.debian.org/buster/git>`__, see also the `official web page <https://git-scm.com/>`__
+  * pkg-config: `debian package <https://packages.debian.org/buster/pkg-config>`__, see also the `official web page <https://www.freedesktop.org/wiki/Software/pkg-config/>`__
+  * git-lfs: `debian package <https://packages.debian.org/buster/git-lfs>`__, see also the `official web page <https://git-lfs.github.com/>`__
+  * clang-tools: `debian package <https://packages.debian.org/buster/clang-tools>`__, see also the `official web page <https://clang.llvm.org/docs/ClangTools.html>`__
+  * cppcheck: `debian package <https://packages.debian.org/buster/cppcheck>`__, see also the `official web page <http://cppcheck.sourceforge.net/>`__
+  * python3-venv: `debian package <https://packages.debian.org/buster/python3-venv>`__, see also the `official web page <https://docs.python.org/3/library/venv.html>`__
+  * libpython2.7-dev: `debian package <https://packages.debian.org/buster/libpython2.7-dev>`__
+  * latexmk: `debian package <https://packages.debian.org/buster/libpython2.7-dev>`__, see also the `official web page <https://www.ctan.org/pkg/latexmk/>`__
+  * flex: `debian package <https://packages.debian.org/buster/flex>`__, see also the `official web page <https://github.com/westes/flex>`__
+  * bison: `debian package <https://packages.debian.org/buster/bison>`__, see also the `official web page <https://www.gnu.org/software/bison/>`__
+  * texinfo: `debian package <https://packages.debian.org/buster/texinfo>`__, see also the `official web page <https://www.gnu.org/software/texinfo/>`__
+  * graphviz: `debian package <https://packages.debian.org/buster/graphviz>`__, see also the `official web page <https://graphviz.org/>`__
+  * libncurses5: `debian package <https://packages.debian.org/buster/libncurses5>`__
+  * xz-utils: `debian package <https://packages.debian.org/buster/xz-utils>`__, see also the `official web page <https://tukaani.org/xz/>`__
+
+* Software packages part of python3 pypi, installed in the pypi virtual environment, using a requirements.txt file, which has these packages listed.
+  They are presented below, including the correspondent pypi link. When the version is not explicitly referred, indicates that the project shall use the latest version. See section :numref:`%s <section_Configuration_status>` which explains how this version maintenance is made.
+
+  * `alabaster <https://pypi.org/project/alabaster/>`_
+  * `appdirs <https://pypi.org/project/appdirs/>`_
+  * `astroid <https://pypi.org/project/astroid/>`_
+  * `astropy==4.1 <https://pypi.org/project/astropy/>`_
+  * `attrs <https://pypi.org/project/attrs/>`_
+  * `Babel <https://pypi.org/project/Babel/>`_
+  * `beautifulsoup4 <https://pypi.org/project/beautifulsoup4/>`_
+  * `certifi <https://pypi.org/project/certifi/>`_
+  * `chardet <https://pypi.org/project/chardet/>`_
+  * `colorama <https://pypi.org/project/colorama/>`_
+  * `coverage <https://pypi.org/project/coverage/>`_
+  * `cycler <https://pypi.org/project/cycler/>`_
+  * `docutils <https://pypi.org/project/docutils/>`_
+  * `entrypoints <https://pypi.org/project/entrypoints/>`_
+  * `flake8 <https://pypi.org/project/flake8/>`_
+  * `flake8-polyfill <https://pypi.org/project/flake8-polyfill/>`_
+  * `future <https://pypi.org/project/future/>`_
+  * `gcovr <https://pypi.org/project/gcovr/>`_
+  * `idna <https://pypi.org/project/idna/>`_
+  * `imagesize <https://pypi.org/project/imagesize/>`_
+  * `importlib-metadata <https://pypi.org/project/importlib-metadata/>`_
+  * `iniconfig <https://pypi.org/project/iniconfig/>`_
+  * `isort <https://pypi.org/project/isort/>`_
+  * `Jinja2 <https://pypi.org/project/Jinja2/>`_
+  * `kiwisolver <https://pypi.org/project/kiwisolver/>`_
+  * `latexcodec <https://pypi.org/project/latexcodec/>`_
+  * `lazy-object-proxy <https://pypi.org/project/lazy-object-proxy/>`_
+  * `lxml <https://pypi.org/project/lxml/>`_
+  * `mando <https://pypi.org/project/mando/>`_
+  * `MarkupSafe <https://pypi.org/project/MarkupSafe/>`_
+  * `matplotlib==3.3.4 <https://pypi.org/project/matplotlib/>`_
+  * `mccabe <https://pypi.org/project/mccabe/>`_
+  * `metrixpp <https://pypi.org/project/metrixpp/>`_
+  * `more-itertools <https://pypi.org/project/more-itertools/>`_
+  * `mypy <https://pypi.org/project/mypy/>`_
+  * `mypy-extensions <https://pypi.org/project/mypy-extensions/>`_
+  * `numpy==1.19.5 <https://pypi.org/project/numpy/>`_
+  * `oset <https://pypi.org/project/oset/>`_
+  * `packaging <https://pypi.org/project/packaging/>`_
+  * `patch <https://pypi.org/project/patch/>`_
+  * `Pillow <https://pypi.org/project/Pillow/>`_
+  * `pluggy <https://pypi.org/project/pluggy/>`_
+  * `py <https://pypi.org/project/py/>`_ - **note:** This package in pypi is marked as to be in maintenance mode and to be not used in new code. This package is only used by pytest (see section :numref:`%s <section_pypi_configuration>`). Once pytest drops this dependency, this package can be removed from the list.
+  * `pybtex <https://pypi.org/project/pybtex/>`_
+  * `pybtex-docutils <https://pypi.org/project/pybtex-docutils/>`_
+  * `pycodestyle <https://pypi.org/project/pycodestyle/>`_
+  * `pyerfa <https://pypi.org/project/pyerfa/>`_
+  * `pyflakes <https://pypi.org/project/pyflakes/>`_
+  * `Pygments <https://pypi.org/project/Pygments/>`_
+  * `pylint <https://pypi.org/project/pylint/>`_
+  * `pyparsing <https://pypi.org/project/pyparsing/>`_
+  * `pytest <https://pypi.org/project/pytest/>`_
+  * `python-dateutil <https://pypi.org/project/python-dateutil/>`_
+  * `pytz <https://pypi.org/project/pytz/>`_
+  * `PyYAML <https://pypi.org/project/PyYAML/>`_
+  * `radon <https://pypi.org/project/radon/>`_
+  * `requests <https://pypi.org/project/requests/>`_
+  * `six <https://pypi.org/project/six/>`_
+  * `snowballstemmer <https://pypi.org/project/snowballstemmer/>`_
+  * `Sphinx <https://pypi.org/project/Sphinx/>`_
+  * `sphinxcontrib-applehelp <https://pypi.org/project/sphinxcontrib-applehelp/>`_
+  * `sphinxcontrib-bibtex==1.0.0 <https://pypi.org/project/sphinxcontrib-bibtex/>`_
+  * `sphinxcontrib-devhelp <https://pypi.org/project/sphinxcontrib-devhelp/>`_
+  * `sphinxcontrib-htmlhelp <https://pypi.org/project/sphinxcontrib-htmlhelp/>`_
+  * `sphinxcontrib-jsmath <https://pypi.org/project/sphinxcontrib-jsmath/>`_
+  * `sphinxcontrib-qthelp <https://pypi.org/project/sphinxcontrib-qthelp/>`_
+  * `sphinxcontrib-serializinghtml <https://pypi.org/project/sphinxcontrib-serializinghtml/>`_
+  * `toml <https://pypi.org/project/toml/>`_
+  * `typed-ast <https://pypi.org/project/typed-ast/>`_
+  * `typing-extensions <https://pypi.org/project/typing-extensions/>`_
+  * `urllib3 <https://pypi.org/project/urllib3/>`_
+  * `wcwidth <https://pypi.org/project/wcwidth/>`_
+  * `wrapt <https://pypi.org/project/wrapt/>`_
+  * `yapf <https://pypi.org/project/yapf/>`_
+  * `zipp <https://pypi.org/project/zipp/>`_
+  * `pipdeptree <https://pypi.org/project/pipdeptree/>`_
+  * `wheel <https://pypi.org/project/wheel/>`_
+  * `freeze-requirements <https://pypi.org/project/freeze-requirements/>`_
+  * `coconut==1.4.3 <https://pypi.org/project/coconut/>`_
+  * `cPyparsing==2.4.5.0.1.1 <https://pypi.org/project/cPyparsing/>`_
+  * `decorator==4.4.2 <https://pypi.org/project/decorator/>`_
+  * `networkx==2.5 <https://pypi.org/project/networkx/>`_
+  * `parsec==3.5 <https://pypi.org/project/parsec/>`_
+  * `ply==3.10 <https://pypi.org/project/ply/>`_
+  * `prompt-toolkit==3.0.8 <https://pypi.org/project/prompt-toolkit/>`_
+
+* RTEMS Tester, see details in the next subsection.
+
+RTEMS Tester description
+------------------------
+
+Software item name, context in the Qualification Toolchain and main features
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Qualification Toolchain has two possible ways for executing the RTEMS testsuite:
+
+* using ESA Target: responsible for executing a given set of RTEMS tests on `ESA's infrastructure <https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries>`_.
+  The test binaries are sent to this platform remotely, via git pushes, which when finishes the tests execution on the boards makes available the corresponding test reports which shall be fetched by git pulls.
+  All the components that are used by this target were developed within RTEMS SMP project, either by the project partners or by ESA.
+  This infrastructure is available as a courtesy to the project due to the consortium not have available the target hardware necessary to run the RTEMS testsuite.
+* using RTEMS Tester: responsible for executing a given set of RTEMS tests in a given local (i.e: in the user premisses) target, which may be a hardware board (ex: gr712) or a simulator (ex: SIS).  
+  The Qualification Toolchain uses the features provided by RTEMS Tester to execute each test and, after its execution, to collect data related to the test execution.
+  RTEMS Tester is part from `rtems-tools <https://git.rtems.org/rtems-tools/>`_ and has the following features:
+
+  * Command line tool (+rtems-test+)
+  * BSP Configuration scripts
+  * Back-end Configuration scripts
+  * Back-end Python classes
+  * Python based framework
+
+  More information can be found in RTEMS User Manual :cite:`RTEMS:User`, sections 10 and 13.5 and in rtems-tools/README and rtems-tools/doc/rtems-tester.txt.
+
+Developer name
+^^^^^^^^^^^^^^
+
+RTEMS Tester is developed and maintained by RTEMS community.
+`Here <https://git.rtems.org/rtems-tools/stats/>`__ it can be found the list of contributors for the rtems-tools project.
+
+Considered version and list of components
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This project will take the latest version of the RTEMS Tester, see `here <https://git.rtems.org/rtems-tools/>`__.
+The diagram below represents RTEMS Tester components, explaining the most relevant ones, focusing on the ones inside **rt** folder, which contains all the code for RTEMS Tester.
+
+.. code-block:: none
+
+   rtems-tools/tester/
+   ├── config - Configuration files
+   │   ├── base.cfg
+   │   └── checks.cfg
+   ├── covoar - COVOAR, coverage tool for RTEMS Tester - not used by
+   │            this project, since it will use gcov. The whole
+   │            tree is not represented
+   ├── __init__.py
+   ├── rt - RTEMS Tester core functionality
+   │   ├── bsps.py - BSPs ini configuration files opening module
+   │   ├── check.py - Module to perform BSP builds tests
+   │   ├── config.py - Configures RTEMS Tester, based on user 
+   │   │               configuration
+   │   ├── console.py - Manages RTEMS Tester console (stdout).
+   │   │                Used for configurations which output 
+   │   │                test logs using the stdout.
+   │   ├── coverage.py - Coverage functionality, invokes COVOAR, 
+   │   │                 not used for this project
+   │   ├── exe.py - Module to execute the binaries on the targets
+   │   ├── gdb.py - Module to manage binaries execution through GDB
+   │   ├── __init__.py
+   │   ├── options.py - Loads command line options
+   │   │                into the RTEMS Tester
+   │   ├── pygdb - Specific GDB Modules
+   │   │   ├── __init__.py
+   │   │   ├── mi_parser.py - Module for the GDB MI interface
+   │   │   └── spark.py - Module for the GDB SPARK interface
+   │   ├── report.py - Process and print testsuite report functionality. 
+   │   │               Note: RTEMS Tester outputs the test logs 
+   │   │               (produced by the tests themselves) and a 
+   │   │               testsuite report containing information 
+   │   │               such as test command executed, host machine,
+   │   │               sha512 of the test and test status (number 
+   │   │               of tests passed, failed, etc). This module 
+   │   │               handles the testsuite report. The test logs
+   │   │               is managed by the test output modules 
+   │   │               (console.py, stty.py and telnet.py).
+   │   ├── run.py - Main module of the RTEMS Tester, minimal 
+   │   │            version, printing only the test logs without
+   │   │            full RTEMS Tester report. This minimal version
+   │   │            shall be executed with the command rtems-run.
+   │   ├── stty.py - RTEMS Tester serial module. Used for configurations, 
+   │   │             which output test logs using the Serial.
+   │   ├── telnet.py - RTEMS Tester telnet module. Used for configurations, 
+   │   │               which output test logs using the Serial-USB. 
+   │   │               The Serial-USB is connected to a module which
+   │   │               coverts the serial output to telnet and then is 
+   │   │               read by this module. See RTEMS User Manual, 
+   │   │               section 10.6 for details.
+   │   ├── test.py - Main module of the RTEMS Tester, which performs 
+   │   │             the RTEMS Tester complete functionality, 
+   │   │             including the testsuite full reports generation.
+   │   ├── tftp.py - Implements the TFTP client functionality. 
+   │   └── tftpserver.py - Implements the TFTP server functionality. 
+   │                       See RTEMS User Manual, section 10.9 for details
+   ├── rtems - Configuration files (the tree is cut, the bsps available are 
+   │           listed in below section, presenting the supported BSPs).
+   │   ├── testing
+   │   │   ├── bsps
+   │   │   ├── console.cfg
+   │   │   ├── coverage
+   │   │   │   ├── Categories.txt
+   │   │   │   ├── Explanations.txt
+   │   │   │   ├── score-symbols.ini
+   │   │   │   ├── SPARC-Annul-Slot-Explanation.txt
+   │   │   │   ├── style.css
+   │   │   │   └── symbol-sets.ini
+   │   │   ├── defaults.mc
+   │   │   ├── gdb.cfg
+   │   │   ├── qemu.cfg
+   │   │   ├── run.cfg
+   │   │   ├── spike.cfg
+   │   │   ├── testing.mc
+   │   │   └── tftp.cfg
+   │   └── version.cfg
+   ├── rtems-bsp-builder - 
+   ├── rtems-run - RTEMS Tester minimal version invoke script
+   ├── rtems-test - RTEMS Tester invoke script
+   ├── rtems-tftp-server - TFTP server invoke script
+   └── wscript - Waf installation script
+
+Licensing conditions
+^^^^^^^^^^^^^^^^^^^^
+
+The license can be found here rtems-tools/doc/rtems-tester.txt and t is replicated below:
+
+.. code-block:: text
+
+   The RTEMS Tester is part of the RTEMS Tools Project. The code is released under
+   the OSI approved "The BSD 2-Clause License". It is free to use and we encourage
+   this, including on operating systems other than RTEMS.
+
+   The code and command line tools must retain the same names and always reference
+   the RTEMS Tools Project.
+
+Industrial property and exportability constraints
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+RTEMS Tester has no industrial or exportability constraints.
+
+Implementation language and size of the software
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Running *sloccount* on *rtems-tools/tester*, the following information about implementation languages and, for each, the lines of code is available:
+
+.. code-block:: bash
+
+   Totals grouped by language (dominant language first):
+   cpp:           8093 (54.52%)
+   python:        5879 (39.61%)
+   javascript:       679 (4.57%)
+   ansic:          138 (0.93%)
+   sh:              54 (0.36%)
+
+The size of the *rtems-tester* executable is 1,889 bytes.
+
+Development and execution environment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+RTEMS Tester supports the following host operating systems (see RTEMS User Manual :cite:`RTEMS:User`, section 4.2):
+
+* Linux
+* FreeBSD
+* NetBSD
+* Apple OS X
+* Windows
+* Solaris
+
+RTEMS Tester supports the following target BSPs for executing the tests (information obtained, by running *./rtems-test --list-bsps*):
+
+* a53_ilp32_qemu
+* a53_lp64_qemu
+* beagleboardxm
+* beagleboneblack
+* bf537Stamp-run
+* bf537Stamp
+* erc32-sis
+* erc32
+* fvp_cortex_r52x1
+* fvp_cortex_r52x2
+* fvp_cortex_r52x4
+* generic_or1k
+* gr740-sis - **Used by this project**
+* griscv-sis-cov
+* griscv-sis
+* griscv
+* h8sxsim-run
+* h8sxsim
+* imx7
+* jmr3904-run
+* jmr3904
+* leon2-run
+* leon2-sis
+* leon2
+* leon3-qemu-cov
+* leon3-qemu
+* leon3-run - **Used by this project**
+* leon3-sis-cov
+* leon3-sis - **Used by this project**
+* leon3
+* leon3_tsim-run
+* leon3_tsim
+* lm32_evr_gdbsim-run
+* lm32_evr_gdbsim
+* mcf5235
+* pc-qemu
+* pc
+* psim-run
+* psim
+* qoriq_e500
+* qoriq_e6500_32
+* qoriq_e6500_64
+* raspberrypi2
+* realview_pbx_a9_qemu
+* rv32i_spike
+* rv32iac_spike
+* rv32im_spike
+* rv32imac_spike
+* rv32imafc_spike
+* rv32imafd_spike
+* rv32imafdc_spike
+* rv64imac_medany_spike
+* rv64imac_spike
+* rv64imafd_medany
+* rv64imafd_medany_spike
+* rv64imafd_spike
+* rv64imafdc_medany
+* rv64imafdc_medany_spike
+* rv64imafdc_spike
+* simsh1-run
+* simsh1
+* simsh2-run
+* simsh2
+* simsh2e-run
+* simsh2e
+* simsh4-run
+* simsh4
+* sis-run
+* sis
+* v850e1sim-run
+* v850e1sim
+* v850e2sim-run
+* v850e2sim
+* v850e2v3sim-run
+* v850e2v3sim
+* v850esim-run
+* v850esim
+* v850essim-run
+* v850essim
+* v850sim-run
+* v850sim
+* xilinx_zynq_a9_qemu
+* xilinx_zynq_a9_qemu_smp
+* xilinx_zynq_zc706
+* xilinx_zynq_zc706_qemu
+* xilinx_zynq_zedboard
+* xilinx_zynqmp_ilp32
+* xilinx_zynqmp_lp64
+
+.. _section_maintenance:
+
+Applicable dispositions for warranty, maintenance, installation and training
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+RTEMS Tester has no warranty.
+
+RTEMS Tester is maintained by RTEMS community, following the procedures described in RTEMS User Manual :cite:`RTEMS:User`, chapter 3.
+In summary, it works as follows:
+
+* The modifications/updates made on RTEMS, its tools or documentation, shall be made locally by the user and submitted to the RTEMS mailing list in a form of patch(es). 
+* After the patch being reviewed and accepted by one of the RTEMS project's official reviewers, the patch functionality is added to the RTEMS tree, which is afterwards maintained by the community.
+
+RTEMS Tester (rtems-tools) installation instructions are available in RTEMS User Manual :cite:`RTEMS:User`, chapter 5.
+This section describes the installation of rtems-tools as part of the RTEMS Source Builder (which installs all the tools for RTEMS).
+Standalone installation is also possible, see rtems-tools/README.
+
+Information about training is available in RTEMS User Manual :cite:`RTEMS:User`, chapter 3.
+As described, there are several service providers for RTEMS, although none of them is endorsed by the RTEMS community itself.
+
+Commercial software necessary for software execution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+RTEMS Tester by itself is not dependent of commercial software for execution.
+However, for executing certain BSPs, BSP specific software/tools may be needed.
+For this project, to execute the RTEMS Tester on the LEON boards, the user needs to have available the `grmon <https://www.gaisler.com/index.php/products/debug-tools>`_, which is used to interact with the hardware.
+
+RTEMS
+=====
+
+RTEMS has no software reuse.
+The explanation can be found in **4.4.15 Software Reuse File (SRF)** section, in :cite:`RQT`.
+

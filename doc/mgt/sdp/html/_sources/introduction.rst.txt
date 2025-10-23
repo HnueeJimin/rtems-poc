@@ -1,0 +1,101 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+.. _section_Introduction:
+
+Introduction
+************
+
+The aim of the RTEMS SMP project is to pre-qualify RTEMS of the community (rtems.org) and to decrease the manual work required for future pre-qualifications.
+For this purpose the project is split into two main tasks:
+
+* RTEMS pre-qualification
+* Qualification Toolchain
+
+Where the Qualification Toolchain consists of a new tool (produced in the scope of this project) that will automate some work required for the RTEMS pre-qualification.
+The following sub-sections describe these two tasks.
+
+.. comment-closed
+.. (Sebastian Huber) "Qualification toolchain" vs. "qualification toolchain"
+.. vs. "Qualification Toolchain", there should be just one variant used.  This
+.. should be a glossary term.  Relationship to ESA SOW Qualification
+.. Environment should be clear.
+   (Manuel Coutinho) feel free to update the doc(s) whenever you see this
+   types of mistakes. I would like to clarify the relationship with the 
+   ESA environment, but I have little details about that.
+
+RTEMS pre-qualification
+=======================
+
+The RTEMS pre-qualification involves the creation of the set of deliverables required for the ECSS :term:`SCC <SCC>` B (tailored to the SOC described in annex).
+RTEMS is an open-source RTOS created in the 1980s by the USA Defense Department that has since been made public. Today it is maintained by OAR.
+Hence, modifications to it (along with the new deliverables produced in this project) require authorization by OAR in order to be merged into the RTEMS mainline.
+
+.. comment-open
+.. (Sebastian Huber) This is a superfluous simplification.
+   (Manuel Coutinho) What do you suggest? Feel free to add more information.
+
+.. _section_Qualification_toolchain:
+
+Qualification toolchain
+=======================
+
+.. comment-closed
+.. (Sebastian Huber) "RTEMS SMP" vs. "RTEMS-SMP", there should be just one variant used.
+   (Manuel Coutinho) feel free to update the doc(s) whenever you see this
+   types of mistakes. 
+
+.. comment-closed
+.. (Sebastian Huber) "generate automatic objects" -> "generate outputs automatically"?
+   (Manuel Coutinho) done
+
+.. comment-closed
+.. (Sebastian Huber) "inputs of the RTEMS-SMP project" is imprecise.  This should be probably inputs of the QDP.
+   (Manuel Coutinho) done
+
+The aim of the Qualification toolchain is to generate outputs automatically (e.g. documentation) derived from a set of inputs of the QDP, [#f1]_.
+
+.. comment-open
+.. (Sebastian Huber) The ESA SOW task 2 deliverables are the RS-TN-QT (QT-109)
+.. and RS-DP-n (QDP).  Listing the QDP content here is too early.  Content is
+.. defined by QT-109 at PDR.
+   (Manuel Coutinho) content removed. Note: The "Content" is not defined in QT-109
+   It will be defined in the SRS-300.
+.. (Sebastian Huber) No the content of the QDP is defined by QT-109.  This in
+   turn defines what the Qualification Tool chain should do to help producing
+   the content presentation.  So, the SRS-300 is derived from the QT-109 and not
+   the other way around.
+
+.. comment-closed
+.. (Sebastian Huber) The remaining content of this section duplicates information.  It should make references.
+.. (Manuel Coutinho) Where is the duplicated information? Don't find it on the SDP.
+.. (Sebastian Huber) The section goes into the details of the Qualification
+.. Toolchain.  Anyway, it is not my job to maintain this section.
+
+To be able to generate these deliverables, the toolchain requires some inputs.
+:numref:`fig_iqt` describes the architecture of the Qualification Toolchain.
+
+The Qualification Manager component receives as input the configuration files, RTEMS specifications (both written in YAML format), the hand written reST (Sphinx) files, the RTEMS repositories (rtems, rsb, rtems-tools and rtems-docs repositories) and Issues database. The configuration provides information such as the BSP to build (ex: gr712rc), QDP deployment directory and build steps to be executed and respective order (Qualification Toolchain pipeline). The specification are all the specifications for RTEMS and they constitute the requirements, interfaces, test-cases and other specifications to support the project. The Issues Database constitute the problem reports, bug reports, tickets of the RTEMS software. The configuration, specification and reST files are prepared by the user.
+The Qualification Manager uses the Test Manager as an interface for the platforms at which the
+RTEMS is to be qualified. The Test Manager is responsible by running the the tests either locally
+(if the target platforms are available to the user) or remotely in the ESA infrastructure. The Test
+Manager will receive the test output logs, process and generate the reports which are used by
+the Qualification Manager.
+
+Since the source code that tests RTEMS is to be developed in :term:`SCC <SCC>` C, the qualification toolchain is split into two different executables, each with its own source code and requirement set:
+
+* TestsuiteManager - developed in :term:`SCC <SCC>` C and with the purpose of executing the test suite, obtaining the test logs and generating the test reports.
+* QualificationManager - developed in :term:`SCC <SCC>` D and with the purpose of building RTEMS, creating the deliverables from the set of inputs and to invoke the TestsuiteManager when appropriate.
+
+.. _fig_iqt:
+.. figure:: images/static_architecture.png
+    :width: 600
+    :align: center
+
+    Qualification toolchain architecture
+
+.. rubric:: Footnotes
+
+.. [#f1]  Only the set of deliverables related to the direct RTEMS deliverables are considered. That is, the deliverables of the remaining Tasks of the RTEMS-SMP project are not projected to be handled by the Qualification toolchain.
+

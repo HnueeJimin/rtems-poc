@@ -1,0 +1,187 @@
+<map id="taskmode.c" name="taskmode.c">
+<area shape="rect" id="Node000001" title="This source file contains the implementation of rtems_task_mode()." alt="" coords="2378,5,2477,31"/>
+<area shape="rect" id="Node000002" href="$tasksdata_8h.html" title="This header file provides data structures used by the implementation and the Application Configuratio..." alt="" coords="2800,299,2983,324"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2477,19,2524,24,2579,34,2636,51,2690,76,2723,99,2754,125,2809,184,2852,241,2880,286,2876,288,2847,244,2805,187,2751,129,2720,103,2687,81,2634,56,2578,40,2524,29,2477,24"/>
+<area shape="rect" id="Node000052" href="$modesimpl_8h.html" title="This header file provides the implementation interfaces of the Task Modes support." alt="" coords="2033,79,2224,104"/>
+<area shape="poly" id="edge49_Node000001_Node000052" title=" " alt="" coords="2380,33,2191,78,2190,73,2379,28"/>
+<area shape="rect" id="Node000053" href="$schedulerimpl_8h.html" title="This header file provides interfaces of the Scheduler Handler which are only used by the implementati..." alt="" coords="904,152,1111,177"/>
+<area shape="poly" id="edge133_Node000001_Node000053" title=" " alt="" coords="2378,23,1859,42,1551,59,1422,70,1325,81,1250,96,1176,114,1054,150,1053,145,1175,109,1249,91,1324,76,1422,64,1550,54,1859,37,2378,18"/>
+<area shape="rect" id="Node000059" href="$smpimpl_8h.html" title="This header file provides interfaces of the SMP Support which are only used by the implementation." alt="" coords="2067,372,2239,397"/>
+<area shape="poly" id="edge134_Node000001_Node000059" title=" " alt="" coords="2430,31,2430,163,2430,240,2426,269,2413,294,2394,315,2371,333,2314,359,2253,374,2252,369,2312,354,2368,328,2391,311,2409,291,2420,267,2425,239,2425,163,2425,31"/>
+<area shape="rect" id="Node000068" href="$threadimpl_8h.html" title="This header file provides interfaces of the Thread Handler which are only used by the implementation." alt="" coords="1082,225,1269,251"/>
+<area shape="poly" id="edge135_Node000001_Node000068" title=" " alt="" coords="2378,29,2022,81,1806,116,1590,155,1242,225,1241,220,1590,149,1805,111,2022,76,2378,24"/>
+<area shape="rect" id="Node000033" href="$isrlevel_8h.html" title="This header file provides the ISR_Level related interfaces of the ISR Handler." alt="" coords="1911,445,2074,471"/>
+<area shape="poly" id="edge132_Node000001_Node000033" title=" " alt="" coords="2445,29,2470,51,2499,82,2522,120,2529,141,2531,163,2531,313,2528,330,2518,346,2503,360,2483,373,2431,395,2367,413,2295,428,2222,439,2088,453,2087,448,2221,434,2294,423,2365,408,2429,390,2480,368,2500,356,2514,342,2523,328,2526,312,2526,163,2524,142,2517,122,2494,85,2467,55,2441,33"/>
+<area shape="rect" id="Node000096" href="$signalimpl_8h.html" title="This header file provides the implementation interfaces of the Signal Manager." alt="" coords="2617,372,2803,397"/>
+<area shape="poly" id="edge125_Node000001_Node000096" title=" " alt="" coords="2478,24,2538,38,2601,64,2629,82,2652,105,2667,132,2673,163,2673,239,2676,272,2683,304,2702,358,2696,360,2677,306,2670,273,2667,239,2667,164,2662,133,2648,108,2626,86,2599,69,2536,43,2476,29"/>
+<area shape="rect" id="Node000003" href="$tasks_8h.html" title="This header file defines the main parts of the Tasks Manager API." alt="" coords="2704,445,2857,471"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2892,325,2882,360,2862,399,2839,422,2815,440,2812,436,2836,418,2857,396,2877,358,2887,323"/>
+<area shape="rect" id="Node000022" href="$asrdata_8h.html" title="This header file provides data structures used by the implementation and the Application Configuratio..." alt="" coords="3425,372,3592,397"/>
+<area shape="poly" id="edge35_Node000002_Node000022" title=" " alt="" coords="2983,321,3412,370,3411,375,2983,326"/>
+<area shape="rect" id="Node000024" href="$eventdata_8h.html" title="This header file provides data structures used by the implementation and the Application Configuratio..." alt="" coords="3121,372,3305,397"/>
+<area shape="poly" id="edge38_Node000002_Node000024" title=" " alt="" coords="2944,321,3148,366,3147,372,2942,327"/>
+<area shape="rect" id="Node000027" href="$score_2thread_8h.html" title="This header file provides interfaces of the Thread Handler which are used by the implementation and t..." alt="" coords="2166,519,2323,544"/>
+<area shape="poly" id="edge43_Node000002_Node000027" title=" " alt="" coords="2887,326,2859,362,2840,383,2817,400,2778,418,2726,436,2595,469,2455,498,2332,519,2331,514,2454,492,2594,464,2724,430,2776,413,2814,395,2836,379,2855,359,2882,322"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="3409,812,3491,837"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2858,459,2956,465,3067,475,3169,492,3209,503,3239,516,3280,546,3316,581,3348,620,3375,661,3418,739,3444,798,3439,800,3413,741,3371,664,3344,623,3312,585,3276,550,3237,521,3208,508,3168,497,3067,481,2956,470,2857,465"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="1735,812,1810,837"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="2773,473,2712,541,2666,583,2615,620,2510,675,2398,719,2284,753,2171,780,2064,799,1968,812,1824,824,1823,819,1967,806,2064,793,2170,774,2282,748,2397,714,2508,670,2613,615,2663,579,2708,537,2769,469"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="2803,812,2873,837"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="2776,472,2749,527,2737,565,2733,603,2733,679,2737,724,2759,762,2780,785,2805,803,2802,807,2777,789,2755,766,2732,725,2727,679,2727,603,2732,563,2744,526,2771,470"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="2819,665,2921,691"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="2788,470,2862,651,2858,653,2783,472"/>
+<area shape="rect" id="Node000008" href="$attr_8h.html" title="This header file provides Classic API directive attributes." alt="" coords="2768,739,2908,764"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="2783,471,2787,563,2795,626,2810,690,2826,726,2821,728,2805,692,2790,627,2782,563,2778,471"/>
+<area shape="rect" id="Node000009" href="$modes_8h.html" title="This header file provides the task modes API of the Task Manager." alt="" coords="3047,592,3210,617"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="2810,468,3090,584,3088,589,2808,473"/>
+<area shape="rect" id="Node000010" href="$cpu_8h.html" title="This header file defines interfaces pertaining to the port of the executive to the SPARC processor." alt="" coords="1810,665,1949,691"/>
+<area shape="poly" id="edge30_Node000003_Node000010" title=" " alt="" coords="2716,473,2662,491,2636,504,2612,521,2600,533,2593,545,2585,571,2577,596,2568,608,2554,620,2521,631,2464,641,2303,657,1963,676,1962,671,2302,652,2463,636,2520,626,2551,615,2564,605,2572,594,2580,569,2588,543,2596,529,2608,517,2633,500,2660,486,2714,468"/>
+<area shape="rect" id="Node000011" href="$basedefs_8h.html" title="This header file provides basic definitions used by the API and the implementation." alt="" coords="1685,739,1860,764"/>
+<area shape="poly" id="edge27_Node000003_Node000011" title=" " alt="" coords="2749,473,2706,493,2662,521,2639,546,2625,572,2611,597,2583,620,2526,645,2449,667,2356,686,2255,703,2048,729,1874,745,1874,740,2048,723,2254,698,2355,681,2447,661,2524,640,2581,615,2607,593,2621,569,2635,543,2659,517,2704,488,2747,468"/>
+<area shape="rect" id="Node000014" href="$rtems_2status_8h.html" title="This header file provides the status codes of Classic API directives and support functions." alt="" coords="3352,519,3511,544"/>
+<area shape="poly" id="edge16_Node000003_Node000014" title=" " alt="" coords="2858,465,3339,517,3338,523,2858,470"/>
+<area shape="rect" id="Node000015" href="$types_8h.html" title="This header file provides types used by the Classic API." alt="" coords="3071,519,3226,544"/>
+<area shape="poly" id="edge18_Node000003_Node000015" title=" " alt="" coords="2840,468,3076,513,3075,519,2839,473"/>
+<area shape="rect" id="Node000018" href="$score_2object_8h.html" title="This header file provides interfaces of the Object Handler which are used by the implementation and t..." alt="" coords="2869,592,3023,617"/>
+<area shape="poly" id="edge31_Node000003_Node000018" title=" " alt="" coords="2796,469,2852,517,2924,581,2921,585,2848,521,2793,473"/>
+<area shape="rect" id="Node000019" href="$watchdogticks_8h.html" title="This header file provides the interfaces of the Watchdog Handler related to watchdog ticks which are ..." alt="" coords="1373,592,1583,617"/>
+<area shape="poly" id="edge34_Node000003_Node000019" title=" " alt="" coords="2704,467,2556,484,2471,500,2388,521,2363,534,2336,547,2273,559,2191,570,1991,587,1778,597,1597,603,1596,598,1778,592,1990,581,2191,565,2272,554,2334,541,2360,529,2386,516,2470,494,2555,479,2703,461"/>
+<area shape="rect" id="Node000020" href="$context_8h.html" title="This header file provides the interfaces of the Context Handler." alt="" coords="2376,592,2540,617"/>
+<area shape="poly" id="edge28_Node000003_Node000020" title=" " alt="" coords="2708,473,2635,492,2561,521,2516,551,2480,584,2476,580,2512,547,2558,516,2633,486,2707,468"/>
+<area shape="rect" id="Node000021" href="$stack_8h.html" title="This header file provides interfaces of the Stack Handler which are used by the implementation and th..." alt="" coords="1963,592,2113,617"/>
+<area shape="poly" id="edge32_Node000003_Node000021" title=" " alt="" coords="2732,473,2388,547,2124,592,2123,587,2387,541,2731,468"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="2841,764,2841,798,2835,798,2835,764"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="3115,620,2922,766,2867,806,2864,801,2919,762,3112,616"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="3048,619,3036,620,2726,643,2420,659,1963,677,1963,672,2420,654,2725,637,3035,615,3047,614"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="1864,693,1803,733,1800,729,1861,688"/>
+<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="1861,754,3395,818,3395,824,1860,759"/>
+<area shape="poly" id="edge14_Node000011_Node000005" title=" " alt="" coords="1775,764,1775,798,1770,798,1770,764"/>
+<area shape="poly" id="edge15_Node000011_Node000006" title=" " alt="" coords="1860,756,2789,817,2789,823,1860,761"/>
+<area shape="poly" id="edge17_Node000014_Node000004" title=" " alt="" coords="3438,543,3456,595,3471,665,3476,715,3471,764,3462,800,3457,798,3466,764,3471,715,3466,666,3450,597,3433,545"/>
+<area shape="poly" id="edge19_Node000015_Node000006" title=" " alt="" coords="3181,542,3209,555,3234,572,3249,594,3250,606,3246,619,3211,664,3168,702,3121,734,3070,761,3019,781,2970,798,2887,818,2886,813,2968,793,3017,776,3068,756,3118,730,3165,698,3207,660,3241,616,3245,605,3244,595,3230,576,3206,559,3179,546"/>
+<area shape="poly" id="edge20_Node000015_Node000007" title=" " alt="" coords="3173,542,3196,557,3218,575,3230,596,3230,608,3224,619,3204,634,3176,646,3100,664,3014,673,2935,678,2935,673,3013,668,3099,658,3174,641,3202,630,3220,616,3225,607,3225,598,3214,579,3193,561,3170,546"/>
+<area shape="poly" id="edge21_Node000015_Node000009" title=" " alt="" coords="3148,545,3138,580,3133,578,3143,544"/>
+<area shape="poly" id="edge22_Node000015_Node000018" title=" " alt="" coords="3117,547,2992,590,2991,585,3115,542"/>
+<area shape="poly" id="edge25_Node000015_Node000019" title=" " alt="" coords="3071,539,1597,601,1597,596,3071,533"/>
+<area shape="poly" id="edge24_Node000018_Node000010" title=" " alt="" coords="2869,614,1962,674,1962,669,2868,608"/>
+<area shape="poly" id="edge23_Node000018_Node000011" title=" " alt="" coords="2951,617,2953,654,2948,675,2936,693,2920,700,2889,706,2791,717,2493,734,2150,745,1874,751,1874,746,2150,739,2493,728,2790,711,2888,700,2918,695,2932,689,2943,673,2947,654,2946,617"/>
+<area shape="poly" id="edge26_Node000019_Node000011" title=" " alt="" coords="1503,615,1739,730,1736,735,1500,620"/>
+<area shape="poly" id="edge29_Node000020_Node000010" title=" " alt="" coords="2376,619,1963,669,1962,664,2375,613"/>
+<area shape="poly" id="edge33_Node000021_Node000011" title=" " alt="" coords="2033,619,2004,655,1985,675,1962,693,1907,720,1850,738,1849,733,1905,715,1959,688,1981,672,2000,652,2028,616"/>
+<area shape="rect" id="Node000023" href="$asr_8h.html" title="This header file defines the parts of the Signal Manager API." alt="" coords="3535,519,3672,544"/>
+<area shape="poly" id="edge36_Node000022_Node000023" title=" " alt="" coords="3519,396,3590,506,3586,509,3514,399"/>
+<area shape="poly" id="edge37_Node000023_Node000006" title=" " alt="" coords="3566,547,3503,567,3432,594,3339,641,3269,683,3198,725,3102,766,3045,785,2987,799,2887,819,2886,814,2986,794,3044,780,3100,762,3195,720,3266,679,3336,636,3430,590,3501,562,3564,542"/>
+<area shape="rect" id="Node000025" href="$event_8h.html" title="This header file provides the Event Manager API." alt="" coords="3354,445,3509,471"/>
+<area shape="poly" id="edge39_Node000024_Node000025" title=" " alt="" coords="3249,395,3384,438,3382,444,3247,400"/>
+<area shape="poly" id="edge40_Node000025_Node000006" title=" " alt="" coords="3509,457,3581,462,3648,475,3674,487,3691,502,3696,522,3687,545,3633,614,3605,639,3577,661,3518,691,3456,709,3389,721,3317,731,3237,745,3149,767,3079,785,3008,800,2887,820,2887,814,3007,795,3078,780,3148,761,3236,740,3316,726,3388,716,3455,704,3516,686,3574,656,3601,635,3629,610,3682,543,3691,521,3686,505,3671,491,3646,480,3580,467,3509,462"/>
+<area shape="poly" id="edge41_Node000025_Node000014" title=" " alt="" coords="3434,471,3434,505,3429,505,3429,471"/>
+<area shape="poly" id="edge42_Node000025_Node000015" title=" " alt="" coords="3387,473,3208,518,3207,513,3385,468"/>
+<area shape="poly" id="edge44_Node000027_Node000020" title=" " alt="" coords="2280,541,2411,585,2410,590,2278,547"/>
+<area shape="poly" id="edge45_Node000027_Node000021" title=" " alt="" coords="2212,547,2085,590,2084,585,2211,541"/>
+<area shape="rect" id="Node000050" href="$processormask_8h.html" title="This header file provides the interfaces of the Processor Mask." alt="" coords="2137,592,2352,617"/>
+<area shape="poly" id="edge46_Node000027_Node000050" title=" " alt="" coords="2247,544,2247,578,2242,578,2242,544"/>
+<area shape="poly" id="edge48_Node000050_Node000007" title=" " alt="" coords="2345,615,2805,667,2805,672,2345,620"/>
+<area shape="poly" id="edge47_Node000050_Node000010" title=" " alt="" coords="2186,620,1952,665,1951,660,2185,615"/>
+<area shape="poly" id="edge50_Node000052_Node000009" title=" " alt="" coords="2160,102,2270,150,2338,184,2405,223,2438,247,2463,271,2503,315,2544,357,2571,376,2606,395,2648,411,2685,419,2752,421,2820,422,2858,429,2902,443,2945,467,3001,504,3105,581,3101,585,2998,509,2942,471,2900,448,2857,434,2819,427,2752,426,2684,424,2646,416,2604,400,2568,381,2540,361,2499,319,2459,274,2434,251,2402,228,2336,189,2268,154,2157,107"/>
+<area shape="poly" id="edge51_Node000052_Node000053" title=" " alt="" coords="2033,101,1124,159,1124,153,2033,96"/>
+<area shape="poly" id="edge120_Node000052_Node000059" title=" " alt="" coords="2132,104,2153,358,2148,358,2127,104"/>
+<area shape="poly" id="edge121_Node000052_Node000068" title=" " alt="" coords="2054,107,1264,226,1263,221,2053,101"/>
+<area shape="rect" id="Node000090" href="$src_2rtems-qual-only_2cpukit_2include_2rtems_2config_8h.html" title="This header file provides parts of the application configuration information API." alt="" coords="1690,299,1805,324"/>
+<area shape="poly" id="edge124_Node000052_Node000090" title=" " alt="" coords="2110,106,1780,294,1778,290,2107,102"/>
+<area shape="rect" id="Node000095" href="$threadcpubudget_8h.html" title="This header file provides interfaces used to implement the CPU budget management of threads." alt="" coords="2165,225,2391,251"/>
+<area shape="poly" id="edge122_Node000052_Node000095" title=" " alt="" coords="2143,103,2258,214,2254,218,2139,106"/>
+<area shape="rect" id="Node000054" href="$score_2scheduler_8h.html" title="This header file provides interfaces of the Scheduler Handler which are used by the implementation an..." alt="" coords="507,445,684,471"/>
+<area shape="poly" id="edge52_Node000053_Node000054" title=" " alt="" coords="904,169,838,174,764,184,688,202,616,228,567,254,533,282,509,320,491,373,488,385,491,396,514,421,543,438,540,442,510,425,486,399,483,385,486,371,504,318,529,279,564,249,614,223,687,197,763,179,837,169,904,164"/>
+<area shape="rect" id="Node000055" href="$score_2status_8h.html" title="This header file provides the interfaces of the Operation Status Support." alt="" coords="279,519,434,544"/>
+<area shape="poly" id="edge73_Node000053_Node000055" title=" " alt="" coords="904,172,801,178,690,189,591,205,551,216,522,228,485,254,454,287,429,325,408,365,378,444,364,506,358,504,373,443,403,363,424,322,450,284,482,250,519,223,549,210,589,200,690,184,801,173,903,167"/>
+<area shape="rect" id="Node000034" href="$assert_8h.html" title="This header file provides the interfaces of the Assert Handler." alt="" coords="1093,519,1247,544"/>
+<area shape="poly" id="edge56_Node000053_Node000034" title=" " alt="" coords="904,174,713,192,625,208,591,217,565,228,530,250,501,277,478,308,462,340,455,374,458,407,471,439,496,469,508,476,529,482,590,492,764,505,1079,516,1079,522,764,511,590,498,527,487,506,480,492,473,466,442,453,408,450,374,457,339,473,305,497,274,527,246,562,223,589,212,624,202,713,187,904,169"/>
+<area shape="rect" id="Node000058" href="$priorityimpl_8h.html" title="This header file provides interfaces of the Priority Handler which are only used by the implementatio..." alt="" coords="501,372,692,397"/>
+<area shape="poly" id="edge58_Node000053_Node000058" title=" " alt="" coords="925,180,820,198,705,225,651,241,603,259,566,279,542,300,537,315,542,331,554,347,570,362,566,366,550,351,537,334,531,315,537,297,563,274,601,254,649,236,703,219,819,193,924,175"/>
+<area shape="poly" id="edge60_Node000053_Node000059" title=" " alt="" coords="1111,169,1330,186,1602,212,1737,229,1862,249,1968,271,2047,296,2073,309,2096,326,2134,360,2131,364,2093,330,2070,314,2045,301,1966,276,1861,254,1736,234,1601,217,1330,191,1111,175"/>
+<area shape="poly" id="edge74_Node000053_Node000068" title=" " alt="" coords="1035,175,1136,217,1134,222,1033,180"/>
+<area shape="poly" id="edge53_Node000054_Node000027" title=" " alt="" coords="684,460,2153,523,2152,529,684,466"/>
+<area shape="poly" id="edge54_Node000054_Node000055" title=" " alt="" coords="558,473,409,517,408,512,556,468"/>
+<area shape="poly" id="edge55_Node000055_Node000011" title=" " alt="" coords="370,542,406,577,454,615,524,660,557,675,601,688,695,706,818,719,1120,737,1429,745,1672,747,1672,753,1429,751,1119,743,818,725,694,711,600,693,555,680,522,665,451,620,402,581,366,546"/>
+<area shape="poly" id="edge57_Node000034_Node000011" title=" " alt="" coords="1171,544,1173,580,1179,599,1189,615,1222,639,1271,660,1331,679,1399,695,1543,721,1672,738,1671,743,1542,726,1398,701,1330,684,1269,665,1220,644,1185,619,1174,601,1168,581,1166,544"/>
+<area shape="poly" id="edge59_Node000058_Node000054" title=" " alt="" coords="599,398,598,432,593,432,594,398"/>
+<area shape="poly" id="edge66_Node000059_Node000050" title=" " alt="" coords="2184,395,2221,413,2265,439,2306,474,2323,495,2338,518,2341,540,2330,559,2311,575,2288,588,2286,584,2308,571,2326,556,2336,539,2333,520,2319,498,2302,478,2261,443,2219,417,2181,400"/>
+<area shape="rect" id="Node000060" href="$smp_8h.html" title="This header file provides interfaces of the SMP Support which are used by the implementation and the ..." alt="" coords="1541,519,1684,544"/>
+<area shape="poly" id="edge61_Node000059_Node000060" title=" " alt="" coords="2101,400,1900,448,1662,517,1661,512,1899,443,2099,395"/>
+<area shape="rect" id="Node000061" href="$score_2percpu_8h.html" title="This header file provides the interfaces of the Per&#45;CPU Information." alt="" coords="1323,445,1481,471"/>
+<area shape="poly" id="edge63_Node000059_Node000061" title=" " alt="" coords="2067,397,1495,451,1495,445,2066,391"/>
+<area shape="rect" id="Node000063" href="$cpukit_2include_2rtems_2fatal_8h.html" title="This header file defines the Fatal Error Manager API." alt="" coords="1861,519,1967,544"/>
+<area shape="poly" id="edge67_Node000059_Node000063" title=" " alt="" coords="2149,399,2125,435,2108,455,2088,473,2035,501,1982,519,1980,514,2033,496,2084,468,2104,452,2121,432,2144,396"/>
+<area shape="poly" id="edge62_Node000060_Node000010" title=" " alt="" coords="1624,542,1657,578,1705,615,1759,641,1815,659,1813,664,1757,646,1702,620,1654,582,1620,546"/>
+<area shape="poly" id="edge64_Node000061_Node000034" title=" " alt="" coords="1366,473,1221,517,1220,512,1364,468"/>
+<area shape="poly" id="edge65_Node000061_Node000060" title=" " alt="" coords="1437,468,1567,512,1565,517,1435,473"/>
+<area shape="poly" id="edge68_Node000063_Node000006" title=" " alt="" coords="1918,544,1929,580,1939,599,1953,615,1982,635,2019,654,2115,689,2231,721,2357,748,2607,791,2789,815,2788,820,2606,796,2356,753,2229,726,2113,694,2017,659,1979,640,1950,619,1934,602,1924,582,1913,545"/>
+<area shape="poly" id="edge70_Node000063_Node000010" title=" " alt="" coords="1914,545,1888,653,1883,651,1909,544"/>
+<area shape="poly" id="edge69_Node000063_Node000011" title=" " alt="" coords="1903,546,1853,595,1825,629,1800,667,1788,696,1780,726,1775,724,1783,695,1796,664,1820,626,1849,592,1899,542"/>
+<area shape="rect" id="Node000065" href="$interr_8h.html" title="This header file provides the interfaces of the Internal Error Handler." alt="" coords="1199,592,1349,617"/>
+<area shape="poly" id="edge71_Node000063_Node000065" title=" " alt="" coords="1861,541,1363,594,1362,589,1860,535"/>
+<area shape="poly" id="edge72_Node000065_Node000010" title=" " alt="" coords="1349,613,1361,615,1797,665,1796,670,1360,620,1348,618"/>
+<area shape="poly" id="edge75_Node000068_Node000027" title=" " alt="" coords="1269,240,1582,260,1742,275,1807,285,1857,296,1901,311,1934,327,2005,370,2125,445,2219,509,2216,513,2123,449,2002,374,1931,331,1899,316,1856,301,1806,290,1741,281,1582,265,1269,246"/>
+<area shape="poly" id="edge93_Node000068_Node000055" title=" " alt="" coords="1082,246,742,266,584,282,528,291,497,301,469,321,445,345,407,402,381,459,365,506,360,504,376,458,402,399,441,342,466,317,494,296,527,286,583,276,741,260,1082,240"/>
+<area shape="poly" id="edge76_Node000068_Node000034" title=" " alt="" coords="1268,248,1356,267,1392,280,1415,297,1430,323,1436,348,1431,373,1416,399,1400,416,1383,426,1348,432,1309,434,1289,438,1267,448,1225,478,1191,510,1188,506,1222,474,1265,443,1287,433,1308,429,1347,427,1381,421,1397,412,1412,396,1426,371,1431,348,1426,325,1411,300,1389,285,1354,272,1267,253"/>
+<area shape="poly" id="edge79_Node000068_Node000065" title=" " alt="" coords="1082,253,1023,268,961,291,904,326,880,348,859,373,834,419,827,441,825,462,827,483,834,503,846,523,864,542,886,556,918,568,1001,585,1096,595,1185,599,1185,605,1096,600,1000,590,916,573,884,561,860,546,842,526,829,505,822,484,819,462,822,440,829,417,854,371,876,344,901,322,959,286,1021,263,1081,248"/>
+<area shape="rect" id="Node000039" href="$chainimpl_8h.html" title="This header file provides interfaces of the Chain Handler which are only used by the implementation." alt="" coords="1101,372,1279,397"/>
+<area shape="poly" id="edge77_Node000068_Node000039" title=" " alt="" coords="1189,249,1205,271,1219,298,1222,315,1219,332,1208,361,1203,359,1214,330,1216,315,1214,299,1201,273,1185,253"/>
+<area shape="rect" id="Node000069" href="$isr_8h.html" title="This header file provides the main interfaces of the ISR Handler." alt="" coords="1861,372,1991,397"/>
+<area shape="poly" id="edge80_Node000068_Node000069" title=" " alt="" coords="1269,239,1406,244,1564,255,1712,272,1772,283,1818,296,1844,309,1869,326,1908,360,1904,364,1865,330,1841,314,1816,301,1771,288,1711,277,1563,260,1405,250,1269,244"/>
+<area shape="rect" id="Node000070" href="$score_2objectimpl_8h.html" title="This header file provides interfaces of the Object Handler which are only used by the implementation." alt="" coords="911,445,1095,471"/>
+<area shape="poly" id="edge84_Node000068_Node000070" title=" " alt="" coords="1251,248,1333,268,1367,281,1388,297,1404,323,1409,349,1404,374,1388,399,1374,407,1351,415,1281,429,1109,450,1109,445,1281,424,1350,410,1372,403,1384,395,1399,372,1404,349,1399,325,1384,300,1364,286,1331,273,1250,253"/>
+<area shape="rect" id="Node000073" href="$sysstate_8h.html" title="This header file provides the interfaces of the System State Handler." alt="" coords="898,519,1069,544"/>
+<area shape="poly" id="edge94_Node000068_Node000073" title=" " alt="" coords="1197,249,1237,276,1279,313,1295,334,1304,356,1305,378,1293,399,1271,420,1247,434,1222,442,1197,444,1146,438,1095,424,1043,410,993,404,969,406,946,413,923,427,901,447,896,455,896,463,905,480,923,496,947,510,944,515,920,501,900,483,890,464,891,454,897,444,920,422,944,408,968,401,993,398,1044,404,1096,419,1147,433,1197,439,1221,437,1245,429,1267,416,1289,396,1299,377,1299,357,1290,337,1275,317,1234,280,1194,253"/>
+<area shape="rect" id="Node000076" href="$schedulernodeimpl_8h.html" title="This header file provides interfaces of the Scheduler Handler related to scheduler nodes which are on..." alt="" coords="552,299,791,324"/>
+<area shape="poly" id="edge89_Node000068_Node000076" title=" " alt="" coords="1095,253,766,299,766,294,1094,248"/>
+<area shape="rect" id="Node000077" href="$statesimpl_8h.html" title="This header file provides interfaces of the Thread States which are only used by the implementation." alt="" coords="613,665,797,691"/>
+<area shape="poly" id="edge91_Node000068_Node000077" title=" " alt="" coords="1082,241,945,243,787,252,710,259,641,270,583,284,541,301,518,317,501,334,489,353,481,373,478,395,480,419,496,470,514,501,534,530,583,583,633,625,676,656,673,660,630,629,579,587,530,533,509,504,492,472,475,420,473,395,476,372,484,351,497,331,515,313,538,296,581,278,640,265,709,254,786,246,945,238,1082,236"/>
+<area shape="rect" id="Node000078" href="$timestampimpl_8h.html" title="This header file provides interfaces of the Timestamp Handler which are only used by the implementati..." alt="" coords="5,665,220,691"/>
+<area shape="poly" id="edge95_Node000068_Node000078" title=" " alt="" coords="1082,244,907,250,694,261,490,277,407,288,344,301,248,323,171,342,138,356,107,377,77,406,48,447,37,473,34,501,37,530,45,559,70,612,97,653,93,656,66,615,40,560,32,531,29,501,32,472,44,444,73,403,104,373,135,352,170,337,247,318,343,296,406,283,490,272,694,255,907,245,1082,239"/>
+<area shape="rect" id="Node000080" href="$threadqimpl_8h.html" title="This header file provides interfaces of the Thread Queue Handler which are only used by the implement..." alt="" coords="1010,299,1205,324"/>
+<area shape="poly" id="edge97_Node000068_Node000080" title=" " alt="" coords="1166,253,1130,290,1126,287,1162,249"/>
+<area shape="rect" id="Node000081" href="$todimpl_8h.html" title="This header file provides the interfaces of the Time of Day Handler and the Time of Day Handler Actio..." alt="" coords="58,445,223,471"/>
+<area shape="poly" id="edge104_Node000068_Node000081" title=" " alt="" coords="1082,244,917,248,718,258,530,275,453,287,395,301,358,320,297,358,171,440,168,435,294,354,356,316,393,296,452,282,529,270,718,253,916,243,1082,238"/>
+<area shape="rect" id="Node000086" href="$watchdogimpl_8h.html" title="This header file provides interfaces of the Watchdog Handler which are only used by the implementatio..." alt="" coords="869,372,1076,397"/>
+<area shape="poly" id="edge107_Node000068_Node000086" title=" " alt="" coords="1091,253,1042,271,1020,284,1000,300,984,329,977,359,971,358,979,327,996,297,1017,280,1040,266,1089,248"/>
+<area shape="poly" id="edge111_Node000068_Node000090" title=" " alt="" coords="1268,248,1677,299,1676,304,1267,253"/>
+<area shape="poly" id="edge78_Node000039_Node000034" title=" " alt="" coords="1191,398,1176,505,1171,505,1186,397"/>
+<area shape="poly" id="edge81_Node000069_Node000033" title=" " alt="" coords="1939,396,1974,433,1971,437,1935,399"/>
+<area shape="poly" id="edge82_Node000033_Node000010" title=" " alt="" coords="1924,473,1883,491,1865,504,1851,520,1843,536,1840,553,1842,589,1853,623,1867,652,1863,655,1848,625,1837,590,1834,552,1838,534,1846,517,1862,500,1880,486,1922,468"/>
+<area shape="poly" id="edge83_Node000033_Node000034" title=" " alt="" coords="1911,469,1261,525,1261,520,1911,464"/>
+<area shape="poly" id="edge86_Node000070_Node000055" title=" " alt="" coords="911,472,448,523,447,517,911,467"/>
+<area shape="poly" id="edge85_Node000070_Node000034" title=" " alt="" coords="1031,468,1131,511,1129,516,1029,473"/>
+<area shape="poly" id="edge87_Node000070_Node000073" title=" " alt="" coords="1003,472,993,506,988,505,997,470"/>
+<area shape="poly" id="edge88_Node000073_Node000011" title=" " alt="" coords="1001,542,1114,613,1195,654,1280,688,1382,714,1487,731,1586,741,1671,746,1671,751,1585,746,1486,736,1381,719,1279,693,1192,659,1111,618,998,547"/>
+<area shape="poly" id="edge90_Node000076_Node000058" title=" " alt="" coords="661,326,621,364,617,361,658,322"/>
+<area shape="poly" id="edge92_Node000077_Node000011" title=" " alt="" coords="797,683,1671,741,1671,746,797,688"/>
+<area shape="poly" id="edge96_Node000078_Node000011" title=" " alt="" coords="220,681,370,688,1672,743,1672,748,370,693,220,687"/>
+<area shape="poly" id="edge103_Node000080_Node000027" title=" " alt="" coords="1163,321,1475,385,1900,468,2162,514,2161,519,1899,473,1474,391,1161,327"/>
+<area shape="poly" id="edge100_Node000080_Node000054" title=" " alt="" coords="1033,327,928,346,813,375,715,409,634,442,632,437,713,404,812,369,927,341,1032,321"/>
+<area shape="poly" id="edge102_Node000080_Node000055" title=" " alt="" coords="1032,327,947,345,858,374,811,399,778,424,744,449,696,473,633,493,568,508,448,526,447,521,567,503,632,488,694,468,741,445,775,420,808,394,856,370,946,340,1031,321"/>
+<area shape="poly" id="edge99_Node000080_Node000058" title=" " alt="" coords="1026,327,693,373,692,367,1025,321"/>
+<area shape="poly" id="edge101_Node000080_Node000060" title=" " alt="" coords="1156,322,1309,367,1403,401,1494,443,1546,475,1590,508,1587,512,1543,480,1491,448,1401,406,1308,372,1154,327"/>
+<area shape="poly" id="edge98_Node000080_Node000039" title=" " alt="" coords="1122,322,1168,361,1164,365,1119,326"/>
+<area shape="poly" id="edge106_Node000081_Node000019" title=" " alt="" coords="154,469,202,507,234,526,268,541,315,554,369,564,497,578,644,585,800,587,1110,586,1247,586,1360,589,1360,595,1247,591,1110,591,800,593,643,590,497,583,368,569,314,559,266,547,231,531,199,511,151,473"/>
+<area shape="poly" id="edge105_Node000081_Node000055" title=" " alt="" coords="176,468,310,512,308,517,175,473"/>
+<area shape="poly" id="edge108_Node000086_Node000019" title=" " alt="" coords="925,400,887,418,871,431,858,447,853,459,853,472,860,501,874,527,887,542,1360,589,1359,594,885,546,870,530,855,503,847,473,848,458,853,444,867,427,885,413,923,395"/>
+<area shape="poly" id="edge109_Node000086_Node000034" title=" " alt="" coords="1013,395,1061,414,1109,443,1138,474,1159,505,1155,508,1134,477,1106,447,1059,419,1011,400"/>
+<area shape="poly" id="edge110_Node000086_Node000061" title=" " alt="" coords="1042,395,1320,440,1319,446,1041,400"/>
+<area shape="poly" id="edge112_Node000090_Node000005" title=" " alt="" coords="1707,327,1475,393,1365,428,1312,447,1293,470,1285,494,1278,519,1261,546,1233,567,1203,582,1185,596,1184,605,1190,616,1215,647,1243,675,1309,722,1381,757,1458,783,1534,801,1606,812,1722,821,1721,826,1606,818,1533,806,1457,788,1379,762,1306,726,1240,679,1211,651,1185,619,1179,605,1181,594,1201,577,1230,562,1257,542,1273,516,1280,492,1288,468,1308,443,1363,422,1474,388,1706,321"/>
+<area shape="poly" id="edge113_Node000090_Node000006" title=" " alt="" coords="1747,324,1736,389,1731,435,1730,487,1734,542,1746,596,1767,646,1800,689,1820,701,1854,714,1956,737,2091,757,2246,775,2560,803,2788,818,2788,823,2560,808,2246,780,2090,762,1955,742,1852,719,1818,706,1796,693,1763,648,1741,597,1729,543,1725,487,1726,435,1731,388,1742,324"/>
+<area shape="poly" id="edge114_Node000090_Node000010" title=" " alt="" coords="1752,324,1778,446,1803,531,1838,616,1862,653,1858,656,1833,619,1798,533,1772,447,1747,325"/>
+<area shape="poly" id="edge116_Node000090_Node000018" title=" " alt="" coords="1805,316,2414,382,2726,420,2828,434,2871,443,2901,473,2922,509,2936,546,2944,578,2939,579,2931,548,2917,512,2897,476,2869,448,2827,439,2726,425,2414,388,1805,321"/>
+<area shape="poly" id="edge119_Node000090_Node000019" title=" " alt="" coords="1734,326,1644,403,1585,459,1531,520,1509,551,1492,581,1488,578,1505,548,1527,517,1582,455,1640,399,1731,322"/>
+<area shape="poly" id="edge118_Node000090_Node000021" title=" " alt="" coords="1759,323,1816,388,1857,430,1901,469,1923,483,1941,491,1960,501,1981,517,2008,548,2028,578,2023,581,2003,551,1978,521,1957,505,1939,496,1920,487,1898,473,1853,433,1812,392,1755,326"/>
+<area shape="poly" id="edge117_Node000090_Node000060" title=" " alt="" coords="1740,326,1706,373,1661,446,1627,508,1623,505,1657,444,1701,371,1736,323"/>
+<area shape="poly" id="edge115_Node000090_Node000069" title=" " alt="" coords="1777,322,1885,364,1883,369,1775,327"/>
+<area shape="poly" id="edge123_Node000095_Node000027" title=" " alt="" coords="2279,251,2250,505,2245,504,2274,250"/>
+<area shape="poly" id="edge131_Node000096_Node000027" title=" " alt="" coords="2617,393,2558,399,2492,409,2425,425,2360,448,2309,478,2268,511,2265,507,2306,473,2358,443,2423,420,2491,404,2557,394,2616,387"/>
+<area shape="rect" id="Node000097" href="$signal_8h.html" title="This header file defines the parts of the Signal Manager API." alt="" coords="3173,445,3330,471"/>
+<area shape="poly" id="edge126_Node000096_Node000097" title=" " alt="" coords="2797,395,3160,442,3159,447,2797,400"/>
+<area shape="poly" id="edge128_Node000097_Node000009" title=" " alt="" coords="3255,471,3254,506,3250,527,3240,546,3214,571,3182,589,3180,584,3211,567,3236,542,3245,525,3249,505,3250,471"/>
+<area shape="poly" id="edge129_Node000097_Node000014" title=" " alt="" coords="3281,468,3390,511,3388,516,3279,473"/>
+<area shape="poly" id="edge130_Node000097_Node000015" title=" " alt="" coords="3236,473,3178,513,3175,508,3233,468"/>
+<area shape="poly" id="edge127_Node000097_Node000023" title=" " alt="" coords="3308,468,3534,513,3533,519,3307,473"/>
+</map>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Configuration Management &mdash; RTEMS Software Configuration Management Plan 7 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Information/documentation management" href="information_documentation_management.html" />
+    <link rel="prev" title="4. Management" href="management.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> RTEMS Software Configuration Management Plan
+          </a>
+              <div class="version">
+                7
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="management.html">4. Management</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Configuration Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#general">5.1. General</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-identification">5.2. Configuration identification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conventions">5.2.1. Conventions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-items-identification">5.2.1.1. Configuration Items Identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#software-releases-and-version-identifiers">5.2.1.2. Software Releases and Version Identifiers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#baseline-identification-number">5.2.1.3. Baseline Identification Number</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#baselines">5.2.2. Baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-configuration-items">5.2.3. Software Configuration Items</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-control">5.3. Configuration Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#change-control">5.3.1. Change Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#problems">5.3.1.1. Problems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#action-items">5.3.1.2. Action Items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spr">5.3.1.3. SPR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ncr">5.3.1.4. NCR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#levels-of-authority">5.3.1.5. Levels of Authority</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#change-procedures">5.3.1.6. Change Procedures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#change-control-board">5.3.1.7. Change Control Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#support-software-change-procedures">5.3.1.8. Support Software Change Procedures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interface-control">5.4. Interface Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#supplier-control">5.5. Supplier control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-status-accounting">5.6. Configuration Status Accounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-verification">5.7. Configuration verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#audits-of-cm-system">5.8. Audits of CM system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#technical-data-management">5.9. Technical data management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#code-control">5.9.1. Code Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#developing-policy">5.9.1.1. Developing Policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#branching-policy">5.9.1.2. Branching Policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tagging-policy">5.9.1.3. Tagging Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#media-control">5.9.2. Media Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="information_documentation_management.html">6. Information/documentation management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schedule_and_resources.html">7. Schedule and resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">8. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Software Configuration Management Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="section-number">5. </span>Configuration Management</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/configuration_management.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuration-management">
+<h1><span class="section-number">5. </span>Configuration Management<a class="headerlink" href="#configuration-management" title="Permalink to this headline"></a></h1>
+<section id="general">
+<h2><span class="section-number">5.1. </span>General<a class="headerlink" href="#general" title="Permalink to this headline"></a></h2>
+<p>The following subsections describe the technical/management functions and processes required for managing the configuration of RTEMS SMP project.</p>
+</section>
+<section id="configuration-identification">
+<h2><span class="section-number">5.2. </span>Configuration identification<a class="headerlink" href="#configuration-identification" title="Permalink to this headline"></a></h2>
+<section id="conventions">
+<h3><span class="section-number">5.2.1. </span>Conventions<a class="headerlink" href="#conventions" title="Permalink to this headline"></a></h3>
+<section id="configuration-items-identification">
+<span id="section-configuration-items-identification"></span><h4><span class="section-number">5.2.1.1. </span>Configuration Items Identification<a class="headerlink" href="#configuration-items-identification" title="Permalink to this headline"></a></h4>
+<p>All deliverable documentation shall follow the identification scheme described in the Software Development Plan, <a class="bibtex reference internal" href="zreferences.html#sdp" id="id1">[EDI19]</a>.</p>
+<p>The configuration items not defined in the deliverables list but considered as configuration items will be stored in the Git repository with the identification freely defined by the configuration item developer.</p>
+</section>
+<section id="software-releases-and-version-identifiers">
+<h4><span class="section-number">5.2.1.2. </span>Software Releases and Version Identifiers<a class="headerlink" href="#software-releases-and-version-identifiers" title="Permalink to this headline"></a></h4>
+<p>The software releases shall follow the source structure and the source code naming conventions used in the RTEMS software releases, this option envisage the future integration with the RTEMS Project.
+The documents shall have the following states:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Replaced-version of the document replaced for a new version</p></li>
+<li><p>Draft-Document under development</p></li>
+<li><p>Approved-Approved for release</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="baseline-identification-number">
+<h4><span class="section-number">5.2.1.3. </span>Baseline Identification Number<a class="headerlink" href="#baseline-identification-number" title="Permalink to this headline"></a></h4>
+<p>The baseline identification is resolved by cross-checking the configuration item identification, provided in section <a class="reference internal" href="#section-configuration-items-identification"><span class="std std-numref">5.2.1.1</span></a> and <a class="reference internal" href="#section-software-configuration-items"><span class="std std-numref">5.2.3</span></a>, and the hash number specified in Git.</p>
+</section>
+</section>
+<section id="baselines">
+<h3><span class="section-number">5.2.2. </span>Baselines<a class="headerlink" href="#baselines" title="Permalink to this headline"></a></h3>
+<p>For the documentation and source code of Qualification Toolchain and Qualification Datapackage baselines, the Software Development Plan <a class="bibtex reference internal" href="zreferences.html#sdp" id="id2">[EDI19]</a>, provides the timing for the delivery of each baseline of the documents.
+Functional Baseline (as specified baseline) represents the documents that specify Requirements baseline of the system. The documents are (for RTEMS SMP Qualification Datapackage and for the Qualification toolchain):</p>
+<ul class="simple">
+<li><p>The Statement of Work</p></li>
+</ul>
+<p>Development Baseline (allocated baseline) represents the documents of the Technical Specification and Plans. The documents are (for RTEMS SMP Qualification Datapackage and for the Qualification toolchain):</p>
+<ul class="simple">
+<li><p>Software Requirements Document</p></li>
+<li><p>User Manual and Design Notes</p></li>
+<li><p>Software Development Plan</p></li>
+<li><p>Software Configuration Management Plan</p></li>
+<li><p>Software Product Assurance Plan</p></li>
+</ul>
+<p>Product Baseline (as built). The documents are:</p>
+<ul class="simple">
+<li><p>RTEMS SMP QDP Software Design Document Qualification Toolchain Architectural Design Document</p></li>
+<li><p>RTEMS SMP QDP Software Unit/Integration Plan</p></li>
+<li><p>RTEMS SMP and Qualification Toolchain Validation Testing Plan</p></li>
+</ul>
+</section>
+<section id="software-configuration-items">
+<span id="section-software-configuration-items"></span><h3><span class="section-number">5.2.3. </span>Software Configuration Items<a class="headerlink" href="#software-configuration-items" title="Permalink to this headline"></a></h3>
+<p>The software configuration items will follow the RTEMS versioning method.
+The versioning method of the software configuration items is performed by a hash (Git hash).
+For further information, please refer to Revisions section in the Git Manual, <a class="bibtex reference internal" href="zreferences.html#git-um" id="id3">[GIT]</a>.
+Any software element (tool, test script, compiler, simulator, linker, etc) used in the development of RTEMS SMP and specified in the software configuration file shall be subject to configuration:</p>
+<ul class="simple">
+<li><p>source code</p></li>
+<li><p>test Suite</p></li>
+<li><p>All delivered  documentation (e.g: SDP, SRD, etc)</p></li>
+<li><p>All reference documentation</p></li>
+<li><p>All auxiliary software source code (GCC,GDB, etc) or binaries (tsim-leon, sis64, etc.)</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-control">
+<h2><span class="section-number">5.3. </span>Configuration Control<a class="headerlink" href="#configuration-control" title="Permalink to this headline"></a></h2>
+<p>The Configuration Control process shall consist of a systematic proposal, evaluation, approval or disapproval of proposed changes by the CCB/NRB. These fields are placed in the Gitlab issues and marked with the correspondent markup to identify what it is and the decisions taken. The configuration control repository includes the implementation of all approved changes to the baseline.
+The Configuration Control process shall be assisted by the ESA Git Lab repository that includes fields for Identification of the proposed changes and as a result the integration of approved changes.</p>
+<p>The change procedure for the QDP requirements is defined in the Technical Note: RTEMS SMP Qualification Target, <a class="bibtex reference internal" href="zreferences.html#rqt" id="id4">[eb19]</a>.</p>
+<section id="change-control">
+<h3><span class="section-number">5.3.1. </span>Change Control<a class="headerlink" href="#change-control" title="Permalink to this headline"></a></h3>
+<p>There are four formal methods to change the product delivered, two related to Releases (AI, Problem) and two related to Baselines (SPR and NCR).
+Released and Baselines deliverables are defined in SDP <a class="bibtex reference internal" href="zreferences.html#sdp" id="id5">[EDI19]</a>, Table 15.
+All the Problems/SPRs/NCRs/RFWs shall be stored in the RTEMS Ticket System <a class="reference external" href="https://devel.rtems.org/query">https://devel.rtems.org/query</a>.
+All The Action Items shall be stored in <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues">https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues</a> ESA website.</p>
+<p>The procedure to create reports for the associated Problems/SPRs/NCRs/RFWs is illustrated in Figure <a class="reference internal" href="#fig-problem"><span class="std std-numref">Fig. 5.1</span></a>.
+The originator can create issues in an informal way (e.g. raise a ticket) that will be afterwards classified as a Problem/SPR/NCR/RFW.
+The procedure to take next depends on the ticket classification.
+Problems are equivalent to the legacy ticket system (that is, a problem is a standard issue that is opened in the RTEMS ticket system when this project started).</p>
+<p>The AI are created in meetings (via direct creation or by RIDs) and stored directly in the corresponding ticket system.</p>
+<p>Problems/SPRs/NCRs/Tickets identified in the GitLab will be placed in the RTEMS community ticket system. Tickets from the community will be reviewed by EB and placed in the GitLab of the project.</p>
+<figure class="align-center" id="id10">
+<span id="fig-problem"></span><a class="reference internal image-reference" href="_images/process_to_create_an_problem.pdf"><img alt="_images/process_to_create_an_problem.pdf" src="_images/process_to_create_an_problem.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.1 </span><span class="caption-text">Process to create an SPR/NCR/RFW/Problem</span><a class="headerlink" href="#id10" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<section id="problems">
+<h4><span class="section-number">5.3.1.1. </span>Problems<a class="headerlink" href="#problems" title="Permalink to this headline"></a></h4>
+<p>A problem corresponds to a ticket for a non-baselined deliverable that is also not an action item.
+In essence, if a user opens a ticket in the RTEMS Ticket system for a non-baselined deliverable that ticket should be classified as a “Problem”.</p>
+</section>
+<section id="action-items">
+<h4><span class="section-number">5.3.1.2. </span>Action Items<a class="headerlink" href="#action-items" title="Permalink to this headline"></a></h4>
+<p>Actions Items are created and agreed by all meeting participants. They are recorded in the AI Ticket system and reported in the progress reports and review plan. The implementation of actions changes are also subject to configuration control.</p>
+</section>
+<section id="spr">
+<h4><span class="section-number">5.3.1.3. </span>SPR<a class="headerlink" href="#spr" title="Permalink to this headline"></a></h4>
+<p>The SPRs can be raised whenever a problem is found on a deliverable that is baselined.
+If the problem affects the requirements, the SPR is classified as NCR and will follow the NCR procedure <a class="footnote-reference brackets" href="#f5" id="id6">1</a>.
+If not, it will be maintained as an SPR.</p>
+<p>SPRs are prepared, analysed and the solution is suggested in the Ticket tool.
+ESA will be informed of any new and updates of the SPR process.</p>
+<p>SPR is considered major when a requirement specified in SOW or SRD documents is not fulfilled or when a test fails <a class="footnote-reference brackets" href="#f5" id="id7">1</a>.
+All other cases are considered SPR with minor severity.</p>
+<p>Tickets from the community will be reviewed by EB and placed in the GitLab of the project. The SPR/issues will have the reference of the ticket of the community. The back reference will also be applied. Problems identified in non-baseline deliverables ca became SPRs or NCRs in the baseline versions.</p>
+<p>Before closing an SPR a Software Modification Report shall be included in the SPR with the information:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Modified version</p></li>
+<li><p>Regression Test Executed</p></li>
+<li><p>Impacted Items (code and documents)</p></li>
+</ul>
+</div></blockquote>
+<p>The SPR follows the process defined in section <a class="reference internal" href="#section-spr"><span class="std std-numref">5.3.1.6.3</span></a>.</p>
+</section>
+<section id="ncr">
+<h4><span class="section-number">5.3.1.4. </span>NCR<a class="headerlink" href="#ncr" title="Permalink to this headline"></a></h4>
+<p>The NCRs are raised by any project entity, whenever a requirement non-conformance is found in the development of the project.
+NCRs are created in Ticket system, this automatically generates an email notification for the all the parties, following the procedure described in section <a class="reference internal" href="#section-change-procedures"><span class="std std-numref">5.3.1.6</span></a>.</p>
+</section>
+<section id="levels-of-authority">
+<h4><span class="section-number">5.3.1.5. </span>Levels of Authority<a class="headerlink" href="#levels-of-authority" title="Permalink to this headline"></a></h4>
+<p>ESA is the decision authority for RIDs, Major SPRs, NCRs, RFW, RFD and Meeting Action Items.</p>
+</section>
+<section id="change-procedures">
+<span id="section-change-procedures"></span><h4><span class="section-number">5.3.1.6. </span>Change Procedures<a class="headerlink" href="#change-procedures" title="Permalink to this headline"></a></h4>
+<section id="rid">
+<h5><span class="section-number">5.3.1.6.1. </span>RID<a class="headerlink" href="#rid" title="Permalink to this headline"></a></h5>
+<p>The RID change procedure is illustrated in the figure <a class="reference internal" href="#fig-rid"><span class="std std-numref">Fig. 5.2</span></a>.
+Upon the delivery of the review data package, ESA analyses the deliverables and when a RID is identified it is reported using the ticket system.
+The identified steps in the RID change procedure are:</p>
+<ol class="arabic simple">
+<li><p>RID identification by the customer</p></li>
+<li><p>Supplier analysis and response</p></li>
+<li><p>Review by the review group and action(s) creation if needed (and closure of the RID)</p></li>
+<li><p>Decision Authority decision, if necessary, whenever the group does not agree in the RID final decision, and action(s) creation if needed and closure of the RID</p></li>
+</ol>
+<figure class="align-center" id="id11">
+<span id="fig-rid"></span><a class="reference internal image-reference" href="_images/rid_and_corresponding_ai_change_procedure.pdf"><img alt="_images/rid_and_corresponding_ai_change_procedure.pdf" src="_images/rid_and_corresponding_ai_change_procedure.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.2 </span><span class="caption-text">RID and corresponding AI change procedure</span><a class="headerlink" href="#id11" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ai">
+<h5><span class="section-number">5.3.1.6.2. </span>AI<a class="headerlink" href="#ai" title="Permalink to this headline"></a></h5>
+<p>Actions Items are created in the minutes of the meeting where the actions were raised (including actions created because of RIDs).
+They are implemented in the deliverables(s).
+The change record of the document(s) shall include information if the action was implemented.</p>
+<figure class="align-center" id="id12">
+<a class="reference internal image-reference" href="_images/ai_change_procedure.pdf"><img alt="_images/ai_change_procedure.pdf" src="_images/ai_change_procedure.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">AI Change Procedure</span><a class="headerlink" href="#id12" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>The state of an action item is simplified and includes only three states: “Initial”, “Done”, “Closed”.
+As the AI are stored in the Git system, when the corresponding ticket is created, it means that the AI is in the “Initial” state. The AI are created with MAI label.
+When the Git Label “Done” is added to the AI ticket, it signifies that the AI is in the “Done” state.
+When the AI ticket is closed it means that it is in the “Closed” state.</p>
+<figure class="align-center" id="id13">
+<a class="reference internal image-reference" href="_images/action_items_state.pdf"><img alt="_images/action_items_state.pdf" src="_images/action_items_state.pdf" style="width: 200px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.4 </span><span class="caption-text">Action items state</span><a class="headerlink" href="#id13" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="section-spr">
+<span id="id8"></span><h5><span class="section-number">5.3.1.6.3. </span>SPR<a class="headerlink" href="#section-spr" title="Permalink to this headline"></a></h5>
+<p>The originator raises an issue which is classified by the project team to be valid or invalid.
+If the issue is valid it is further classified as an SPR (or Problem/NCR/RFW) and the required information is filled (see the “SPR” box in the figure <a class="reference internal" href="#fig-spr"><span class="std std-numref">Fig. 5.5</span></a>).</p>
+<p>The project team analyses the issue and creates an SPR report if needed.
+Afterwards a solution is suggested for the problem, using the identified fields in the SPR Report.
+With the analysed solution there is review with the CCB.
+The CCB delivers the decision to accept the solution, reject the solution, reject the SPR or re-qualify the SPR to NCR.
+After the acceptance of suggested solution, the implementation of the suggested solution is made by the Project Team and Verified by the V&amp;V Team.
+Every step is recorded in this process is recorded in the ticket system.
+If the SPR is marked as Major, the CCB joins again to approve (or not) the implementation taken.
+If the implementation is rejected, the implementation is re-done.</p>
+<figure class="align-center" id="id14">
+<span id="fig-spr"></span><a class="reference internal image-reference" href="_images/spr_change_procedure.pdf"><img alt="_images/spr_change_procedure.pdf" src="_images/spr_change_procedure.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.5 </span><span class="caption-text">SPR Change Procedure</span><a class="headerlink" href="#id14" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id9">
+<h5><span class="section-number">5.3.1.6.4. </span>NCR<a class="headerlink" href="#id9" title="Permalink to this headline"></a></h5>
+<p>The originator raises an issue which is classified by the project team to be valid or invalid.
+If the issue is valid it is further classified as an NCR (or Problem/SPR/RFW) and the required information is filled (see the “NCR” box in the figure <a class="reference internal" href="#fig-ncr"><span class="std std-numref">Fig. 5.6</span></a>).</p>
+<p>The NCR is a record that contains all the relevant NCR information.
+Major NCRs, the ones for the agency disposition, will be copied and translated from the ticket system to PDF file digitally signed.
+After the detection and record of NCR, a Non-conformance Review Board (NRB), with the project team personal, is placed to evaluate the classification of the NCR. The NCR can be classified in major or minor.
+Major requirements have impact in the customer’s requirements in the following areas and cases:</p>
+<ul class="simple">
+<li><p>Safety of people or equipment</p></li>
+<li><p>Operational, functional or any technical requirements imposed by business agreement</p></li>
+<li><p>Reliability, maintainability and availability</p></li>
+<li><p>Lifetime</p></li>
+<li><p>Changes to acceptance test procedures</p></li>
+<li><p>Project specific items which are proposed to be scrapped</p></li>
+</ul>
+<p>Minor NCRs by definition are the ones that cannot be classified as major.</p>
+<p>NRB will define the disposition and the corrective and preventive action to be performed for the minor NCR. The disposition is presented to ESA prior NRB.</p>
+<p>The NRB will be responsible for the definition of disposition, corrective and preventive actions for the NCRs. The NCR dispositions are:</p>
+<ul class="simple">
+<li><p>Return to supplier</p></li>
+<li><p>Use “as-is”</p></li>
+<li><p>Rework</p></li>
+<li><p>Repair</p></li>
+<li><p>Scrap</p></li>
+</ul>
+<p>For NCRs, the NRB shall submit a RFW whenever the disposition is “use as-is” or “repair”.</p>
+<p>The NRB proposed corrective and preventive actions are implemented by the project team.
+The PA is responsible for the verification and proposes to close the NCR.</p>
+<p>The steps of the NCR procedure are:</p>
+<ol class="arabic simple">
+<li><p>Detection. The originator detects and records the NCR</p></li>
+<li><p>Review. The NRB provides a classification for the NCR and proposes a disposition and the corrective and preventive actions</p></li>
+<li><p>Decision. The NRB classifies the NCR and defines the final disposition and the corrective and preventive actions to be implemented (if any)</p></li>
+<li><p>Implementation, verification. The Project Team implements the corrective and/or preventive actions. The PA verifies the NCR.</p></li>
+<li><p>Close-out. The NRB closes or reopens the NCR.</p></li>
+</ol>
+<p>The figure <a class="reference internal" href="#fig-ncr"><span class="std std-numref">Fig. 5.6</span></a> presents the NCR change procedure.</p>
+<figure class="align-center" id="id15">
+<span id="fig-ncr"></span><a class="reference internal image-reference" href="_images/ncr_change_procedure.pdf"><img alt="_images/ncr_change_procedure.pdf" src="_images/ncr_change_procedure.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.6 </span><span class="caption-text">NCR Change Procedure</span><a class="headerlink" href="#id15" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ticket-life-cycle">
+<h5><span class="section-number">5.3.1.6.5. </span>Ticket life-cycle<a class="headerlink" href="#ticket-life-cycle" title="Permalink to this headline"></a></h5>
+<p>A Ticket is a normal work action item, the Issues in the GitLab marked with the WAI label. The ticket states are displayed in the figure <a class="reference internal" href="#fig-ticket"><span class="std std-numref">Fig. 5.7</span></a>.
+As the ticket state moves from “Initial”, “Assigned”, “Done”, etc, the remaining ticket properties (Priority, Category, Severity, Resolution) are also updated according to the ticket.</p>
+<p>For example, when the ticket is created it will go to the initial state.
+The consortium will analyze the ticket and will mark the corresponding category (“AI”, “SPR”, “NCR” or “RFW”).</p>
+<p>The initial ticket can also be marked as invalid (in the resolution property) and the state can go immediately to the closed state.
+If the ticket is valid it will start to be implemented going to the “Done” state when it has been corrected in the corresponding deliverable(s).
+At this point the resolution should be marked as “Fixed”.</p>
+<p>Afterwards the ticket should be verified if needed (in case of a problem the verification could be skipped).
+After a successful verification the ticket can be closed, according to the category of the ticket (e.g. in case of an major SPR should be closed by the CCB).</p>
+<figure class="align-center" id="id16">
+<span id="fig-ticket"></span><a class="reference internal image-reference" href="_images/lifecycle_of_a_ticket_inside_the_rtems_ticket_system.pdf"><img alt="_images/lifecycle_of_a_ticket_inside_the_rtems_ticket_system.pdf" src="_images/lifecycle_of_a_ticket_inside_the_rtems_ticket_system.pdf" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.7 </span><span class="caption-text">Lifecycle of a ticket inside the RTEMS ticket system</span><a class="headerlink" href="#id16" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>The following diagrams display the AI status in the ticket system.</p>
+<figure class="align-center" id="id17">
+<a class="reference internal image-reference" href="_images/lifecycle_of_ai_in_the_corresponding_ticket_system.pdf"><img alt="_images/lifecycle_of_ai_in_the_corresponding_ticket_system.pdf" src="_images/lifecycle_of_ai_in_the_corresponding_ticket_system.pdf" style="width: 200px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.8 </span><span class="caption-text">Life-cycle of AI in the corresponding ticket system</span><a class="headerlink" href="#id17" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>If the correct classification (SPR/NCR/etc) to the issue is unknown to the originator of the issue in the GitLab, by default, the originator shall classify the Issue with the label WAI. If the person to assign is known to the originator, he shall assign the issue to the person or, alternatively, leave it empty.</p>
+<p>The accepted changes to the documentation shall be included in a new version of the document.
+Each new version must always have the reference to the changes made in relation to its previous version listed on the change records table.</p>
+<p>It is the Edisoft Product Assurance Manager’ responsibility to assure that all changes related to pending NCR/SPR (Internal or from ESA) and RIDs are implemented, and therefore closed, before the document is approved and released to ESA.
+As evidence of this verification an RQ (Quality Report) is created.
+This is part of the PA verification activities described in the SPAP.</p>
+</section>
+</section>
+<section id="change-control-board">
+<h4><span class="section-number">5.3.1.7. </span>Change Control Board<a class="headerlink" href="#change-control-board" title="Permalink to this headline"></a></h4>
+<p>The <strong>Change Control Board (CCB)</strong> and the <strong>Non-Conformance Review Board (NRB)</strong> shall be constituted with the following members:</p>
+<ul class="simple">
+<li><p>Chairman of CCB/NRB provided by ESA</p></li>
+<li><p>Secretary of CCB/NRB provided by ESA</p></li>
+<li><p>EDISOFT</p>
+<ul>
+<li><p>Project Manager</p></li>
+<li><p>Configuration Manager</p></li>
+<li><p>Work Package Leader</p></li>
+<li><p>Product Assurance Manager</p></li>
+</ul>
+</li>
+<li><p>embedded brains</p>
+<ul>
+<li><p>Project Manager</p></li>
+<li><p>Work Package Leader</p></li>
+</ul>
+</li>
+<li><p>RTEMS Steering committee</p></li>
+<li><p>SPR/NCR originator, if applicable</p></li>
+<li><p>WP leader</p></li>
+</ul>
+<p>The designated key personnel must be defined by each entity (ESA and consortium) prior to any meeting.
+The participants of the meeting and their role must be record in the SPR/NCR disposition.</p>
+<p>The ESA Chairman will be responsible for the final disposition to all CCB/NRB decisions.</p>
+<p>The Edisoft Product Assurance Manager is responsible to verify the quality of the deliverables produced in terms of completeness and correctness.</p>
+<p>The Edisoft/embedded brains Work Package Leaders are responsible to support the verification of the deliverables quality.</p>
+<p>The Edisoft Project Manager is responsible of making the bridge between the Edisoft and ESA and clients and to define and distribute the work through the Edisoft personal.</p>
+<p>The Edisoft Configuration Manager is responsible to assure the correct record of all the items related to the CCB/NRB.</p>
+<p>The SPR/NCR process is initiated when a new SPR/NCR entry is created in the Ticket system, this can be originated by any person with access to the Ticket System.
+It is the responsibility of Edisoft/embedded brains/RTEMS Steering committee to classify the ticket as a AI/SPR/NCR/RFW.
+The Ticket system will notify through email the existence of a new SPR/NCR/RFW all required members of the CCB/CCB.</p>
+<p>The CCB/NRB meeting shall take place when all the data required with the SPR/NCR is collected and the disposition regarding the related SPR/NCR is produced and delivered to ESA.</p>
+<p>The Edisoft Project Manager shall be responsible to schedule the CCB/NRB meeting.</p>
+<p>All steps of a SPR/NCR/RFW are recorded in the Ticket system.</p>
+</section>
+<section id="support-software-change-procedures">
+<h4><span class="section-number">5.3.1.8. </span>Support Software Change Procedures<a class="headerlink" href="#support-software-change-procedures" title="Permalink to this headline"></a></h4>
+<p>Any decision to change to the Support Software used in the project shall be agreed in conjunction with ESA. The Software Configuration File will record the Support Software Changes.</p>
+</section>
+</section>
+</section>
+<section id="interface-control">
+<h2><span class="section-number">5.4. </span>Interface Control<a class="headerlink" href="#interface-control" title="Permalink to this headline"></a></h2>
+<p>The control of all of software configurable items shall be performed by the EDISOFT Configuration Manager with the assistance of the internal Git system in place for the project.
+The EDISOFT Configuration Manager is responsible to define the permissions for the external entities (i.e. access to ticket system restricted areas).</p>
+<p>The interface of RTEMS is managed in the Detailed Design Document and reported in the User Manual and Design Notes.</p>
+</section>
+<section id="supplier-control">
+<h2><span class="section-number">5.5. </span>Supplier control<a class="headerlink" href="#supplier-control" title="Permalink to this headline"></a></h2>
+<p>Throughout the project, the prime contractor will have internal telecons and emails together with all subcontractor project managers to follow the activities.</p>
+<p>The Management System outlines the process for managing subcontractors, with clearly defined contracts and statements of work leading to a well-defined Work Breakdown Structure, Project Plan, Risk Management Plan and Quality Plan in which the budgets, schedule, deliverables, risks and objectives are agreed with the subcontractor.</p>
+<p>Each subcontractor will be monitored and measured against the planned objectives and quality on a regular basis through a full communication and reporting process. The customer will be advised of subcontractor progress and issues through the project reporting process. The Project Manager of the prime contractor will be responsible for executing the Project Management Plan, which will also flow down and include the plan for subcontractor work.</p>
+<p>Task 1.2 will define the Agile Methodology to be used in the development of task 1.3 and suggestions to task 2.2 and 2.3. Depending of the methodology used, several mechanisms, like daily meetings, joint grooming and retrospective could be used to control both task 1 and 2.</p>
+</section>
+<section id="configuration-status-accounting">
+<h2><span class="section-number">5.6. </span>Configuration Status Accounting<a class="headerlink" href="#configuration-status-accounting" title="Permalink to this headline"></a></h2>
+<p>The exact status of the current project baseline may be audited and a report delivered with the issue of a new baseline.</p>
+<p>Global configuration status is documented on the Software Configuration File.</p>
+</section>
+<section id="configuration-verification">
+<h2><span class="section-number">5.7. </span>Configuration verification<a class="headerlink" href="#configuration-verification" title="Permalink to this headline"></a></h2>
+<p>The configuration verification shall be performed in every milestone and will be reported in the verification report. The activity will verify the configuration management requirements identified in the ECSS.</p>
+</section>
+<section id="audits-of-cm-system">
+<h2><span class="section-number">5.8. </span>Audits of CM system<a class="headerlink" href="#audits-of-cm-system" title="Permalink to this headline"></a></h2>
+<p>The performance of a Configuration Audit shall consist of the formal inspection / examination of the functional and / or physical characteristics of the product against its defining configuration data, information and baselines. Including the verification of:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The alignment and consistency of the configuration baseline with the product</p></li>
+<li><p>The completeness of product conformity evidence</p></li>
+<li><p>The correctness and completeness of the configuration baseline contents</p></li>
+<li><p>The alignment and correctness of Configuration Control history</p></li>
+</ul>
+</div></blockquote>
+<p>Configuration Audit activities shall be planned project events and detailed as a milestone event.</p>
+<p>For product development, qualification and production life-cycles the Functional Configuration Audit (FCA) and Physical Configuration Audit (PCA) shall be performed.</p>
+<p>The FCA shall ensure the completeness of the evidence for product conformity to requirements through a formal inspection of qualification evidence and it’s traceability to the defined functional characteristics.</p>
+<p>The FCA shall generally be performed at the end of the Qualification phase of the project life-cycle.</p>
+<p>The PCA shall provide evidence and assurance of the reproducible of the product from its defining configuration data and information.</p>
+<p>The PCA shall generally be performed prior to entering the operations  phase of the project lifecycle.</p>
+<p>Where considered necessary by the Configuration Manager a successful (deemed to be successful on completion of all identified actions) configuration audit activity shall be required prior to the establishing a configuration baseline. The successful performance of a Functional and Physical Configuration Audit is a pre-requisite to the establishment of the Product Baseline.</p>
+<p>The following document provides guidance on the performance of Configuration Audits</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>“Guide for configuration verifications and audits - RGC-305” (61566470), chapter “Functional Configuration Audit FCA” and appendix “Functional Configuration Audit FCA”.</p></li>
+<li><p>“Guide for configuration verifications and audits - RGC-305” (61566470), chapter “Physical Configuration Audit FCA” and appendix “Physical Configuration Audit FCA”.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="technical-data-management">
+<h2><span class="section-number">5.9. </span>Technical data management<a class="headerlink" href="#technical-data-management" title="Permalink to this headline"></a></h2>
+<section id="code-control">
+<h3><span class="section-number">5.9.1. </span>Code Control<a class="headerlink" href="#code-control" title="Permalink to this headline"></a></h3>
+<p>In order to provide flexibility to the developers in their day-to-day work, as well as overall formal control, a policy for library management is defined, as described in this section.</p>
+<p>These procedures are used to promote and recover CM items, and to avoid clashes between changes produced by different users.
+The capabilities provided by a configuration control tool will be used extensively in order to automate this operation as much as possible.</p>
+<p>Git is the configuration management tool used to perform all the version control of all the configurable items in the project, this include all the software libraries and documentation.</p>
+<p>The Techniques and Methods when branching, tagging and developing the CI in the project are described in the following subsections.</p>
+<section id="developing-policy">
+<h4><span class="section-number">5.9.1.1. </span>Developing Policy<a class="headerlink" href="#developing-policy" title="Permalink to this headline"></a></h4>
+<p>The development shall use the ESA GitLab repository for all deliverables, under the master branch or any other branch as the developers see fit.</p>
+<p>The RTEMS Specification Items and Qualification Tools (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-qual">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-qual</a>) contains the prototype of the RTEMS specification and tools to generate content from the specification. The repository organization is the following:</p>
+<blockquote>
+<div><ul>
+<li><p>env - contains the Python environment (created by make env)</p></li>
+<li><p>spec - contains the specification items</p></li>
+<li><p>rtemsqual - contains the rtemsqual Python package</p></li>
+<li><p>tests - contains Python unit tests</p></li>
+<li><p>external - contains Git submodules</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>rtems - contains the RTEMS sources as a Git submodule</p></li>
+<li><p>rtems-docs - contains the RTEMS documentation sources as a Git submodule</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>rtems_spec_to_x.py - a command line tool to generate content from the specification</p></li>
+</ul>
+</div></blockquote>
+<p>The RTEMS SMP Qualification (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification">https://gitrepos.estec.esa.int/external/rtems-smp-qualification</a>) contains the git repository to support all the activity, including the issues (RIDs, actions, meeting actions, SPRs and NCRs) of the project and also the deliverables (/deliverables folder).</p>
+<p>The Remote Execution Of Test Binaries (<a class="reference external" href="https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries">https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries</a>) allows for auditable remote execution of test binaries on the TEC-SWT-hosted GR712RC and GR740 boards.</p>
+<p>The Board Remote Test Executor (<a class="reference external" href="https://gitrepos.estec.esa.int/ttsiodras/BoardRemoteTestExecutor">https://gitrepos.estec.esa.int/ttsiodras/BoardRemoteTestExecutor</a>) that offers remote access to ESTEC HW boards GR712RC and GR740.</p>
+<p>The RTEMS SMP Qualification Docs (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs</a>) is a mirror of the RTEMS repository for documentation (<a class="reference external" href="https://github.com/RTEMS/rtems-docs">https://github.com/RTEMS/rtems-docs</a>) that would allow us to work locally in the project before merging with the community repository.</p>
+<p>The RTEMS SMP Qualification RTEMS (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rtems">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rtems</a>) is a mirror of the RTEMS repository for rtems (<a class="reference external" href="https://github.com/rtems/rtems)that">https://github.com/rtems/rtems)that</a> would allow us to work locally in the project before merging with the community repository.</p>
+<p>The RTEMS SMP Qualification RTEMS Source Builder (RSB) (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rsb">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rsb</a>) is a mirror of the RTEMS repository for RSB tools (<a class="reference external" href="https://github.com/RTEMS/rtems-source-builder">https://github.com/RTEMS/rtems-source-builder</a>). The RTEMS Source Builder is a tool to aid building packages from source used by the RTEMS project. It helps consolidate the details you need to build a package from source in a controlled and verifiable way.</p>
+<p>The RTEMS SMP Qualification Tools (<a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-tools">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-tools</a>) is a mirror to the RTEMS tools repository (<a class="reference external" href="https://github.com/RTEMS/rtems-tools">https://github.com/RTEMS/rtems-tools</a>). The RTEMS Tools Project is a collection of tools to help the use RTEMS.</p>
+<p>The development during the sprint stages, will create merge requests (at each sprint as needed) to the RTEMS community Git (<a class="reference external" href="https://git.rtems.org/">https://git.rtems.org/</a>) according to the community rules for merge requests. As feedback is received from the community, either the feedback is accepted and incorporated during the following sprints or is rejected and no further action will be done. Note that all possible effort shall be done to accept the feedback in order to keep the coherency of both repositories.</p>
+<p>The Qualification Toolchain shall be stored in the RTEMS community (when accepted) in the following repositories:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>source code and respective test suite are placed under the Git master branch in <a class="reference external" href="https://git.rtems.org/rtems-tools/">https://git.rtems.org/rtems-tools/</a></p></li>
+<li><p>documentation is placed under the Git master branch in <a class="reference external" href="https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs/">https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs/</a></p></li>
+</ul>
+</div></blockquote>
+<p>The Software Configuration File shall contain all detailed information about the modifications performed.</p>
+<p>The deliverable version that is delivered to ESA is placed on a unique folder where the name of the folder indicates the version of the deliverable.</p>
+<p>The ESA GitLab repository shall have the following folder structure:</p>
+<ul class="simple">
+<li><p>deliverables (will contain all deliverable items: documentation, software and others)</p>
+<ul>
+<li><p>common (Common sources for documents)</p>
+<ul>
+<li><p>bib.tex</p></li>
+<li><p>other common sources</p></li>
+</ul>
+</li>
+<li><p>SDP-000 (Software Development Plan - the name of the folder shall match the ID of the deliverable as defined in the SDP)</p>
+<ul>
+<li><p>sources (each folder contains a “sources” sub-folder with the Sphinx contents of the deliverable)</p></li>
+<li><p>pdf (each folder contains a “pdf” sub-folder with the deliverable in PDF format)</p></li>
+<li><p>…</p></li>
+</ul>
+</li>
+<li><p>SCMP-001</p>
+<ul>
+<li><p>sources</p></li>
+<li><p>pdf</p></li>
+<li><p>…</p></li>
+</ul>
+</li>
+<li><p>SPAP-002</p>
+<ul>
+<li><p>sources</p></li>
+<li><p>pdf</p></li>
+<li><p>…</p></li>
+</ul>
+</li>
+<li><p>…</p></li>
+<li><p>RTEMS-103 (Include RTEMS and RTEMS Testsuite)</p></li>
+<li><p>SFW-305 (Qualification Toolchain source code)</p></li>
+<li><p>TS-306 (Qualification Toolchain testsuite)</p></li>
+</ul>
+</li>
+</ul>
+<p>That is, the deliverables folder shall have a sub-folder for each deliverable.</p>
+<p>Note that any folder used to build the document (e.g. a “build” folder) shall not be committed to the Git repository(ies). Also, all files/folders shall not use white spaces.</p>
+</section>
+<section id="branching-policy">
+<h4><span class="section-number">5.9.1.2. </span>Branching Policy<a class="headerlink" href="#branching-policy" title="Permalink to this headline"></a></h4>
+<p>Given the small time-frame of the project, SPRs and NCRs and not envisaged to be corrected in separate branches.
+Instead, they are envisaged to be corrected inside the master branch.</p>
+</section>
+<section id="tagging-policy">
+<span id="section-tagging-policy-item"></span><h4><span class="section-number">5.9.1.3. </span>Tagging Policy<a class="headerlink" href="#tagging-policy" title="Permalink to this headline"></a></h4>
+<p>Each deliverable that is released/baselined is configured in the ESA GitLab repository with a corresponding tag following the format:</p>
+<p>TAG-DELIVERABLE-VERSION</p>
+<p>For example, the SDP version 01 would have the tag “TAG-SDP-01”.</p>
+</section>
+</section>
+<section id="media-control">
+<h3><span class="section-number">5.9.2. </span>Media Control<a class="headerlink" href="#media-control" title="Permalink to this headline"></a></h3>
+<p>All media shall be electronic stored. That is, no physical media is envisaged.</p>
+<p class="rubric">Footnotes</p>
+<dl class="footnote brackets">
+<dt class="label" id="f5"><span class="brackets">1</span><span class="fn-backref">(<a href="#id6">1</a>,<a href="#id7">2</a>)</span></dt>
+<dd><p>If non-compliant test results arise from the validation of existing SPRs, the resolution of this problem will be handled in the context of the SPR already raised</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="management.html" class="btn btn-neutral float-left" title="4. Management" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="information_documentation_management.html" class="btn btn-neutral float-right" title="6. Information/documentation management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

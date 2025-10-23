@@ -1,0 +1,1772 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>6.2. Background &mdash; RTEMS Classic API Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.3. Operations" href="operations.html" />
+    <link rel="prev" title="6.1. Introduction" href="introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="../index.html" class="icon icon-home" alt="Documentation Home"> RTEMS Classic API Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">2. Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#real-time-application-systems">2.2. Real-time Application Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#real-time-executive">2.3. Real-time Executive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#rtems-application-architecture">2.4. RTEMS Application Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#rtems-internal-architecture">2.5. RTEMS Internal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#user-customization-and-extensibility">2.6. User Customization and Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#portability">2.7. Portability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#memory-requirements">2.8. Memory Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#audience">2.9. Audience</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#conventions">2.10. Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#manual-organization">2.11. Manual Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../key_concepts.html">3. Key Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#index-0">3.2. Objects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#object-names">3.2.1. Object Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#object-ids">3.2.2. Object Ids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#local-and-global-scope">3.2.3. Local and Global Scope</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../key_concepts.html#object-id-format">3.2.3.1. Object ID Format</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#object-id-description">3.2.4. Object ID Description</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#communication-and-synchronization">3.3. Communication and Synchronization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#locking-protocols">3.4. Locking Protocols</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#priority-inversion">3.4.1. Priority Inversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#immediate-ceiling-priority-protocol-icpp">3.4.2. Immediate Ceiling Priority Protocol (ICPP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#priority-inheritance-protocol">3.4.3. Priority Inheritance Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#multiprocessor-resource-sharing-protocol-mrsp">3.4.4. Multiprocessor Resource Sharing Protocol (MrsP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../key_concepts.html#o-m-independence-preserving-protocol-omip">3.4.5. O(m) Independence-Preserving Protocol (OMIP)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#thread-queues">3.5. Thread Queues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#time">3.6. Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#timer-and-timeouts">3.7. Timer and Timeouts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../key_concepts.html#memory-management">3.8. Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rtems_data_types.html">4. RTEMS Data Types</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rtems_data_types.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rtems_data_types.html#list-of-data-types">4.2. List of Data Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#bsp-output-char-function-type">4.2.1. BSP_output_char_function_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#bsp-polling-getchar-function-type">4.2.2. BSP_polling_getchar_function_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#timer-classes">4.2.3. Timer_Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-api-configuration-table">4.2.4. rtems_api_configuration_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-asr">4.2.5. rtems_asr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-asr-entry">4.2.6. rtems_asr_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-assert-context">4.2.7. rtems_assert_context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-attribute">4.2.8. rtems_attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-device-driver">4.2.9. rtems_device_driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-device-driver-entry">4.2.10. rtems_device_driver_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-device-major-number">4.2.11. rtems_device_major_number</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-device-minor-number">4.2.12. rtems_device_minor_number</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-driver-address-table">4.2.13. rtems_driver_address_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-event-set">4.2.14. rtems_event_set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-exception-frame">4.2.15. rtems_exception_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-extensions-table">4.2.16. rtems_extensions_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-fatal-code">4.2.17. rtems_fatal_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-fatal-extension">4.2.18. rtems_fatal_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-fatal-source">4.2.19. rtems_fatal_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-id">4.2.20. rtems_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-initialization-tasks-table">4.2.21. rtems_initialization_tasks_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-attributes">4.2.22. rtems_interrupt_attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-entry">4.2.23. rtems_interrupt_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-handler">4.2.24. rtems_interrupt_handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-level">4.2.25. rtems_interrupt_level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-lock">4.2.26. rtems_interrupt_lock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-lock-context">4.2.27. rtems_interrupt_lock_context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-per-handler-routine">4.2.28. rtems_interrupt_per_handler_routine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-server-action">4.2.29. rtems_interrupt_server_action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-server-config">4.2.30. rtems_interrupt_server_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-server-control">4.2.31. rtems_interrupt_server_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-server-entry">4.2.32. rtems_interrupt_server_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-server-request">4.2.33. rtems_interrupt_server_request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interrupt-signal-variant">4.2.34. rtems_interrupt_signal_variant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-interval">4.2.35. rtems_interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-isr">4.2.36. rtems_isr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-isr-entry">4.2.37. rtems_isr_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-message-queue-config">4.2.38. rtems_message_queue_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mode">4.2.39. rtems_mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mp-packet-classes">4.2.40. rtems_mp_packet_classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-entry">4.2.41. rtems_mpci_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-get-packet-entry">4.2.42. rtems_mpci_get_packet_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-initialization-entry">4.2.43. rtems_mpci_initialization_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-receive-packet-entry">4.2.44. rtems_mpci_receive_packet_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-return-packet-entry">4.2.45. rtems_mpci_return_packet_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-send-packet-entry">4.2.46. rtems_mpci_send_packet_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-mpci-table">4.2.47. rtems_mpci_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-multiprocessing-table">4.2.48. rtems_multiprocessing_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-name">4.2.49. rtems_name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-object-api-class-information">4.2.50. rtems_object_api_class_information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-option">4.2.51. rtems_option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-packet-prefix">4.2.52. rtems_packet_prefix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-rate-monotonic-period-states">4.2.53. rtems_rate_monotonic_period_states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-rate-monotonic-period-statistics">4.2.54. rtems_rate_monotonic_period_statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-rate-monotonic-period-status">4.2.55. rtems_rate_monotonic_period_status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-regulator-attributes">4.2.56. rtems_regulator_attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-regulator-deliverer">4.2.57. rtems_regulator_deliverer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-regulator-statistics">4.2.58. rtems_regulator_statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-signal-set">4.2.59. rtems_signal_set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-stack-allocate-hook">4.2.60. rtems_stack_allocate_hook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-stack-allocate-init-hook">4.2.61. rtems_stack_allocate_init_hook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-stack-free-hook">4.2.62. rtems_stack_free_hook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-status-code">4.2.63. rtems_status_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task">4.2.64. rtems_task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-argument">4.2.65. rtems_task_argument</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-begin-extension">4.2.66. rtems_task_begin_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-config">4.2.67. rtems_task_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-create-extension">4.2.68. rtems_task_create_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-delete-extension">4.2.69. rtems_task_delete_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-entry">4.2.70. rtems_task_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-exitted-extension">4.2.71. rtems_task_exitted_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-priority">4.2.72. rtems_task_priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-restart-extension">4.2.73. rtems_task_restart_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-start-extension">4.2.74. rtems_task_start_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-switch-extension">4.2.75. rtems_task_switch_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-terminate-extension">4.2.76. rtems_task_terminate_extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-task-visitor">4.2.77. rtems_task_visitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-tcb">4.2.78. rtems_tcb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-time-of-day">4.2.79. rtems_time_of_day</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-timer-information">4.2.80. rtems_timer_information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-timer-service-routine">4.2.81. rtems_timer_service_routine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-timer-service-routine-entry">4.2.82. rtems_timer_service_routine_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtems_data_types.html#rtems-vector-number">4.2.83. rtems_vector_number</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scheduling-concepts/index.html">5. Scheduling Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scheduling-concepts/introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scheduling-concepts/background.html">5.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/background.html#scheduling-algorithms">5.2.1. Scheduling Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/background.html#priority-scheduling">5.2.2. Priority Scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/background.html#scheduling-modification-mechanisms">5.2.3. Scheduling Modification Mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../scheduling-concepts/background.html#task-priority-and-scheduling">5.2.3.1. Task Priority and Scheduling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../scheduling-concepts/background.html#preemption">5.2.3.2. Preemption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../scheduling-concepts/background.html#timeslicing">5.2.3.3. Timeslicing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../scheduling-concepts/background.html#manual-round-robin">5.2.3.4. Manual Round-Robin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/background.html#dispatching-tasks">5.2.4. Dispatching Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/background.html#task-state-transitions">5.2.5. Task State Transitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../scheduling-concepts/uniprocessor-schedulers.html">5.3. Uniprocessor Schedulers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/uniprocessor-schedulers.html#deterministic-priority-scheduler">5.3.1. Deterministic Priority Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/uniprocessor-schedulers.html#simple-priority-scheduler">5.3.2. Simple Priority Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/uniprocessor-schedulers.html#earliest-deadline-first-scheduler">5.3.3. Earliest Deadline First Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/uniprocessor-schedulers.html#constant-bandwidth-server-scheduling-cbs">5.3.4. Constant Bandwidth Server Scheduling (CBS)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../scheduling-concepts/smp-schedulers.html">5.4. SMP Schedulers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/smp-schedulers.html#earliest-deadline-first-smp-scheduler">5.4.1. Earliest Deadline First SMP Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/smp-schedulers.html#deterministic-priority-smp-scheduler">5.4.2. Deterministic Priority SMP Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/smp-schedulers.html#simple-priority-smp-scheduler">5.4.3. Simple Priority SMP Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/smp-schedulers.html#arbitrary-processor-affinity-priority-smp-scheduler">5.4.4. Arbitrary Processor Affinity Priority SMP Scheduler</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../scheduling-concepts/directives.html">5.5. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-ident">5.5.1. rtems_scheduler_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-ident-by-processor">5.5.2. rtems_scheduler_ident_by_processor()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-ident-by-processor-set">5.5.3. rtems_scheduler_ident_by_processor_set()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-get-maximum-priority">5.5.4. rtems_scheduler_get_maximum_priority()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-map-priority-to-posix">5.5.5. rtems_scheduler_map_priority_to_posix()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-map-priority-from-posix">5.5.6. rtems_scheduler_map_priority_from_posix()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-get-processor">5.5.7. rtems_scheduler_get_processor()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-get-processor-maximum">5.5.8. rtems_scheduler_get_processor_maximum()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-get-processor-set">5.5.9. rtems_scheduler_get_processor_set()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-add-processor">5.5.10. rtems_scheduler_add_processor()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scheduling-concepts/directives.html#rtems-scheduler-remove-processor">5.5.11. rtems_scheduler_remove_processor()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">6. Initialization Manager</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="introduction.html">6.1. Introduction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#initialization-tasks">6.2.1. Initialization Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-idle-task">6.2.2. The Idle Task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initialization-manager-failure">6.2.3. Initialization Manager Failure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">6.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="operations.html#initializing-rtems">6.3.1. Initializing RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations.html#global-construction">6.3.2. Global Construction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="directives.html">6.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="directives.html#rtems-initialize-executive">6.4.1. rtems_initialize_executive()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../task/index.html">7. Task Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../task/introduction.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../task/background.html">7.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-definition">7.2.1. Task Definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-control-block">7.2.2. Task Control Block</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-memory">7.2.3. Task Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-name">7.2.4. Task Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-states">7.2.5. Task States</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-priority">7.2.6. Task Priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-mode">7.2.7. Task Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#task-life-states">7.2.8. Task Life States</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#accessing-task-arguments">7.2.9. Accessing Task Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#floating-point-considerations">7.2.10. Floating Point Considerations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#building-a-task-attribute-set">7.2.11. Building a Task Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/background.html#building-a-mode-and-mask">7.2.12. Building a Mode and Mask</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../task/operations.html">7.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#creating-tasks">7.3.1. Creating Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#obtaining-task-ids">7.3.2. Obtaining Task IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#starting-and-restarting-tasks">7.3.3. Starting and Restarting Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#suspending-and-resuming-tasks">7.3.4. Suspending and Resuming Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#delaying-the-currently-executing-task">7.3.5. Delaying the Currently Executing Task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#changing-task-priority">7.3.6. Changing Task Priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#changing-task-mode">7.3.7. Changing Task Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#task-deletion">7.3.8. Task Deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#setting-affinity-to-a-single-processor">7.3.9. Setting Affinity to a Single Processor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#transition-advice-for-removed-notepads">7.3.10. Transition Advice for Removed Notepads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/operations.html#transition-advice-for-removed-task-variables">7.3.11. Transition Advice for Removed Task Variables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../task/directives.html">7.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-create">7.4.1. rtems_task_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-construct">7.4.2. rtems_task_construct()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-ident">7.4.3. rtems_task_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-self">7.4.4. rtems_task_self()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-start">7.4.5. rtems_task_start()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-restart">7.4.6. rtems_task_restart()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-delete">7.4.7. rtems_task_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-exit">7.4.8. rtems_task_exit()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-suspend">7.4.9. rtems_task_suspend()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-resume">7.4.10. rtems_task_resume()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-is-suspended">7.4.11. rtems_task_is_suspended()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-set-priority">7.4.12. rtems_task_set_priority()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-get-priority">7.4.13. rtems_task_get_priority()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-mode">7.4.14. rtems_task_mode()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-wake-after">7.4.15. rtems_task_wake_after()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-wake-when">7.4.16. rtems_task_wake_when()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-get-scheduler">7.4.17. rtems_task_get_scheduler()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-set-scheduler">7.4.18. rtems_task_set_scheduler()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-get-affinity">7.4.19. rtems_task_get_affinity()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-set-affinity">7.4.20. rtems_task_set_affinity()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-iterate">7.4.21. rtems_task_iterate()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/directives.html#rtems-task-storage-size">7.4.22. RTEMS_TASK_STORAGE_SIZE()</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../task/deprecated-directives.html">7.5. Deprecated Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../task/deprecated-directives.html#iterate-over-all-threads-iterate-over-tasks">7.5.1. ITERATE_OVER_ALL_THREADS - Iterate Over Tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../task/removed-directives.html">7.6. Removed Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../task/removed-directives.html#task-get-note-get-task-notepad-entry">7.6.1. TASK_GET_NOTE - Get task notepad entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/removed-directives.html#task-set-note-set-task-notepad-entry">7.6.2. TASK_SET_NOTE - Set task notepad entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/removed-directives.html#task-variable-add-associate-per-task-variable">7.6.3. TASK_VARIABLE_ADD - Associate per task variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/removed-directives.html#task-variable-get-obtain-value-of-a-per-task-variable">7.6.4. TASK_VARIABLE_GET - Obtain value of a per task variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../task/removed-directives.html#task-variable-delete-remove-per-task-variable">7.6.5. TASK_VARIABLE_DELETE - Remove per task variable</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../interrupt/index.html">8. Interrupt Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../interrupt/introduction.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interrupt/background.html">8.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/background.html#processing-an-interrupt">8.2.1. Processing an Interrupt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/background.html#rtems-interrupt-levels">8.2.2. RTEMS Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/background.html#disabling-of-interrupts-by-rtems">8.2.3. Disabling of Interrupts by RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../interrupt/operations.html">8.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/operations.html#establishing-an-isr">8.3.1. Establishing an ISR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/operations.html#directives-allowed-from-an-isr">8.3.2. Directives Allowed from an ISR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../interrupt/directives.html">8.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-catch">8.4.1. rtems_interrupt_catch()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-disable">8.4.2. rtems_interrupt_disable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-enable">8.4.3. rtems_interrupt_enable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-flash">8.4.4. rtems_interrupt_flash()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-local-disable">8.4.5. rtems_interrupt_local_disable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-local-enable">8.4.6. rtems_interrupt_local_enable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-is-in-progress">8.4.7. rtems_interrupt_is_in_progress()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-initialize">8.4.8. rtems_interrupt_lock_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-destroy">8.4.9. rtems_interrupt_lock_destroy()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-acquire">8.4.10. rtems_interrupt_lock_acquire()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-release">8.4.11. rtems_interrupt_lock_release()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-acquire-isr">8.4.12. rtems_interrupt_lock_acquire_isr()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-release-isr">8.4.13. rtems_interrupt_lock_release_isr()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-interrupt-disable">8.4.14. rtems_interrupt_lock_interrupt_disable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-declare">8.4.15. RTEMS_INTERRUPT_LOCK_DECLARE()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-define">8.4.16. RTEMS_INTERRUPT_LOCK_DEFINE()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-initializer">8.4.17. RTEMS_INTERRUPT_LOCK_INITIALIZER()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-member">8.4.18. RTEMS_INTERRUPT_LOCK_MEMBER()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-lock-reference">8.4.19. RTEMS_INTERRUPT_LOCK_REFERENCE()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-entry-initializer">8.4.20. RTEMS_INTERRUPT_ENTRY_INITIALIZER()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-entry-initialize">8.4.21. rtems_interrupt_entry_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-entry-install">8.4.22. rtems_interrupt_entry_install()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-entry-remove">8.4.23. rtems_interrupt_entry_remove()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-handler-install">8.4.24. rtems_interrupt_handler_install()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-handler-remove">8.4.25. rtems_interrupt_handler_remove()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-vector-is-enabled">8.4.26. rtems_interrupt_vector_is_enabled()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-vector-enable">8.4.27. rtems_interrupt_vector_enable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-vector-disable">8.4.28. rtems_interrupt_vector_disable()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-is-pending">8.4.29. rtems_interrupt_is_pending()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-raise">8.4.30. rtems_interrupt_raise()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-raise-on">8.4.31. rtems_interrupt_raise_on()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-clear">8.4.32. rtems_interrupt_clear()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-get-affinity">8.4.33. rtems_interrupt_get_affinity()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-set-affinity">8.4.34. rtems_interrupt_set_affinity()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-get-attributes">8.4.35. rtems_interrupt_get_attributes()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-handler-iterate">8.4.36. rtems_interrupt_handler_iterate()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-initialize">8.4.37. rtems_interrupt_server_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-create">8.4.38. rtems_interrupt_server_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-handler-install">8.4.39. rtems_interrupt_server_handler_install()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-handler-remove">8.4.40. rtems_interrupt_server_handler_remove()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-set-affinity">8.4.41. rtems_interrupt_server_set_affinity()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-delete">8.4.42. rtems_interrupt_server_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-suspend">8.4.43. rtems_interrupt_server_suspend()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-resume">8.4.44. rtems_interrupt_server_resume()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-move">8.4.45. rtems_interrupt_server_move()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-handler-iterate">8.4.46. rtems_interrupt_server_handler_iterate()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-entry-initialize">8.4.47. rtems_interrupt_server_entry_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-action-prepend">8.4.48. rtems_interrupt_server_action_prepend()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-entry-destroy">8.4.49. rtems_interrupt_server_entry_destroy()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-entry-submit">8.4.50. rtems_interrupt_server_entry_submit()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-entry-move">8.4.51. rtems_interrupt_server_entry_move()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-request-initialize">8.4.52. rtems_interrupt_server_request_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-request-set-vector">8.4.53. rtems_interrupt_server_request_set_vector()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-request-destroy">8.4.54. rtems_interrupt_server_request_destroy()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interrupt/directives.html#rtems-interrupt-server-request-submit">8.4.55. rtems_interrupt_server_request_submit()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../clock/index.html">9. Clock Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../clock/introduction.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../clock/background.html">9.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../clock/background.html#required-support">9.2.1. Required Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/background.html#time-and-date-data-structures">9.2.2. Time and Date Data Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/background.html#clock-tick-and-timeslicing">9.2.3. Clock Tick and Timeslicing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/background.html#delays">9.2.4. Delays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/background.html#timeouts">9.2.5. Timeouts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../clock/operations.html">9.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../clock/operations.html#announcing-a-tick">9.3.1. Announcing a Tick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/operations.html#setting-the-time">9.3.2. Setting the Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/operations.html#obtaining-the-time">9.3.3. Obtaining the Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/operations.html#transition-advice-for-the-removed-rtems-clock-get">9.3.4. Transition Advice for the Removed rtems_clock_get()</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../clock/directives.html">9.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-set">9.4.1. rtems_clock_set()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-tod">9.4.2. rtems_clock_get_tod()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-tod-timeval">9.4.3. rtems_clock_get_tod_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime">9.4.4. rtems_clock_get_realtime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime-bintime">9.4.5. rtems_clock_get_realtime_bintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime-timeval">9.4.6. rtems_clock_get_realtime_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime-coarse">9.4.7. rtems_clock_get_realtime_coarse()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime-coarse-bintime">9.4.8. rtems_clock_get_realtime_coarse_bintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-realtime-coarse-timeval">9.4.9. rtems_clock_get_realtime_coarse_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic">9.4.10. rtems_clock_get_monotonic()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-bintime">9.4.11. rtems_clock_get_monotonic_bintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-sbintime">9.4.12. rtems_clock_get_monotonic_sbintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-timeval">9.4.13. rtems_clock_get_monotonic_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-coarse">9.4.14. rtems_clock_get_monotonic_coarse()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-coarse-bintime">9.4.15. rtems_clock_get_monotonic_coarse_bintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-monotonic-coarse-timeval">9.4.16. rtems_clock_get_monotonic_coarse_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-boot-time">9.4.17. rtems_clock_get_boot_time()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-boot-time-bintime">9.4.18. rtems_clock_get_boot_time_bintime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-boot-time-timeval">9.4.19. rtems_clock_get_boot_time_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-seconds-since-epoch">9.4.20. rtems_clock_get_seconds_since_epoch()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-ticks-per-second">9.4.21. rtems_clock_get_ticks_per_second()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-ticks-since-boot">9.4.22. rtems_clock_get_ticks_since_boot()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-uptime">9.4.23. rtems_clock_get_uptime()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-uptime-timeval">9.4.24. rtems_clock_get_uptime_timeval()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-uptime-seconds">9.4.25. rtems_clock_get_uptime_seconds()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-get-uptime-nanoseconds">9.4.26. rtems_clock_get_uptime_nanoseconds()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-tick-later">9.4.27. rtems_clock_tick_later()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-tick-later-usec">9.4.28. rtems_clock_tick_later_usec()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../clock/directives.html#rtems-clock-tick-before">9.4.29. rtems_clock_tick_before()</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../clock/removed-directives.html">9.5. Removed Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../clock/removed-directives.html#clock-get-get-date-and-time-information">9.5.1. CLOCK_GET - Get date and time information</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../timer/index.html">10. Timer Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../timer/introduction.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../timer/background.html">10.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timer/background.html#required-support">10.2.1. Required Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/background.html#timers">10.2.2. Timers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/background.html#timer-server">10.2.3. Timer Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/background.html#timer-service-routines">10.2.4. Timer Service Routines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../timer/operations.html">10.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#creating-a-timer">10.3.1. Creating a Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#obtaining-timer-ids">10.3.2. Obtaining Timer IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#initiating-an-interval-timer">10.3.3. Initiating an Interval Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#initiating-a-time-of-day-timer">10.3.4. Initiating a Time of Day Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#canceling-a-timer">10.3.5. Canceling a Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#resetting-a-timer">10.3.6. Resetting a Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#initiating-the-timer-server">10.3.7. Initiating the Timer Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/operations.html#deleting-a-timer">10.3.8. Deleting a Timer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../timer/directives.html">10.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-create">10.4.1. rtems_timer_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-ident">10.4.2. rtems_timer_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-cancel">10.4.3. rtems_timer_cancel()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-delete">10.4.4. rtems_timer_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-fire-after">10.4.5. rtems_timer_fire_after()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-fire-when">10.4.6. rtems_timer_fire_when()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-initiate-server">10.4.7. rtems_timer_initiate_server()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-server-fire-after">10.4.8. rtems_timer_server_fire_after()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-server-fire-when">10.4.9. rtems_timer_server_fire_when()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-reset">10.4.10. rtems_timer_reset()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timer/directives.html#rtems-timer-get-information">10.4.11. rtems_timer_get_information()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rate-monotonic/index.html">11. Rate Monotonic Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rate-monotonic/introduction.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rate-monotonic/background.html">11.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/background.html#rate-monotonic-manager-required-support">11.2.1. Rate Monotonic Manager Required Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/background.html#period-statistics">11.2.2. Period Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/background.html#periodicity-definitions">11.2.3. Periodicity Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/background.html#rate-monotonic-scheduling-algorithm">11.2.4. Rate Monotonic Scheduling Algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/background.html#schedulability-analysis">11.2.5. Schedulability Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#assumptions">11.2.5.1. Assumptions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#processor-utilization-rule">11.2.5.2. Processor Utilization Rule</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#processor-utilization-rule-example">11.2.5.3. Processor Utilization Rule Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#first-deadline-rule">11.2.5.4. First Deadline Rule</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#first-deadline-rule-example">11.2.5.5. First Deadline Rule Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rate-monotonic/background.html#relaxation-of-assumptions">11.2.5.6. Relaxation of Assumptions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../rate-monotonic/operations.html">11.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#creating-a-rate-monotonic-period">11.3.1. Creating a Rate Monotonic Period</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#manipulating-a-period">11.3.2. Manipulating a Period</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#obtaining-the-status-of-a-period">11.3.3. Obtaining the Status of a Period</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#canceling-a-period">11.3.4. Canceling a Period</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#deleting-a-rate-monotonic-period">11.3.5. Deleting a Rate Monotonic Period</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#examples">11.3.6. Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#simple-periodic-task">11.3.7. Simple Periodic Task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/operations.html#task-with-multiple-periods">11.3.8. Task with Multiple Periods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../rate-monotonic/directives.html">11.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-create">11.4.1. rtems_rate_monotonic_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-ident">11.4.2. rtems_rate_monotonic_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-cancel">11.4.3. rtems_rate_monotonic_cancel()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-delete">11.4.4. rtems_rate_monotonic_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-period">11.4.5. rtems_rate_monotonic_period()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-get-status">11.4.6. rtems_rate_monotonic_get_status()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-get-statistics">11.4.7. rtems_rate_monotonic_get_statistics()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-reset-statistics">11.4.8. rtems_rate_monotonic_reset_statistics()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-reset-all-statistics">11.4.9. rtems_rate_monotonic_reset_all_statistics()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-report-statistics">11.4.10. rtems_rate_monotonic_report_statistics()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rate-monotonic/directives.html#rtems-rate-monotonic-report-statistics-with-plugin">11.4.11. rtems_rate_monotonic_report_statistics_with_plugin()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../semaphore/index.html">12. Semaphore Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../semaphore/introduction.html">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../semaphore/background.html">12.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#nested-resource-access">12.2.1. Nested Resource Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#priority-inheritance">12.2.2. Priority Inheritance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#priority-ceiling">12.2.3. Priority Ceiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#multiprocessor-resource-sharing-protocol">12.2.4. Multiprocessor Resource Sharing Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#building-a-semaphore-attribute-set">12.2.5. Building a Semaphore Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/background.html#building-a-semaphore-obtain-option-set">12.2.6. Building a SEMAPHORE_OBTAIN Option Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../semaphore/operations.html">12.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/operations.html#creating-a-semaphore">12.3.1. Creating a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/operations.html#obtaining-semaphore-ids">12.3.2. Obtaining Semaphore IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/operations.html#acquiring-a-semaphore">12.3.3. Acquiring a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/operations.html#releasing-a-semaphore">12.3.4. Releasing a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/operations.html#deleting-a-semaphore">12.3.5. Deleting a Semaphore</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../semaphore/directives.html">12.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-create">12.4.1. rtems_semaphore_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-ident">12.4.2. rtems_semaphore_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-delete">12.4.3. rtems_semaphore_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-obtain">12.4.4. rtems_semaphore_obtain()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-release">12.4.5. rtems_semaphore_release()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-flush">12.4.6. rtems_semaphore_flush()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../semaphore/directives.html#rtems-semaphore-set-priority">12.4.7. rtems_semaphore_set_priority()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../barrier/index.html">13. Barrier Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../barrier/introduction.html">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../barrier/background.html">13.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/background.html#automatic-versus-manual-barriers">13.2.1. Automatic Versus Manual Barriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/background.html#building-a-barrier-attribute-set">13.2.2. Building a Barrier Attribute Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../barrier/directives.html">13.3. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/directives.html#rtems-barrier-create">13.3.1. rtems_barrier_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/directives.html#rtems-barrier-ident">13.3.2. rtems_barrier_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/directives.html#rtems-barrier-delete">13.3.3. rtems_barrier_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/directives.html#rtems-barrier-wait">13.3.4. rtems_barrier_wait()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../barrier/directives.html#rtems-barrier-release">13.3.5. rtems_barrier_release()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../message/index.html">14. Message Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../message/introduction.html">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../message/background.html">14.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../message/background.html#messages">14.2.1. Messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/background.html#message-queues">14.2.2. Message Queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/background.html#building-a-message-queue-attribute-set">14.2.3. Building a Message Queue Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/background.html#building-a-message-queue-receive-option-set">14.2.4. Building a MESSAGE_QUEUE_RECEIVE Option Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../message/operations.html">14.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#creating-a-message-queue">14.3.1. Creating a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#obtaining-message-queue-ids">14.3.2. Obtaining Message Queue IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#receiving-a-message">14.3.3. Receiving a Message</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#sending-a-message">14.3.4. Sending a Message</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#broadcasting-a-message">14.3.5. Broadcasting a Message</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/operations.html#deleting-a-message-queue">14.3.6. Deleting a Message Queue</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../message/directives.html">14.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-create">14.4.1. rtems_message_queue_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-construct">14.4.2. rtems_message_queue_construct()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-ident">14.4.3. rtems_message_queue_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-delete">14.4.4. rtems_message_queue_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-send">14.4.5. rtems_message_queue_send()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-urgent">14.4.6. rtems_message_queue_urgent()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-broadcast">14.4.7. rtems_message_queue_broadcast()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-receive">14.4.8. rtems_message_queue_receive()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-get-number-pending">14.4.9. rtems_message_queue_get_number_pending()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-flush">14.4.10. rtems_message_queue_flush()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../message/directives.html#rtems-message-queue-buffer">14.4.11. RTEMS_MESSAGE_QUEUE_BUFFER()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../event/index.html">15. Event Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../event/introduction.html">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../event/background.html">15.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../event/background.html#event-sets">15.2.1. Event Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/background.html#building-an-event-set-or-condition">15.2.2. Building an Event Set or Condition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/background.html#building-an-event-receive-option-set">15.2.3. Building an EVENT_RECEIVE Option Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../event/operations.html">15.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../event/operations.html#sending-an-event-set">15.3.1. Sending an Event Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/operations.html#receiving-an-event-set">15.3.2. Receiving an Event Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/operations.html#determining-the-pending-event-set">15.3.3. Determining the Pending Event Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/operations.html#receiving-all-pending-events">15.3.4. Receiving all Pending Events</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../event/directives.html">15.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../event/directives.html#rtems-event-send">15.4.1. rtems_event_send()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../event/directives.html#rtems-event-receive">15.4.2. rtems_event_receive()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../signal/index.html">16. Signal Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../signal/introduction.html">16.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal/background.html">16.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../signal/background.html#signal-manager-definitions">16.2.1. Signal Manager Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/background.html#a-comparison-of-asrs-and-isrs">16.2.2. A Comparison of ASRs and ISRs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/background.html#building-a-signal-set">16.2.3. Building a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/background.html#building-an-asr-mode">16.2.4. Building an ASR Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../signal/operations.html">16.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../signal/operations.html#establishing-an-asr">16.3.1. Establishing an ASR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/operations.html#sending-a-signal-set">16.3.2. Sending a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/operations.html#processing-an-asr">16.3.3. Processing an ASR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../signal/directives.html">16.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../signal/directives.html#rtems-signal-catch">16.4.1. rtems_signal_catch()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal/directives.html#rtems-signal-send">16.4.2. rtems_signal_send()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../partition/index.html">17. Partition Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../partition/introduction.html">17.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partition/background.html">17.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../partition/background.html#partition-manager-definitions">17.2.1. Partition Manager Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/background.html#building-a-partition-attribute-set">17.2.2. Building a Partition Attribute Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../partition/operations.html">17.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../partition/operations.html#creating-a-partition">17.3.1. Creating a Partition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/operations.html#obtaining-partition-ids">17.3.2. Obtaining Partition IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/operations.html#acquiring-a-buffer">17.3.3. Acquiring a Buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/operations.html#releasing-a-buffer">17.3.4. Releasing a Buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/operations.html#deleting-a-partition">17.3.5. Deleting a Partition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../partition/directives.html">17.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../partition/directives.html#rtems-partition-create">17.4.1. rtems_partition_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/directives.html#rtems-partition-ident">17.4.2. rtems_partition_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/directives.html#rtems-partition-delete">17.4.3. rtems_partition_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/directives.html#rtems-partition-get-buffer">17.4.4. rtems_partition_get_buffer()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../partition/directives.html#rtems-partition-return-buffer">17.4.5. rtems_partition_return_buffer()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../region/index.html">18. Region Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../region/introduction.html">18.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../region/background.html">18.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../region/background.html#region-manager-definitions">18.2.1. Region Manager Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/background.html#building-an-attribute-set">18.2.2. Building an Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/background.html#building-an-option-set">18.2.3. Building an Option Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../region/operations.html">18.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#creating-a-region">18.3.1. Creating a Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#obtaining-region-ids">18.3.2. Obtaining Region IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#adding-memory-to-a-region">18.3.3. Adding Memory to a Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#acquiring-a-segment">18.3.4. Acquiring a Segment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#releasing-a-segment">18.3.5. Releasing a Segment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#obtaining-the-size-of-a-segment">18.3.6. Obtaining the Size of a Segment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#changing-the-size-of-a-segment">18.3.7. Changing the Size of a Segment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/operations.html#deleting-a-region">18.3.8. Deleting a Region</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../region/directives.html">18.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-create">18.4.1. rtems_region_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-ident">18.4.2. rtems_region_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-delete">18.4.3. rtems_region_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-extend">18.4.4. rtems_region_extend()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-get-segment">18.4.5. rtems_region_get_segment()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-return-segment">18.4.6. rtems_region_return_segment()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-resize-segment">18.4.7. rtems_region_resize_segment()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-get-information">18.4.8. rtems_region_get_information()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-get-free-information">18.4.9. rtems_region_get_free_information()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../region/directives.html#rtems-region-get-segment-size">18.4.10. rtems_region_get_segment_size()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dual-ported-memory/index.html">19. Dual-Ported Memory Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dual-ported-memory/introduction.html">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dual-ported-memory/background.html">19.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dual-ported-memory/operations.html">19.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/operations.html#creating-a-port">19.3.1. Creating a Port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/operations.html#obtaining-port-ids">19.3.2. Obtaining Port IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/operations.html#converting-an-address">19.3.3. Converting an Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/operations.html#deleting-a-dpma-port">19.3.4. Deleting a DPMA Port</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dual-ported-memory/directives.html">19.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/directives.html#rtems-port-create">19.4.1. rtems_port_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/directives.html#rtems-port-ident">19.4.2. rtems_port_ident()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/directives.html#rtems-port-delete">19.4.3. rtems_port_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/directives.html#rtems-port-external-to-internal">19.4.4. rtems_port_external_to_internal()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dual-ported-memory/directives.html#rtems-port-internal-to-external">19.4.5. rtems_port_internal_to_external()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io/index.html">20. I/O Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../io/introduction.html">20.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io/background.html">20.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#device-driver-table">20.2.1. Device Driver Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#major-and-minor-device-numbers">20.2.2. Major and Minor Device Numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#device-names">20.2.3. Device Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#device-driver-environment">20.2.4. Device Driver Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#runtime-driver-registration">20.2.5. Runtime Driver Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#device-driver-interface">20.2.6. Device Driver Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/background.html#device-driver-initialization">20.2.7. Device Driver Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../io/operations.html">20.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../io/operations.html#register-and-lookup-name">20.3.1. Register and Lookup Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/operations.html#accessing-an-device-driver">20.3.2. Accessing an Device Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../io/directives.html">20.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-register-driver">20.4.1. rtems_io_register_driver()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-unregister-driver">20.4.2. rtems_io_unregister_driver()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-initialize">20.4.3. rtems_io_initialize()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-register-name">20.4.4. rtems_io_register_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-open">20.4.5. rtems_io_open()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-close">20.4.6. rtems_io_close()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-read">20.4.7. rtems_io_read()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-write">20.4.8. rtems_io_write()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../io/directives.html#rtems-io-control">20.4.9. rtems_io_control()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-character-io/index.html">21. Kernel Character I/O Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../kernel-character-io/introduction.html">21.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kernel-character-io/directives.html">21.2. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#rtems-putc">21.2.1. rtems_putc()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#rtems-put-char">21.2.2. rtems_put_char()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#putk">21.2.3. putk()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#printk">21.2.4. printk()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#vprintk">21.2.5. vprintk()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#rtems-printk-printer">21.2.6. rtems_printk_printer()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kernel-character-io/directives.html#getchark">21.2.7. getchark()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cache/index.html">22. Cache Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cache/introduction.html">22.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cache/directives.html">22.2. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-flush-multiple-data-lines">22.2.1. rtems_cache_flush_multiple_data_lines()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-invalidate-multiple-data-lines">22.2.2. rtems_cache_invalidate_multiple_data_lines()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-invalidate-multiple-instruction-lines">22.2.3. rtems_cache_invalidate_multiple_instruction_lines()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-instruction-sync-after-code-change">22.2.4. rtems_cache_instruction_sync_after_code_change()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-get-maximal-line-size">22.2.5. rtems_cache_get_maximal_line_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-get-data-line-size">22.2.6. rtems_cache_get_data_line_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-get-instruction-line-size">22.2.7. rtems_cache_get_instruction_line_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-get-data-cache-size">22.2.8. rtems_cache_get_data_cache_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-get-instruction-cache-size">22.2.9. rtems_cache_get_instruction_cache_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-flush-entire-data">22.2.10. rtems_cache_flush_entire_data()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-invalidate-entire-data">22.2.11. rtems_cache_invalidate_entire_data()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-invalidate-entire-instruction">22.2.12. rtems_cache_invalidate_entire_instruction()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-enable-data">22.2.13. rtems_cache_enable_data()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-disable-data">22.2.14. rtems_cache_disable_data()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-enable-instruction">22.2.15. rtems_cache_enable_instruction()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-disable-instruction">22.2.16. rtems_cache_disable_instruction()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cache/directives.html#rtems-cache-aligned-malloc">22.2.17. rtems_cache_aligned_malloc()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../fatal-error/index.html">23. Fatal Error Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fatal-error/introduction.html">23.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fatal-error/background.html">23.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/background.html#overview">23.2.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/background.html#fatal-sources">23.2.2. Fatal Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/background.html#internal-error-codes">23.2.3. Internal Error Codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fatal-error/operations.html">23.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/operations.html#announcing-a-fatal-error">23.3.1. Announcing a Fatal Error</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../fatal-error/directives.html">23.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-fatal">23.4.1. rtems_fatal()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-panic">23.4.2. rtems_panic()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-shutdown-executive">23.4.3. rtems_shutdown_executive()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-exception-frame-print">23.4.4. rtems_exception_frame_print()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-fatal-source-text">23.4.5. rtems_fatal_source_text()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-internal-error-text">23.4.6. rtems_internal_error_text()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fatal-error/directives.html#rtems-fatal-error-occurred">23.4.7. rtems_fatal_error_occurred()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../board_support_packages.html">24. Board Support Packages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../board_support_packages.html#introduction">24.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../board_support_packages.html#reset-and-initialization">24.2. Reset and Initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#interrupt-stack-requirements">24.2.1. Interrupt Stack Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#processors-with-a-separate-interrupt-stack">24.2.2. Processors with a Separate Interrupt Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#processors-without-a-separate-interrupt-stack">24.2.3. Processors Without a Separate Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../board_support_packages.html#device-drivers">24.3. Device Drivers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#clock-tick-device-driver">24.3.1. Clock Tick Device Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../board_support_packages.html#user-extensions">24.4. User Extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../board_support_packages.html#multiprocessor-communications-interface-mpci">24.5. Multiprocessor Communications Interface (MPCI)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#tightly-coupled-systems">24.5.1. Tightly-Coupled Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#loosely-coupled-systems">24.5.2. Loosely-Coupled Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#systems-with-mixed-coupling">24.5.3. Systems with Mixed Coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../board_support_packages.html#heterogeneous-systems">24.5.4. Heterogeneous Systems</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../user-extensions/index.html">25. User Extensions Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-extensions/introduction.html">25.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-extensions/background.html">25.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#extension-sets">25.2.1. Extension Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#tcb-extension-area">25.2.2. TCB Extension Area</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#order-of-invocation">25.2.3. Order of Invocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-create-extension">25.2.4. Thread Create Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-start-extension">25.2.5. Thread Start Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-restart-extension">25.2.6. Thread Restart Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-switch-extension">25.2.7. Thread Switch Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-begin-extension">25.2.8. Thread Begin Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-exitted-extension">25.2.9. Thread Exitted Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-termination-extension">25.2.10. Thread Termination Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#thread-delete-extension">25.2.11. Thread Delete Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/background.html#fatal-error-extension">25.2.12. Fatal Error Extension</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user-extensions/directives.html">25.3. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/directives.html#rtems-extension-create">25.3.1. rtems_extension_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/directives.html#rtems-extension-delete">25.3.2. rtems_extension_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user-extensions/directives.html#rtems-extension-ident">25.3.3. rtems_extension_ident()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../config/index.html">26. Configuring a System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../config/introduction.html">26.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/intro.html">26.2. Default Value Selection Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/intro.html#sizing-the-rtems-workspace">26.3. Sizing the RTEMS Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/intro.html#potential-issues-with-rtems-workspace-size-estimation">26.4. Potential Issues with RTEMS Workspace Size Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/intro.html#configuration-example">26.5. Configuration Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/intro.html#unlimited-objects">26.6. Unlimited Objects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/intro.html#unlimited-objects-by-class">26.6.1. Unlimited Objects by Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/intro.html#unlimited-objects-by-default">26.6.2. Unlimited Objects by Default</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/general.html">26.7. General System Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-dirty-memory">26.7.1. CONFIGURE_DIRTY_MEMORY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-disable-bsp-settings">26.7.2. CONFIGURE_DISABLE_BSP_SETTINGS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-disable-newlib-reentrancy">26.7.3. CONFIGURE_DISABLE_NEWLIB_REENTRANCY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-executive-ram-size">26.7.4. CONFIGURE_EXECUTIVE_RAM_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-extra-task-stacks">26.7.5. CONFIGURE_EXTRA_TASK_STACKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-init">26.7.6. CONFIGURE_INIT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-initial-extensions">26.7.7. CONFIGURE_INITIAL_EXTENSIONS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-interrupt-stack-size">26.7.8. CONFIGURE_INTERRUPT_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-malloc-dirty">26.7.9. CONFIGURE_MALLOC_DIRTY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-maximum-file-descriptors">26.7.10. CONFIGURE_MAXIMUM_FILE_DESCRIPTORS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-maximum-processors">26.7.11. CONFIGURE_MAXIMUM_PROCESSORS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-maximum-thread-local-storage-size">26.7.12. CONFIGURE_MAXIMUM_THREAD_LOCAL_STORAGE_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-maximum-thread-name-size">26.7.13. CONFIGURE_MAXIMUM_THREAD_NAME_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-memory-overhead">26.7.14. CONFIGURE_MEMORY_OVERHEAD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-message-buffer-memory">26.7.15. CONFIGURE_MESSAGE_BUFFER_MEMORY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-microseconds-per-tick">26.7.16. CONFIGURE_MICROSECONDS_PER_TICK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-minimum-task-stack-size">26.7.17. CONFIGURE_MINIMUM_TASK_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-stack-checker-enabled">26.7.18. CONFIGURE_STACK_CHECKER_ENABLED</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-ticks-per-timeslice">26.7.19. CONFIGURE_TICKS_PER_TIMESLICE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-unified-work-areas">26.7.20. CONFIGURE_UNIFIED_WORK_AREAS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-unlimited-allocation-size">26.7.21. CONFIGURE_UNLIMITED_ALLOCATION_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-unlimited-objects">26.7.22. CONFIGURE_UNLIMITED_OBJECTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-verbose-system-initialization">26.7.23. CONFIGURE_VERBOSE_SYSTEM_INITIALIZATION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/general.html#configure-zero-workspace-automatically">26.7.24. CONFIGURE_ZERO_WORKSPACE_AUTOMATICALLY</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/device-driver.html">26.8. Device Driver Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-does-not-need-clock-driver">26.8.1. CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-extra-drivers">26.8.2. CONFIGURE_APPLICATION_EXTRA_DRIVERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-ata-driver">26.8.3. CONFIGURE_APPLICATION_NEEDS_ATA_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-clock-driver">26.8.4. CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-console-driver">26.8.5. CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-frame-buffer-driver">26.8.6. CONFIGURE_APPLICATION_NEEDS_FRAME_BUFFER_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-ide-driver">26.8.7. CONFIGURE_APPLICATION_NEEDS_IDE_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-null-driver">26.8.8. CONFIGURE_APPLICATION_NEEDS_NULL_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-rtc-driver">26.8.9. CONFIGURE_APPLICATION_NEEDS_RTC_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-simple-console-driver">26.8.10. CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-simple-task-console-driver">26.8.11. CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-stub-driver">26.8.12. CONFIGURE_APPLICATION_NEEDS_STUB_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-timer-driver">26.8.13. CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-watchdog-driver">26.8.14. CONFIGURE_APPLICATION_NEEDS_WATCHDOG_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-needs-zero-driver">26.8.15. CONFIGURE_APPLICATION_NEEDS_ZERO_DRIVER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-application-prerequisite-drivers">26.8.16. CONFIGURE_APPLICATION_PREREQUISITE_DRIVERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-ata-driver-task-priority">26.8.17. CONFIGURE_ATA_DRIVER_TASK_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-exception-to-signal-mapping">26.8.18. CONFIGURE_EXCEPTION_TO_SIGNAL_MAPPING</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/device-driver.html#configure-maximum-drivers">26.8.19. CONFIGURE_MAXIMUM_DRIVERS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/classic-api.html">26.9. Classic API Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-barriers">26.9.1. CONFIGURE_MAXIMUM_BARRIERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-message-queues">26.9.2. CONFIGURE_MAXIMUM_MESSAGE_QUEUES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-partitions">26.9.3. CONFIGURE_MAXIMUM_PARTITIONS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-periods">26.9.4. CONFIGURE_MAXIMUM_PERIODS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-ports">26.9.5. CONFIGURE_MAXIMUM_PORTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-regions">26.9.6. CONFIGURE_MAXIMUM_REGIONS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-semaphores">26.9.7. CONFIGURE_MAXIMUM_SEMAPHORES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-tasks">26.9.8. CONFIGURE_MAXIMUM_TASKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-timers">26.9.9. CONFIGURE_MAXIMUM_TIMERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-maximum-user-extensions">26.9.10. CONFIGURE_MAXIMUM_USER_EXTENSIONS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-api.html#configure-minimum-tasks-with-user-provided-storage">26.9.11. CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/classic-init-task.html">26.10. Classic API Initialization Task Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-arguments">26.10.1. CONFIGURE_INIT_TASK_ARGUMENTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-attributes">26.10.2. CONFIGURE_INIT_TASK_ATTRIBUTES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-construct-storage-size">26.10.3. CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-entry-point">26.10.4. CONFIGURE_INIT_TASK_ENTRY_POINT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-initial-modes">26.10.5. CONFIGURE_INIT_TASK_INITIAL_MODES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-name">26.10.6. CONFIGURE_INIT_TASK_NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-priority">26.10.7. CONFIGURE_INIT_TASK_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-init-task-stack-size">26.10.8. CONFIGURE_INIT_TASK_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/classic-init-task.html#configure-rtems-init-tasks-table">26.10.9. CONFIGURE_RTEMS_INIT_TASKS_TABLE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/posix-api.html">26.11. POSIX API Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-keys">26.11.1. CONFIGURE_MAXIMUM_POSIX_KEYS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-key-value-pairs">26.11.2. CONFIGURE_MAXIMUM_POSIX_KEY_VALUE_PAIRS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-message-queues">26.11.3. CONFIGURE_MAXIMUM_POSIX_MESSAGE_QUEUES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-queued-signals">26.11.4. CONFIGURE_MAXIMUM_POSIX_QUEUED_SIGNALS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-semaphores">26.11.5. CONFIGURE_MAXIMUM_POSIX_SEMAPHORES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-shms">26.11.6. CONFIGURE_MAXIMUM_POSIX_SHMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-threads">26.11.7. CONFIGURE_MAXIMUM_POSIX_THREADS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-maximum-posix-timers">26.11.8. CONFIGURE_MAXIMUM_POSIX_TIMERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-api.html#configure-minimum-posix-thread-stack-size">26.11.9. CONFIGURE_MINIMUM_POSIX_THREAD_STACK_SIZE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/posix-init-thread.html">26.12. POSIX Initialization Thread Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-init-thread.html#configure-posix-init-thread-entry-point">26.12.1. CONFIGURE_POSIX_INIT_THREAD_ENTRY_POINT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-init-thread.html#configure-posix-init-thread-stack-size">26.12.2. CONFIGURE_POSIX_INIT_THREAD_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/posix-init-thread.html#configure-posix-init-thread-table">26.12.3. CONFIGURE_POSIX_INIT_THREAD_TABLE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/event-record.html">26.13. Event Recording Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/event-record.html#configure-record-extensions-enabled">26.13.1. CONFIGURE_RECORD_EXTENSIONS_ENABLED</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/event-record.html#configure-record-fatal-dump-base64">26.13.2. CONFIGURE_RECORD_FATAL_DUMP_BASE64</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/event-record.html#configure-record-fatal-dump-base64-zlib">26.13.3. CONFIGURE_RECORD_FATAL_DUMP_BASE64_ZLIB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/event-record.html#configure-record-interrupts-enabled">26.13.4. CONFIGURE_RECORD_INTERRUPTS_ENABLED</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/event-record.html#configure-record-per-processor-items">26.13.5. CONFIGURE_RECORD_PER_PROCESSOR_ITEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/filesystem.html">26.14. Filesystem Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-application-disable-filesystem">26.14.1. CONFIGURE_APPLICATION_DISABLE_FILESYSTEM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-all">26.14.2. CONFIGURE_FILESYSTEM_ALL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-dosfs">26.14.3. CONFIGURE_FILESYSTEM_DOSFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-ftpfs">26.14.4. CONFIGURE_FILESYSTEM_FTPFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-imfs">26.14.5. CONFIGURE_FILESYSTEM_IMFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-jffs2">26.14.6. CONFIGURE_FILESYSTEM_JFFS2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-nfs">26.14.7. CONFIGURE_FILESYSTEM_NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-rfs">26.14.8. CONFIGURE_FILESYSTEM_RFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-filesystem-tftpfs">26.14.9. CONFIGURE_FILESYSTEM_TFTPFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-chmod">26.14.10. CONFIGURE_IMFS_DISABLE_CHMOD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-chown">26.14.11. CONFIGURE_IMFS_DISABLE_CHOWN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-link">26.14.12. CONFIGURE_IMFS_DISABLE_LINK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-mknod">26.14.13. CONFIGURE_IMFS_DISABLE_MKNOD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-mknod-device">26.14.14. CONFIGURE_IMFS_DISABLE_MKNOD_DEVICE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-mknod-file">26.14.15. CONFIGURE_IMFS_DISABLE_MKNOD_FILE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-mount">26.14.16. CONFIGURE_IMFS_DISABLE_MOUNT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-readdir">26.14.17. CONFIGURE_IMFS_DISABLE_READDIR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-readlink">26.14.18. CONFIGURE_IMFS_DISABLE_READLINK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-rename">26.14.19. CONFIGURE_IMFS_DISABLE_RENAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-rmnod">26.14.20. CONFIGURE_IMFS_DISABLE_RMNOD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-symlink">26.14.21. CONFIGURE_IMFS_DISABLE_SYMLINK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-unmount">26.14.22. CONFIGURE_IMFS_DISABLE_UNMOUNT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-disable-utime">26.14.23. CONFIGURE_IMFS_DISABLE_UTIME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-enable-mkfifo">26.14.24. CONFIGURE_IMFS_ENABLE_MKFIFO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-imfs-memfile-bytes-per-block">26.14.25. CONFIGURE_IMFS_MEMFILE_BYTES_PER_BLOCK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-use-devfs-as-base-filesystem">26.14.26. CONFIGURE_USE_DEVFS_AS_BASE_FILESYSTEM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/filesystem.html#configure-use-miniimfs-as-base-filesystem">26.14.27. CONFIGURE_USE_MINIIMFS_AS_BASE_FILESYSTEM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/bdbuf.html">26.15. Block Device Cache Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-application-needs-libblock">26.15.1. CONFIGURE_APPLICATION_NEEDS_LIBBLOCK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-buffer-max-size">26.15.2. CONFIGURE_BDBUF_BUFFER_MAX_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-buffer-min-size">26.15.3. CONFIGURE_BDBUF_BUFFER_MIN_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-cache-memory-size">26.15.4. CONFIGURE_BDBUF_CACHE_MEMORY_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-max-read-ahead-blocks">26.15.5. CONFIGURE_BDBUF_MAX_READ_AHEAD_BLOCKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-max-write-blocks">26.15.6. CONFIGURE_BDBUF_MAX_WRITE_BLOCKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-read-ahead-task-priority">26.15.7. CONFIGURE_BDBUF_READ_AHEAD_TASK_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-bdbuf-task-stack-size">26.15.8. CONFIGURE_BDBUF_TASK_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-swapout-block-hold">26.15.9. CONFIGURE_SWAPOUT_BLOCK_HOLD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-swapout-swap-period">26.15.10. CONFIGURE_SWAPOUT_SWAP_PERIOD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-swapout-task-priority">26.15.11. CONFIGURE_SWAPOUT_TASK_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-swapout-worker-tasks">26.15.12. CONFIGURE_SWAPOUT_WORKER_TASKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/bdbuf.html#configure-swapout-worker-task-priority">26.15.13. CONFIGURE_SWAPOUT_WORKER_TASK_PRIORITY</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/task-stack-alloc.html">26.16. Task Stack Allocator Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-allocator">26.16.1. CONFIGURE_TASK_STACK_ALLOCATOR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-allocator-avoids-work-space">26.16.2. CONFIGURE_TASK_STACK_ALLOCATOR_AVOIDS_WORK_SPACE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-allocator-for-idle">26.16.3. CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-allocator-init">26.16.4. CONFIGURE_TASK_STACK_ALLOCATOR_INIT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-deallocator">26.16.5. CONFIGURE_TASK_STACK_DEALLOCATOR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/task-stack-alloc.html#configure-task-stack-from-allocator">26.16.6. CONFIGURE_TASK_STACK_FROM_ALLOCATOR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/idle-task.html">26.17. Idle Task Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/idle-task.html#configure-idle-task-body">26.17.1. CONFIGURE_IDLE_TASK_BODY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/idle-task.html#configure-idle-task-initializes-application">26.17.2. CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/idle-task.html#configure-idle-task-stack-size">26.17.3. CONFIGURE_IDLE_TASK_STACK_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/idle-task.html#configure-idle-task-storage-size">26.17.4. CONFIGURE_IDLE_TASK_STORAGE_SIZE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/scheduler-general.html">26.18. General Scheduler Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-cbs-maximum-servers">26.18.1. CONFIGURE_CBS_MAXIMUM_SERVERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-maximum-priority">26.18.2. CONFIGURE_MAXIMUM_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-assignments">26.18.3. CONFIGURE_SCHEDULER_ASSIGNMENTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-cbs">26.18.4. CONFIGURE_SCHEDULER_CBS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-edf">26.18.5. CONFIGURE_SCHEDULER_EDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-edf-smp">26.18.6. CONFIGURE_SCHEDULER_EDF_SMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-name">26.18.7. CONFIGURE_SCHEDULER_NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-priority">26.18.8. CONFIGURE_SCHEDULER_PRIORITY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-priority-affinity-smp">26.18.9. CONFIGURE_SCHEDULER_PRIORITY_AFFINITY_SMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-priority-smp">26.18.10. CONFIGURE_SCHEDULER_PRIORITY_SMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-simple">26.18.11. CONFIGURE_SCHEDULER_SIMPLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-simple-smp">26.18.12. CONFIGURE_SCHEDULER_SIMPLE_SMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-strong-apa">26.18.13. CONFIGURE_SCHEDULER_STRONG_APA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-table-entries">26.18.14. CONFIGURE_SCHEDULER_TABLE_ENTRIES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-general.html#configure-scheduler-user">26.18.15. CONFIGURE_SCHEDULER_USER</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/scheduler-clustered.html">26.19. Clustered Scheduler Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-step-1-scheduler-algorithms">26.19.1. Configuration Step 1 - Scheduler Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-step-2-schedulers">26.19.2. Configuration Step 2 - Schedulers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-step-3-scheduler-table">26.19.3. Configuration Step 3 - Scheduler Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-step-4-processor-to-scheduler-assignment">26.19.4. Configuration Step 4 - Processor to Scheduler Assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-example">26.19.5. Configuration Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/scheduler-clustered.html#configuration-errors">26.19.6. Configuration Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/face-technical-standard.html">26.20. FACE Technical Standard Related Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/face-technical-standard.html#configure-posix-timers-face-behavior">26.20.1. CONFIGURE_POSIX_TIMERS_FACE_BEHAVIOR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/mpci.html">26.21. Multiprocessing Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-extra-mpci-receive-server-stack">26.21.1. CONFIGURE_EXTRA_MPCI_RECEIVE_SERVER_STACK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-application">26.21.2. CONFIGURE_MP_APPLICATION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-maximum-global-objects">26.21.3. CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-maximum-nodes">26.21.4. CONFIGURE_MP_MAXIMUM_NODES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-maximum-proxies">26.21.5. CONFIGURE_MP_MAXIMUM_PROXIES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-mpci-table-pointer">26.21.6. CONFIGURE_MP_MPCI_TABLE_POINTER</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/mpci.html#configure-mp-node-number">26.21.7. CONFIGURE_MP_NODE_NUMBER</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/libpci.html">26.22. PCI Library Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/ada.html">26.23. Ada Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/directives.html">26.24. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-get-build-label">26.24.1. rtems_get_build_label()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-get-copyright-notice">26.24.2. rtems_get_copyright_notice()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-get-target-hash">26.24.3. rtems_get_target_hash()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-get-version-string">26.24.4. rtems_get_version_string()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-do-zero-of-workspace">26.24.5. rtems_configuration_get_do_zero_of_workspace()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-idle-task-stack-size">26.24.6. rtems_configuration_get_idle_task_stack_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-idle-task">26.24.7. rtems_configuration_get_idle_task()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-interrupt-stack-size">26.24.8. rtems_configuration_get_interrupt_stack_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-barriers">26.24.9. rtems_configuration_get_maximum_barriers()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-extensions">26.24.10. rtems_configuration_get_maximum_extensions()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-message-queues">26.24.11. rtems_configuration_get_maximum_message_queues()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-partitions">26.24.12. rtems_configuration_get_maximum_partitions()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-periods">26.24.13. rtems_configuration_get_maximum_periods()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-ports">26.24.14. rtems_configuration_get_maximum_ports()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-processors">26.24.15. rtems_configuration_get_maximum_processors()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-regions">26.24.16. rtems_configuration_get_maximum_regions()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-semaphores">26.24.17. rtems_configuration_get_maximum_semaphores()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-tasks">26.24.18. rtems_configuration_get_maximum_tasks()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-maximum-timers">26.24.19. rtems_configuration_get_maximum_timers()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-microseconds-per-tick">26.24.20. rtems_configuration_get_microseconds_per_tick()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-milliseconds-per-tick">26.24.21. rtems_configuration_get_milliseconds_per_tick()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-nanoseconds-per-tick">26.24.22. rtems_configuration_get_nanoseconds_per_tick()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-number-of-initial-extensions">26.24.23. rtems_configuration_get_number_of_initial_extensions()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-allocate-for-idle-hook">26.24.24. rtems_configuration_get_stack_allocate_for_idle_hook()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-allocate-hook">26.24.25. rtems_configuration_get_stack_allocate_hook()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-allocate-init-hook">26.24.26. rtems_configuration_get_stack_allocate_init_hook()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-allocator-avoids-work-space">26.24.27. rtems_configuration_get_stack_allocator_avoids_work_space()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-free-hook">26.24.28. rtems_configuration_get_stack_free_hook()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-stack-space-size">26.24.29. rtems_configuration_get_stack_space_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-ticks-per-timeslice">26.24.30. rtems_configuration_get_ticks_per_timeslice()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-unified-work-area">26.24.31. rtems_configuration_get_unified_work_area()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-user-extension-table">26.24.32. rtems_configuration_get_user_extension_table()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-user-multiprocessing-table">26.24.33. rtems_configuration_get_user_multiprocessing_table()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-work-space-size">26.24.34. rtems_configuration_get_work_space_size()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-configuration-get-rtems-api-configuration">26.24.35. rtems_configuration_get_rtems_api_configuration()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-resource-is-unlimited">26.24.36. rtems_resource_is_unlimited()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-resource-maximum-per-allocation">26.24.37. rtems_resource_maximum_per_allocation()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/directives.html#rtems-resource-unlimited">26.24.38. rtems_resource_unlimited()</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../config/obsolete.html">26.25. Obsolete Configuration Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-bdbuf-buffer-count">26.25.1. CONFIGURE_BDBUF_BUFFER_COUNT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-bdbuf-buffer-size">26.25.2. CONFIGURE_BDBUF_BUFFER_SIZE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-disable-classic-api-notepads">26.25.3. CONFIGURE_DISABLE_CLASSIC_API_NOTEPADS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-enable-go">26.25.4. CONFIGURE_ENABLE_GO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-gnat-rtems">26.25.5. CONFIGURE_GNAT_RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-configuration-table">26.25.6. CONFIGURE_HAS_OWN_CONFIGURATION_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-bdbuf-table">26.25.7. CONFIGURE_HAS_OWN_BDBUF_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-device-driver-table">26.25.8. CONFIGURE_HAS_OWN_DEVICE_DRIVER_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-init-task-table">26.25.9. CONFIGURE_HAS_OWN_INIT_TASK_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-mount-table">26.25.10. CONFIGURE_HAS_OWN_MOUNT_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-has-own-multiprocessing-table">26.25.11. CONFIGURE_HAS_OWN_MULTIPROCESSING_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-libio-maximum-file-descriptors">26.25.12. CONFIGURE_LIBIO_MAXIMUM_FILE_DESCRIPTORS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-ada-tasks">26.25.13. CONFIGURE_MAXIMUM_ADA_TASKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-devices">26.25.14. CONFIGURE_MAXIMUM_DEVICES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-fake-ada-tasks">26.25.15. CONFIGURE_MAXIMUM_FAKE_ADA_TASKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-go-channels">26.25.16. CONFIGURE_MAXIMUM_GO_CHANNELS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-goroutines">26.25.17. CONFIGURE_MAXIMUM_GOROUTINES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-mrsp-semaphores">26.25.18. CONFIGURE_MAXIMUM_MRSP_SEMAPHORES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-number-of-termios-ports">26.25.19. CONFIGURE_NUMBER_OF_TERMIOS_PORTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-barriers">26.25.20. CONFIGURE_MAXIMUM_POSIX_BARRIERS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-condition-variables">26.25.21. CONFIGURE_MAXIMUM_POSIX_CONDITION_VARIABLES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-message-queue-descriptors">26.25.22. CONFIGURE_MAXIMUM_POSIX_MESSAGE_QUEUE_DESCRIPTORS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-mutexes">26.25.23. CONFIGURE_MAXIMUM_POSIX_MUTEXES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-rwlocks">26.25.24. CONFIGURE_MAXIMUM_POSIX_RWLOCKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-maximum-posix-spinlocks">26.25.25. CONFIGURE_MAXIMUM_POSIX_SPINLOCKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-posix-has-own-init-thread-table">26.25.26. CONFIGURE_POSIX_HAS_OWN_INIT_THREAD_TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-smp-application">26.25.27. CONFIGURE_SMP_APPLICATION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-smp-maximum-processors">26.25.28. CONFIGURE_SMP_MAXIMUM_PROCESSORS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/obsolete.html#configure-termios-disabled">26.25.29. CONFIGURE_TERMIOS_DISABLED</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../self_contained_objects.html">27. Self-Contained Objects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#introduction">27.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#rtems-thread-api">27.2. RTEMS Thread API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#mutual-exclusion">27.3. Mutual Exclusion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#static-mutex-initialization">27.3.1. Static mutex initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#run-time-mutex-initialization">27.3.2. Run-time mutex initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#lock-the-mutex">27.3.3. Lock the mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#try-to-lock-the-mutex">27.3.4. Try to lock the mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#unlock-the-mutex">27.3.5. Unlock the mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#set-mutex-name">27.3.6. Set mutex name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#get-mutex-name">27.3.7. Get mutex name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#mutex-destruction">27.3.8. Mutex destruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#condition-variables">27.4. Condition Variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#static-condition-variable-initialization">27.4.1. Static condition variable initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#run-time-condition-variable-initialization">27.4.2. Run-time condition variable initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#wait-for-condition-signal">27.4.3. Wait for condition signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#signals-a-condition-change">27.4.4. Signals a condition change</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#broadcasts-a-condition-change">27.4.5. Broadcasts a condition change</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#set-condition-variable-name">27.4.6. Set condition variable name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#get-condition-variable-name">27.4.7. Get condition variable name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#condition-variable-destruction">27.4.8. Condition variable destruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#counting-semaphores">27.5. Counting Semaphores</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#static-counting-semaphore-initialization">27.5.1. Static counting semaphore initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#run-time-counting-semaphore-initialization">27.5.2. Run-time counting semaphore initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#wait-for-a-counting-semaphore">27.5.3. Wait for a counting semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#post-a-counting-semaphore">27.5.4. Post a counting semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#set-counting-semaphore-name">27.5.5. Set counting semaphore name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#get-counting-semaphore-name">27.5.6. Get counting semaphore name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#counting-semaphore-destruction">27.5.7. Counting semaphore destruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#binary-semaphores">27.6. Binary Semaphores</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#static-binary-semaphore-initialization">27.6.1. Static binary semaphore initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#run-time-binary-semaphore-initialization">27.6.2. Run-time binary semaphore initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#wait-for-a-binary-semaphore">27.6.3. Wait for a binary semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#wait-for-a-binary-semaphore-with-timeout-in-ticks">27.6.4. Wait for a binary semaphore with timeout in ticks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#tries-to-wait-for-a-binary-semaphore">27.6.5. Tries to wait for a binary semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#post-a-binary-semaphore">27.6.6. Post a binary semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#set-binary-semaphore-name">27.6.7. Set binary semaphore name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#get-binary-semaphore-name">27.6.8. Get binary semaphore name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../self_contained_objects.html#binary-semaphore-destruction">27.6.9. Binary semaphore destruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../self_contained_objects.html#threads">27.7. Threads</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../regulator/index.html">28. Regulator Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../regulator/introduction.html">28.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regulator/background.html">28.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/background.html#regulator-buffering">28.2.1. Regulator Buffering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/background.html#message-delivery-rate">28.2.2. Message Delivery Rate</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../regulator/operations.html">28.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/operations.html#application-sourcing-data">28.3.1. Application Sourcing Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/operations.html#delivery-function">28.3.2. Delivery Function</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../regulator/directives.html">28.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-create">28.4.1. rtems_regulator_create()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-delete">28.4.2. rtems_regulator_delete()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-obtain-buffer">28.4.3. rtems_regulator_obtain_buffer()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-release-buffer">28.4.4. rtems_regulator_release_buffer()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-send">28.4.5. rtems_regulator_send()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regulator/directives.html#rtems-regulator-get-statistics">28.4.6. rtems_regulator_get_statistics()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../multiprocessing/index.html">29. Multiprocessing Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiprocessing/introduction.html">29.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiprocessing/background.html">29.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#nodes">29.2.1. Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#global-objects">29.2.2. Global Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#global-object-table">29.2.3. Global Object Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#remote-operations">29.2.4. Remote Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#proxies">29.2.5. Proxies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#multiprocessor-configuration-table">29.2.6. Multiprocessor Configuration Table</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../multiprocessing/background.html#multiprocessor-communications-interface-layer">29.3. Multiprocessor Communications Interface Layer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#initialization">29.3.1. INITIALIZATION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#get-packet">29.3.2. GET_PACKET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#return-packet">29.3.3. RETURN_PACKET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#receive-packet">29.3.4. RECEIVE_PACKET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#send-packet">29.3.5. SEND_PACKET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/background.html#supporting-heterogeneous-environments">29.3.6. Supporting Heterogeneous Environments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../multiprocessing/operations.html">29.4. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/operations.html#announcing-a-packet">29.4.1. Announcing a Packet</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../multiprocessing/directives.html">29.5. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../multiprocessing/directives.html#rtems-multiprocessing-announce">29.5.1. rtems_multiprocessing_announce()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../symmetric_multiprocessing_services.html">30. Symmetric Multiprocessing (SMP)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../symmetric_multiprocessing_services.html#introduction">30.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../symmetric_multiprocessing_services.html#background">30.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#application-configuration">30.2.1. Application Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#examples">30.2.2. Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#uniprocessor-versus-smp-parallelism">30.2.3. Uniprocessor versus SMP Parallelism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#task-affinity">30.2.4. Task Affinity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#task-migration">30.2.5. Task Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#clustered-scheduling">30.2.6. Clustered Scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#openmp">30.2.7. OpenMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#atomic-operations">30.2.8. Atomic Operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../symmetric_multiprocessing_services.html#application-issues">30.3. Application Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#task-variables">30.3.1. Task variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#highest-priority-thread-never-walks-alone">30.3.2. Highest Priority Thread Never Walks Alone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#disabling-of-thread-preemption">30.3.3. Disabling of Thread Preemption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#disabling-of-interrupts">30.3.4. Disabling of Interrupts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#interrupt-service-routines-execute-in-parallel-with-threads">30.3.5. Interrupt Service Routines Execute in Parallel With Threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#timers-do-not-stop-immediately">30.3.6. Timers Do Not Stop Immediately</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#false-sharing-of-cache-lines-due-to-objects-table">30.3.7. False Sharing of Cache Lines Due to Objects Table</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../symmetric_multiprocessing_services.html#implementation-details">30.4. Implementation Details</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#low-level-synchronization">30.4.1. Low-Level Synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#internal-locking">30.4.2. Internal Locking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#profiling">30.4.3. Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#scheduler-helping-protocol">30.4.4. Scheduler Helping Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#thread-dispatch-details">30.4.5. Thread Dispatch Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#per-processor-data">30.4.6. Per-Processor Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../symmetric_multiprocessing_services.html#thread-pinning">30.4.7. Thread Pinning</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pci_library.html">31. PCI Library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pci_library.html#introduction">31.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pci_library.html#background">31.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pci_library.html#software-components">31.2.1. Software Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pci_library.html#pci-configuration">31.2.2. PCI Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#rtems-configuration-selection">31.2.2.1. RTEMS Configuration selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#auto-configuration">31.2.2.2. Auto Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#read-configuration">31.2.2.3. Read Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#static-configuration">31.2.2.4. Static Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#peripheral-configuration">31.2.2.5. Peripheral Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pci_library.html#pci-access">31.2.3. PCI Access</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#configuration-space">31.2.3.1. Configuration space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#i-o-space">31.2.3.2. I/O space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#registers-over-memory-space">31.2.3.3. Registers over Memory space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#access-functions">31.2.3.4. Access functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pci_library.html#pci-address-translation">31.2.3.5. PCI address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pci_library.html#pci-interrupt">31.2.4. PCI Interrupt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pci_library.html#pci-shell-command">31.2.5. PCI Shell command</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../stack_bounds_checker.html">32. Stack Bounds Checker</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../stack_bounds_checker.html#introduction">32.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stack_bounds_checker.html#background">32.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#task-stack">32.2.1. Task Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#execution">32.2.2. Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../stack_bounds_checker.html#operations">32.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#initializing-the-stack-bounds-checker">32.3.1. Initializing the Stack Bounds Checker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#checking-for-blown-task-stack">32.3.2. Checking for Blown Task Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#reporting-task-stack-usage">32.3.3. Reporting Task Stack Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#when-a-task-overflows-the-stack">32.3.4. When a Task Overflows the Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../stack_bounds_checker.html#routines">32.4. Routines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#stack-checker-is-blown-has-current-task-blown-its-stack">32.4.1. STACK_CHECKER_IS_BLOWN - Has Current Task Blown Its Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../stack_bounds_checker.html#stack-checker-report-usage-report-task-stack-usage">32.4.2. STACK_CHECKER_REPORT_USAGE - Report Task Stack Usage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cpu_usage_statistics.html">33. CPU Usage Statistics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cpu_usage_statistics.html#introduction">33.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cpu_usage_statistics.html#background">33.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cpu_usage_statistics.html#operations">33.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cpu_usage_statistics.html#report-cpu-usage-statistics">33.3.1. Report CPU Usage Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cpu_usage_statistics.html#reset-cpu-usage-statistics">33.3.2. Reset CPU Usage Statistics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../cpu_usage_statistics.html#directives">33.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cpu_usage_statistics.html#cpu-usage-report-report-cpu-usage-statistics">33.4.1. cpu_usage_report - Report CPU Usage Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cpu_usage_statistics.html#cpu-usage-reset-reset-cpu-usage-statistics">33.4.2. cpu_usage_reset - Reset CPU Usage Statistics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../object-services/index.html">34. Object Services</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../object-services/introduction.html">34.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../object-services/background.html">34.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/background.html#apis">34.2.1. APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/background.html#object-classes">34.2.2. Object Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/background.html#object-names">34.2.3. Object Names</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../object-services/operations.html">34.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/operations.html#decomposing-and-recomposing-an-object-id">34.3.1. Decomposing and Recomposing an Object Id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/operations.html#printing-an-object-id">34.3.2. Printing an Object Id</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../object-services/directives.html">34.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-build-id">34.4.1. rtems_build_id()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-build-name">34.4.2. rtems_build_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-classic-name">34.4.3. rtems_object_get_classic_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-name">34.4.4. rtems_object_get_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-set-name">34.4.5. rtems_object_set_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-get-api">34.4.6. rtems_object_id_get_api()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-get-class">34.4.7. rtems_object_id_get_class()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-get-node">34.4.8. rtems_object_id_get_node()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-get-index">34.4.9. rtems_object_id_get_index()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-api-minimum">34.4.10. rtems_object_id_api_minimum()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-api-maximum">34.4.11. rtems_object_id_api_maximum()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-api-minimum-class">34.4.12. rtems_object_api_minimum_class()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-api-maximum-class">34.4.13. rtems_object_api_maximum_class()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-api-name">34.4.14. rtems_object_get_api_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-api-class-name">34.4.15. rtems_object_get_api_class_name()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-class-information">34.4.16. rtems_object_get_class_information()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-get-local-node">34.4.17. rtems_object_get_local_node()</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-services/directives.html#rtems-object-id-initial">34.4.18. RTEMS_OBJECT_ID_INITIAL()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chains.html">35. Chains</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chains.html#introduction">35.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chains.html#background">35.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#nodes">35.2.1. Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#controls">35.2.2. Controls</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chains.html#operations">35.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#multi-threading">35.3.1. Multi-threading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#creating-a-chain">35.3.2. Creating a Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#iterating-a-chain">35.3.3. Iterating a Chain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chains.html#directives">35.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#initialize-chain-with-nodes">35.4.1. Initialize Chain With Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#initialize-empty">35.4.2. Initialize Empty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-null-node">35.4.3. Is Null Node ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#head">35.4.4. Head</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#tail">35.4.5. Tail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#are-two-nodes-equal">35.4.6. Are Two Nodes Equal ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-the-chain-empty">35.4.7. Is the Chain Empty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-this-the-first-node-on-the-chain">35.4.8. Is this the First Node on the Chain ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-this-the-last-node-on-the-chain">35.4.9. Is this the Last Node on the Chain ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#does-this-chain-have-only-one-node">35.4.10. Does this Chain have only One Node ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#returns-the-node-count-of-the-chain-unprotected">35.4.11. Returns the node count of the chain (unprotected)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-this-node-the-chain-head">35.4.12. Is this Node the Chain Head ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#is-this-node-the-chain-tail">35.4.13. Is this Node the Chain Tail ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#extract-a-node">35.4.14. Extract a Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#extract-a-node-unprotected">35.4.15. Extract a Node (unprotected)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#get-the-first-node">35.4.16. Get the First Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#get-the-first-node-unprotected">35.4.17. Get the First Node (unprotected)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#insert-a-node">35.4.18. Insert a Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#insert-a-node-unprotected">35.4.19. Insert a Node (unprotected)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#append-a-node">35.4.20. Append a Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#append-a-node-unprotected">35.4.21. Append a Node (unprotected)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#prepend-a-node">35.4.22. Prepend a Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chains.html#prepend-a-node-unprotected">35.4.23. Prepend a Node (unprotected)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../red_black_trees.html">36. Red-Black Trees</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../red_black_trees.html#introduction">36.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../red_black_trees.html#background">36.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../red_black_trees.html#nodes">36.2.1. Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../red_black_trees.html#controls">36.2.2. Controls</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../red_black_trees.html#operations">36.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../red_black_trees.html#directives">36.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../red_black_trees.html#documentation-for-the-red-black-tree-directives">36.4.1. Documentation for the Red-Black Tree Directives</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../timespec_helpers.html">37. Timespec Helpers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../timespec_helpers.html#introduction">37.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../timespec_helpers.html#background">37.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#time-storage-conventions">37.2.1. Time Storage Conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../timespec_helpers.html#operations">37.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#set-and-obtain-timespec-value">37.3.1. Set and Obtain Timespec Value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-math">37.3.2. Timespec Math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#comparing-struct-timespec-instances">37.3.3. Comparing struct timespec Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#conversions-and-validity-check">37.3.4. Conversions and Validity Check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../timespec_helpers.html#directives">37.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-set-set-struct-timespec-instance">37.4.1. TIMESPEC_SET - Set struct timespec Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-zero-zero-struct-timespec-instance">37.4.2. TIMESPEC_ZERO - Zero struct timespec Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-is-valid-check-validity-of-a-struct-timespec-instance">37.4.3. TIMESPEC_IS_VALID - Check validity of a struct timespec instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-add-to-add-two-struct-timespec-instances">37.4.4. TIMESPEC_ADD_TO - Add Two struct timespec Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-subtract-subtract-two-struct-timespec-instances">37.4.5. TIMESPEC_SUBTRACT - Subtract Two struct timespec Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-divide-divide-two-struct-timespec-instances">37.4.6. TIMESPEC_DIVIDE - Divide Two struct timespec Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-divide-by-integer-divide-a-struct-timespec-instance-by-an-integer">37.4.7. TIMESPEC_DIVIDE_BY_INTEGER - Divide a struct timespec Instance by an Integer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-less-than-less-than-operator">37.4.8. TIMESPEC_LESS_THAN - Less than operator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-greater-than-greater-than-operator">37.4.9. TIMESPEC_GREATER_THAN - Greater than operator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-equal-to-check-equality-of-timespecs">37.4.10. TIMESPEC_EQUAL_TO - Check equality of timespecs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-get-seconds-get-seconds-portion-of-struct-timespec-instance">37.4.11. TIMESPEC_GET_SECONDS - Get Seconds Portion of struct timespec Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-get-nanoseconds-get-nanoseconds-portion-of-the-struct-timespec-instance">37.4.12. TIMESPEC_GET_NANOSECONDS - Get Nanoseconds Portion of the struct timespec Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-to-ticks-convert-struct-timespec-instance-to-ticks">37.4.13. TIMESPEC_TO_TICKS - Convert struct timespec Instance to Ticks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../timespec_helpers.html#timespec-from-ticks-convert-ticks-to-struct-timespec-representation">37.4.14. TIMESPEC_FROM_TICKS - Convert Ticks to struct timespec Representation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../constant_bandwidth_server.html">38. Constant Bandwidth Server Scheduler API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../constant_bandwidth_server.html#introduction">38.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constant_bandwidth_server.html#background">38.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#constant-bandwidth-server-definitions">38.2.1. Constant Bandwidth Server Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#handling-periodic-tasks">38.2.2. Handling Periodic Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#registering-a-callback-function">38.2.3. Registering a Callback Function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#limitations">38.2.4. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../constant_bandwidth_server.html#operations">38.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#setting-up-a-server">38.3.1. Setting up a server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#attaching-task-to-a-server">38.3.2. Attaching Task to a Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#detaching-task-from-a-server">38.3.3. Detaching Task from a Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#examples">38.3.4. Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../constant_bandwidth_server.html#directives">38.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-initialize-initialize-the-cbs-library">38.4.1. CBS_INITIALIZE - Initialize the CBS library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-cleanup-cleanup-the-cbs-library">38.4.2. CBS_CLEANUP - Cleanup the CBS library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-create-server-create-a-new-bandwidth-server">38.4.3. CBS_CREATE_SERVER - Create a new bandwidth server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-attach-thread-attach-a-thread-to-server">38.4.4. CBS_ATTACH_THREAD - Attach a thread to server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-detach-thread-detach-a-thread-from-server">38.4.5. CBS_DETACH_THREAD - Detach a thread from server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-destroy-server-destroy-a-bandwidth-server">38.4.6. CBS_DESTROY_SERVER - Destroy a bandwidth server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-get-server-id-get-an-id-of-a-server">38.4.7. CBS_GET_SERVER_ID - Get an ID of a server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-get-parameters-get-scheduling-parameters-of-a-server">38.4.8. CBS_GET_PARAMETERS - Get scheduling parameters of a server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-set-parameters-set-scheduling-parameters">38.4.9. CBS_SET_PARAMETERS - Set scheduling parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-get-execution-time-get-elapsed-execution-time">38.4.10. CBS_GET_EXECUTION_TIME - Get elapsed execution time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-get-remaining-budget-get-remaining-execution-time">38.4.11. CBS_GET_REMAINING_BUDGET - Get remaining execution time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../constant_bandwidth_server.html#cbs-get-approved-budget-get-scheduler-approved-execution-time">38.4.12. CBS_GET_APPROVED_BUDGET - Get scheduler approved execution time</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ada_support.html">39. Ada Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ada_support.html#introduction">39.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ada_support.html#ada-programming-language-support">39.2. Ada Programming Language Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ada_support.html#classic-api-ada-bindings">39.3. Classic API Ada Bindings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../linker_sets.html">40. Linker Sets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../linker_sets.html#introduction">40.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linker_sets.html#background">40.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linker_sets.html#directives">40.3. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-begin-designator-of-the-linker-set-begin-marker">40.3.1. RTEMS_LINKER_SET_BEGIN - Designator of the linker set begin marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-end-designator-of-the-linker-set-end-marker">40.3.2. RTEMS_LINKER_SET_END - Designator of the linker set end marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-size-the-linker-set-size-in-characters">40.3.3. RTEMS_LINKER_SET_SIZE - The linker set size in characters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-item-count-the-linker-set-item-count">40.3.4. RTEMS_LINKER_SET_ITEM_COUNT - The linker set item count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-is-empty-is-the-linker-set-empty">40.3.5. RTEMS_LINKER_SET_IS_EMPTY - Is the linker set empty?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-set-foreach-iterate-through-the-linker-set-items">40.3.6. RTEMS_LINKER_SET_FOREACH - Iterate through the linker set items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-declare-declares-a-read-only-linker-set">40.3.7. RTEMS_LINKER_ROSET_DECLARE - Declares a read-only linker set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-defines-a-read-only-linker-set">40.3.8. RTEMS_LINKER_ROSET - Defines a read-only linker set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-item-declare-declares-a-read-only-linker-set-item">40.3.9. RTEMS_LINKER_ROSET_ITEM_DECLARE - Declares a read-only linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-item-ordered-declare-declares-an-ordered-read-only-linker-set-item">40.3.10. RTEMS_LINKER_ROSET_ITEM_ORDERED_DECLARE - Declares an ordered read-only linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-item-reference-references-a-read-only-linker-set-item">40.3.11. RTEMS_LINKER_ROSET_ITEM_REFERENCE - References a read-only linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-item-defines-a-read-only-linker-set-item">40.3.12. RTEMS_LINKER_ROSET_ITEM - Defines a read-only linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-item-ordered-defines-an-ordered-read-only-linker-set-item">40.3.13. RTEMS_LINKER_ROSET_ITEM_ORDERED - Defines an ordered read-only linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-roset-content-marks-a-declaration-as-a-read-only-linker-set-content">40.3.14. RTEMS_LINKER_ROSET_CONTENT - Marks a declaration as a read-only linker set content</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-declare-declares-a-read-write-linker-set">40.3.15. RTEMS_LINKER_RWSET_DECLARE - Declares a read-write linker set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-defines-a-read-write-linker-set">40.3.16. RTEMS_LINKER_RWSET - Defines a read-write linker set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-item-declare-declares-a-read-write-linker-set-item">40.3.17. RTEMS_LINKER_RWSET_ITEM_DECLARE - Declares a read-write linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-item-ordered-declare-declares-an-ordered-read-write-linker-set-item">40.3.18. RTEMS_LINKER_RWSET_ITEM_ORDERED_DECLARE - Declares an ordered read-write linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-item-reference-references-a-read-write-linker-set-item">40.3.19. RTEMS_LINKER_RWSET_ITEM_REFERENCE - References a read-write linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-item-defines-a-read-write-linker-set-item">40.3.20. RTEMS_LINKER_RWSET_ITEM - Defines a read-write linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-item-ordered-defines-an-ordered-read-write-linker-set-item">40.3.21. RTEMS_LINKER_RWSET_ITEM_ORDERED - Defines an ordered read-write linker set item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../linker_sets.html#rtems-linker-rwset-content-marks-a-declaration-as-a-read-write-linker-set-content">40.3.22. RTEMS_LINKER_RWSET_CONTENT - Marks a declaration as a read-write linker set content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../directive_status_codes.html">41. Directive Status Codes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../directive_status_codes.html#introduction">41.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../directive_status_codes.html#directives">41.2. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../directive_status_codes.html#status-text-returns-the-enumeration-name-for-a-status-code">41.2.1. STATUS_TEXT - Returns the enumeration name for a status code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../example_application.html">42. Example Application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">43. Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../zreferences.html">44. References</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="../genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">RTEMS Classic API Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="index.html"><span class="section-number">6. </span>Initialization Manager</a> &raquo;</li>
+        
+      <li><span class="section-number">6.2. </span>Background</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="background">
+<h1><span class="section-number">6.2. </span>Background<a class="headerlink" href="#background" title="Permalink to this heading">¶</a></h1>
+<section id="initialization-tasks">
+<span id="index-0"></span><h2><span class="section-number">6.2.1. </span>Initialization Tasks<a class="headerlink" href="#initialization-tasks" title="Permalink to this heading">¶</a></h2>
+<p>Initialization task(s) are the mechanism by which RTEMS transfers initial
+control to the user’s application.  Initialization tasks differ from other
+application tasks in that they are defined in the User Initialization Tasks
+Table and automatically created and started by RTEMS as part of its
+initialization sequence.  Since the initialization tasks are scheduled using
+the same algorithm as all other RTEMS tasks, they must be configured at a
+priority and mode which will ensure that they will complete execution before
+other application tasks execute.  Although there is no upper limit on the
+number of initialization tasks, an application is required to define at least
+one.</p>
+<p>A typical initialization task will create and start the static set of
+application tasks.  It may also create any other objects used by the
+application.  Initialization tasks which only perform initialization should
+delete themselves upon completion to free resources for other tasks.
+Initialization tasks may transform themselves into a “normal” application task.
+This transformation typically involves changing priority and execution mode.
+RTEMS does not automatically delete the initialization tasks.</p>
+</section>
+<section id="the-idle-task">
+<h2><span class="section-number">6.2.2. </span>The Idle Task<a class="headerlink" href="#the-idle-task" title="Permalink to this heading">¶</a></h2>
+<p>The Idle Task is the lowest priority task in a system and executes only when no
+other task is ready to execute.  The default implementation of this task
+consists of an infinite loop. RTEMS allows the Idle Task body to be replaced by
+a CPU specific implementation, a BSP specific implementation or an application
+specific implementation.</p>
+<p>The Idle Task is preemptible and <em>WILL</em> be preempted when any other task is
+made ready to execute.  This characteristic is critical to the overall behavior
+of any application.</p>
+</section>
+<section id="initialization-manager-failure">
+<h2><span class="section-number">6.2.3. </span>Initialization Manager Failure<a class="headerlink" href="#initialization-manager-failure" title="Permalink to this heading">¶</a></h2>
+<p>System initialization errors are fatal.  See <a class="reference internal" href="../fatal-error/background.html#internal-errors"><span class="std std-ref">Internal Error Codes</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="operations.html" class="btn btn-neutral float-right" title="6.3. Operations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="introduction.html" class="btn btn-neutral float-left" title="6.1. Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

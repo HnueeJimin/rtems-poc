@@ -1,0 +1,218 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Testing_and_validation:
+
+Testing and Validation
+**********************
+
+Verification bases on the cited clauses of |Q80| :cite:`ECSS_Q_ST_80C_R1`.
+
+6.3.5.3a. *The supplier shall ensure through internal review that the test*
+*procedures and data are adequate, feasible and traceable and that they*
+*satisfy the requirements.*
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-21
+* **Input Item:**
+    + ``devel@rtems.org`` mailing list :cite:`RTEMS:devel` as of 2020-12-21
+    + embedded brains GmbH internal mails
+* **Compliant:** Yes
+* **Verification:**
+
+    + Validation tests are reviewed within embedded brains GmbH. For example
+      Email:
+
+        - From Sebastian Huber: *Re: Basedefs zum Review*, 12/3/20, 9:28 AM
+
+    + Test procedures are reviewed and discussed on the mailing list.
+      For example, email threads:
+
+        - `[PATCH v3 0/1] Add yaml format to the supported report formats`_
+        - `RTEMS Tester: Set Timeout in *.ini?`_
+        - `[PATCH] eng: Requirements counting shall start at zero`_
+        - `[PATCH v2] eng: Requirements counting shall start at zero`_
+
+.. _`[PATCH v3 0/1] Add yaml format to the supported report formats`:
+   https://lists.rtems.org/pipermail/devel/2020-December/063665.html
+.. _`RTEMS Tester: Set Timeout in *.ini?`:
+   https://lists.rtems.org/pipermail/devel/2020-December/063677.html
+.. _`[PATCH] eng: Requirements counting shall start at zero`:
+   https://lists.rtems.org/pipermail/devel/2020-December/063684.html
+.. _`[PATCH v2] eng: Requirements counting shall start at zero`:
+   https://lists.rtems.org/pipermail/devel/2020-December/063741.html
+
+6.3.5.5a. *Test coverage shall be checked with respect to the stated goals.*
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-11-23, 2021-11-22 (correction of finding 2021-11-18/19),
+  2021-09-30
+
+  Preceding reviews found `Issue #643`_ on 2021-01-14 and `Issue #775`_
+  on 2021-11-18/19.
+
+* **Input Items:**
+
+    + :term:`SPAP` :cite:`SPAP_R6`
+      *Table 7.1: Target value for each metric and category level*
+
+    + :term:`SVR` :cite:`QDP_DJF_SVR_R2` section
+      *4.5.2.1 Structural Code Coverage Achievement* and
+      the accompanying file ``rtems-smp-coverage.html``; all numbers below are
+      taken from a build which ended 2021-Nov-21
+      with exception of those for GR712RC UNI which
+      are from Git commit ``d2cecd5c47be3c1f6b3072496dffbbb8be2a6ba6``
+      (2021-Nov-19 14:28:15).
+
+* **Compliant:** Yes
+* **Verification:**
+  Obtain the summary numbers from file ``rtems-smp-coverage.html``:
+
+=========== =========== ===================== ==================== ==================== ====================
+Arch.       Executed    GR740 SMP             GR712RC SMP          GR740 UNI            GR712RC UNI
+=========== =========== ===================== ==================== ==================== ====================
+:term:`SIS` Lines:      8069 of 8069 (100.0%) 8045 of 8059 (99.8%) 5847 of 5929 (98.6%) 5844 of 5926 (98.6%)
+:term:`SIS` Bran- ches: 2062 of 2062 (100.0%) 2056 of 2061 (99.8%) 1433 of 1463 (97.9%) 1432 of 1462 (97.9%)
+Board       Lines:      8069 of 8069 (100.0%) 8045 of 8059 (99.8%) 5846 of 5929 (98.6%) (unknown)
+Board       Bran- ches: 2060 of 2062 (99.9%)  2056 of 2061 (99.8%) 1431 of 1463 (97.8%) (unknown)
+=========== =========== ===================== ==================== ==================== ====================
+
+    Compare the resulting numbers to the required numbers from :term:`SPAP`
+    table 7.1.
+
+    Check that failed tests (if any) are not included in coverage counts.
+
+======== ========================================= ==========
+Category :term:`SPAP` Table 7.1 Requirement        Compliant?
+======== ========================================= ==========
+Level B  100% statement and 100% decision coverage     Yes
+Level C  90% statement coverage                        Yes
+Level D  75% statement coverage                        Yes
+======== ========================================= ==========
+
+* **Comment:**
+
+    + GR740 SMP has 100% coverage.
+
+    + GR712RC SMP misses 100% coverage by validation tests in these files:
+
+      ====================================== ===== ========
+      File                                   Lines Branches
+      ====================================== ===== ========
+      ``cpukit/score/src/scheduleredfsmp.c`` 1     1
+      ``cpukit/score/src/threadqenqueue.c``  13    3
+      ``cpukit/score/src/threadscheduler.c``       1
+      ====================================== ===== ========
+
+      ``cpukit/score/src/threadqenqueue.c``:
+      The uncovered code blocks are related to
+      ``spec:score/tq/req/deadlock-concurrent`` and validation test case
+      ``spec:score/tq/val/smp``. The specified scenario can happen on
+      systems with two processors, however, the validation test case
+      requires at least three processors (one processor is necessary
+      to guide the test scenario).
+
+      While the validation tests of pre-qualified :term:`RTEMS` do not reach
+      this code, the :term:`RTEMS` :term:`OSS` project has a randomized test
+      (``testsuites/smptests/smpmutex02/init.c``) which sporadically executes
+      these lines and branches.
+
+      ``cpukit/score/src/threadscheduler.c``:
+      In order to cover this branch at least three schedulers are required,
+      one home scheduler and two helping schedulers. For three schedulers,
+      at least three processors are required (GR712RC has only two).
+      See ``spec:/rtems/sem/req/release`` and ``spec:/rtems/sem/req/timeout``.
+
+      ``cpukit/score/src/scheduleredfsmp.c``:
+      There is an error condition for setting the thread to processor
+      affinity of a thread which requires at least three processors, see
+      ``spec:/score/sched/smp/edf/req/set-affinity-unsupported-subset``.
+
+    + GR740 UNI and GR712RC UNI: The goal of this project is -- and
+      always was -- to pre-qualify :term:`RTEMS` :term:`SMP`.
+      The single processor variants are delivered additionally.
+      100% coverage was never required for them.
+
+.. _`Issue #643`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/643
+
+.. _`Issue #772`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/772
+
+.. _`Issue #775`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/775
+
+6.3.5.5b. *Feedback from the results of test coverage evaluation shall be*
+*continuously provided to the software developers.*
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2021-10-26
+
+  An earlier review opened `Issue #644`_ at 2020-12-21.
+
+* **Input Item:**
+    *RTEMS User Manual* :cite:`RTEMS:User` Section *10.5 Coverage Analysis*
+* **Compliant:** Yes
+* **Verification:**
+
+   + Review of user manual.
+
+   + Own experience as RTEMS developer.
+
+* **Comment:**
+
+   + Each developer can execute coverage analyses on a simulator.
+     The task is not trivial and most developers do not do this.
+
+   + A continues integration pipeline is in place. Yet, it builds only
+     on a simulator.
+
+   + Running coverage analysis on the target hardware is only possible by
+     ESA and access to the resource is limited.
+
+   + ESA builds once a week two :term:`QDP` on real Gaisler hardware.
+     Developers can download these and find the code coverage data.
+
+.. _`Issue #644`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/644
+
+6.3.5.12a. *The supplier shall ensure that tests are repeatable by verifying*
+*the storage and recording of tested software, support software, test*
+*environment, supporting documents and problems found.*
+
+.. _InspectTestTools:
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-21
+* **Input Item:**
+    + Repository: ``rtems``, commit: 0deeb02527f2a31c3c11657a1962373e07ec69e3,
+      files: ``testsuites/validation/ts-validation-0.c``,
+      ``testsuites/validation/tc-events.c``
+    + Repository: ``rtems-tools``,
+
+      commit: 2251c5a878c24e9120d9dd53751f69790e3d7387,
+
+      file: ``tester/rt/test.py``
+
+    + Repository: ``rtems-docs``,
+
+      commit: dde6f60d198edce3d7c2b3e954b4d01fcdac939d,
+
+      file: ``user/testing/tests.rst``
+
+    + RTEMS Ticket Tracker :cite:`RTEMS:trac`
+* **Compliant:** Yes
+* **Verification:** Inspection of the items listed above.
+* **Comment:**
+    All tests, all required tools and the documentation needed to run the tests
+    are available in public git repositories. The software for the test
+    environment can be build any time from public git repositories. The real
+    hardware is available at :term:`ESA` facilities for this project. The
+    problem reports are available in the public :term:`RTEMS` ticket tracker.
+
+Independent Validation
+======================
+
+As part of the |ISVV| activities and additional validation campaign has been
+run. This specific validation activities, their contextualisation,
+validated items, methodologies, tools, baselines and outcomes are fully
+detailed within the |IVAR| :cite:`ISVVVAR`.

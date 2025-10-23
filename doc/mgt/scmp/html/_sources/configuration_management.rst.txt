@@ -1,0 +1,575 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2019 EDISOFT
+
+Configuration Management
+************************
+
+General
+=======
+
+The following subsections describe the technical/management functions and processes required for managing the configuration of RTEMS SMP project.
+
+Configuration identification
+============================
+
+Conventions
+-----------
+
+.. _section_Configuration_Items_Identification:
+
+Configuration Items Identification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+All deliverable documentation shall follow the identification scheme described in the Software Development Plan, :cite:`SDP`.
+
+The configuration items not defined in the deliverables list but considered as configuration items will be stored in the Git repository with the identification freely defined by the configuration item developer.
+
+Software Releases and Version Identifiers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The software releases shall follow the source structure and the source code naming conventions used in the RTEMS software releases, this option envisage the future integration with the RTEMS Project.
+The documents shall have the following states:
+
+ - Replaced-version of the document replaced for a new version
+ - Draft-Document under development
+ - Approved-Approved for release
+
+Baseline Identification Number
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The baseline identification is resolved by cross-checking the configuration item identification, provided in section :numref:`%s <section_Configuration_Items_Identification>` and :numref:`%s <section_Software_Configuration_Items>`, and the hash number specified in Git.
+
+Baselines
+---------
+
+.. comment-open
+.. (Sebastian Huber) The SDP mentions also Release versions of deliverables.
+   There should be a procedure to create release/baseline versions of
+   deliverables.  There should be a check list for deliverables, e.g. is the
+   release number correct, is the release date correct, are the signatures
+   present, is there a tag, etc.
+
+For the documentation and source code of Qualification Toolchain and Qualification Datapackage baselines, the Software Development Plan :cite:`SDP`, provides the timing for the delivery of each baseline of the documents.
+Functional Baseline (as specified baseline) represents the documents that specify Requirements baseline of the system. The documents are (for RTEMS SMP Qualification Datapackage and for the Qualification toolchain):
+
+* The Statement of Work
+
+Development Baseline (allocated baseline) represents the documents of the Technical Specification and Plans. The documents are (for RTEMS SMP Qualification Datapackage and for the Qualification toolchain):
+
+* Software Requirements Document
+* User Manual and Design Notes
+* Software Development Plan
+* Software Configuration Management Plan
+* Software Product Assurance Plan
+
+Product Baseline (as built). The documents are:
+
+* RTEMS SMP QDP Software Design Document Qualification Toolchain Architectural Design Document
+* RTEMS SMP QDP Software Unit/Integration Plan
+* RTEMS SMP and Qualification Toolchain Validation Testing Plan
+
+.. _section_Software_Configuration_Items:
+
+Software Configuration Items
+----------------------------
+
+The software configuration items will follow the RTEMS versioning method.
+The versioning method of the software configuration items is performed by a hash (Git hash).
+For further information, please refer to Revisions section in the Git Manual, :cite:`GIT_UM`.
+Any software element (tool, test script, compiler, simulator, linker, etc) used in the development of RTEMS SMP and specified in the software configuration file shall be subject to configuration:
+
+* source code
+* test Suite
+* All delivered  documentation (e.g: SDP, SRD, etc)
+* All reference documentation
+* All auxiliary software source code (GCC,GDB, etc) or binaries (tsim-leon, sis64, etc.)
+
+Configuration Control
+=====================
+
+The Configuration Control process shall consist of a systematic proposal, evaluation, approval or disapproval of proposed changes by the CCB/NRB. These fields are placed in the Gitlab issues and marked with the correspondent markup to identify what it is and the decisions taken. The configuration control repository includes the implementation of all approved changes to the baseline.
+The Configuration Control process shall be assisted by the ESA Git Lab repository that includes fields for Identification of the proposed changes and as a result the integration of approved changes.
+
+The change procedure for the QDP requirements is defined in the Technical Note: RTEMS SMP Qualification Target, :cite:`RQT`.
+
+Change Control
+--------------
+
+There are four formal methods to change the product delivered, two related to Releases (AI, Problem) and two related to Baselines (SPR and NCR).
+Released and Baselines deliverables are defined in SDP :cite:`SDP`, Table 15.
+All the Problems/SPRs/NCRs/RFWs shall be stored in the RTEMS Ticket System https://devel.rtems.org/query.
+All The Action Items shall be stored in https://gitrepos.estec.esa.int/external/rtems-smp-qualification/issues ESA website.
+
+The procedure to create reports for the associated Problems/SPRs/NCRs/RFWs is illustrated in Figure :numref:`fig_problem`.
+The originator can create issues in an informal way (e.g. raise a ticket) that will be afterwards classified as a Problem/SPR/NCR/RFW.
+The procedure to take next depends on the ticket classification.
+Problems are equivalent to the legacy ticket system (that is, a problem is a standard issue that is opened in the RTEMS ticket system when this project started).
+
+The AI are created in meetings (via direct creation or by RIDs) and stored directly in the corresponding ticket system.
+
+Problems/SPRs/NCRs/Tickets identified in the GitLab will be placed in the RTEMS community ticket system. Tickets from the community will be reviewed by EB and placed in the GitLab of the project.
+
+.. _fig_problem:
+.. figure:: images/process_to_create_an_problem.pdf
+    :width: 600
+    :align: center
+
+    Process to create an SPR/NCR/RFW/Problem
+
+Problems
+^^^^^^^^
+
+A problem corresponds to a ticket for a non-baselined deliverable that is also not an action item.
+In essence, if a user opens a ticket in the RTEMS Ticket system for a non-baselined deliverable that ticket should be classified as a “Problem”.
+
+Action Items
+^^^^^^^^^^^^
+
+Actions Items are created and agreed by all meeting participants. They are recorded in the AI Ticket system and reported in the progress reports and review plan. The implementation of actions changes are also subject to configuration control.
+
+SPR
+^^^
+
+The SPRs can be raised whenever a problem is found on a deliverable that is baselined.
+If the problem affects the requirements, the SPR is classified as NCR and will follow the NCR procedure [#f5]_.
+If not, it will be maintained as an SPR.
+
+SPRs are prepared, analysed and the solution is suggested in the Ticket tool.
+ESA will be informed of any new and updates of the SPR process.
+
+SPR is considered major when a requirement specified in SOW or SRD documents is not fulfilled or when a test fails [#f5]_.
+All other cases are considered SPR with minor severity.
+
+Tickets from the community will be reviewed by EB and placed in the GitLab of the project. The SPR/issues will have the reference of the ticket of the community. The back reference will also be applied. Problems identified in non-baseline deliverables ca became SPRs or NCRs in the baseline versions.
+
+Before closing an SPR a Software Modification Report shall be included in the SPR with the information:
+
+ * Modified version
+ * Regression Test Executed
+ * Impacted Items (code and documents) 
+
+The SPR follows the process defined in section :numref:`%s <section_SPR>`.
+
+NCR
+^^^
+
+The NCRs are raised by any project entity, whenever a requirement non-conformance is found in the development of the project.
+NCRs are created in Ticket system, this automatically generates an email notification for the all the parties, following the procedure described in section :numref:`%s <section_Change_Procedures>`.
+
+Levels of Authority
+^^^^^^^^^^^^^^^^^^^
+
+ESA is the decision authority for RIDs, Major SPRs, NCRs, RFW, RFD and Meeting Action Items.
+
+.. _section_Change_Procedures:
+
+Change Procedures
+^^^^^^^^^^^^^^^^^
+
+RID
+"""
+
+The RID change procedure is illustrated in the figure :numref:`fig_rid`.
+Upon the delivery of the review data package, ESA analyses the deliverables and when a RID is identified it is reported using the ticket system.
+The identified steps in the RID change procedure are:
+
+1. RID identification by the customer
+2. Supplier analysis and response
+3. Review by the review group and action(s) creation if needed (and closure of the RID)
+4. Decision Authority decision, if necessary, whenever the group does not agree in the RID final decision, and action(s) creation if needed and closure of the RID
+
+.. _fig_rid:
+.. figure:: images/rid_and_corresponding_ai_change_procedure.pdf
+    :width: 600
+    :align: center
+
+    RID and corresponding AI change procedure
+
+AI
+""
+
+Actions Items are created in the minutes of the meeting where the actions were raised (including actions created because of RIDs).
+They are implemented in the deliverables(s).
+The change record of the document(s) shall include information if the action was implemented.
+
+.. figure:: images/ai_change_procedure.pdf
+    :width: 600
+    :align: center
+
+    AI Change Procedure
+
+The state of an action item is simplified and includes only three states: “Initial”, “Done”, “Closed”.
+As the AI are stored in the Git system, when the corresponding ticket is created, it means that the AI is in the “Initial” state. The AI are created with MAI label.
+When the Git Label “Done” is added to the AI ticket, it signifies that the AI is in the “Done” state.
+When the AI ticket is closed it means that it is in the “Closed” state.
+
+.. figure:: images/action_items_state.pdf
+    :width: 200
+    :align: center
+
+    Action items state
+
+.. _section_SPR:
+
+SPR
+"""
+
+The originator raises an issue which is classified by the project team to be valid or invalid.
+If the issue is valid it is further classified as an SPR (or Problem/NCR/RFW) and the required information is filled (see the “SPR” box in the figure :numref:`fig_spr`).
+
+The project team analyses the issue and creates an SPR report if needed.
+Afterwards a solution is suggested for the problem, using the identified fields in the SPR Report.
+With the analysed solution there is review with the CCB.
+The CCB delivers the decision to accept the solution, reject the solution, reject the SPR or re-qualify the SPR to NCR.
+After the acceptance of suggested solution, the implementation of the suggested solution is made by the Project Team and Verified by the V&V Team.
+Every step is recorded in this process is recorded in the ticket system.
+If the SPR is marked as Major, the CCB joins again to approve (or not) the implementation taken.
+If the implementation is rejected, the implementation is re-done.
+
+.. _fig_spr:
+.. figure:: images/spr_change_procedure.pdf
+    :width: 600
+    :align: center
+
+    SPR Change Procedure
+
+NCR
+"""
+
+The originator raises an issue which is classified by the project team to be valid or invalid.
+If the issue is valid it is further classified as an NCR (or Problem/SPR/RFW) and the required information is filled (see the “NCR” box in the figure :numref:`fig_ncr`).
+
+The NCR is a record that contains all the relevant NCR information.
+Major NCRs, the ones for the agency disposition, will be copied and translated from the ticket system to PDF file digitally signed.
+After the detection and record of NCR, a Non-conformance Review Board (NRB), with the project team personal, is placed to evaluate the classification of the NCR. The NCR can be classified in major or minor.
+Major requirements have impact in the customer’s requirements in the following areas and cases:
+
+* Safety of people or equipment
+* Operational, functional or any technical requirements imposed by business agreement
+* Reliability, maintainability and availability
+* Lifetime
+* Changes to acceptance test procedures
+* Project specific items which are proposed to be scrapped
+
+Minor NCRs by definition are the ones that cannot be classified as major.
+
+NRB will define the disposition and the corrective and preventive action to be performed for the minor NCR. The disposition is presented to ESA prior NRB.
+
+The NRB will be responsible for the definition of disposition, corrective and preventive actions for the NCRs. The NCR dispositions are:
+
+* Return to supplier
+* Use “as-is”
+* Rework
+* Repair
+* Scrap
+
+For NCRs, the NRB shall submit a RFW whenever the disposition is “use as-is” or “repair”.
+
+The NRB proposed corrective and preventive actions are implemented by the project team.
+The PA is responsible for the verification and proposes to close the NCR.
+
+The steps of the NCR procedure are:
+
+1. Detection. The originator detects and records the NCR
+2. Review. The NRB provides a classification for the NCR and proposes a disposition and the corrective and preventive actions
+3. Decision. The NRB classifies the NCR and defines the final disposition and the corrective and preventive actions to be implemented (if any)
+4. Implementation, verification. The Project Team implements the corrective and/or preventive actions. The PA verifies the NCR.
+5. Close-out. The NRB closes or reopens the NCR.
+
+The figure :numref:`fig_ncr` presents the NCR change procedure.
+
+.. _fig_ncr:
+.. figure:: images/ncr_change_procedure.pdf
+    :width: 600
+    :align: center
+
+    NCR Change Procedure
+
+Ticket life-cycle
+"""""""""""""""""
+
+A Ticket is a normal work action item, the Issues in the GitLab marked with the WAI label. The ticket states are displayed in the figure :numref:`fig_ticket`.
+As the ticket state moves from “Initial”, “Assigned”, “Done”, etc, the remaining ticket properties (Priority, Category, Severity, Resolution) are also updated according to the ticket.
+
+For example, when the ticket is created it will go to the initial state.
+The consortium will analyze the ticket and will mark the corresponding category (“AI”, “SPR”, “NCR” or “RFW”).
+
+The initial ticket can also be marked as invalid (in the resolution property) and the state can go immediately to the closed state.
+If the ticket is valid it will start to be implemented going to the “Done” state when it has been corrected in the corresponding deliverable(s).
+At this point the resolution should be marked as “Fixed”.
+
+Afterwards the ticket should be verified if needed (in case of a problem the verification could be skipped).
+After a successful verification the ticket can be closed, according to the category of the ticket (e.g. in case of an major SPR should be closed by the CCB).
+
+.. _fig_ticket:
+.. figure:: images/lifecycle_of_a_ticket_inside_the_rtems_ticket_system.pdf
+    :width: 600
+    :align: center
+
+    Lifecycle of a ticket inside the RTEMS ticket system
+
+.. comment-closed
+   (Andrew Butterfield) here we see states "Assigned" and "Verified"
+   in addition to the original three mentioned earlier. How do these get identified? With labels? Implicitly by knowing the overall state of work done0 on the ticket?
+   (Helder Silva) the assigned is when we attribute a issue to a person in the GitLab. Create a label for Verified.
+
+
+The following diagrams display the AI status in the ticket system.
+
+.. figure:: images/lifecycle_of_ai_in_the_corresponding_ticket_system.pdf
+    :width: 200
+    :align: center
+
+    Life-cycle of AI in the corresponding ticket system
+
+If the correct classification (SPR/NCR/etc) to the issue is unknown to the originator of the issue in the GitLab, by default, the originator shall classify the Issue with the label WAI. If the person to assign is known to the originator, he shall assign the issue to the person or, alternatively, leave it empty. 
+
+The accepted changes to the documentation shall be included in a new version of the document.
+Each new version must always have the reference to the changes made in relation to its previous version listed on the change records table.
+
+It is the Edisoft Product Assurance Manager’ responsibility to assure that all changes related to pending NCR/SPR (Internal or from ESA) and RIDs are implemented, and therefore closed, before the document is approved and released to ESA.
+As evidence of this verification an RQ (Quality Report) is created.
+This is part of the PA verification activities described in the SPAP.
+
+Change Control Board
+^^^^^^^^^^^^^^^^^^^^
+
+The **Change Control Board (CCB)** and the **Non-Conformance Review Board (NRB)** shall be constituted with the following members:
+
+* Chairman of CCB/NRB provided by ESA
+* Secretary of CCB/NRB provided by ESA
+* EDISOFT
+
+  * Project Manager
+  * Configuration Manager
+  * Work Package Leader
+  * Product Assurance Manager
+
+* embedded brains
+
+  * Project Manager
+  * Work Package Leader
+
+* RTEMS Steering committee
+
+* SPR/NCR originator, if applicable
+
+* WP leader 
+
+The designated key personnel must be defined by each entity (ESA and consortium) prior to any meeting.
+The participants of the meeting and their role must be record in the SPR/NCR disposition.
+
+The ESA Chairman will be responsible for the final disposition to all CCB/NRB decisions.
+
+The Edisoft Product Assurance Manager is responsible to verify the quality of the deliverables produced in terms of completeness and correctness.
+
+The Edisoft/embedded brains Work Package Leaders are responsible to support the verification of the deliverables quality.
+
+The Edisoft Project Manager is responsible of making the bridge between the Edisoft and ESA and clients and to define and distribute the work through the Edisoft personal.
+
+The Edisoft Configuration Manager is responsible to assure the correct record of all the items related to the CCB/NRB.
+
+The SPR/NCR process is initiated when a new SPR/NCR entry is created in the Ticket system, this can be originated by any person with access to the Ticket System.
+It is the responsibility of Edisoft/embedded brains/RTEMS Steering committee to classify the ticket as a AI/SPR/NCR/RFW.
+The Ticket system will notify through email the existence of a new SPR/NCR/RFW all required members of the CCB/CCB.
+
+The CCB/NRB meeting shall take place when all the data required with the SPR/NCR is collected and the disposition regarding the related SPR/NCR is produced and delivered to ESA.
+
+The Edisoft Project Manager shall be responsible to schedule the CCB/NRB meeting.
+
+All steps of a SPR/NCR/RFW are recorded in the Ticket system.
+
+Support Software Change Procedures
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Any decision to change to the Support Software used in the project shall be agreed in conjunction with ESA. The Software Configuration File will record the Support Software Changes.
+
+Interface Control
+=================
+
+The control of all of software configurable items shall be performed by the EDISOFT Configuration Manager with the assistance of the internal Git system in place for the project.
+The EDISOFT Configuration Manager is responsible to define the permissions for the external entities (i.e. access to ticket system restricted areas).
+
+The interface of RTEMS is managed in the Detailed Design Document and reported in the User Manual and Design Notes.
+
+Supplier control
+================
+
+Throughout the project, the prime contractor will have internal telecons and emails together with all subcontractor project managers to follow the activities.
+
+The Management System outlines the process for managing subcontractors, with clearly defined contracts and statements of work leading to a well-defined Work Breakdown Structure, Project Plan, Risk Management Plan and Quality Plan in which the budgets, schedule, deliverables, risks and objectives are agreed with the subcontractor.
+
+Each subcontractor will be monitored and measured against the planned objectives and quality on a regular basis through a full communication and reporting process. The customer will be advised of subcontractor progress and issues through the project reporting process. The Project Manager of the prime contractor will be responsible for executing the Project Management Plan, which will also flow down and include the plan for subcontractor work.
+
+Task 1.2 will define the Agile Methodology to be used in the development of task 1.3 and suggestions to task 2.2 and 2.3. Depending of the methodology used, several mechanisms, like daily meetings, joint grooming and retrospective could be used to control both task 1 and 2.
+
+
+Configuration Status Accounting
+===============================
+
+The exact status of the current project baseline may be audited and a report delivered with the issue of a new baseline.
+
+Global configuration status is documented on the Software Configuration File.
+
+Configuration verification
+==========================
+
+The configuration verification shall be performed in every milestone and will be reported in the verification report. The activity will verify the configuration management requirements identified in the ECSS.
+
+Audits of CM system
+===================
+
+The performance of a Configuration Audit shall consist of the formal inspection / examination of the functional and / or physical characteristics of the product against its defining configuration data, information and baselines. Including the verification of:
+
+ * The alignment and consistency of the configuration baseline with the product
+ * The completeness of product conformity evidence
+ * The correctness and completeness of the configuration baseline contents
+ * The alignment and correctness of Configuration Control history
+
+Configuration Audit activities shall be planned project events and detailed as a milestone event.
+
+For product development, qualification and production life-cycles the Functional Configuration Audit (FCA) and Physical Configuration Audit (PCA) shall be performed.
+
+The FCA shall ensure the completeness of the evidence for product conformity to requirements through a formal inspection of qualification evidence and it’s traceability to the defined functional characteristics.
+
+The FCA shall generally be performed at the end of the Qualification phase of the project life-cycle.
+
+The PCA shall provide evidence and assurance of the reproducible of the product from its defining configuration data and information.
+
+The PCA shall generally be performed prior to entering the operations  phase of the project lifecycle.
+
+Where considered necessary by the Configuration Manager a successful (deemed to be successful on completion of all identified actions) configuration audit activity shall be required prior to the establishing a configuration baseline. The successful performance of a Functional and Physical Configuration Audit is a pre-requisite to the establishment of the Product Baseline.
+
+The following document provides guidance on the performance of Configuration Audits
+
+ * “Guide for configuration verifications and audits - RGC-305” (61566470), chapter “Functional Configuration Audit FCA” and appendix “Functional Configuration Audit FCA”.
+ * “Guide for configuration verifications and audits - RGC-305” (61566470), chapter “Physical Configuration Audit FCA” and appendix “Physical Configuration Audit FCA”.
+
+Technical data management
+=========================
+
+Code Control
+------------
+
+In order to provide flexibility to the developers in their day-to-day work, as well as overall formal control, a policy for library management is defined, as described in this section.
+
+These procedures are used to promote and recover CM items, and to avoid clashes between changes produced by different users.
+The capabilities provided by a configuration control tool will be used extensively in order to automate this operation as much as possible.
+
+Git is the configuration management tool used to perform all the version control of all the configurable items in the project, this include all the software libraries and documentation.
+
+The Techniques and Methods when branching, tagging and developing the CI in the project are described in the following subsections.
+
+Developing Policy
+^^^^^^^^^^^^^^^^^
+
+The development shall use the ESA GitLab repository for all deliverables, under the master branch or any other branch as the developers see fit.
+
+The RTEMS Specification Items and Qualification Tools (https://gitrepos.estec.esa.int/external/rtems-smp-qualification-qual) contains the prototype of the RTEMS specification and tools to generate content from the specification. The repository organization is the following:
+
+ * env - contains the Python environment (created by make env)
+ * spec - contains the specification items
+ * rtemsqual - contains the rtemsqual Python package
+ * tests - contains Python unit tests
+ * external - contains Git submodules
+
+    * rtems - contains the RTEMS sources as a Git submodule
+    * rtems-docs - contains the RTEMS documentation sources as a Git submodule
+ * rtems_spec_to_x.py - a command line tool to generate content from the specification
+
+The RTEMS SMP Qualification (https://gitrepos.estec.esa.int/external/rtems-smp-qualification) contains the git repository to support all the activity, including the issues (RIDs, actions, meeting actions, SPRs and NCRs) of the project and also the deliverables (/deliverables folder).
+
+The Remote Execution Of Test Binaries (https://gitrepos.estec.esa.int/ttsiodras/RemoteExecutionOfTestBinaries) allows for auditable remote execution of test binaries on the TEC-SWT-hosted GR712RC and GR740 boards.
+
+The Board Remote Test Executor (https://gitrepos.estec.esa.int/ttsiodras/BoardRemoteTestExecutor) that offers remote access to ESTEC HW boards GR712RC and GR740.
+
+The RTEMS SMP Qualification Docs (https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs) is a mirror of the RTEMS repository for documentation (https://github.com/RTEMS/rtems-docs) that would allow us to work locally in the project before merging with the community repository.
+
+The RTEMS SMP Qualification RTEMS (https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rtems) is a mirror of the RTEMS repository for rtems (https://github.com/rtems/rtems)that would allow us to work locally in the project before merging with the community repository.
+
+The RTEMS SMP Qualification RTEMS Source Builder (RSB) (https://gitrepos.estec.esa.int/external/rtems-smp-qualification-rsb) is a mirror of the RTEMS repository for RSB tools (https://github.com/RTEMS/rtems-source-builder). The RTEMS Source Builder is a tool to aid building packages from source used by the RTEMS project. It helps consolidate the details you need to build a package from source in a controlled and verifiable way.
+
+The RTEMS SMP Qualification Tools (https://gitrepos.estec.esa.int/external/rtems-smp-qualification-tools) is a mirror to the RTEMS tools repository (https://github.com/RTEMS/rtems-tools). The RTEMS Tools Project is a collection of tools to help the use RTEMS.
+
+The development during the sprint stages, will create merge requests (at each sprint as needed) to the RTEMS community Git (https://git.rtems.org/) according to the community rules for merge requests. As feedback is received from the community, either the feedback is accepted and incorporated during the following sprints or is rejected and no further action will be done. Note that all possible effort shall be done to accept the feedback in order to keep the coherency of both repositories.
+
+The Qualification Toolchain shall be stored in the RTEMS community (when accepted) in the following repositories:
+
+  * source code and respective test suite are placed under the Git master branch in https://git.rtems.org/rtems-tools/
+  * documentation is placed under the Git master branch in https://gitrepos.estec.esa.int/external/rtems-smp-qualification-docs/
+
+The Software Configuration File shall contain all detailed information about the modifications performed.
+
+The deliverable version that is delivered to ESA is placed on a unique folder where the name of the folder indicates the version of the deliverable.
+
+The ESA GitLab repository shall have the following folder structure:
+
+* deliverables (will contain all deliverable items: documentation, software and others)
+
+  * common (Common sources for documents)
+
+    * bib.tex
+    * other common sources
+
+  * SDP-000 (Software Development Plan - the name of the folder shall match the ID of the deliverable as defined in the SDP)
+
+    * sources (each folder contains a "sources" sub-folder with the Sphinx contents of the deliverable)
+    * pdf (each folder contains a "pdf" sub-folder with the deliverable in PDF format)
+    * ...
+
+  * SCMP-001
+
+    * sources
+    * pdf
+    * ...
+
+  * SPAP-002
+
+    * sources
+    * pdf
+    * ...
+
+  * ...
+
+  * RTEMS-103 (Include RTEMS and RTEMS Testsuite)
+  * SFW-305 (Qualification Toolchain source code)
+  * TS-306 (Qualification Toolchain testsuite)
+
+That is, the deliverables folder shall have a sub-folder for each deliverable.
+
+Note that any folder used to build the document (e.g. a "build" folder) shall not be committed to the Git repository(ies). Also, all files/folders shall not use white spaces.
+
+Branching Policy
+^^^^^^^^^^^^^^^^
+
+Given the small time-frame of the project, SPRs and NCRs and not envisaged to be corrected in separate branches.
+Instead, they are envisaged to be corrected inside the master branch.
+
+.. _section_tagging_policy_item:
+
+Tagging Policy
+^^^^^^^^^^^^^^
+
+.. comment-open
+.. (Sebastian Huber) In addition to the tag, the deliverable document should be
+   copied to a release-specific location, so that all versions are present on
+   the master branch, e.g. "deliverables/SDP-000/pdf/SDP-000-01.pdf".
+
+Each deliverable that is released/baselined is configured in the ESA GitLab repository with a corresponding tag following the format:
+
+TAG-DELIVERABLE-VERSION
+
+For example, the SDP version 01 would have the tag "TAG-SDP-01".
+
+.. comment-open
+.. (Sebastian Huber) Why is this not "TAG-SDP-000-01"?
+
+Media Control
+-------------
+
+All media shall be electronic stored. That is, no physical media is envisaged.
+
+.. rubric:: Footnotes
+
+.. [#f5] If non-compliant test results arise from the validation of existing SPRs, the resolution of this problem will be handled in the context of the SPR already raised

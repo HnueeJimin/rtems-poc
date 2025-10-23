@@ -1,0 +1,18 @@
+var searchData=
+[
+  ['obtaincountersemaphore_0',['ObtainCounterSemaphore',['../isvv__rtems__aux_8h.html#a91e66c717c7324b3636034f78cbd7390',1,'ObtainCounterSemaphore(rtems_id id):&#160;isvv_rtems_aux.c'],['../isvv__rtems__aux_8c.html#a91e66c717c7324b3636034f78cbd7390',1,'ObtainCounterSemaphore(rtems_id id):&#160;isvv_rtems_aux.c']]],
+  ['obtainmutex_1',['ObtainMutex',['../group__RTEMSTestSuitesValidation.html#ga9028f1b78690869fe741c94d9572659b',1,'ObtainMutex(rtems_id id):&#160;isvv_rtems_aux.c'],['../isvv__rtems__aux_8h.html#a9028f1b78690869fe741c94d9572659b',1,'ObtainMutex(rtems_id id):&#160;isvv_rtems_aux.c'],['../group__RTEMSTestSuitesValidation.html#ga9028f1b78690869fe741c94d9572659b',1,'ObtainMutex(rtems_id id):&#160;tx-support.c'],['../group__RTEMSTestSuitesValidation.html#ga9028f1b78690869fe741c94d9572659b',1,'ObtainMutex(rtems_id id):&#160;isvv_rtems_aux.c']]],
+  ['obtainmutexdeadlock_2',['ObtainMutexDeadlock',['../group__RTEMSTestSuitesValidation.html#ga61921d0c4954f606a9a607fb36beb7ff',1,'ObtainMutexDeadlock(rtems_id id):&#160;tx-support.c'],['../group__RTEMSTestSuitesValidation.html#ga61921d0c4954f606a9a607fb36beb7ff',1,'ObtainMutexDeadlock(rtems_id id):&#160;tx-support.c']]],
+  ['obtainmutextimed_3',['ObtainMutexTimed',['../group__RTEMSTestSuitesValidation.html#gafda6218155cb299b75f2d3fa1c0687f9',1,'ObtainMutexTimed(rtems_id id, rtems_interval ticks):&#160;tx-support.c'],['../group__RTEMSTestSuitesValidation.html#gafda6218155cb299b75f2d3fa1c0687f9',1,'ObtainMutexTimed(rtems_id id, rtems_interval ticks):&#160;tx-support.c']]],
+  ['obtainrelease2task_4',['ObtainRelease2Task',['../group__RtemsSemValSmp.html#gab8db2a096dcc029791f08f44b90d1103',1,'tc-sem-smp.c']]],
+  ['obtainreleasemrsptask_5',['ObtainReleaseMrsPTask',['../group__RtemsSemValUni.html#ga3d2fff509d2f9916e072575009789445',1,'ObtainReleaseMrsPTask(rtems_task_argument arg):&#160;tc-sem-uni.c'],['../group__RtemsSemValSmp.html#ga3d2fff509d2f9916e072575009789445',1,'ObtainReleaseMrsPTask(rtems_task_argument arg):&#160;tc-sem-smp.c']]],
+  ['occupyclockinterrupt_6',['OccupyClockInterrupt',['../group__BspSparcLeon3ValFatalClockInitialization.html#ga1a82eff6729e3301b1406317d8a25c93',1,'tr-fatal-sparc-leon3-clock-initialization.c']]],
+  ['operationstopbusyc_7',['OperationStopBusyC',['../group__ScoreSchedSmpValSmp.html#ga2d2150de4ce695fdf3dd9acb43af608a',1,'tc-sched-smp.c']]],
+  ['operationsuspenda_8',['OperationSuspendA',['../group__ScoreSchedSmpValSmp.html#gaab23049da5b6a2af768eabecfb876b87',1,'tc-sched-smp.c']]],
+  ['ori_5ffunc_9',['ori_func',['../group__RtemsBasedefsValBasedefs.html#ga8c295aabc11a1369e8e89648d02e7435',1,'tc-basedefs.c']]],
+  ['otherdowork_10',['OtherDoWork',['../group__RtemsRatemonReqPeriod.html#ga6f92d8d9d9b68019deef8b48bd2fc37d',1,'tc-ratemon-period.c']]],
+  ['otherroutine_11',['OtherRoutine',['../group__RtemsIntrReqEntryInstall.html#gaec5b7c01db752318b184f94c3f31d614',1,'OtherRoutine(void *arg):&#160;tc-intr-entry-install.c'],['../group__RtemsIntrReqEntryRemove.html#gaec5b7c01db752318b184f94c3f31d614',1,'OtherRoutine(void *arg):&#160;tc-intr-entry-remove.c']]],
+  ['output_12',['Output',['../group__RtemsIoReqPutChar.html#gae9c371f70e808548229b8c3cd58ac860',1,'Output(int value):&#160;tc-io-put-char.c'],['../group__RtemsIoReqPutc.html#gae9c371f70e808548229b8c3cd58ac860',1,'Output(int value):&#160;tc-io-putc.c']]],
+  ['outputchar_13',['OutputChar',['../group__RtemsIoReqPutChar.html#ga88a761d1182d1c524b14c723e4affc2e',1,'OutputChar(char c):&#160;tc-io-put-char.c'],['../group__RtemsIoReqPutc.html#ga88a761d1182d1c524b14c723e4affc2e',1,'OutputChar(char c):&#160;tc-io-putc.c']]],
+  ['ownerdowork_14',['OwnerDoWork',['../group__RtemsRatemonReqPeriod.html#ga6ae836628a83c15717f8466f1528dddd',1,'tc-ratemon-period.c']]]
+];

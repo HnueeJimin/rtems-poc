@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Review Plan &mdash; RTEMS SMP Software Review Plan 9 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="1. Introduction" href="introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="#" class="icon icon-home"> RTEMS SMP Software Review Plan
+          </a>
+              <div class="version">
+                9
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_title_and_project.html">4. Review title and project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference_documents.html">5. Reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_objectives.html">6. Review objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="expected_results.html">7. Expected results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_process.html">8. Review process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_schedule.html">9. Review schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_subject_review.html">10. Documentation subject to review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">11. Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logistics.html">12. Logistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_rid_form.html">13. Annex - RID form</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">14. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">RTEMS SMP Software Review Plan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home"></a> &raquo;</li>
+      <li>Software Review Plan</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-review-plan">
+<h1>Software Review Plan<a class="headerlink" href="#software-review-plan" title="Permalink to this headline"></a></h1>
+<div class="topic">
+<p class="topic-title">Identification, Copyrights and License</p>
+<div class="line-block">
+<div class="line">© 2021 EDISOFT</div>
+</div>
+<p>The copyright holders listed above grant that this document may be
+reproduced in whole or in part, or stored in a retrieval system, or
+transmitted in any form, or by any means electronic, mechanical,
+photocopying or otherwise, under the <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">Creative Commons
+Attribution-ShareAlike 4.0 International Public License</a>.</p>
+</div>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Release</p></th>
+<th class="head"><p>Git Hash</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Changes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>01</p></td>
+<td><p>ba9eb04</p></td>
+<td><p>Jul 31, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>SRR Review Plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>02</p></td>
+<td><p>ae31a80</p></td>
+<td><p>Oct 15, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>PDR Review Plan.</p></td>
+</tr>
+<tr class="row-even"><td><p>03</p></td>
+<td><p>7ab1acf</p></td>
+<td><p>Nov 08, 2019</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated according with PDR-TT-03, PDR-MV-01</p></td>
+</tr>
+<tr class="row-odd"><td><p>04</p></td>
+<td><p>075f778a</p></td>
+<td><p>Jun 09, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated for DDR#1</p></td>
+</tr>
+<tr class="row-even"><td><p>05</p></td>
+<td><p>9e2d3244</p></td>
+<td><p>Oct 15, 2020</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated for DDR#2</p></td>
+</tr>
+<tr class="row-odd"><td><p>06</p></td>
+<td><p>cc1cb2e5</p></td>
+<td><p>Jan 13, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated for CDR</p></td>
+</tr>
+<tr class="row-even"><td><p>07</p></td>
+<td><p>2cf913c1</p></td>
+<td><p>Jun 08, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated for QR1</p></td>
+</tr>
+<tr class="row-odd"><td><p>08</p></td>
+<td><p>fe868bb2</p></td>
+<td><p>Sep 30, 2021</p></td>
+<td><p>Replaced</p></td>
+<td><p>Updated for QR2</p></td>
+</tr>
+<tr class="row-even"><td><p>09</p></td>
+<td><p>5bb80098</p></td>
+<td><p>Dec 09, 2021</p></td>
+<td><p>Approved</p></td>
+<td><p>Updated for FR</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Company</p></th>
+<th class="head"><p>Signature</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Written by</p></td>
+<td><p>Nuno Ramos</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Verified by</p></td>
+<td><p>Rute Mateus</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Approved by</p></td>
+<td><p>Nuno Ramos</p></td>
+<td><p>EDISOFT</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Signature (if necessary)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Approved by customer (if necessary)</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#applicable-documents">2.1. Applicable Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appl-ref-docs.html#reference-documents">2.2. Reference Documents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, Definitions and Abbreviated Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_title_and_project.html">4. Review title and project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="review_title_and_project.html#exact-name">4.1. Exact name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="review_title_and_project.html#system-or-product-subject-to-review">4.2. System or product subject to review</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference_documents.html">5. Reference documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_objectives.html">6. Review objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="expected_results.html">7. Expected results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="expected_results.html#self-assessment">7.1. Self-assessment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="expected_results.html#task-1">7.1.1. Task 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="expected_results.html#task-2">7.1.2. Task 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="expected_results.html#task-3">7.1.3. Task 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="expected_results.html#task-4">7.1.4. Task 4</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="review_process.html">8. Review process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review_schedule.html">9. Review schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_subject_review.html">10. Documentation subject to review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">11. Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logistics.html">12. Logistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_rid_form.html">13. Annex - RID form</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">14. Bibliography</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="introduction.html" class="btn btn-neutral float-right" title="1. Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, EDISOFT.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

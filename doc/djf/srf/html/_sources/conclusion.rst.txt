@@ -1,0 +1,25 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Software_reuse_analysis_conclusion:
+
+Software reuse analysis conclusion
+**********************************
+
+Qualification Toolchain
+=======================
+
+All software listed in section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>` will be reused and integrated in the Qualification Toolchain.
+Since these software tools lack the necessary level of quality for their life-cycle artifacts, their reuse justification is based on the product service history.
+The Debian and python packages and RTEMS Tester are all of them generaly wide used tools, most of them with many years usage and a community contributing to their quality and correctness.
+This provides confidence that the tools, besides lacking an adequate software life-cycle, are suited to be used in the Qualification Toolchain.
+
+All software will be used either as modules included in the source code or as executables invoked by the Qualification Toolchain (ex: the Qualification Toolchain will invoke RTEMS Tester with the command ./rtems-test).
+Hence the Qualification Toolchain does not have a situation of partial reuse of any software (parts of thirdy party source code incuded in its own source code), which means that for every reused software, the reuse will be 100%.
+
+RTEMS
+=====
+
+Not applicable, see section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`.
+

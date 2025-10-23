@@ -1,0 +1,682 @@
+<html>
+<head>
+<title>rtems - scan-build results</title>
+<link type="text/css" rel="stylesheet" href="scanview.css"/>
+<script src="sorttable.js"></script>
+<script language='javascript' type="text/javascript">
+function SetDisplay(RowClass, DisplayVal)
+{
+  var Rows = document.getElementsByTagName("tr");
+  for ( var i = 0 ; i < Rows.length; ++i ) {
+    if (Rows[i].className == RowClass) {
+      Rows[i].style.display = DisplayVal;
+    }
+  }
+}
+
+function CopyCheckedStateToCheckButtons(SummaryCheckButton) {
+  var Inputs = document.getElementsByTagName("input");
+  for ( var i = 0 ; i < Inputs.length; ++i ) {
+    if (Inputs[i].type == "checkbox") {
+      if(Inputs[i] != SummaryCheckButton) {
+        Inputs[i].checked = SummaryCheckButton.checked;
+        Inputs[i].onclick();
+      }
+    }
+  }
+}
+
+function returnObjById( id ) {
+    if (document.getElementById)
+        var returnVar = document.getElementById(id);
+    else if (document.all)
+        var returnVar = document.all[id];
+    else if (document.layers)
+        var returnVar = document.layers[id];
+    return returnVar;
+}
+
+var NumUnchecked = 0;
+
+function ToggleDisplay(CheckButton, ClassName) {
+  if (CheckButton.checked) {
+    SetDisplay(ClassName, "");
+    if (--NumUnchecked == 0) {
+      returnObjById("AllBugsCheck").checked = true;
+    }
+  }
+  else {
+    SetDisplay(ClassName, "none");
+    NumUnchecked++;
+    returnObjById("AllBugsCheck").checked = false;
+  }
+}
+</script>
+<!-- SUMMARYENDHEAD -->
+</head>
+<body>
+<h1>rtems - scan-build results</h1>
+
+<table>
+<tr><th>User:</th><td>root@lupus-podman</td></tr>
+<tr><th>Working Directory:</th><td>/opt/rtems/rtems-6-sparc-gr740-smp-6/src/rtems</td></tr>
+<tr><th>Command Line:</th><td>./waf build</td></tr>
+<tr><th>Clang Version:</th><td>Ubuntu clang version 14.0.0-1ubuntu1.1
+</td></tr>
+<tr><th>Date:</th><td>Tue Dec  5 20:43:18 2023</td></tr>
+</table>
+<h2>Bug Summary</h2><table>
+<thead><tr><td>Bug Type</td><td>Quantity</td><td class="sorttable_nosort">Display?</td></tr></thead>
+<tr style="font-weight:bold"><td class="SUMM_DESC">All Bugs</td><td class="Q">186</td><td><center><input type="checkbox" id="AllBugsCheck" onClick="CopyCheckedStateToCheckButtons(this);" checked/></center></td></tr>
+<tr><th>Logic error</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Assigned value is garbage or undefined</td><td class="Q">6</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_assigned_value_is_garbage_or_undefined');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Branch condition evaluates to a garbage value</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_branch_condition_evaluates_to_a_garbage_value');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dereference of null pointer</td><td class="Q">33</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_dereference_of_null_pointer');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Division by zero</td><td class="Q">4</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_division_by_zero');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Garbage return value</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_garbage_return_value');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Result of operation is garbage or undefined</td><td class="Q">21</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_result_of_operation_is_garbage_or_undefined');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Uninitialized argument value</td><td class="Q">4</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_uninitialized_argument_value');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Unix API</td><td class="Q">6</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_unix_api');" checked/></center></td></tr>
+<tr><th>Memory error</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Memory leak</td><td class="Q">6</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_memory_error_memory_leak');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Use of zero allocated</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_memory_error_use_of_zero_allocated');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Use-after-free</td><td class="Q">5</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_memory_error_use-after-free');" checked/></center></td></tr>
+<tr><th>Security</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Return value is not checked in call to 'setegid'</td><td class="Q">3</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_security_return_value_is_not_checked_in_call_to_setegid_');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Return value is not checked in call to 'seteuid'</td><td class="Q">3</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_security_return_value_is_not_checked_in_call_to_seteuid_');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Return value is not checked in call to 'setgid'</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_security_return_value_is_not_checked_in_call_to_setgid_');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Return value is not checked in call to 'setuid'</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_security_return_value_is_not_checked_in_call_to_setuid_');" checked/></center></td></tr>
+<tr><th>Unix API</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Allocator sizeof operand mismatch</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unix_api_allocator_sizeof_operand_mismatch');" checked/></center></td></tr>
+<tr><th>Unused code</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Dead assignment</td><td class="Q">48</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_assignment');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dead increment</td><td class="Q">20</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_increment');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dead initialization</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_initialization');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dead nested assignment</td><td class="Q">17</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_nested_assignment');" checked/></center></td></tr>
+</table>
+<h2>Reports</h2>
+
+<table class="sortable" style="table-layout:automatic">
+<thead><tr>
+  <td>Bug Group</td>
+  <td class="sorttable_sorted">Bug Type<span id="sorttable_sortfwdind">&nbsp;&#x25BE;</span></td>
+  <td>File</td>
+  <td>Function/Method</td>
+  <td class="Q">Line</td>
+  <td class="Q">Path Length</td>
+  <td class="sorttable_nosort"></td>
+  <!-- REPORTBUGCOL -->
+</tr></thead>
+<tbody>
+<tr class="bt_unix_api_allocator_sizeof_operand_mismatch"><td class="DESC">Unix API</td><td class="DESC">Allocator sizeof operand mismatch</td><td>cpukit/libfs/src/dosfs/msdos_initsupp.c</td><td class="DESC">msdos_initialize_support</td><td class="Q">127</td><td class="Q">1</td><td><a href="report-5ee6ed.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5ee6ed.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">610</td><td class="Q">42</td><td><a href="report-1355ee.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1355ee.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/libdrvmgr/drvmgr_translate.c</td><td class="DESC">drvmgr_translate_bus</td><td class="Q">100</td><td class="Q">31</td><td><a href="report-682f73.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-682f73.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">609</td><td class="Q">41</td><td><a href="report-8393d3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8393d3.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/libmisc/uuid/gen_uuid.c</td><td class="DESC">get_random_bytes</td><td class="Q">221</td><td class="Q">11</td><td><a href="report-b6a14e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b6a14e.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/dev/i2c/ti-lm25066a.c</td><td class="DESC">ti_lm25066a_io_convert_block</td><td class="Q">175</td><td class="Q">20</td><td><a href="report-cbbf15.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cbbf15.html" -->
+</tr>
+<tr class="bt_logic_error_assigned_value_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Assigned value is garbage or undefined</td><td>cpukit/libfs/src/dosfs/msdos_misc.c</td><td class="DESC">msdos_on_entry_found</td><td class="Q">1054</td><td class="Q">55</td><td><a href="report-e39afb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e39afb.html" -->
+</tr>
+<tr class="bt_logic_error_branch_condition_evaluates_to_a_garbage_value"><td class="DESC">Logic error</td><td class="DESC">Branch condition evaluates to a garbage value</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">482</td><td class="Q">37</td><td><a href="report-ae8289.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ae8289.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_ls.c</td><td class="DESC">display</td><td class="Q">544</td><td class="Q">1</td><td><a href="report-03af96.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-03af96.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/dev/iovprintf.c</td><td class="DESC">_IO_Vprintf</td><td class="Q">122</td><td class="Q">1</td><td><a href="report-05ef82.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-05ef82.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/dev/iovprintf.c</td><td class="DESC">_IO_Vprintf</td><td class="Q">137</td><td class="Q">1</td><td><a href="report-183065.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-183065.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/dev/iovprintf.c</td><td class="DESC">_IO_Vprintf</td><td class="Q">147</td><td class="Q">1</td><td><a href="report-1b5808.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1b5808.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/print-ls.c</td><td class="DESC">rtems_shell_ls_printacol</td><td class="Q">323</td><td class="Q">1</td><td><a href="report-26c032.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-26c032.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/jffs2/src/write.c</td><td class="DESC">jffs2_do_unlink</td><td class="Q">605</td><td class="Q">1</td><td><a href="report-273a0c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-273a0c.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/monitor/mon-driver.c</td><td class="DESC">rtems_monitor_driver_dump</td><td class="Q">164</td><td class="Q">1</td><td><a href="report-281685.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-281685.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/monitor/mon-extension.c</td><td class="DESC">rtems_monitor_extension_dump</td><td class="Q">128</td><td class="Q">1</td><td><a href="report-3568a4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3568a4.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/grlib/pci/gr_tmtc_1553.c</td><td class="DESC">ambapp_tmtc_1553_int_unregister</td><td class="Q">485</td><td class="Q">1</td><td><a href="report-40bb0d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-40bb0d.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/jffs2/src/scan.c</td><td class="DESC">jffs2_scan_eraseblock</td><td class="Q">462</td><td class="Q">1</td><td><a href="report-448427.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-448427.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/jffs2/src/write.c</td><td class="DESC">jffs2_write_dirent</td><td class="Q">308</td><td class="Q">1</td><td><a href="report-44a7c4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-44a7c4.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/capture/capture_support.c</td><td class="DESC">rtems_capture_print_watch_list</td><td class="Q">471</td><td class="Q">1</td><td><a href="report-47ce39.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-47ce39.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/imfs/imfs_initsupp.c</td><td class="DESC">IMFS_initialize_support</td><td class="Q">68</td><td class="Q">1</td><td><a href="report-4b81f3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4b81f3.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/dosfs/msdos_misc.c</td><td class="DESC">msdos_long_to_short</td><td class="Q">291</td><td class="Q">1</td><td><a href="report-61a18f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-61a18f.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/grlib/spi/spictrl.c</td><td class="DESC">spictrl_read_periodic</td><td class="Q">440</td><td class="Q">1</td><td><a href="report-63ef9d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-63ef9d.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/posix/src/pthreadinitthreads.c</td><td class="DESC">_POSIX_Threads_Initialize_user_thread</td><td class="Q">70</td><td class="Q">1</td><td><a href="report-693218.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-693218.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">match_prefix</td><td class="Q">923</td><td class="Q">1</td><td><a href="report-6ea29c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6ea29c.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/imfs/imfs_memfile.c</td><td class="DESC">IMFS_memfile_write</td><td class="Q">641</td><td class="Q">1</td><td><a href="report-7079a2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7079a2.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/rfs/rtems-rfs-block.c</td><td class="DESC">rtems_rfs_block_find_indirect</td><td class="Q">245</td><td class="Q">1</td><td><a href="report-78dd76.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-78dd76.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/jffs2/src/write.c</td><td class="DESC">jffs2_write_dnode</td><td class="Q">156</td><td class="Q">1</td><td><a href="report-7edb88.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7edb88.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_start</td><td class="Q">690</td><td class="Q">1</td><td><a href="report-7fd0b5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7fd0b5.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/untar/untar.c</td><td class="DESC">Untar_FromMemory_Print</td><td class="Q">355</td><td class="Q">1</td><td><a href="report-89f7a9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-89f7a9.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libblock/src/bdbuf.c</td><td class="DESC">rtems_bdbuf_avl_insert</td><td class="Q">371</td><td class="Q">1</td><td><a href="report-8dac20.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8dac20.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/dosfs/msdos_misc.c</td><td class="DESC">msdos_add_file</td><td class="Q">1748</td><td class="Q">1</td><td><a href="report-97e7a8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-97e7a8.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/grlib/pci/gr_rasta_tmtc.c</td><td class="DESC">ambapp_rasta_tmtc_int_unregister</td><td class="Q">782</td><td class="Q">1</td><td><a href="report-990d19.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-990d19.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/posix/src/pthreadcreate.c</td><td class="DESC">pthread_create</td><td class="Q">312</td><td class="Q">1</td><td><a href="report-9f0831.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9f0831.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/pipe/fifo.c</td><td class="DESC">fifo_open</td><td class="Q">222</td><td class="Q">1</td><td><a href="report-a00774.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a00774.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/dosfs/msdos_file.c</td><td class="DESC">msdos_file_sync</td><td class="Q">225</td><td class="Q">1</td><td><a href="report-a03539.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a03539.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/posix/src/pthreadinitthreads.c</td><td class="DESC">_POSIX_Threads_Initialize_user_thread</td><td class="Q">72</td><td class="Q">1</td><td><a href="report-a2d0be.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a2d0be.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libtest/testparallel.c</td><td class="DESC">rtems_test_parallel</td><td class="Q">196</td><td class="Q">1</td><td><a href="report-aa4b76.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-aa4b76.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_mknod.c</td><td class="DESC">main_mknod</td><td class="Q">153</td><td class="Q">1</td><td><a href="report-ac4bf9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ac4bf9.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/rfs/rtems-rfs-rtems-dir.c</td><td class="DESC">rtems_rfs_rtems_dir_read</td><td class="Q">152</td><td class="Q">1</td><td><a href="report-b38e6e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b38e6e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">process_new_connection</td><td class="Q">5165</td><td class="Q">1</td><td><a href="report-b83929.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b83929.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_edit.c</td><td class="DESC">getkey</td><td class="Q">912</td><td class="Q">1</td><td><a href="report-b94cb8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b94cb8.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libtrace/record/record-server.c</td><td class="DESC">rtems_record_server</td><td class="Q">210</td><td class="Q">1</td><td><a href="report-bac9c0.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bac9c0.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/dev/i2c/ti-lm25066a.c</td><td class="DESC">ti_lm25066a_io_write</td><td class="Q">306</td><td class="Q">1</td><td><a href="report-c5d5c4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c5d5c4.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libtest/testparallel.c</td><td class="DESC">rtems_test_parallel</td><td class="Q">203</td><td class="Q">1</td><td><a href="report-c8af5e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c8af5e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">SHA1Transform</td><td class="Q">4045</td><td class="Q">1</td><td><a href="report-cb3ae7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cb3ae7.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/grlib/can/grcanfd.c</td><td class="DESC">grcanfd_write</td><td class="Q">405</td><td class="Q">1</td><td><a href="report-d61cbc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d61cbc.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_cp.c</td><td class="DESC">main_cp</td><td class="Q">141</td><td class="Q">1</td><td><a href="report-d9ac53.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d9ac53.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/regulator/regulator.c</td><td class="DESC">rtems_regulator_send</td><td class="Q">580</td><td class="Q">1</td><td><a href="report-daad8d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-daad8d.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_mv.c</td><td class="DESC">fastcopy_mv</td><td class="Q">349</td><td class="Q">1</td><td><a href="report-e1deb6.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e1deb6.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libfs/src/rfs/rtems-rfs-block.c</td><td class="DESC">rtems_rfs_block_map_shrink</td><td class="Q">785</td><td class="Q">1</td><td><a href="report-e38f41.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e38f41.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/posix/src/pthreadinitthreads.c</td><td class="DESC">_POSIX_Threads_Initialize_user_thread</td><td class="Q">68</td><td class="Q">1</td><td><a href="report-ee06fc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ee06fc.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>bsps/shared/irq/irq-server.c</td><td class="DESC">bsp_interrupt_server_create</td><td class="Q">553</td><td class="Q">1</td><td><a href="report-f7fc75.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f7fc75.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libmisc/shell/main_edit.c</td><td class="DESC">getkey</td><td class="Q">911</td><td class="Q">1</td><td><a href="report-f857c5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f857c5.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/dev/iovprintf.c</td><td class="DESC">_IO_Vprintf</td><td class="Q">136</td><td class="Q">1</td><td><a href="report-f9a55a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f9a55a.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>cpukit/libtest/testparallel.c</td><td class="DESC">rtems_test_parallel</td><td class="Q">207</td><td class="Q">1</td><td><a href="report-fd3303.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-fd3303.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/rtems-fdt/rtems-fdt.c</td><td class="DESC">rtems_fdt_getprop_address_map</td><td class="Q">1297</td><td class="Q">1</td><td><a href="report-0b0d67.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0b0d67.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-sema.c</td><td class="DESC">rtems_monitor_sema_dump</td><td class="Q">174</td><td class="Q">1</td><td><a href="report-192a68.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-192a68.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-config.c</td><td class="DESC">rtems_monitor_config_dump</td><td class="Q">130</td><td class="Q">1</td><td><a href="report-48ce5c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-48ce5c.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-extension.c</td><td class="DESC">rtems_monitor_extension_dump</td><td class="Q">109</td><td class="Q">1</td><td><a href="report-4bc187.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4bc187.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-task.c</td><td class="DESC">rtems_monitor_task_dump</td><td class="Q">210</td><td class="Q">1</td><td><a href="report-683bed.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-683bed.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-queue.c</td><td class="DESC">rtems_monitor_queue_dump</td><td class="Q">109</td><td class="Q">1</td><td><a href="report-6a7198.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6a7198.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_hw_read_try</td><td class="Q">600</td><td class="Q">1</td><td><a href="report-6ce2ba.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6ce2ba.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/iommu/griommu.c</td><td class="DESC">griommu_apv_set</td><td class="Q">587</td><td class="Q">1</td><td><a href="report-7ff1d6.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7ff1d6.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-config.c</td><td class="DESC">rtems_monitor_config_dump</td><td class="Q">146</td><td class="Q">1</td><td><a href="report-84d3be.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-84d3be.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-config.c</td><td class="DESC">rtems_monitor_config_dump</td><td class="Q">138</td><td class="Q">1</td><td><a href="report-87b162.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-87b162.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/rtems-fdt/rtems-fdt.c</td><td class="DESC">rtems_fdt_getprop_address_map</td><td class="Q">1304</td><td class="Q">1</td><td><a href="report-962cbb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-962cbb.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libfs/src/ftpfs/tftpDriver.c</td><td class="DESC">create_request</td><td class="Q">387</td><td class="Q">1</td><td><a href="report-a32706.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a32706.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-region.c</td><td class="DESC">rtems_monitor_region_dump</td><td class="Q">99</td><td class="Q">1</td><td><a href="report-adb9ce.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-adb9ce.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-part.c</td><td class="DESC">rtems_monitor_part_dump</td><td class="Q">98</td><td class="Q">1</td><td><a href="report-c54666.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c54666.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_hw_check_ending</td><td class="Q">1241</td><td class="Q">1</td><td><a href="report-c6045d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c6045d.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-driver.c</td><td class="DESC">rtems_monitor_driver_dump</td><td class="Q">145</td><td class="Q">1</td><td><a href="report-ce8526.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ce8526.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_hw_copy</td><td class="Q">1329</td><td class="Q">1</td><td><a href="report-cfd7ea.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cfd7ea.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>cpukit/libmisc/monitor/mon-itask.c</td><td class="DESC">rtems_monitor_init_task_dump</td><td class="Q">145</td><td class="Q">1</td><td><a href="report-dd22fe.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-dd22fe.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_hw_copy</td><td class="Q">1330</td><td class="Q">1</td><td><a href="report-ea0731.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ea0731.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>bsps/shared/grlib/tmtc/grtc.c</td><td class="DESC">grtc_hw_read_try</td><td class="Q">599</td><td class="Q">1</td><td><a href="report-f8ae1e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f8ae1e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>cpukit/libfs/src/dosfs/fat.c</td><td class="DESC">fat_buf_release</td><td class="Q">96</td><td class="Q">1</td><td><a href="report-1fe8c0.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1fe8c0.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>bsps/shared/grlib/pci/grpci.c</td><td class="DESC">grpci_cfg_w32</td><td class="Q">266</td><td class="Q">1</td><td><a href="report-346392.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-346392.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_login</td><td class="Q">713</td><td class="Q">1</td><td><a href="report-0b55da.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0b55da.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/main_cp.c</td><td class="DESC">main_cp</td><td class="Q">138</td><td class="Q">1</td><td><a href="report-22c481.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-22c481.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/main_df.c</td><td class="DESC">rtems_shell_df_print_entry</td><td class="Q">83</td><td class="Q">1</td><td><a href="report-419291.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-419291.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">SHA1Transform</td><td class="Q">4045</td><td class="Q">1</td><td><a href="report-4febac.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4febac.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/print-ls.c</td><td class="DESC">rtems_shell_ls_printcol</td><td class="Q">265</td><td class="Q">1</td><td><a href="report-685e68.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-685e68.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libdrvmgr/drvmgr.c</td><td class="DESC">drvmgr_init_update</td><td class="Q">165</td><td class="Q">1</td><td><a href="report-7398e5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7398e5.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">SHA1Transform</td><td class="Q">4045</td><td class="Q">1</td><td><a href="report-80098c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-80098c.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/untar/untar.c</td><td class="DESC">Untar_FromFile_Print</td><td class="Q">452</td><td class="Q">1</td><td><a href="report-85123e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-85123e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">SHA1Transform</td><td class="Q">4045</td><td class="Q">1</td><td><a href="report-8e612d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8e612d.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">put_dir</td><td class="Q">3653</td><td class="Q">1</td><td><a href="report-a19eae.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a19eae.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/monitor/mon-object.c</td><td class="DESC">rtems_monitor_object_dump_1</td><td class="Q">336</td><td class="Q">1</td><td><a href="report-ace00e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ace00e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">SHA1Transform</td><td class="Q">4045</td><td class="Q">1</td><td><a href="report-b95357.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b95357.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/main_cp.c</td><td class="DESC">main_cp</td><td class="Q">134</td><td class="Q">1</td><td><a href="report-c1af29.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c1af29.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>bsps/shared/grlib/1553/b1553brm.c</td><td class="DESC">b1553brm_interrupt</td><td class="Q">1352</td><td class="Q">1</td><td><a href="report-ced465.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ced465.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>bsps/shared/grlib/can/grcan.c</td><td class="DESC">grcan_tx_flush</td><td class="Q">685</td><td class="Q">1</td><td><a href="report-db8210.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-db8210.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">324</td><td class="Q">1</td><td><a href="report-e057ef.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e057ef.html" -->
+</tr>
+<tr class="bt_unused_code_dead_nested_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead nested assignment</td><td>cpukit/libmisc/shell/main_cp.c</td><td class="DESC">main_cp</td><td class="Q">127</td><td class="Q">1</td><td><a href="report-e3be64.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e3be64.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/jffs2/src/nodelist.h</td><td class="DESC">ref_next</td><td class="Q">106</td><td class="Q">16</td><td><a href="report-093d54.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-093d54.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_create_search</td><td class="Q">644</td><td class="Q">17</td><td><a href="report-0f02d5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0f02d5.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_map_set_all</td><td class="Q">331</td><td class="Q">12</td><td><a href="report-12ca82.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-12ca82.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libblock/src/bdbuf.c</td><td class="DESC">rtems_bdbuf_avl_insert</td><td class="Q">468</td><td class="Q">43</td><td><a href="report-15c7fa.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-15c7fa.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/print-ls.c</td><td class="DESC">rtems_shell_ls_printcol</td><td class="Q">248</td><td class="Q">13</td><td><a href="report-1878ad.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1878ad.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libdl/rtl-archive.c</td><td class="DESC">rtems_rtl_obj_archive_find_obj</td><td class="Q">1194</td><td class="Q">43</td><td><a href="report-190a00.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-190a00.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmd/md4.c</td><td class="DESC">MD4Update</td><td class="Q">255</td><td class="Q">14</td><td><a href="report-19825a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-19825a.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_map_set</td><td class="Q">229</td><td class="Q">12</td><td><a href="report-1bec5d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1bec5d.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>bsps/shared/grlib/can/occan.c</td><td class="DESC">occan_reg_write</td><td class="Q">333</td><td class="Q">15</td><td><a href="report-1c08ed.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1c08ed.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_map_clear</td><td class="Q">275</td><td class="Q">12</td><td><a href="report-24efd5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-24efd5.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/print-ls.c</td><td class="DESC">rtems_shell_ls_printcol</td><td class="Q">240</td><td class="Q">15</td><td><a href="report-36be86.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-36be86.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libblock/src/flashdisk.c</td><td class="DESC">rtems_fdisk_pages_in_segment</td><td class="Q">683</td><td class="Q">36</td><td><a href="report-3d2b95.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3d2b95.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libdl/rtl-archive.c</td><td class="DESC">rtems_rtl_archive_match_name</td><td class="Q">180</td><td class="Q">37</td><td><a href="report-4853b8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4853b8.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_map_clear_all</td><td class="Q">361</td><td class="Q">12</td><td><a href="report-4ec732.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4ec732.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_search_map_for_clear_bit</td><td class="Q">457</td><td class="Q">34</td><td><a href="report-57aae9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-57aae9.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/jffs2/src/nodemgmt.c</td><td class="DESC">jffs2_add_physical_node_ref</td><td class="Q">518</td><td class="Q">7</td><td><a href="report-6dd188.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6dd188.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">is_valid_uri</td><td class="Q">5103</td><td class="Q">30</td><td><a href="report-74e3d2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-74e3d2.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libdl/rtl-archive.c</td><td class="DESC">rtems_rtl_archive_loader</td><td class="Q">752</td><td class="Q">37</td><td><a href="report-984b51.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-984b51.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/include/rtems/capture.h</td><td class="DESC">rtems_capture_task_recorded</td><td class="Q">735</td><td class="Q">12</td><td><a href="report-a52464.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a52464.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/imfs/imfs_eval_devfs.c</td><td class="DESC">IMFS_eval_path_devfs</td><td class="Q">146</td><td class="Q">11</td><td><a href="report-ab3d57.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ab3d57.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/fts.c</td><td class="DESC">fts_build</td><td class="Q">896</td><td class="Q">60</td><td><a href="report-b3851e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b3851e.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libblock/src/flashdisk.c</td><td class="DESC">rtems_fdisk_page_desc_erased</td><td class="Q">613</td><td class="Q">46</td><td><a href="report-bc4190.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bc4190.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/fts.c</td><td class="DESC">rtems_shell_fts_read</td><td class="Q">478</td><td class="Q">21</td><td><a href="report-c423f0.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c423f0.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/jffs2/src/nodelist.c</td><td class="DESC">jffs2_link_node_ref</td><td class="Q">602</td><td class="Q">11</td><td><a href="report-c8ab14.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c8ab14.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/hexdump-parse.c</td><td class="DESC">rtems_shell_hexdump_add</td><td class="Q">102</td><td class="Q">15</td><td><a href="report-d3dd64.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d3dd64.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_create_search</td><td class="Q">637</td><td class="Q">17</td><td><a href="report-d4e3d7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d4e3d7.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/main_mdump.c</td><td class="DESC">mdumpL</td><td class="Q">188</td><td class="Q">21</td><td><a href="report-dc17c5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-dc17c5.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/include/rtems/score/chainimpl.h</td><td class="DESC">_Chain_Is_node_off_chain</td><td class="Q">166</td><td class="Q">24</td><td><a href="report-e09032.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e09032.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libblock/src/bdbuf.c</td><td class="DESC">rtems_bdbuf_avl_insert</td><td class="Q">427</td><td class="Q">44</td><td><a href="report-e0ef4a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e0ef4a.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/include/rtems/score/chainimpl.h</td><td class="DESC">_Chain_Extract_unprotected</td><td class="Q">570</td><td class="Q">11</td><td><a href="report-e66796.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e66796.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libfs/src/rfs/rtems-rfs-bitmaps.c</td><td class="DESC">rtems_rfs_bitmap_map_test</td><td class="Q">310</td><td class="Q">12</td><td><a href="report-e77d16.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e77d16.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/include/rtems/score/chainimpl.h</td><td class="DESC">_Chain_Initialize_one</td><td class="Q">544</td><td class="Q">14</td><td><a href="report-ed29fa.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ed29fa.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>cpukit/libmisc/shell/hexdump-parse.c</td><td class="DESC">rtems_shell_hexdump_rewrite</td><td class="Q">449</td><td class="Q">16</td><td><a href="report-fc57c2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-fc57c2.html" -->
+</tr>
+<tr class="bt_logic_error_division_by_zero"><td class="DESC">Logic error</td><td class="DESC">Division by zero</td><td>cpukit/compression/zlib/gzread.c</td><td class="DESC">z_gzfread</td><td class="Q">436</td><td class="Q">8</td><td><a href="report-15940c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-15940c.html" -->
+</tr>
+<tr class="bt_logic_error_division_by_zero"><td class="DESC">Logic error</td><td class="DESC">Division by zero</td><td>cpukit/libdl/rtl-sym.c</td><td class="DESC">rtems_rtl_symbol_global_insert</td><td class="Q">76</td><td class="Q">7</td><td><a href="report-cecccd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cecccd.html" -->
+</tr>
+<tr class="bt_logic_error_division_by_zero"><td class="DESC">Logic error</td><td class="DESC">Division by zero</td><td>cpukit/libfs/src/jffs2/src/wbuf.c</td><td class="DESC">jffs2_flash_writev</td><td class="Q">878</td><td class="Q">26</td><td><a href="report-d8ec73.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d8ec73.html" -->
+</tr>
+<tr class="bt_logic_error_division_by_zero"><td class="DESC">Logic error</td><td class="DESC">Division by zero</td><td>cpukit/compression/zlib/gzwrite.c</td><td class="DESC">z_gzfwrite</td><td class="Q">309</td><td class="Q">9</td><td><a href="report-e602d2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e602d2.html" -->
+</tr>
+<tr class="bt_logic_error_garbage_return_value"><td class="DESC">Logic error</td><td class="DESC">Garbage return value</td><td>cpukit/dev/i2c/xilinx-axi-i2c.c</td><td class="DESC">xilinx_axi_i2c_read_rx_fifo</td><td class="Q">541</td><td class="Q">19</td><td><a href="report-11339f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-11339f.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libmisc/shell/hexdump-parse.c</td><td class="DESC">rtems_shell_hexdump_rewrite</td><td class="Q">427</td><td class="Q">17</td><td><a href="report-3ad41e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3ad41e.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libcsupport/src/calloc.c</td><td class="DESC">calloc</td><td class="Q">68</td><td class="Q">6</td><td><a href="report-b2b974.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b2b974.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libblock/src/flashdisk.c</td><td class="DESC">rtems_fdisk_initialize</td><td class="Q">2508</td><td class="Q">12</td><td><a href="report-bbd3a1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bbd3a1.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libblock/src/ramdisk-config.c</td><td class="DESC">ramdisk_initialize</td><td class="Q">82</td><td class="Q">11</td><td><a href="report-e357b1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e357b1.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libblock/src/nvdisk.c</td><td class="DESC">rtems_nvdisk_initialize</td><td class="Q">789</td><td class="Q">10</td><td><a href="report-f12cf5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f12cf5.html" -->
+</tr>
+<tr class="bt_memory_error_memory_leak"><td class="DESC">Memory error</td><td class="DESC">Memory leak</td><td>cpukit/libblock/src/sparse-disk.c</td><td class="DESC">rtems_sparse_disk_create_and_register</td><td class="Q">334</td><td class="Q">6</td><td><a href="report-faa481.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-faa481.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">hardupdate</td><td class="Q">831</td><td class="Q">46</td><td><a href="report-0a245d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0a245d.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">kern_ntp_adjtime</td><td class="Q">507</td><td class="Q">30</td><td><a href="report-39c960.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-39c960.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/pci/grpci2.c</td><td class="DESC">grpci2_cfg_r8</td><td class="Q">382</td><td class="Q">8</td><td><a href="report-3d97df.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3d97df.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">_Timecounter_Discipline</td><td class="Q">1043</td><td class="Q">44</td><td><a href="report-70a480.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-70a480.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">394</td><td class="Q">35</td><td><a href="report-718682.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-718682.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/libmisc/shell/main_dd.c</td><td class="DESC">rtems_shell_dd_dd_out</td><td class="Q">515</td><td class="Q">51</td><td><a href="report-77f4dd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-77f4dd.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/mghttpd/mongoose.c</td><td class="DESC">mg_upload</td><td class="Q">4426</td><td class="Q">20</td><td><a href="report-797313.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-797313.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/can/grcanfd.c</td><td class="DESC">grcan_hw_write_try_fd</td><td class="Q">350</td><td class="Q">24</td><td><a href="report-802a55.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-802a55.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/can/grcanfd.c</td><td class="DESC">grcan_hw_read_try_fd</td><td class="Q">158</td><td class="Q">12</td><td><a href="report-85cfae.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-85cfae.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">_Timecounter_Discipline</td><td class="Q">1009</td><td class="Q">30</td><td><a href="report-88e299.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-88e299.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/pci/grpci2.c</td><td class="DESC">grpci2_cfg_r16</td><td class="Q">370</td><td class="Q">10</td><td><a href="report-894e2c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-894e2c.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/libmisc/rtems-fdt/rtems-fdt.c</td><td class="DESC">rtems_fdt_get_value</td><td class="Q">1161</td><td class="Q">9</td><td><a href="report-9691e7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9691e7.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">hardupdate</td><td class="Q">840</td><td class="Q">50</td><td><a href="report-9a313d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9a313d.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/libmisc/rtems-fdt/rtems-fdt.c</td><td class="DESC">rtems_fdt_prop_value</td><td class="Q">992</td><td class="Q">9</td><td><a href="report-adc700.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-adc700.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/pci/grpci2dma.c</td><td class="DESC">grpci2dma_data_bd_init</td><td class="Q">727</td><td class="Q">37</td><td><a href="report-c304fe.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c304fe.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">hardupdate</td><td class="Q">808</td><td class="Q">39</td><td><a href="report-c6d518.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c6d518.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/pci/pcif.c</td><td class="DESC">pcif_cfg_r8</td><td class="Q">240</td><td class="Q">7</td><td><a href="report-cf11bc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cf11bc.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/slink/grslink.c</td><td class="DESC">SLINK_calcscaler</td><td class="Q">221</td><td class="Q">12</td><td><a href="report-d21a08.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d21a08.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/score/src/kern_ntptime.c</td><td class="DESC">_Timecounter_NTP_update_second</td><td class="Q">735</td><td class="Q">12</td><td><a href="report-dc5a6c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-dc5a6c.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_line_editor</td><td class="Q">460</td><td class="Q">38</td><td><a href="report-ed2876.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ed2876.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>bsps/shared/grlib/pci/pcif.c</td><td class="DESC">pcif_cfg_r16</td><td class="Q">228</td><td class="Q">9</td><td><a href="report-f5bfd9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f5bfd9.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setegid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setegid'</td><td>cpukit/libmisc/shell/login_check.c</td><td class="DESC">rtems_shell_login_check</td><td class="Q">77</td><td class="Q">1</td><td><a href="report-179731.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-179731.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setegid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setegid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">shell_main_loop</td><td class="Q">982</td><td class="Q">1</td><td><a href="report-7851f7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7851f7.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setegid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setegid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_init_user_env</td><td class="Q">909</td><td class="Q">1</td><td><a href="report-a54b1d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a54b1d.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_seteuid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'seteuid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">shell_main_loop</td><td class="Q">981</td><td class="Q">1</td><td><a href="report-4019e5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4019e5.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_seteuid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'seteuid'</td><td>cpukit/libmisc/shell/login_check.c</td><td class="DESC">rtems_shell_login_check</td><td class="Q">76</td><td class="Q">1</td><td><a href="report-5569db.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5569db.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_seteuid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'seteuid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">rtems_shell_init_user_env</td><td class="Q">908</td><td class="Q">1</td><td><a href="report-f09594.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f09594.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setgid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setgid'</td><td>cpukit/libmisc/shell/login_check.c</td><td class="DESC">rtems_shell_login_check</td><td class="Q">75</td><td class="Q">1</td><td><a href="report-5e3a68.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5e3a68.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setgid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setgid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">shell_main_loop</td><td class="Q">980</td><td class="Q">1</td><td><a href="report-8f689a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8f689a.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setuid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setuid'</td><td>cpukit/libmisc/shell/login_check.c</td><td class="DESC">rtems_shell_login_check</td><td class="Q">74</td><td class="Q">1</td><td><a href="report-0bc451.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0bc451.html" -->
+</tr>
+<tr class="bt_security_return_value_is_not_checked_in_call_to_setuid_"><td class="DESC">Security</td><td class="DESC">Return value is not checked in call to 'setuid'</td><td>cpukit/libmisc/shell/shell.c</td><td class="DESC">shell_main_loop</td><td class="Q">979</td><td class="Q">1</td><td><a href="report-57ed9a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-57ed9a.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>cpukit/libfs/src/dosfs/msdos_misc.c</td><td class="DESC">msdos_find_name_in_fat_file</td><td class="Q">1918</td><td class="Q">13</td><td><a href="report-43eb9d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-43eb9d.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>cpukit/libmisc/shell/main_rtrace.c</td><td class="DESC">rtems_trace_buffering_print_arg</td><td class="Q">229</td><td class="Q">42</td><td><a href="report-9c7cda.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9c7cda.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>cpukit/dev/i2c/ti-lm25066a.c</td><td class="DESC">ti_lm25066a_io_convert_block</td><td class="Q">173</td><td class="Q">20</td><td><a href="report-a3841c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a3841c.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>cpukit/libmisc/shell/print-ls.c</td><td class="DESC">rtems_shell_ls_printcol</td><td class="Q">266</td><td class="Q">33</td><td><a href="report-f0a02c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f0a02c.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/libblock/src/flashdisk.c</td><td class="DESC">rtems_fdisk_erase_segment</td><td class="Q">1106</td><td class="Q">65</td><td><a href="report-25c51d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-25c51d.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/dtc/libfdt/fdt_rw.c</td><td class="DESC">fdt_setprop</td><td class="Q">287</td><td class="Q">22</td><td><a href="report-277a0e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-277a0e.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/libmisc/shell/main_edit.c</td><td class="DESC">replace</td><td class="Q">545</td><td class="Q">50</td><td><a href="report-466ee2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-466ee2.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/libdl/rtl.c</td><td class="DESC">rtems_rtl_path_update</td><td class="Q">811</td><td class="Q">25</td><td><a href="report-4bf878.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4bf878.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/score/src/objectextendinformation.c</td><td class="DESC">_Objects_Extend_information</td><td class="Q">207</td><td class="Q">13</td><td><a href="report-6e040b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6e040b.html" -->
+</tr>
+<tr class="bt_logic_error_unix_api"><td class="DESC">Logic error</td><td class="DESC">Unix API</td><td>cpukit/libmisc/shell/main_edit.c</td><td class="DESC">rtems_shell_main_edit</td><td class="Q">2220</td><td class="Q">7</td><td><a href="report-8ec3c9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8ec3c9.html" -->
+</tr>
+<tr class="bt_memory_error_use_of_zero_allocated"><td class="DESC">Memory error</td><td class="DESC">Use of zero allocated</td><td>cpukit/libmisc/dummy/default-configuration.c</td><td class="DESC">Init</td><td class="Q">84</td><td class="Q">11</td><td><a href="report-e233ca.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e233ca.html" -->
+</tr>
+<tr class="bt_memory_error_use-after-free"><td class="DESC">Memory error</td><td class="DESC">Use-after-free</td><td>cpukit/libfs/src/jffs2/src/fs-rtems.c</td><td class="DESC">icache_evict</td><td class="Q">81</td><td class="Q">50</td><td><a href="report-286276.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-286276.html" -->
+</tr>
+<tr class="bt_memory_error_use-after-free"><td class="DESC">Memory error</td><td class="DESC">Use-after-free</td><td>cpukit/libmisc/shell/fts.c</td><td class="DESC">fts_stat</td><td class="Q">960</td><td class="Q">48</td><td><a href="report-6fa74f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6fa74f.html" -->
+</tr>
+<tr class="bt_memory_error_use-after-free"><td class="DESC">Memory error</td><td class="DESC">Use-after-free</td><td>cpukit/libmisc/shell/fts.c</td><td class="DESC">fts_stat</td><td class="Q">969</td><td class="Q">50</td><td><a href="report-a39c78.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a39c78.html" -->
+</tr>
+<tr class="bt_memory_error_use-after-free"><td class="DESC">Memory error</td><td class="DESC">Use-after-free</td><td>cpukit/libmisc/shell/hexdump-parse.c</td><td class="DESC">rtems_shell_hexdump_rewrite</td><td class="Q">449</td><td class="Q">24</td><td><a href="report-b74889.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b74889.html" -->
+</tr>
+<tr class="bt_memory_error_use-after-free"><td class="DESC">Memory error</td><td class="DESC">Use-after-free</td><td>cpukit/libdrvmgr/drvmgr_unregister.c</td><td class="DESC">drvmgr_children_unregister</td><td class="Q">45</td><td class="Q">14</td><td><a href="report-ea2592.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ea2592.html" -->
+</tr>
+</tbody>
+</table>
+
+<h2>Analyzer Failures</h2>
+<p>The analyzer had problems processing the following files:</p>
+<table>
+<thead><tr><td>Problem</td><td>Source File</td><td>Preprocessed File</td><td>STDERR Output</td></tr></thead>
+<tr><td>Other Error</td><td>cpukit/librtemscxx/error.cpp</td><td><a href="failures/clang_other_error_GqEF98.ii">clang_other_error_GqEF98.ii</a></td><td><a href="failures/clang_other_error_GqEF98.ii.stderr.txt">clang_other_error_GqEF98.ii.stderr.txt</a></td></tr>
+  <!-- REPORTPROBLEM src="cpukit/librtemscxx/error.cpp" file="failures/clang_other_error_GqEF98.ii" clangfile="failures/clang_other_error_GqEF98.clang.ii" stderr="failures/clang_other_error_GqEF98.ii.stderr.txt" info="failures/clang_other_error_GqEF98.ii.info.txt" -->
+<tr><td>Other Error</td><td>cpukit/librtemscxx/thread.cpp</td><td><a href="failures/clang_other_error_WYkxmj.ii">clang_other_error_WYkxmj.ii</a></td><td><a href="failures/clang_other_error_WYkxmj.ii.stderr.txt">clang_other_error_WYkxmj.ii.stderr.txt</a></td></tr>
+  <!-- REPORTPROBLEM src="cpukit/librtemscxx/thread.cpp" file="failures/clang_other_error_WYkxmj.ii" clangfile="failures/clang_other_error_WYkxmj.clang.ii" stderr="failures/clang_other_error_WYkxmj.ii.stderr.txt" info="failures/clang_other_error_WYkxmj.ii.info.txt" -->
+</table>
+<p>Please consider submitting preprocessed files as <a href="http://clang-analyzer.llvm.org/filing_bugs.html">bug reports</a>. <!-- REPORTCRASHES --> </p>
+</body></html>

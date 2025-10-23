@@ -1,0 +1,991 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>11. M68xxx and Coldfire Specific Information &mdash; RTEMS CPU Architecture Supplement 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="12. Xilinx MicroBlaze Specific Information" href="xilinx_microblaze.html" />
+    <link rel="prev" title="10. Renesas M32C Specific Information" href="renesas_m32c.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS CPU Architecture Supplement
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="port.html">2. Port Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="port.html#cpu-model-dependent-features">2.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="port.html#cpu-model-name">2.1.1. CPU Model Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#floating-point-unit">2.1.2. Floating Point Unit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#multilibs">2.2. Multilibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#calling-conventions">2.3. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="port.html#calling-mechanism">2.3.1. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#register-usage">2.3.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#parameter-passing">2.3.3. Parameter Passing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#user-provided-routines">2.3.4. User-Provided Routines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#memory-model">2.4. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="port.html#flat-memory-model">2.4.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#interrupt-processing">2.5. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="port.html#vectoring-of-an-interrupt-handler">2.5.1. Vectoring of an Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#interrupt-levels">2.5.2. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="port.html#disabling-of-interrupts-by-rtems">2.5.3. Disabling of Interrupts by RTEMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#default-fatal-error-processing">2.6. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#symmetric-multiprocessing">2.7. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#thread-local-storage">2.8. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#cpu-counter">2.9. CPU counter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#interrupt-profiling">2.10. Interrupt Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="port.html#board-support-packages">2.11. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="port.html#system-reset">2.11.1. System Reset</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="aarch64.html">3. AArch64 Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#cpu-model-dependent-features">3.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="aarch64.html#cpu-model-name">3.1.1. CPU Model Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="aarch64.html#floating-point-unit-and-simd">3.1.2. Floating Point Unit and SIMD</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#multilibs">3.2. Multilibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#calling-conventions">3.3. Calling Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#memory-model">3.4. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#interrupt-processing">3.5. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="aarch64.html#interrupt-levels">3.5.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="aarch64.html#interrupt-stack">3.5.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#default-fatal-error-processing">3.6. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#symmetric-multiprocessing">3.7. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64.html#thread-local-storage">3.8. Thread-Local Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="arm.html">4. ARM Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#cpu-model-dependent-features">4.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm.html#cpu-model-name">4.1.1. CPU Model Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm.html#count-leading-zeroes-instruction">4.1.2. Count Leading Zeroes Instruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm.html#floating-point-unit">4.1.3. Floating Point Unit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#multilibs">4.2. Multilibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#calling-conventions">4.3. Calling Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#memory-model">4.4. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#interrupt-processing">4.5. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm.html#interrupt-levels">4.5.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm.html#interrupt-stack">4.5.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#default-fatal-error-processing">4.6. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#symmetric-multiprocessing">4.7. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm.html#thread-local-storage">4.8. Thread-Local Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="atmel_avr.html">5. Atmel AVR Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#cpu-model-dependent-features">5.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#count-leading-zeroes-instruction">5.1.1. Count Leading Zeroes Instruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#calling-conventions">5.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#processor-background">5.2.1. Processor Background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#register-usage">5.2.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#parameter-passing">5.2.3. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#memory-model">5.3. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#interrupt-processing">5.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#vectoring-of-an-interrupt-handler">5.4.1. Vectoring of an Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#disabling-of-interrupts-by-rtems">5.4.2. Disabling of Interrupts by RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#interrupt-stack">5.4.3. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#default-fatal-error-processing">5.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#symmetric-multiprocessing">5.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#thread-local-storage">5.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmel_avr.html#board-support-packages">5.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="atmel_avr.html#system-reset">5.8.1. System Reset</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="blackfin.html">6. Blackfin Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#cpu-model-dependent-features">6.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#count-leading-zeroes-instruction">6.1.1. Count Leading Zeroes Instruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#calling-conventions">6.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#processor-background">6.2.1. Processor Background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#register-usage">6.2.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#parameter-passing">6.2.3. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#memory-model">6.3. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#interrupt-processing">6.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#vectoring-of-an-interrupt-handler">6.4.1. Vectoring of an Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#disabling-of-interrupts-by-rtems">6.4.2. Disabling of Interrupts by RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#interrupt-stack">6.4.3. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#default-fatal-error-processing">6.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#symmetric-multiprocessing">6.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#thread-local-storage">6.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blackfin.html#board-support-packages">6.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blackfin.html#system-reset">6.8.1. System Reset</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="epiphany.html">7. Epiphany Specific Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intel_amd_x86.html">8. Intel/AMD x86 Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#cpu-model-dependent-features">8.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#bswap-instruction">8.1.1. bswap Instruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#calling-conventions">8.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#processor-background">8.2.1. Processor Background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#calling-mechanism">8.2.2. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#register-usage">8.2.3. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#parameter-passing">8.2.4. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#memory-model">8.3. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#flat-memory-model">8.3.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#interrupt-processing">8.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#vectoring-of-interrupt-handler">8.4.1. Vectoring of Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#interrupt-stack-frame">8.4.2. Interrupt Stack Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#interrupt-levels">8.4.3. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#interrupt-stack">8.4.4. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#default-fatal-error-processing">8.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#symmetric-multiprocessing">8.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#thread-local-storage">8.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intel_amd_x86.html#board-support-packages">8.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#system-reset">8.8.1. System Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="intel_amd_x86.html#processor-initialization">8.8.2. Processor Initialization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="lattice_micro32.html">9. Lattice Mico32 Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#cpu-model-dependent-features">9.1. CPU Model Dependent Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#register-architecture">9.2. Register Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#calling-conventions">9.3. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="lattice_micro32.html#calling-mechanism">9.3.1. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lattice_micro32.html#register-usage">9.3.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lattice_micro32.html#parameter-passing">9.3.3. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#memory-model">9.4. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#interrupt-processing">9.5. Interrupt Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#default-fatal-error-processing">9.6. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#symmetric-multiprocessing">9.7. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#thread-local-storage">9.8. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_micro32.html#board-support-packages">9.9. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="lattice_micro32.html#system-reset">9.9.1. System Reset</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="renesas_m32c.html">10. Renesas M32C Specific Information</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. M68xxx and Coldfire Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#cpu-model-dependent-features">11.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#bfffo-instruction">11.1.1. BFFFO Instruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vector-base-register">11.1.2. Vector Base Register</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#separate-stacks">11.1.3. Separate Stacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pre-indexing-address-mode">11.1.4. Pre-Indexing Address Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extend-byte-to-long-instruction">11.1.5. Extend Byte to Long Instruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#calling-conventions">11.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#calling-mechanism">11.2.1. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#register-usage">11.2.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parameter-passing">11.2.3. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#memory-model">11.3. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interrupt-processing">11.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vectoring-of-an-interrupt-handler">11.4.1. Vectoring of an Interrupt Handler</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#models-without-separate-interrupt-stacks">11.4.1.1. Models Without Separate Interrupt Stacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#models-with-separate-interrupt-stacks">11.4.1.2. Models With Separate Interrupt Stacks</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#cpu-models-without-vbr-and-ram-at-0">11.4.2. CPU Models Without VBR and RAM at 0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interrupt-levels">11.4.3. Interrupt Levels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#default-fatal-error-processing">11.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#symmetric-multiprocessing">11.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#thread-local-storage">11.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#board-support-packages">11.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#system-reset">11.8.1. System Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#processor-initialization">11.8.2. Processor Initialization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="xilinx_microblaze.html">12. Xilinx MicroBlaze Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#cpu-model-dependent-features">12.1. CPU Model Dependent Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#calling-conventions">12.2. Calling Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#interrupt-processing">12.3. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xilinx_microblaze.html#interrupt-levels">12.3.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xilinx_microblaze.html#interrupt-stack">12.3.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#default-fatal-error-processing">12.4. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#symmetric-multiprocessing">12.5. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xilinx_microblaze.html#thread-local-storage">12.6. Thread-Local Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mips.html">13. MIPS Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#cpu-model-dependent-features">13.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#another-optional-feature">13.1.1. Another Optional Feature</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#calling-conventions">13.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#processor-background">13.2.1. Processor Background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#calling-mechanism">13.2.2. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#register-usage">13.2.3. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#parameter-passing">13.2.4. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#memory-model">13.3. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#flat-memory-model">13.3.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#interrupt-processing">13.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#vectoring-of-an-interrupt-handler">13.4.1. Vectoring of an Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#interrupt-levels">13.4.2. Interrupt Levels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#default-fatal-error-processing">13.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#symmetric-multiprocessing">13.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#thread-local-storage">13.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mips.html#board-support-packages">13.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#system-reset">13.8.1. System Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mips.html#processor-initialization">13.8.2. Processor Initialization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="altera_nios_ii.html">14. Altera Nios II Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="altera_nios_ii.html#symmetric-multiprocessing">14.1. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="altera_nios_ii.html#thread-local-storage">14.2. Thread-Local Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="openrisc_1000.html">15. OpenRISC 1000 Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="openrisc_1000.html#calling-conventions">15.1. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="openrisc_1000.html#floating-point-unit">15.1.1. Floating Point Unit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="openrisc_1000.html#memory-model">15.2. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openrisc_1000.html#interrupt-processing">15.3. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="openrisc_1000.html#interrupt-levels">15.3.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openrisc_1000.html#interrupt-stack">15.3.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="openrisc_1000.html#default-fatal-error-processing">15.4. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openrisc_1000.html#symmetric-multiprocessing">15.5. Symmetric Multiprocessing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="powerpc.html">16. PowerPC Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#multilibs">16.1. Multilibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#application-binary-interface">16.2. Application Binary Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#special-registers">16.3. Special Registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#memory-model">16.4. Memory Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#interrupt-processing">16.5. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="powerpc.html#interrupt-levels">16.5.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="powerpc.html#interrupt-stack">16.5.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#default-fatal-error-processing">16.6. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#symmetric-multiprocessing">16.7. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#thread-local-storage">16.8. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="powerpc.html#bit-caveats">16.9. 64-bit Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="riscv.html">17. RISC-V Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#calling-conventions">17.1. Calling Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#multilibs">17.2. Multilibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#interrupt-processing">17.3. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="riscv.html#interrupt-levels">17.3.1. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="riscv.html#interrupt-stack">17.3.2. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#default-fatal-error-processing">17.4. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#symmetric-multiprocessing">17.5. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv.html#thread-local-storage">17.6. Thread-Local Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="superh.html">18. SuperH Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#cpu-model-dependent-features">18.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#another-optional-feature">18.1.1. Another Optional Feature</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#calling-conventions">18.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#calling-mechanism">18.2.1. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#register-usage">18.2.2. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#parameter-passing">18.2.3. Parameter Passing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#memory-model">18.3. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#flat-memory-model">18.3.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#interrupt-processing">18.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#vectoring-of-an-interrupt-handler">18.4.1. Vectoring of an Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#interrupt-levels">18.4.2. Interrupt Levels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#default-fatal-error-processing">18.5. Default Fatal Error Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#symmetric-multiprocessing">18.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#thread-local-storage">18.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superh.html#board-support-packages">18.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#system-reset">18.8.1. System Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superh.html#processor-initialization">18.8.2. Processor Initialization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sparc.html">19. SPARC Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#cpu-model-dependent-features">19.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#cpu-model-feature-flags">19.1.1. CPU Model Feature Flags</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#cpu-model-name">19.1.1.1. CPU Model Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#floating-point-unit">19.1.1.2. Floating Point Unit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#bitscan-instruction">19.1.1.3. Bitscan Instruction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#number-of-register-windows">19.1.1.4. Number of Register Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#low-power-mode">19.1.1.5. Low Power Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#cpu-model-implementation-notes">19.1.2. CPU Model Implementation Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#calling-conventions">19.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#programming-model">19.2.1. Programming Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#non-floating-point-registers">19.2.1.1. Non-Floating Point Registers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#floating-point-registers">19.2.1.2. Floating Point Registers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc.html#special-registers">19.2.1.3. Special Registers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#register-windows">19.2.2. Register Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#call-and-return-mechanism">19.2.3. Call and Return Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#calling-mechanism">19.2.4. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#register-usage">19.2.5. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#parameter-passing">19.2.6. Parameter Passing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#user-provided-routines">19.2.7. User-Provided Routines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#memory-model">19.3. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#flat-memory-model">19.3.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#interrupt-processing">19.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#synchronous-versus-asynchronous-traps">19.4.1. Synchronous Versus Asynchronous Traps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#trap-table">19.4.2. Trap Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#vectoring-of-interrupt-handler">19.4.3. Vectoring of Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#traps-and-register-windows">19.4.4. Traps and Register Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#interrupt-levels">19.4.5. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#disabling-of-interrupts-by-rtems">19.4.6. Disabling of Interrupts by RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#interrupt-stack">19.4.7. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#default-fatal-error-processing">19.5. Default Fatal Error Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#default-fatal-error-handler-operations">19.5.1. Default Fatal Error Handler Operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#symmetric-multiprocessing">19.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#thread-local-storage">19.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#board-support-packages">19.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#system-reset">19.8.1. System Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#processor-initialization">19.8.2. Processor Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc.html#stacks-and-register-windows">19.9. Stacks and Register Windows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#general-structure">19.9.1. General Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#register-semantics">19.9.2. Register Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#register-windows-and-the-stack">19.9.3. Register Windows and the Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#procedure-epilogue-and-prologue">19.9.4. Procedure epilogue and prologue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#procedures-stacks-and-debuggers">19.9.5. Procedures, stacks, and debuggers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc.html#the-window-overflow-and-underflow-traps">19.9.6. The window overflow and underflow traps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sparc64.html">20. SPARC-64 Specific Information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#cpu-model-dependent-features">20.1. CPU Model Dependent Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#cpu-model-feature-flags">20.1.1. CPU Model Feature Flags</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#cpu-model-name">20.1.1.1. CPU Model Name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#floating-point-unit">20.1.1.2. Floating Point Unit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#number-of-register-windows">20.1.1.3. Number of Register Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#cpu-model-implementation-notes">20.1.2. CPU Model Implementation Notes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#sun4u-notes">20.1.2.1. sun4u Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#sun4v-notes">20.1.3. sun4v Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#calling-conventions">20.2. Calling Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#programming-model">20.2.1. Programming Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#non-floating-point-registers">20.2.1.1. Non-Floating Point Registers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#floating-point-registers">20.2.1.2. Floating Point Registers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sparc64.html#special-registers">20.2.1.3. Special Registers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#register-windows">20.2.2. Register Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#call-and-return-mechanism">20.2.3. Call and Return Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#calling-mechanism">20.2.4. Calling Mechanism</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#register-usage">20.2.5. Register Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#parameter-passing">20.2.6. Parameter Passing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#user-provided-routines">20.2.7. User-Provided Routines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#memory-model">20.3. Memory Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#flat-memory-model">20.3.1. Flat Memory Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#interrupt-processing">20.4. Interrupt Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#synchronous-versus-asynchronous-traps">20.4.1. Synchronous Versus Asynchronous Traps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#vectoring-of-interrupt-handler">20.4.2. Vectoring of Interrupt Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#traps-and-register-windows">20.4.3. Traps and Register Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#interrupt-levels">20.4.4. Interrupt Levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#disabling-of-interrupts-by-rtems">20.4.5. Disabling of Interrupts by RTEMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#interrupt-stack">20.4.6. Interrupt Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#default-fatal-error-processing">20.5. Default Fatal Error Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#default-fatal-error-handler-operations">20.5.1. Default Fatal Error Handler Operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#symmetric-multiprocessing">20.6. Symmetric Multiprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#thread-local-storage">20.7. Thread-Local Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sparc64.html#board-support-packages">20.8. Board Support Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sparc64.html#helenos-and-open-firmware">20.8.1. HelenOS and Open Firmware</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">21. References</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS CPU Architecture Supplement</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">11. </span>M68xxx and Coldfire Specific Information</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="m68xxx-and-coldfire-specific-information">
+<h1><span class="section-number">11. </span>M68xxx and Coldfire Specific Information<a class="headerlink" href="#m68xxx-and-coldfire-specific-information" title="Permalink to this heading">¶</a></h1>
+<p>This chapter discusses the Freescale (formerly Motorola) MC68xxx and Coldfire
+architectural dependencies.  The MC68xxx family has a wide variety of CPU
+models within it based upon different CPU core implementations.  Ignoring the
+Coldfire parts, the part numbers for these models are generally divided into
+MC680xx and MC683xx.  The MC680xx models are more general purpose processors
+with no integrated peripherals.  The MC683xx models, on the other hand, are
+more specialized and have a variety of peripherals on chip including
+sophisticated timers and serial communications controllers.</p>
+<p><strong>Architecture Documents</strong></p>
+<p>For information on the MC68xxx and Coldfire architecture, refer to the
+following documents available from Freescale website
+(http//www.freescale.com/):</p>
+<ul class="simple">
+<li><p><em>M68000 Family Reference, Motorola, FR68K/D</em>.</p></li>
+<li><p><em>MC68020 User’s Manual, Motorola, MC68020UM/AD</em>.</p></li>
+<li><p><em>MC68881/MC68882 Floating-Point Coprocessor User’s Manual,
+Motorola, MC68881UM/AD</em>.</p></li>
+</ul>
+<section id="cpu-model-dependent-features">
+<h2><span class="section-number">11.1. </span>CPU Model Dependent Features<a class="headerlink" href="#cpu-model-dependent-features" title="Permalink to this heading">¶</a></h2>
+<p>This section presents the set of features which vary across m68k/Coldfire
+implementations that are of importance to RTEMS.  The set of CPU model feature
+macros are defined in the file <code class="file docutils literal notranslate"><span class="pre">cpukit/score/cpu/m68k/m68k.h</span></code> based upon
+the particular CPU model selected on the compilation command line.</p>
+<section id="bfffo-instruction">
+<h3><span class="section-number">11.1.1. </span>BFFFO Instruction<a class="headerlink" href="#bfffo-instruction" title="Permalink to this heading">¶</a></h3>
+<p>The macro <code class="docutils literal notranslate"><span class="pre">M68K_HAS_BFFFO</span></code> is set to 1 to indicate that this CPU model has
+the bfffo instruction.</p>
+</section>
+<section id="vector-base-register">
+<h3><span class="section-number">11.1.2. </span>Vector Base Register<a class="headerlink" href="#vector-base-register" title="Permalink to this heading">¶</a></h3>
+<p>The macro <code class="docutils literal notranslate"><span class="pre">M68K_HAS_VBR</span></code> is set to 1 to indicate that this CPU model has a
+vector base register (vbr).</p>
+</section>
+<section id="separate-stacks">
+<h3><span class="section-number">11.1.3. </span>Separate Stacks<a class="headerlink" href="#separate-stacks" title="Permalink to this heading">¶</a></h3>
+<p>The macro <code class="docutils literal notranslate"><span class="pre">M68K_HAS_SEPARATE_STACKS</span></code> is set to 1 to indicate that this CPU
+model has separate interrupt, user, and supervisor mode stacks.</p>
+</section>
+<section id="pre-indexing-address-mode">
+<h3><span class="section-number">11.1.4. </span>Pre-Indexing Address Mode<a class="headerlink" href="#pre-indexing-address-mode" title="Permalink to this heading">¶</a></h3>
+<p>The macro <code class="docutils literal notranslate"><span class="pre">M68K_HAS_PREINDEXING</span></code> is set to 1 to indicate that this CPU model
+has the pre-indexing address mode.</p>
+</section>
+<section id="extend-byte-to-long-instruction">
+<h3><span class="section-number">11.1.5. </span>Extend Byte to Long Instruction<a class="headerlink" href="#extend-byte-to-long-instruction" title="Permalink to this heading">¶</a></h3>
+<p>The macro <code class="docutils literal notranslate"><span class="pre">M68K_HAS_EXTB_L</span></code> is set to 1 to indicate that this CPU model has
+the extb.l instruction.  This instruction is supposed to be available in all
+models based on the cpu32 core as well as mc68020 and up models.</p>
+</section>
+</section>
+<section id="calling-conventions">
+<h2><span class="section-number">11.2. </span>Calling Conventions<a class="headerlink" href="#calling-conventions" title="Permalink to this heading">¶</a></h2>
+<p>The MC68xxx architecture supports a simple yet effective call and return
+mechanism.  A subroutine is invoked via the branch to subroutine (<code class="docutils literal notranslate"><span class="pre">bsr</span></code>) or
+the jump to subroutine (<code class="docutils literal notranslate"><span class="pre">jsr</span></code>) instructions.  These instructions push the
+return address on the current stack.  The return from subroutine (<code class="docutils literal notranslate"><span class="pre">rts</span></code>)
+instruction pops the return address off the current stack and transfers control
+to that instruction.  It is is important to note that the MC68xxx call and
+return mechanism does not automatically save or restore any registers.  It is
+the responsibility of the high-level language compiler to define the register
+preservation and usage convention.</p>
+<section id="calling-mechanism">
+<h3><span class="section-number">11.2.1. </span>Calling Mechanism<a class="headerlink" href="#calling-mechanism" title="Permalink to this heading">¶</a></h3>
+<p>All RTEMS directives are invoked using either a <code class="docutils literal notranslate"><span class="pre">bsr</span></code> or <code class="docutils literal notranslate"><span class="pre">jsr</span></code> instruction
+and return to the user application via the rts instruction.</p>
+</section>
+<section id="register-usage">
+<h3><span class="section-number">11.2.2. </span>Register Usage<a class="headerlink" href="#register-usage" title="Permalink to this heading">¶</a></h3>
+<p>As discussed above, the <code class="docutils literal notranslate"><span class="pre">bsr</span></code> and <code class="docutils literal notranslate"><span class="pre">jsr</span></code> instructions do not automatically
+save any registers.  RTEMS uses the registers D0, D1, A0, and A1 as scratch
+registers.  These registers are not preserved by RTEMS directives therefore,
+the contents of these registers should not be assumed upon return from any
+RTEMS directive.</p>
+</section>
+<section id="parameter-passing">
+<h3><span class="section-number">11.2.3. </span>Parameter Passing<a class="headerlink" href="#parameter-passing" title="Permalink to this heading">¶</a></h3>
+<p>RTEMS assumes that arguments are placed on the current stack before the
+directive is invoked via the bsr or jsr instruction.  The first argument is
+assumed to be closest to the return address on the stack.  This means that the
+first argument of the C calling sequence is pushed last.  The following
+pseudo-code illustrates the typical sequence used to call a RTEMS directive
+with three (3) arguments:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">push</span><span class="w"> </span><span class="n">third</span><span class="w"> </span><span class="n">argument</span>
+<span class="n">push</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="n">argument</span>
+<span class="n">push</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="n">argument</span>
+<span class="n">invoke</span><span class="w"> </span><span class="n">directive</span>
+<span class="n">remove</span><span class="w"> </span><span class="n">arguments</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">stack</span>
+</pre></div>
+</div>
+<p>The arguments to RTEMS are typically pushed onto the stack using a move
+instruction with a pre-decremented stack pointer as the destination.  These
+arguments must be removed from the stack after control is returned to the
+caller.  This removal is typically accomplished by adding the size of the
+argument list in bytes to the current stack pointer.</p>
+</section>
+</section>
+<section id="memory-model">
+<h2><span class="section-number">11.3. </span>Memory Model<a class="headerlink" href="#memory-model" title="Permalink to this heading">¶</a></h2>
+<p>The MC68xxx family supports a flat 32-bit address space with addresses ranging
+from 0x00000000 to 0xFFFFFFFF (4 gigabytes).  Each address is represented by a
+32-bit value and is byte addressable.  The address may be used to reference a
+single byte, word (2-bytes), or long word (4 bytes).  Memory accesses within
+this address space are performed in big endian fashion by the processors in
+this family.</p>
+<p>Some of the MC68xxx family members such as the MC68020, MC68030, and MC68040
+support virtual memory and segmentation.  The MC68020 requires external
+hardware support such as the MC68851 Paged Memory Management Unit coprocessor
+which is typically used to perform address translations for these systems.
+RTEMS does not support virtual memory or segmentation on any of the MC68xxx
+family members.</p>
+</section>
+<section id="interrupt-processing">
+<h2><span class="section-number">11.4. </span>Interrupt Processing<a class="headerlink" href="#interrupt-processing" title="Permalink to this heading">¶</a></h2>
+<p>Discussed in this section are the MC68xxx’s interrupt response and control
+mechanisms as they pertain to RTEMS.</p>
+<section id="vectoring-of-an-interrupt-handler">
+<h3><span class="section-number">11.4.1. </span>Vectoring of an Interrupt Handler<a class="headerlink" href="#vectoring-of-an-interrupt-handler" title="Permalink to this heading">¶</a></h3>
+<p>Depending on whether or not the particular CPU supports a separate interrupt
+stack, the MC68xxx family has two different interrupt handling models.</p>
+<section id="models-without-separate-interrupt-stacks">
+<h4><span class="section-number">11.4.1.1. </span>Models Without Separate Interrupt Stacks<a class="headerlink" href="#models-without-separate-interrupt-stacks" title="Permalink to this heading">¶</a></h4>
+<p>Upon receipt of an interrupt the MC68xxx family members without separate
+interrupt stacks automatically use software to switch stacks.</p>
+</section>
+<section id="models-with-separate-interrupt-stacks">
+<h4><span class="section-number">11.4.1.2. </span>Models With Separate Interrupt Stacks<a class="headerlink" href="#models-with-separate-interrupt-stacks" title="Permalink to this heading">¶</a></h4>
+<p>Upon receipt of an interrupt the MC68xxx family members with separate interrupt
+stacks automatically perform the following actions:</p>
+<ul class="simple">
+<li><p>saves the current status register (SR),</p></li>
+<li><p>clears the master/interrupt (M) bit of the SR to indicate the switch from
+master state to interrupt state,</p></li>
+<li><p>sets the privilege mode to supervisor,</p></li>
+<li><p>suppresses tracing,</p></li>
+<li><p>sets the interrupt mask level equal to the level of the interrupt being
+serviced,</p></li>
+<li><p>pushes an interrupt stack frame (ISF), which includes the program counter
+(PC), the status register (SR), and the format/exception vector offset (FVO)
+word, onto the supervisor and interrupt stacks,</p></li>
+<li><p>switches the current stack to the interrupt stack and vectors to an interrupt
+service routine (ISR).  If the ISR was installed with the interrupt_catch
+directive, then the RTEMS interrupt handler will begin execution.  The RTEMS
+interrupt handler saves all registers which are not preserved according to
+the calling conventions and invokes the application’s ISR.</p></li>
+</ul>
+<p>A nested interrupt is processed similarly by these CPU models with the
+exception that only a single ISF is placed on the interrupt stack and the
+current stack need not be switched.</p>
+<p>The FVO word in the Interrupt Stack Frame is examined by RTEMS to determine
+when an outer most interrupt is being exited. Since the FVO is used by RTEMS
+for this purpose, the user application code MUST NOT modify this field.</p>
+<p>The following shows the Interrupt Stack Frame for MC68xxx CPU models with
+separate interrupt stacks:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 81%" />
+<col style="width: 19%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Status Register</p></td>
+<td><p>0x0</p></td>
+</tr>
+<tr class="row-even"><td><p>Program Counter High</p></td>
+<td><p>0x2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Program Counter Low</p></td>
+<td><p>0x4</p></td>
+</tr>
+<tr class="row-even"><td><p>Format/Vector Offset</p></td>
+<td><p>0x6</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cpu-models-without-vbr-and-ram-at-0">
+<h3><span class="section-number">11.4.2. </span>CPU Models Without VBR and RAM at 0<a class="headerlink" href="#cpu-models-without-vbr-and-ram-at-0" title="Permalink to this heading">¶</a></h3>
+<p>This is from a post by Zoltan Kocsi &lt;<a class="reference external" href="mailto:zoltan&#37;&#52;&#48;bendor&#46;com&#46;au">zoltan<span>&#64;</span>bendor<span>&#46;</span>com<span>&#46;</span>au</a>&gt; and is a nice trick
+in certain situations.  In his words:</p>
+<p>I think somebody on this list asked about the interupt vector handling w/o VBR
+and RAM at 0.  The usual trick is to initialise the vector table (except the
+first 2 two entries, of course) to point to the same location BUT you also add
+the vector number times 0x1000000 to them. That is, bits 31-24 contain the
+vector number and 23-0 the address of the common handler.  Since the PC is 32
+bit wide but the actual address bus is only 24, the top byte will be in the PC
+but will be ignored when jumping onto your routine.</p>
+<p>Then your common interrupt routine gets this info by loading the PC into some
+register and based on that info, you can jump to a vector in a vector table
+pointed by a virtual VBR:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>//
+//  Real vector table at 0
+//
+.long   initial_sp
+.long   initial_pc
+.long   myhandler+0x02000000
+.long   myhandler+0x03000000
+.long   myhandler+0x04000000
+...
+.long   myhandler+0xff000000
+//
+// This handler will jump to the interrupt routine   of which
+// the address is stored at VBR[ vector_no ]
+// The registers and stackframe will be intact, the interrupt
+// routine will see exactly what it would see if it was called
+// directly from the HW vector table at 0.
+//
+    .comm    VBR,4,2        // This defines the &#39;virtual&#39; VBR
+// From C: extern void *VBR;
+myhandler:                  // At entry, PC contains the full vector
+    move.l  %d0,-(%sp)      // Save d0
+    move.l  %a0,-(%sp)      // Save a0
+    lea     0(%pc),%a0      // Get the value of the PC
+    move.l  %a0,%d0         // Copy it to a data reg, d0 is VV??????
+    swap    %d0             // Now d0 is ????VV??
+    and.w   #0xff00,%d0     // Now d0 is ????VV00 (1)
+    lsr.w   #6,%d0          // Now d0.w contains the VBR table offset
+    move.l  VBR,%a0         // Get the address from VBR to a0
+    move.l  (%a0,%d0.w),%a0 // Fetch the vector
+    move.l  4(%sp),%d0      // Restore d0
+    move.l  %a0,4(%sp)      // Place target address to the stack
+    move.l  (%sp)+,%a0      // Restore a0, target address is on TOS
+    ret                     // This will jump to the handler and
+// restore the stack
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>If ‘myhandler’ is guaranteed to be in the first 64K, e.g. just
+after the vector table then that insn is not needed.</p></li>
+</ol>
+<p>There are probably shorter ways to do this, but it I believe is enough to
+illustrate the trick. Optimisation is left as an exercise to the reader :-)</p>
+</section>
+<section id="interrupt-levels">
+<h3><span class="section-number">11.4.3. </span>Interrupt Levels<a class="headerlink" href="#interrupt-levels" title="Permalink to this heading">¶</a></h3>
+<p>Eight levels (0-7) of interrupt priorities are supported by MC68xxx family
+members with level seven (7) being the highest priority.  Level zero (0)
+indicates that interrupts are fully enabled.  Interrupt requests for interrupts
+with priorities less than or equal to the current interrupt mask level are
+ignored.</p>
+<p>Although RTEMS supports 256 interrupt levels, the MC68xxx family only supports
+eight.  RTEMS interrupt levels 0 through 7 directly correspond to MC68xxx
+interrupt levels.  All other RTEMS interrupt levels are undefined and their
+behavior is unpredictable.</p>
+</section>
+</section>
+<section id="default-fatal-error-processing">
+<h2><span class="section-number">11.5. </span>Default Fatal Error Processing<a class="headerlink" href="#default-fatal-error-processing" title="Permalink to this heading">¶</a></h2>
+<p>The default fatal error handler for this architecture disables processor
+interrupts to level 7, places the error code in D0, and executes a <code class="docutils literal notranslate"><span class="pre">stop</span></code>
+instruction to simulate a halt processor instruction.</p>
+</section>
+<section id="symmetric-multiprocessing">
+<h2><span class="section-number">11.6. </span>Symmetric Multiprocessing<a class="headerlink" href="#symmetric-multiprocessing" title="Permalink to this heading">¶</a></h2>
+<p>SMP is not supported.</p>
+</section>
+<section id="thread-local-storage">
+<h2><span class="section-number">11.7. </span>Thread-Local Storage<a class="headerlink" href="#thread-local-storage" title="Permalink to this heading">¶</a></h2>
+<p>Thread-local storage is supported.</p>
+</section>
+<section id="board-support-packages">
+<h2><span class="section-number">11.8. </span>Board Support Packages<a class="headerlink" href="#board-support-packages" title="Permalink to this heading">¶</a></h2>
+<section id="system-reset">
+<h3><span class="section-number">11.8.1. </span>System Reset<a class="headerlink" href="#system-reset" title="Permalink to this heading">¶</a></h3>
+<p>An RTEMS based application is initiated or re-initiated when the MC68020
+processor is reset.  When the MC68020 is reset, the processor performs the
+following actions:</p>
+<ul class="simple">
+<li><p>The tracing bits of the status register are cleared to disable tracing.</p></li>
+<li><p>The supervisor interrupt state is entered by setting the supervisor (S) bit
+and clearing the master/interrupt (M) bit of the status register.</p></li>
+<li><p>The interrupt mask of the status register is set to level 7 to effectively
+disable all maskable interrupts.</p></li>
+<li><p>The vector base register (VBR) is set to zero.</p></li>
+<li><p>The cache control register (CACR) is set to zero to disable and freeze the
+processor cache.</p></li>
+<li><p>The interrupt stack pointer (ISP) is set to the value stored at vector 0
+(bytes 0-3) of the exception vector table (EVT).</p></li>
+<li><p>The program counter (PC) is set to the value stored at vector 1 (bytes 4-7)
+of the EVT.</p></li>
+<li><p>The processor begins execution at the address stored in the PC.</p></li>
+</ul>
+</section>
+<section id="processor-initialization">
+<h3><span class="section-number">11.8.2. </span>Processor Initialization<a class="headerlink" href="#processor-initialization" title="Permalink to this heading">¶</a></h3>
+<p>The address of the application’s initialization code should be stored in the
+first vector of the EVT which will allow the immediate vectoring to the
+application code.  If the application requires that the VBR be some value
+besides zero, then it should be set to the required value at this point.  All
+tasks share the same MC68020’s VBR value.  Because interrupts are enabled
+automatically by RTEMS as part of the context switch to the first task, the VBR
+MUST be set by either RTEMS of the BSP before this occurs ensure correct
+interrupt vectoring.  If processor caching is to be utilized, then it should be
+enabled during the reset application initialization code.</p>
+<p>In addition to the requirements described in the Board Support Packages chapter
+of the Applications User’s Manual for the reset code which is executed before
+the call to initialize executive, the MC68020 version has the following
+specific requirements:</p>
+<ul class="simple">
+<li><p>Must leave the S bit of the status register set so that the MC68020 remains
+in the supervisor state.</p></li>
+<li><p>Must set the M bit of the status register to remove the MC68020 from the
+interrupt state.</p></li>
+<li><p>Must set the master stack pointer (MSP) such that a minimum stack size of
+MINIMUM_STACK_SIZE bytes is provided for the initialize executive directive.</p></li>
+<li><p>Must initialize the MC68020’s vector table.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="xilinx_microblaze.html" class="btn btn-neutral float-right" title="12. Xilinx MicroBlaze Specific Information" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="renesas_m32c.html" class="btn btn-neutral float-left" title="10. Renesas M32C Specific Information" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

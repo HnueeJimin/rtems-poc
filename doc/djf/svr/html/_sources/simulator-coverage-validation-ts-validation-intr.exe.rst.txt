@@ -1,0 +1,297 @@
+
+.. _simulatorcoverageTestsuitesValidationIntr:
+
+Test Suite - TestsuitesValidationIntr
+=====================================
+
+executable
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-intr.exe
+
+executable-sha512
+    afn3sBUNYsIHz5yorHWfRERPRIkjh9wKoRdNJQAnVRW5j_kCR3cK2yGVVCIGJjZv
+    ia-zlKxAkjcWY7NytGBj0g==
+
+execution-start
+    2023-12-05T19:05:14.486437
+
+execution-duration
+    4.704942104988731
+
+execution-result
+    passed
+
+command-line
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/bin/sparc-rtems6-sis
+    -gr740
+    -extirq
+    10
+    -dumbio
+    -r
+    -m
+    4
+    /opt/rtems/rtems-6-sparc-gr740-smp-6/build/bsp-qual-only-coverage/sparc/gr740-qual-only-coverage/testsuites/validation/ts-validation-intr.exe
+
+Platform
+    ``RTEMS``
+
+Compiler
+    ``13.2.0``
+
+Version
+    ``6.0.0.4f55ae1c76be4f843d4c1dc327c6e67e55f1bf7a``
+
+BSP
+    ``gr740``
+
+BuildLabel
+    ``6/sparc/gr740/smp/6/qual-only/coverage``
+
+TargetHash:SHA256
+    ``_xQeTNJwSla2bVbhWPVcI0emLk2bE_GVQfvzt9CN84k=``
+
+RTEMS_DEBUG
+    ``0``
+
+RTEMS_MULTIPROCESSING
+    ``0``
+
+RTEMS_POSIX_API
+    ``0``
+
+RTEMS_PROFILING
+    ``0``
+
+RTEMS_SMP
+    ``1``
+
+.. _simulatorcoverageTestsuitesValidationIntrScoreIsrValIsr:
+
+Test Case - ScoreIsrValIsr
+--------------------------
+
+In this test case 1 test steps were executed.
+All steps passed.
+The test case execution time was 0.001690s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:ScoreIsrValIsr
+    E:ScoreIsrValIsr:N:1:F:0:D:0.001690
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqVectorIsEnabled:
+
+Test Case - RtemsIntrReqVectorIsEnabled
+---------------------------------------
+
+In this test case 316 test steps were executed.
+All steps passed.
+The test case execution time was 0.029559s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqVectorIsEnabled
+    E:RtemsIntrReqVectorIsEnabled:N:316:F:0:D:0.029559
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqVectorEnable:
+
+Test Case - RtemsIntrReqVectorEnable
+------------------------------------
+
+In this test case 2126 test steps were executed.
+All steps passed.
+The test case execution time was 0.156228s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqVectorEnable
+    E:RtemsIntrReqVectorEnable:N:2126:F:0:D:0.156228
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqVectorDisable:
+
+Test Case - RtemsIntrReqVectorDisable
+-------------------------------------
+
+In this test case 2120 test steps were executed.
+All steps passed.
+The test case execution time was 0.149443s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqVectorDisable
+    E:RtemsIntrReqVectorDisable:N:2120:F:0:D:0.149443
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqSetAffinity:
+
+Test Case - RtemsIntrReqSetAffinity
+-----------------------------------
+
+In this test case 648 test steps were executed.
+All steps passed.
+The test case execution time was 0.013935s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqSetAffinity
+    E:RtemsIntrReqSetAffinity:N:648:F:0:D:0.013935
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqRaiseOn:
+
+Test Case - RtemsIntrReqRaiseOn
+-------------------------------
+
+In this test case 502 test steps were executed.
+All steps passed.
+The test case execution time was 0.032122s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqRaiseOn
+    E:RtemsIntrReqRaiseOn:N:502:F:0:D:0.032122
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqRaise:
+
+Test Case - RtemsIntrReqRaise
+-----------------------------
+
+In this test case 846 test steps were executed.
+All steps passed.
+The test case execution time was 0.057177s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqRaise
+    E:RtemsIntrReqRaise:N:846:F:0:D:0.057177
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqIsPending:
+
+Test Case - RtemsIntrReqIsPending
+---------------------------------
+
+In this test case 660 test steps were executed.
+All steps passed.
+The test case execution time was 0.055011s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqIsPending
+    E:RtemsIntrReqIsPending:N:660:F:0:D:0.055011
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqHandlerIterate:
+
+Test Case - RtemsIntrReqHandlerIterate
+--------------------------------------
+
+In this test case 31 test steps were executed.
+All steps passed.
+The test case execution time was 0.003500s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqHandlerIterate
+    E:RtemsIntrReqHandlerIterate:N:31:F:0:D:0.003500
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqGetAttributes:
+
+Test Case - RtemsIntrReqGetAttributes
+-------------------------------------
+
+In this test case 132 test steps were executed.
+All steps passed.
+The test case execution time was 0.002733s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqGetAttributes
+    E:RtemsIntrReqGetAttributes:N:132:F:0:D:0.002733
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqGetAffinity:
+
+Test Case - RtemsIntrReqGetAffinity
+-----------------------------------
+
+In this test case 229 test steps were executed.
+All steps passed.
+The test case execution time was 0.004555s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqGetAffinity
+    E:RtemsIntrReqGetAffinity:N:229:F:0:D:0.004555
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqEntryRemove:
+
+Test Case - RtemsIntrReqEntryRemove
+-----------------------------------
+
+In this test case 4489 test steps were executed.
+All steps passed.
+The test case execution time was 0.154570s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqEntryRemove
+    E:RtemsIntrReqEntryRemove:N:4489:F:0:D:0.154570
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqEntryInstall:
+
+Test Case - RtemsIntrReqEntryInstall
+------------------------------------
+
+In this test case 13528 test steps were executed.
+All steps passed.
+The test case execution time was 0.907390s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqEntryInstall
+    E:RtemsIntrReqEntryInstall:N:13528:F:0:D:0.907390
+
+.. _simulatorcoverageTestsuitesValidationIntrRtemsIntrReqClear:
+
+Test Case - RtemsIntrReqClear
+-----------------------------
+
+In this test case 1834 test steps were executed.
+All steps passed.
+The test case execution time was 0.066657s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:RtemsIntrReqClear
+    E:RtemsIntrReqClear:N:1834:F:0:D:0.066657
+
+.. _simulatorcoverageTestsuitesValidationIntrBspReqInterruptHandlerDispatchUnchecked:
+
+Test Case - BspReqInterruptHandlerDispatchUnchecked
+---------------------------------------------------
+
+In this test case 11 test steps were executed.
+All steps passed.
+The test case execution time was 0.003352s.
+
+.. code-block:: none
+    :caption: Test Log
+
+    B:BspReqInterruptHandlerDispatchUnchecked
+    E:BspReqInterruptHandlerDispatchUnchecked:N:11:F:0:D:0.003352
+.. _simulatorcoverageTestsuitesValidationIntrReportHash:
+
+Report Hash
+-----------
+
+ReportHash:SHA256
+    ``8dHF__dHx9dftEHiBPm14ryWoxJbXED4OFfHBXH3Nlc=``

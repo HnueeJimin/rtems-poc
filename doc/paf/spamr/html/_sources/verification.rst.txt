@@ -1,0 +1,436 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+.. _Verification_activities_performed:
+
+Verification Activities Performed
+*********************************
+
+Verification Activities Performed by the Product Assurance Function
+===================================================================
+
+Reviews
+-------
+
+The review processes followed the planed procedures detailed in the Software
+Verification Plan (part of SDP-000 :cite:`SDP_R2`) and in the Software
+Product Assurance Plan (SPAP-002 :cite:`SPAP_R4`). The reports for
+these reviews were produced according with the deliverables proposals,
+|SCF|, |SPAMR| and |SVR|, as described in the equally
+named sections in the QT-109 :cite:`RQT_R4`.
+
+Inspections
+-----------
+
+The following inspections have been performed as verification activity:
+
+* Inspection of the content of the :term:`QDP` ``sparc-gr712rc-smp.tar.xz``
+  from :term:`CDR` :cite:`QDP_GR712RC_CDR`:
+
+    + see :ref:`Verification of the measures applied for the
+      handling of critical software 6.2.3.4a 2. <InspectQDP0>`
+
+    + see :ref:`Documents Reviewed; SCF <InspectQDP1>`
+
+    + see |SVR| :cite:`QDP_DJF_SVR_R1` section
+      *Verification of Software Documentation*
+
+* Inspection of the content of the :term:`QDP`
+  ``rtems-6-sparc-gr712rc-smp-2.tar.xz``
+  pre-:term:`QR` 1 draft build from revision
+  ``3723ffe79eb5cfaef247f059f4a350786406b80a``:
+
+    + see :ref:`Documents Reviewed; SCF <InspectQDP1>`
+
+* Inspection of compiler options for
+  :ref:`unit tests <InspectCompilerOptionsUnit>` and for
+  :ref:`validation test <InspectCompilerOptionsValidation>`.
+
+* Inspection of mailing list message for
+  :ref:`proficiency of tool usage <InspectCorrectToolUsage>`.
+
+* Inspection of source code files for
+  :ref:`proficiency of tool usage <InspectCorrectToolUsage>`.
+
+* Inspection of analyser results listed in section
+  :ref:`Adherence_to_design_and_coding_standards`.
+
+* Inspection of some source code files reported in static analyser results
+  in sections
+  :ref:`Coverity <InspectCoverityResult>`,
+  :ref:`CLANG <InspectLangResult>` and
+  :ref:`CppCheck <InspectCppCheckResult>`.
+
+* Inspection of static analyser configuration and command line options
+  in sections
+  :ref:`Coverity <InspectCoverityResult>`,
+  :ref:`CLANG <InspectLangResult>` and
+  :ref:`CppCheck <InspectCppCheckResult>`.
+
+* Inspection of source code files for
+  :ref:`repeatability of tests <InspectTestTools>`.
+
+* Inspection of source code files of specification items and
+  validation of partition and semaphore manager;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` and :cite:`QDP_DJF_SVR_R2`
+  section *Software Code Verification* point 5.
+
+.. #### EB ####
+   See (among few others) SPAP_002:
+   "6.7.3.1 Verification of Source and Executable Object Code"
+   The PA verification is from a Process Assurance view, it’s not the
+   verification of the product, but verification of the process. The
+   embedded brains V&V Team is requested to verify the code and the PA
+   Manager must verify that the verification has been done according to
+   Software Development Plan.
+
+Walkthroughs
+------------
+
+Walk-throughs were neither planed nor conducted.
+
+Review of Traceability Matrices
+-------------------------------
+
+The verification of :term:`RTEMS` traceability matrices is done automatically by
+the Qualification Toolchain, see :term:`RTEMS` :term:`SVR` :cite:`SVR_R1`.
+
+.. * Email: "RE: SPAMR Current version" 12/14/20, 4:56 PM:
+     [JV]: Yes, you are rigth. In This section you shall put something like "The verification of RTEMS traceabilities is done automatically by the Qualification Toolchain, see RTEMS SVR."
+
+.. _Documents_Reviewed:
+
+Documents Reviewed
+------------------
+
+The following documents have been reviewed as part of verification activities:
+
+|ICD| :cite:`QDPICD`;
+  see :ref:`Requirement Clarity <DocReviewReqirementClarity>`
+  and |SVR| :cite:`QDP_DJF_SVR_R1` section *Software Requirements Verification*.
+
+.. _InspectQDP1:
+
+|SCF| :cite:`QDP_GR712_SCF_R1`
+  see section :ref:`UserDocumentationClarity` and the review below:
+
+  **Reviewer:** Frank Kühndel (:term:`EB`)
+
+  **Review Date:** 2021-11-18, 2021-10-22, 2021-09-30
+
+  Note, a preceding review on 2021-01-29 closed `Issue #634`_; a follow-up
+  review 2021-05-19 -- 21 opened `Issue #701`_.
+  Reason for the 2021-05-19 -- 21 review: The |SCF| replaces the old |SUM|
+  and the content of the old |SUM| was migrated into the new |SCF|.
+
+  **Input Items:**
+
+    * |SCF|
+
+      + for *gr712rc* :term:`SMP` :cite:`QDP_GR712_SCF_R3` from
+
+        commit ``9f6bee80d4b1f0729bc290c3d69e411f489b9386``
+
+        (2021-11-18: commit ``dd6e686138ff83ac604d84f999c498412540ffb7``)
+
+      + for *gr740* uniprocessor :cite:`QDP_GR740_SCF_R3` from
+
+        commit ``5acc2801138f39203dc2146675ab42ec7f76892b``
+
+    * |M40| :cite:`ECSS_M_ST_40C_R1` annex
+      *E Software configuration file (SCF) - DRD*
+
+    * :term:`QT-109` :cite:`RQT_R6` section
+      *4.3.2 Software Configuration File (SCF)*
+
+    * |QDP| for gr712rc-smp build from repository:
+      ``rtems-smp-qualification-qual``,
+
+      commit: ``9f6bee80d4b1f0729bc290c3d69e411f489b9386``
+
+  **Compliant:** Yes
+
+  **Verification:**
+
+    * Review of |SCF|
+
+    * Compare both :term:`SCF` variants *gr712rc* and *gr740* for difference;
+      especially ensure that compiler options, file names etc.
+      are specific to the variant (no copy-paste errors)
+
+    * :term:`SCF` contents agrees with |M40| and :term:`QT-109`
+
+    * Build the container and execute the examples from :term:`SCF` chapter
+      *9 Installation Instructions*
+
+    * Inspect the content of the :term:`QDP`, ensure that the documents and
+      files listed in the :term:`SCF` exist under the stated paths.
+
+  **Comments:**
+
+    * All findings of `Issue #701`_ were resolved 2021-11-18:
+
+        + |FVR| has been added to section
+          *4.1 ECSS Software Documentation Overview*.
+
+        + The ``make[2]: [...]`` lines appear because of the preceding
+          call ``make run``.
+
+        + The requests for waivers are planed to be added to the |SCF|
+          as soon as they are approved.
+
+    * The text is good and detailed. Yet, for a new user it is at places
+      unclear what the intended use of the :term:`QDP` is and what he/she
+      is expected to do. Recommendations:
+
+        + Extend the introduction to address concerns of readers not
+          familiar with the project. How to build a qualified application?
+          What is a permitted/intended use of the :term:`QDP` when
+          one wants to benefit from the pre-qualification.
+
+        + Why is there a not qualified library and what to do with it?
+          What is the relation of qualified and not qualified code in
+          the :term:`QDP`? And what does this mean for sections 4.7.4/6/7?
+
+.. _`Issue #634`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/634
+
+.. _`Issue #648`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/648
+
+.. _`Issue #701`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/701
+
+|RCA| :cite:`RTEMS:Classic`;
+  see :ref:`User Manual Adequacy/Suitability <DocReviewUserManualSuitability>`
+  and |SVR| :cite:`QDP_DJF_SVR_R1` section
+  *Software Code Verification*
+
+|SRS| :cite:`QDPSRS`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` sections
+
+    + *Software Requirements Verification*.
+    + *Verification of the Software Architectural and Interface Design*
+    + *Software Detailed Design Verification*
+    + *Software Code Verification*
+
+|ICD| :cite:`QDPICD`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` sections
+
+    + *Software Requirements Verification*
+    + *Verification of the Software Architectural and Interface Design*
+    + *Software Detailed Design Verification*
+
+|QT109| :cite:`RQT_R5`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` section
+  *Verification of Software Documentation*
+
+|SCMP| :cite:`SCMP_R5`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` section
+  *Verification of Software Documentation*
+
+|SDD| :cite:`QDPSDD`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` sections
+
+    + *Verification of the Software Architectural and Interface Design*
+    + *Software Detailed Design Verification*
+
+|SDP| :cite:`SDP_R6`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` section
+  *Verification of Software Documentation*
+
+|SP| :cite:`TNSP_R4`;
+  see |SVR| :cite:`QDP_DJF_SVR_R1` sections
+
+    + *Verification of the Software Architectural and Interface Design*
+    + *Software Detailed Design Verification*
+
+|SRelD| :cite:`QDP_DDF_SRELD_R1`;
+    * **Reviewer:** Frank Kühndel (:term:`EB`)
+    * **Review Date:** 2021-10-21, 2021-09-15
+    * **Input Items:**
+
+      From QDP build from commit ``0d8de2516d9030ee8cceb2414ef9b7382d721fe2``:
+
+      + :term:`SCF` :cite:`QDP_GR740_SCF_R2`; chapter
+        *12 Possible Problems and Known Errors*
+      + :term:`SRelD` :cite:`QDP_DDF_SRELD_R1` section
+        *5.2 Known problems or limitations*
+      + :term:`SVR` :cite:`QDP_DJF_SVR_R3` chapter
+        *10 SPRs and SW NCRs*
+
+    * **Compliant:** Yes
+    * **Verifications:**
+
+      + Check that the lists of open :term:`RID`\s,
+        :term:`SPR`\s and software :term:`NCR`\s match the one labeled
+        ``RTEMS`` in the :term:`ESTEC` `ESA Gitlab`_ and the one
+        tagged ``qualification`` in the :term:`RTEMS` `ticket tracker`_.
+
+      + Check that the document is complete and contains no unfinished
+        parts.
+
+.. _`ESA Gitlab`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues?scope=all&state=opened&label_name[]=RTEMS
+.. _`ticket tracker`: https://devel.rtems.org/tags/qualification?ticket=on
+
+.. #### EB ####
+   Review QDP Documents after ECSS annexes. See also QT-109 (tailoring for this project).
+   Report findings and resolution per finding
+
+Verification of the Measures Applied for the Handling of Critical Software
+==========================================================================
+
+Verification bases on the cited clauses of |Q80| :cite:`ECSS_Q_ST_80C_R1`.
+
+6.2.3.4a *Critical software shall be subject to regression testing after:*
+
+    1. *any change of functionality of the underlying platform hardware;*
+
+        * **Reviewer:** Frank Kühndel (:term:`EB`)
+        * **Review Date:** 2020-12-15
+        * **Compliant:** Not applicable
+        * **Comment:** The two underlying hardware platforms are defined and
+          will not change during this project. Yet, test suites exist and
+          can be executed whenever such a platform change should occur.
+
+.. _InspectQDP0:
+
+    2. *any change of the tools that affect directly or indirectly the
+       generation of the executable code.*
+
+        * **Reviewer:** Frank Kühndel (:term:`EB`)
+        * **Review Date:** 2021-01-19
+        * **Input Item:** The official :term:`QDP`
+          ``sparc-gr712rc-smp.tar.xz`` from :term:`CDR` :cite:`QDP_GR712RC_CDR`
+        * **Compliant:** Yes
+        * **Comment:** The two QDPs contain the binary :term:`RTEMS` code
+          as well as all tools and tests in executable form necessary to build
+          the software. During the build of the :term:`QDP`, the test suites are
+          executed on the target hardware.
+        * **Verification:** Inspection of :term:`QDP` content.
+          A random sample check for the presence of test suites,
+          compiler and linker in the :term:`QDP`.
+
+.. code-block:: none
+
+    rtems/6/sparc/gr712rc/smp/sparc-rtems6/gr712rc-qual-only/tests/ts-validation-0.exe
+    rtems/6/sparc/gr712rc/smp/sparc-rtems6/gr712rc-qual-only/tests/ts-space-profile.exe
+    rtems/6/sparc/gr712rc/smp/bin/sparc-rtems6-gcc-10.2.1
+    rtems/6/sparc/gr712rc/smp/sparc-rtems6/bin/ld
+
+6.2.3.5a *The need for additional verification and validation of critical*
+*software shall be analysed after:*
+
+    1. *any change of functionality or performance of the underlying
+    platform hardware;*
+
+        * **Reviewer:** Frank Kühndel (:term:`EB`)
+        * **Review Date:** 2020-12-15
+        * **Compliant:** Not applicable
+        * **Comment:** The two underlying hardware platforms are defined and
+          will not change during this project.
+
+    2. *any change in the environment in which the software or the
+    platform hardware operate.*
+
+        * **Reviewer:** Frank Kühndel (:term:`EB`)
+        * **Review Date:** 2020-12-15
+        * **Compliant:** Not applicable
+        * **Comment:** The environment in which the two underlying hardware
+          platforms operate will not change during this project.
+
+6.2.3.6a *Identified unreachable code shall be removed and the need for
+re-verification and re-validation shall be analysed.*
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-18
+* **Input Item:**
+    Interview of Sebastian Huber at 2020-12-18 via Zoom.
+* **Compliant:** Yes
+* **Verification:** Interview on how unreachable code is handled:
+
+    1. Possible unreachable code is either reported via issue tracking tool
+       or on the mailing list.
+    2. An attempt is made to build a unit test case which executes the
+       unreachable code. If this fails ...
+    3. The unreachable code is removed; possibly replaced by the compiler
+       attribute ``__unreachable__``.
+    4. Automated tests are re-executed.
+    5. As re-validation the following possible measures are considered:
+
+        * Extend or adapt requirements
+        * Change :term:`ABI` and documentation
+        * Change specification
+        * Extend or adapt validation tests.
+
+* **Comment:** Recommendation: The process to handle unreachable code should be
+  documented.
+
+.. _InspectCompilerOptionsUnit:
+
+6.2.3.7a *Unit and integration testing shall be (re-)executed on
+non-instrumented code.*
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-15
+* **Input Item:**
+  Repository: ``rtems``, commit: 0deeb02527f2a31c3c11657a1962373e07ec69e3
+* **Compliant:** Yes
+* **Verification:** Build and execution of RTEMS unit tests on a laptop.
+  The compiler options have been inspected.
+
+.. code-block:: none
+
+    15:35:08 runner ['/opt/rtems/6/bin/arm-rtems6-gcc', '-MMD', '-Wall',
+    '-Wmissing-prototypes', '-Wimplicit-function-declaration',
+    '-Wstrict-prototypes', '-Wnested-externs', '-O0', '-g', '-fdata-sections',
+    '-ffunction-sections', '-march=armv7-a', '-mthumb', '-mfpu=neon',
+    '-mfloat-abi=hard', '-mtune=cortex-a9', '-Icpukit/include',
+    '-I../../../cpukit/include', '-Icpukit/score/cpu/arm/include',
+    '-I../../../cpukit/score/cpu/arm/include', '-Ibsps/include',
+    '-I../../../bsps/include', '-Ibsps/arm/include',
+    '-I../../../bsps/arm/include', '-Ibsps/arm/realview-pbx-a9/include',
+    '-I../../../bsps/arm/realview-pbx-a9/include',
+    '-Itestsuites/support/include', '-I../../../testsuites/support/include',
+    '../../../testsuites/libtests/malloc02/init.c', '-c',
+    '-o/home/EB/frank_k/src/rtems/build/arm/realview_pbx_a9_qemu/testsuites/libtests/malloc02/init.c.325.o',
+    '-DHAVE_CONFIG_H=1']
+
+* **Comment:** Unit tests are not instrumented. Instrumentation happens only
+  for coverage analysis which is executed separately.
+
+.. _InspectCompilerOptionsValidation:
+
+6.2.3.8a *Validation testing shall be (re-)executed on non-instrumented code.*
+
+
+* **Reviewer:** Frank Kühndel (:term:`EB`)
+* **Review Date:** 2020-12-15
+* **Input Item:**
+
+  Repository: ``rtems-central``, commit: 0500b9aeb53a7b72f12419de62fd5d893ab7494d
+
+* **Compliant:** Yes
+* **Validation:** Build and execution of verification tests on a laptop
+  by executing
+  ``modules/rtems/build/arm/realview_pbx_a9_qemu/testsuites/validation/ts-validation-0.exe``.
+  The compiler options have been inspected.
+
+.. code-block:: none
+
+    15:17:54 runner ['/opt/rtems/6/bin/arm-rtems6-gcc', '-MMD', '-Wall', '-Wmissing-prototypes', '-Wimplicit-function-declaration', '-Wstrict-prototypes', '-Wnested-externs', '-O0', '-g', '-fdata-sections', '-ffunction-sections', '-march=armv7-a', '-mthumb', '-mfpu=neon', '-mfloat-abi=hard', '-mtune=cortex-a9', '-Icpukit/include', '-I../../../cpukit/include', '-Icpukit/score/cpu/arm/include', '-I../../../cpukit/score/cpu/arm/include', '-Ibsps/include', '-I../../../bsps/include', '-Ibsps/arm/include', '-I../../../bsps/arm/include', '-Ibsps/arm/realview-pbx-a9/include', '-I../../../bsps/arm/realview-pbx-a9/include', '../../../testsuites/validation/tr-event-send-receive.c', '-c', '-o/home/EB/frank_k/src/rtems-central/modules/rtems/build/arm/realview_pbx_a9_qemu/testsuites/validation/tr-event-send-receive.c.1579.o', '-DHAVE_CONFIG_H=1']
+
+* **Comment:** Validation tests are not instrumented. Instrumentation happens only
+  for coverage analysis which is executed separately.
+
+..  See Q80 6.2.3, specially ~~6.2.3.2~~ excluded by table below.
+    SPAP-002 has Table 8.1 which lists a requirements to which the QDP must meet:
+    6.2.3.4a, 6.2.3.5a, 6.2.3.6a, 6.2.3.7a, 6.2.3.8a,
+
+
+Independent Verifications
+=========================
+
+As part of the |ISVV| activities several additional verifications have been
+preformed. The specific activities, verified items, methodologies, tools,
+baselines and outcomes are fully detailed within the |IVER| :cite:`ISVVVER`.

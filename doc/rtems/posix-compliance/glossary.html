@@ -1,0 +1,1145 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>29. Glossary &mdash; RTEMS POSIX 1003.1 Compliance Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="30. References" href="zreferences.html" />
+    <link rel="prev" title="3. RTEMS Complete Profile" href="posix-compliance.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS POSIX 1003.1 Compliance Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">2. Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html">3. RTEMS Complete Profile</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#summary">3.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#aio-h">3.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#arpa-inet-h">3.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#assert-h">3.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#complex-h">3.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#ctype-h">3.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#devctl-h">3.7. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#dirent-h">3.8. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#dlfcn-h">3.9. <code class="docutils literal notranslate"><span class="pre">&lt;dlfcn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#errno-h">3.10. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#fcntl-h">3.11. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#fenv-h">3.12. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#fmtmsg-h">3.13. <code class="docutils literal notranslate"><span class="pre">&lt;fmtmsg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#fnmatch-h">3.14. <code class="docutils literal notranslate"><span class="pre">&lt;fnmatch.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#ftw-h">3.15. <code class="docutils literal notranslate"><span class="pre">&lt;ftw.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#glob-h">3.16. <code class="docutils literal notranslate"><span class="pre">&lt;glob.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#grp-h">3.17. <code class="docutils literal notranslate"><span class="pre">&lt;grp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#iconv-h">3.18. <code class="docutils literal notranslate"><span class="pre">&lt;iconv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#inttypes-h">3.19. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#langinfo-h">3.20. <code class="docutils literal notranslate"><span class="pre">&lt;langinfo.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#libgen-h">3.21. <code class="docutils literal notranslate"><span class="pre">&lt;libgen.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#locale-h">3.22. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#math-h">3.23. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#monetary-h">3.24. <code class="docutils literal notranslate"><span class="pre">&lt;monetary.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#mqueue-h">3.25. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#ndbm-h">3.26. <code class="docutils literal notranslate"><span class="pre">&lt;ndbm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#net-if-h">3.27. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#netdb-h">3.28. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#nl-types-h">3.29. <code class="docutils literal notranslate"><span class="pre">&lt;nl_types.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#poll-h">3.30. <code class="docutils literal notranslate"><span class="pre">&lt;poll.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#pthread-h">3.31. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#pwd-h">3.32. <code class="docutils literal notranslate"><span class="pre">&lt;pwd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#regex-h">3.33. <code class="docutils literal notranslate"><span class="pre">&lt;regex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sched-h">3.34. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#search-h">3.35. <code class="docutils literal notranslate"><span class="pre">&lt;search.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#semaphore-h">3.36. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#setjmp-h">3.37. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#signal-h">3.38. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#spawn-h">3.39. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stdarg-h">3.40. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stddef-h">3.41. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stdint-h">3.42. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stdio-h">3.43. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stdlib-h">3.44. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#string-h">3.45. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#strings-h">3.46. <code class="docutils literal notranslate"><span class="pre">&lt;strings.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#stropts-h">3.47. <code class="docutils literal notranslate"><span class="pre">&lt;stropts.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-ipc-h">3.48. <code class="docutils literal notranslate"><span class="pre">&lt;sys/ipc.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-mman-h">3.49. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-msg-h">3.50. <code class="docutils literal notranslate"><span class="pre">&lt;sys/msg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-resource-h">3.51. <code class="docutils literal notranslate"><span class="pre">&lt;sys/resource.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-select-h">3.52. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-sem-h">3.53. <code class="docutils literal notranslate"><span class="pre">&lt;sys/sem.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-shm-h">3.54. <code class="docutils literal notranslate"><span class="pre">&lt;sys/shm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-socket-h">3.55. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-stat-h">3.56. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-statvfs-h">3.57. <code class="docutils literal notranslate"><span class="pre">&lt;sys/statvfs.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-time-h">3.58. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-uio-h">3.59. <code class="docutils literal notranslate"><span class="pre">&lt;sys/uio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-utsname-h">3.60. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#sys-wait-h">3.61. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#syslog-h">3.62. <code class="docutils literal notranslate"><span class="pre">&lt;syslog.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#termios-h">3.63. <code class="docutils literal notranslate"><span class="pre">&lt;termios.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#threads-h">3.64. <code class="docutils literal notranslate"><span class="pre">&lt;threads.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#time-h">3.65. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#trace-h">3.66. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#ulimit-h">3.67. <code class="docutils literal notranslate"><span class="pre">&lt;ulimit.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#unistd-h">3.68. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#utime-h">3.69. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#utmpx-h">3.70. <code class="docutils literal notranslate"><span class="pre">&lt;utmpx.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#wchar-h">3.71. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#wctype-h">3.72. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#wordexp-h">3.73. <code class="docutils literal notranslate"><span class="pre">&lt;wordexp.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-2017-issue-7">4. POSIX-2017 (Issue 7)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id1">4.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id2">4.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id3">4.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id4">4.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id5">4.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id6">4.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id7">4.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id8">4.8. <code class="docutils literal notranslate"><span class="pre">&lt;dlfcn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id9">4.9. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id10">4.10. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id11">4.11. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id12">4.12. <code class="docutils literal notranslate"><span class="pre">&lt;fmtmsg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id13">4.13. <code class="docutils literal notranslate"><span class="pre">&lt;fnmatch.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id14">4.14. <code class="docutils literal notranslate"><span class="pre">&lt;ftw.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id15">4.15. <code class="docutils literal notranslate"><span class="pre">&lt;glob.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id16">4.16. <code class="docutils literal notranslate"><span class="pre">&lt;grp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id17">4.17. <code class="docutils literal notranslate"><span class="pre">&lt;iconv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id18">4.18. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id19">4.19. <code class="docutils literal notranslate"><span class="pre">&lt;langinfo.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id20">4.20. <code class="docutils literal notranslate"><span class="pre">&lt;libgen.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id21">4.21. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id22">4.22. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id23">4.23. <code class="docutils literal notranslate"><span class="pre">&lt;monetary.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id24">4.24. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id25">4.25. <code class="docutils literal notranslate"><span class="pre">&lt;ndbm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id26">4.26. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id27">4.27. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id28">4.28. <code class="docutils literal notranslate"><span class="pre">&lt;nl_types.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id29">4.29. <code class="docutils literal notranslate"><span class="pre">&lt;poll.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id30">4.30. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id31">4.31. <code class="docutils literal notranslate"><span class="pre">&lt;pwd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id32">4.32. <code class="docutils literal notranslate"><span class="pre">&lt;regex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id33">4.33. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id34">4.34. <code class="docutils literal notranslate"><span class="pre">&lt;search.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id35">4.35. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id36">4.36. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id37">4.37. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id38">4.38. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id39">4.39. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id40">4.40. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id41">4.41. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id42">4.42. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id43">4.43. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id44">4.44. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id45">4.45. <code class="docutils literal notranslate"><span class="pre">&lt;strings.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id46">4.46. <code class="docutils literal notranslate"><span class="pre">&lt;stropts.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id47">4.47. <code class="docutils literal notranslate"><span class="pre">&lt;sys/ipc.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id48">4.48. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id49">4.49. <code class="docutils literal notranslate"><span class="pre">&lt;sys/msg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id50">4.50. <code class="docutils literal notranslate"><span class="pre">&lt;sys/resource.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id51">4.51. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id52">4.52. <code class="docutils literal notranslate"><span class="pre">&lt;sys/sem.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id53">4.53. <code class="docutils literal notranslate"><span class="pre">&lt;sys/shm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id54">4.54. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id55">4.55. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id56">4.56. <code class="docutils literal notranslate"><span class="pre">&lt;sys/statvfs.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id57">4.57. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id58">4.58. <code class="docutils literal notranslate"><span class="pre">&lt;sys/uio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id59">4.59. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id60">4.60. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id61">4.61. <code class="docutils literal notranslate"><span class="pre">&lt;syslog.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id62">4.62. <code class="docutils literal notranslate"><span class="pre">&lt;termios.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id63">4.63. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id64">4.64. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id65">4.65. <code class="docutils literal notranslate"><span class="pre">&lt;ulimit.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id66">4.66. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id67">4.67. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id68">4.68. <code class="docutils literal notranslate"><span class="pre">&lt;utmpx.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id69">4.69. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id70">4.70. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id71">4.71. <code class="docutils literal notranslate"><span class="pre">&lt;wordexp.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-2008-issue-6-tc2">5. POSIX-2008 (Issue 6 TC2)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id72">5.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id73">5.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id74">5.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id75">5.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id76">5.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id77">5.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id78">5.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id79">5.8. <code class="docutils literal notranslate"><span class="pre">&lt;dlfcn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id80">5.9. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id81">5.10. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id82">5.11. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id83">5.12. <code class="docutils literal notranslate"><span class="pre">&lt;fmtmsg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id84">5.13. <code class="docutils literal notranslate"><span class="pre">&lt;fnmatch.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id85">5.14. <code class="docutils literal notranslate"><span class="pre">&lt;ftw.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id86">5.15. <code class="docutils literal notranslate"><span class="pre">&lt;glob.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id87">5.16. <code class="docutils literal notranslate"><span class="pre">&lt;grp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id88">5.17. <code class="docutils literal notranslate"><span class="pre">&lt;iconv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id89">5.18. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id90">5.19. <code class="docutils literal notranslate"><span class="pre">&lt;langinfo.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id91">5.20. <code class="docutils literal notranslate"><span class="pre">&lt;libgen.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id92">5.21. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id93">5.22. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id94">5.23. <code class="docutils literal notranslate"><span class="pre">&lt;monetary.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id95">5.24. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id96">5.25. <code class="docutils literal notranslate"><span class="pre">&lt;ndbm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id97">5.26. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id98">5.27. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id99">5.28. <code class="docutils literal notranslate"><span class="pre">&lt;nl_types.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id100">5.29. <code class="docutils literal notranslate"><span class="pre">&lt;poll.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id101">5.30. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id102">5.31. <code class="docutils literal notranslate"><span class="pre">&lt;pwd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id103">5.32. <code class="docutils literal notranslate"><span class="pre">&lt;regex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id104">5.33. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id105">5.34. <code class="docutils literal notranslate"><span class="pre">&lt;search.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id106">5.35. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id107">5.36. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id108">5.37. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id109">5.38. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id110">5.39. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id111">5.40. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id112">5.41. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id113">5.42. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id114">5.43. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id115">5.44. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id116">5.45. <code class="docutils literal notranslate"><span class="pre">&lt;strings.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id117">5.46. <code class="docutils literal notranslate"><span class="pre">&lt;stropts.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id118">5.47. <code class="docutils literal notranslate"><span class="pre">&lt;sys/ipc.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id119">5.48. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id120">5.49. <code class="docutils literal notranslate"><span class="pre">&lt;sys/msg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id121">5.50. <code class="docutils literal notranslate"><span class="pre">&lt;sys/resource.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id122">5.51. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id123">5.52. <code class="docutils literal notranslate"><span class="pre">&lt;sys/sem.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id124">5.53. <code class="docutils literal notranslate"><span class="pre">&lt;sys/shm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id125">5.54. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id126">5.55. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id127">5.56. <code class="docutils literal notranslate"><span class="pre">&lt;sys/statvfs.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id128">5.57. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id129">5.58. <code class="docutils literal notranslate"><span class="pre">&lt;sys/uio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id130">5.59. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id131">5.60. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id132">5.61. <code class="docutils literal notranslate"><span class="pre">&lt;syslog.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id133">5.62. <code class="docutils literal notranslate"><span class="pre">&lt;termios.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id134">5.63. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id135">5.64. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id136">5.65. <code class="docutils literal notranslate"><span class="pre">&lt;ulimit.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id137">5.66. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id138">5.67. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id139">5.68. <code class="docutils literal notranslate"><span class="pre">&lt;utmpx.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id140">5.69. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id141">5.70. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id142">5.71. <code class="docutils literal notranslate"><span class="pre">&lt;wordexp.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-2003-issue-6">6. POSIX-2003 (Issue 6)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id143">6.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id144">6.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id145">6.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id146">6.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id147">6.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id148">6.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id149">6.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id150">6.8. <code class="docutils literal notranslate"><span class="pre">&lt;dlfcn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id151">6.9. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id152">6.10. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id153">6.11. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id154">6.12. <code class="docutils literal notranslate"><span class="pre">&lt;fmtmsg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id155">6.13. <code class="docutils literal notranslate"><span class="pre">&lt;fnmatch.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id156">6.14. <code class="docutils literal notranslate"><span class="pre">&lt;ftw.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id157">6.15. <code class="docutils literal notranslate"><span class="pre">&lt;glob.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id158">6.16. <code class="docutils literal notranslate"><span class="pre">&lt;grp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id159">6.17. <code class="docutils literal notranslate"><span class="pre">&lt;iconv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id160">6.18. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id161">6.19. <code class="docutils literal notranslate"><span class="pre">&lt;langinfo.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id162">6.20. <code class="docutils literal notranslate"><span class="pre">&lt;libgen.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id163">6.21. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id164">6.22. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id165">6.23. <code class="docutils literal notranslate"><span class="pre">&lt;monetary.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id166">6.24. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id167">6.25. <code class="docutils literal notranslate"><span class="pre">&lt;ndbm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id168">6.26. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id169">6.27. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id170">6.28. <code class="docutils literal notranslate"><span class="pre">&lt;nl_types.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id171">6.29. <code class="docutils literal notranslate"><span class="pre">&lt;poll.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id172">6.30. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id173">6.31. <code class="docutils literal notranslate"><span class="pre">&lt;pwd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id174">6.32. <code class="docutils literal notranslate"><span class="pre">&lt;regex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id175">6.33. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id176">6.34. <code class="docutils literal notranslate"><span class="pre">&lt;search.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id177">6.35. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id178">6.36. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id179">6.37. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id180">6.38. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id181">6.39. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id182">6.40. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id183">6.41. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id184">6.42. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id185">6.43. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id186">6.44. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id187">6.45. <code class="docutils literal notranslate"><span class="pre">&lt;strings.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id188">6.46. <code class="docutils literal notranslate"><span class="pre">&lt;stropts.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id189">6.47. <code class="docutils literal notranslate"><span class="pre">&lt;sys/ipc.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id190">6.48. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id191">6.49. <code class="docutils literal notranslate"><span class="pre">&lt;sys/msg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id192">6.50. <code class="docutils literal notranslate"><span class="pre">&lt;sys/resource.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id193">6.51. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id194">6.52. <code class="docutils literal notranslate"><span class="pre">&lt;sys/sem.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id195">6.53. <code class="docutils literal notranslate"><span class="pre">&lt;sys/shm.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id196">6.54. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id197">6.55. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id198">6.56. <code class="docutils literal notranslate"><span class="pre">&lt;sys/statvfs.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id199">6.57. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id200">6.58. <code class="docutils literal notranslate"><span class="pre">&lt;sys/uio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id201">6.59. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id202">6.60. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id203">6.61. <code class="docutils literal notranslate"><span class="pre">&lt;syslog.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id204">6.62. <code class="docutils literal notranslate"><span class="pre">&lt;termios.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id205">6.63. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id206">6.64. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id207">6.65. <code class="docutils literal notranslate"><span class="pre">&lt;ulimit.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id208">6.66. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id209">6.67. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id210">6.68. <code class="docutils literal notranslate"><span class="pre">&lt;utmpx.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id211">6.69. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id212">6.70. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id213">6.71. <code class="docutils literal notranslate"><span class="pre">&lt;wordexp.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-pse51-minimal">7. POSIX PSE51 - Minimal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id214">7.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id215">7.2. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id216">7.3. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id217">7.4. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id218">7.5. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id219">7.6. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id220">7.7. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id221">7.8. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id222">7.9. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id223">7.10. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id224">7.11. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id225">7.12. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id226">7.13. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id227">7.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id228">7.15. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id229">7.16. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id230">7.17. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id231">7.18. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id232">7.19. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id233">7.20. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-pse52-real-time-controller">8. POSIX PSE52 - Real-Time Controller</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id234">8.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id235">8.2. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id236">8.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id237">8.4. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id238">8.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id239">8.6. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id240">8.7. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id241">8.8. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id242">8.9. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id243">8.10. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id244">8.11. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id245">8.12. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id246">8.13. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id247">8.14. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id248">8.15. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id249">8.16. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id250">8.17. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id251">8.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id252">8.19. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id253">8.20. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id254">8.21. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id255">8.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id256">8.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id257">8.24. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id258">8.25. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id259">8.26. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id260">8.27. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-pse53-dedicated">9. POSIX PSE53 - Dedicated</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id261">9.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id262">9.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id263">9.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id264">9.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id265">9.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id266">9.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id267">9.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id268">9.8. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id269">9.9. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id270">9.10. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id271">9.11. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id272">9.12. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id273">9.13. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id274">9.14. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id275">9.15. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id276">9.16. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id277">9.17. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id278">9.18. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id279">9.19. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id280">9.20. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id281">9.21. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id282">9.22. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id283">9.23. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id284">9.24. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id285">9.25. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id286">9.26. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id287">9.27. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id288">9.28. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id289">9.29. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id290">9.30. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id291">9.31. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id292">9.32. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id293">9.33. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id294">9.34. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id295">9.35. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id296">9.36. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id297">9.37. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#posix-pse54-multipurpose">10. POSIX PSE54 - Multipurpose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id298">10.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id299">10.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id300">10.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id301">10.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id302">10.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id303">10.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id304">10.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id305">10.8. <code class="docutils literal notranslate"><span class="pre">&lt;dlfcn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id306">10.9. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id307">10.10. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id308">10.11. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id309">10.12. <code class="docutils literal notranslate"><span class="pre">&lt;fnmatch.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id310">10.13. <code class="docutils literal notranslate"><span class="pre">&lt;glob.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id311">10.14. <code class="docutils literal notranslate"><span class="pre">&lt;grp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id312">10.15. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id313">10.16. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id314">10.17. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id315">10.18. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id316">10.19. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id317">10.20. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id318">10.21. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id319">10.22. <code class="docutils literal notranslate"><span class="pre">&lt;pwd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id320">10.23. <code class="docutils literal notranslate"><span class="pre">&lt;regex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id321">10.24. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id322">10.25. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id323">10.26. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id324">10.27. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id325">10.28. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id326">10.29. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id327">10.30. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id328">10.31. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id329">10.32. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id330">10.33. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id331">10.34. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id332">10.35. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id333">10.36. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id334">10.37. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id335">10.38. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id336">10.39. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id337">10.40. <code class="docutils literal notranslate"><span class="pre">&lt;syslog.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id338">10.41. <code class="docutils literal notranslate"><span class="pre">&lt;termios.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id339">10.42. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id340">10.43. <code class="docutils literal notranslate"><span class="pre">&lt;trace.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id341">10.44. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id342">10.45. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id343">10.46. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id344">10.47. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id345">10.48. <code class="docutils literal notranslate"><span class="pre">&lt;wordexp.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#c99-standard-library">11. C99 Standard Library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id346">11.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id347">11.2. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id348">11.3. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id349">11.4. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id350">11.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id351">11.6. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id352">11.7. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id353">11.8. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id354">11.9. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id355">11.10. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id356">11.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id357">11.12. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id358">11.13. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id359">11.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id360">11.15. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id361">11.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id362">11.17. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id363">11.18. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id364">11.19. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id365">11.20. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#c11-standard-library">12. C11 Standard Library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id366">12.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id367">12.2. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id368">12.3. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id369">12.4. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id370">12.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id371">12.6. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id372">12.7. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id373">12.8. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id374">12.9. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id375">12.10. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id376">12.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id377">12.12. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id378">12.13. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id379">12.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id380">12.15. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id381">12.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id382">12.17. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id383">12.18. <code class="docutils literal notranslate"><span class="pre">&lt;threads.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id384">12.19. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id385">12.20. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id386">12.21. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-2-1-security">13. FACE Technical Standard, Edition 2.1 Security</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id387">13.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id388">13.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id389">13.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id390">13.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id391">13.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id392">13.6. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id393">13.7. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id394">13.8. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id395">13.9. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id396">13.10. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id397">13.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id398">13.12. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id399">13.13. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id400">13.14. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id401">13.15. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id402">13.16. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id403">13.17. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id404">13.18. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-2-1-safety-base">14. FACE Technical Standard, Edition 2.1 Safety Base</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id405">14.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id406">14.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id407">14.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id408">14.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id409">14.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id410">14.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id411">14.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id412">14.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id413">14.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id414">14.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id415">14.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id416">14.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id417">14.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id418">14.14. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id419">14.15. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id420">14.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id421">14.17. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id422">14.18. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id423">14.19. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id424">14.20. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id425">14.21. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id426">14.22. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id427">14.23. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-2-1-safety-extended">15. FACE Technical Standard, Edition 2.1 Safety Extended</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id428">15.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id429">15.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id430">15.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id431">15.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id432">15.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id433">15.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id434">15.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id435">15.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id436">15.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id437">15.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id438">15.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id439">15.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id440">15.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id441">15.14. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id442">15.15. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id443">15.16. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id444">15.17. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id445">15.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id446">15.19. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id447">15.20. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id448">15.21. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id449">15.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id450">15.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id451">15.24. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id452">15.25. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id453">15.26. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id454">15.27. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id455">15.28. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id456">15.29. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-2-1-general-purpose">16. FACE Technical Standard, Edition 2.1 General Purpose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id457">16.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id458">16.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id459">16.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id460">16.4. <code class="docutils literal notranslate"><span class="pre">&lt;assert.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id461">16.5. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id462">16.6. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id463">16.7. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id464">16.8. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id465">16.9. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id466">16.10. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id467">16.11. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id468">16.12. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id469">16.13. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id470">16.14. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id471">16.15. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id472">16.16. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id473">16.17. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id474">16.18. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id475">16.19. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id476">16.20. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id477">16.21. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id478">16.22. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id479">16.23. <code class="docutils literal notranslate"><span class="pre">&lt;spawn.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id480">16.24. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id481">16.25. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id482">16.26. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id483">16.27. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id484">16.28. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id485">16.29. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id486">16.30. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id487">16.31. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id488">16.32. <code class="docutils literal notranslate"><span class="pre">&lt;sys/time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id489">16.33. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id490">16.34. <code class="docutils literal notranslate"><span class="pre">&lt;sys/wait.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id491">16.35. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id492">16.36. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id493">16.37. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id494">16.38. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-0-security">17. FACE Technical Standard, Edition 3.0 Security</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id495">17.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id496">17.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id497">17.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id498">17.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id499">17.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id500">17.6. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id501">17.7. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id502">17.8. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id503">17.9. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id504">17.10. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id505">17.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id506">17.12. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id507">17.13. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id508">17.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id509">17.15. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id510">17.16. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id511">17.17. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id512">17.18. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id513">17.19. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id514">17.20. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-0-safety-base">18. FACE Technical Standard, Edition 3.0 Safety Base</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id515">18.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id516">18.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id517">18.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id518">18.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id519">18.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id520">18.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id521">18.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id522">18.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id523">18.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id524">18.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id525">18.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id526">18.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id527">18.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id528">18.14. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id529">18.15. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id530">18.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id531">18.17. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id532">18.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id533">18.19. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id534">18.20. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id535">18.21. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id536">18.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id537">18.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id538">18.24. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id539">18.25. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-0-safety-extended">19. FACE Technical Standard, Edition 3.0 Safety Extended</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id540">19.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id541">19.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id542">19.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id543">19.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id544">19.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id545">19.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id546">19.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id547">19.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id548">19.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id549">19.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id550">19.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id551">19.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id552">19.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id553">19.14. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id554">19.15. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id555">19.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id556">19.17. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id557">19.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id558">19.19. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id559">19.20. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id560">19.21. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id561">19.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id562">19.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id563">19.24. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id564">19.25. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id565">19.26. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id566">19.27. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id567">19.28. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-0-general-purpose">20. FACE Technical Standard, Edition 3.0 General Purpose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id568">20.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id569">20.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id570">20.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id571">20.4. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id572">20.5. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id573">20.6. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id574">20.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id575">20.8. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id576">20.9. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id577">20.10. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id578">20.11. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id579">20.12. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id580">20.13. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id581">20.14. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id582">20.15. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id583">20.16. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id584">20.17. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id585">20.18. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id586">20.19. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id587">20.20. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id588">20.21. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id589">20.22. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id590">20.23. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id591">20.24. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id592">20.25. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id593">20.26. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id594">20.27. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id595">20.28. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id596">20.29. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id597">20.30. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id598">20.31. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id599">20.32. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id600">20.33. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id601">20.34. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id602">20.35. <code class="docutils literal notranslate"><span class="pre">&lt;wchar.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id603">20.36. <code class="docutils literal notranslate"><span class="pre">&lt;wctype.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-1-security">21. FACE Technical Standard, Edition 3.1 Security</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id604">21.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id605">21.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id606">21.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id607">21.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id608">21.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id609">21.6. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id610">21.7. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id611">21.8. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id612">21.9. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id613">21.10. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id614">21.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id615">21.12. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id616">21.13. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id617">21.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id618">21.15. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id619">21.16. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id620">21.17. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id621">21.18. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id622">21.19. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id623">21.20. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-1-safety-base">22. FACE Technical Standard, Edition 3.1 Safety Base</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id624">22.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id625">22.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id626">22.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id627">22.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id628">22.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id629">22.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id630">22.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id631">22.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id632">22.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id633">22.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id634">22.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id635">22.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id636">22.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id637">22.14. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id638">22.15. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id639">22.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id640">22.17. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id641">22.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id642">22.19. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id643">22.20. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id644">22.21. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id645">22.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id646">22.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id647">22.24. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id648">22.25. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-1-safety-extended">23. FACE Technical Standard, Edition 3.1 Safety Extended</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id649">23.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id650">23.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id651">23.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id652">23.4. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id653">23.5. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id654">23.6. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id655">23.7. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id656">23.8. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id657">23.9. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id658">23.10. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id659">23.11. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id660">23.12. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id661">23.13. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id662">23.14. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id663">23.15. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id664">23.16. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id665">23.17. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id666">23.18. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id667">23.19. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id668">23.20. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id669">23.21. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id670">23.22. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id671">23.23. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id672">23.24. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id673">23.25. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id674">23.26. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id675">23.27. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id676">23.28. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#face-technical-standard-edition-3-1-general-purpose">24. FACE Technical Standard, Edition 3.1 General Purpose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id677">24.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id678">24.2. <code class="docutils literal notranslate"><span class="pre">&lt;aio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id679">24.3. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id680">24.4. <code class="docutils literal notranslate"><span class="pre">&lt;complex.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id681">24.5. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id682">24.6. <code class="docutils literal notranslate"><span class="pre">&lt;devctl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id683">24.7. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id684">24.8. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id685">24.9. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id686">24.10. <code class="docutils literal notranslate"><span class="pre">&lt;fenv.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id687">24.11. <code class="docutils literal notranslate"><span class="pre">&lt;inttypes.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id688">24.12. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id689">24.13. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id690">24.14. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id691">24.15. <code class="docutils literal notranslate"><span class="pre">&lt;net/if.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id692">24.16. <code class="docutils literal notranslate"><span class="pre">&lt;netdb.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id693">24.17. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id694">24.18. <code class="docutils literal notranslate"><span class="pre">&lt;sched.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id695">24.19. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id696">24.20. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id697">24.21. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id698">24.22. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id699">24.23. <code class="docutils literal notranslate"><span class="pre">&lt;stddef.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id700">24.24. <code class="docutils literal notranslate"><span class="pre">&lt;stdint.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id701">24.25. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id702">24.26. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id703">24.27. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id704">24.28. <code class="docutils literal notranslate"><span class="pre">&lt;sys/mman.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id705">24.29. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id706">24.30. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id707">24.31. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id708">24.32. <code class="docutils literal notranslate"><span class="pre">&lt;sys/utsname.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id709">24.33. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id710">24.34. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#software-communications-architecture-2-2-2-aep">25. Software Communications Architecture 2.2.2 AEP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id711">25.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id712">25.2. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id713">25.3. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id714">25.4. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id715">25.5. <code class="docutils literal notranslate"><span class="pre">&lt;locale.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id716">25.6. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id717">25.7. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id718">25.8. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id719">25.9. <code class="docutils literal notranslate"><span class="pre">&lt;setjmp.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id720">25.10. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id721">25.11. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id722">25.12. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id723">25.13. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id724">25.14. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id725">25.15. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id726">25.16. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id727">25.17. <code class="docutils literal notranslate"><span class="pre">&lt;utime.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#software-communications-architecture-4-1-ultra-lightweight-appliation-environment-profile">26. Software Communications Architecture 4.1 Ultra Lightweight Appliation Environment Profile</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id728">26.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id729">26.2. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id730">26.3. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id731">26.4. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id732">26.5. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id733">26.6. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#software-communications-architecture-4-1-lightweight-appliation-environment-profile">27. Software Communications Architecture 4.1 Lightweight Appliation Environment Profile</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id734">27.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id735">27.2. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id736">27.3. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id737">27.4. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id738">27.5. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id739">27.6. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id740">27.7. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id741">27.8. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id742">27.9. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id743">27.10. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id744">27.11. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id745">27.12. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="posix-compliance.html#software-communications-architecture-4-1-full-appliation-environment-profile">28. Software Communications Architecture 4.1 [Full] Appliation Environment Profile</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id746">28.1. Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id747">28.2. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id748">28.3. <code class="docutils literal notranslate"><span class="pre">&lt;ctype.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id749">28.4. <code class="docutils literal notranslate"><span class="pre">&lt;dirent.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id750">28.5. <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id751">28.6. <code class="docutils literal notranslate"><span class="pre">&lt;fcntl.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id752">28.7. <code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id753">28.8. <code class="docutils literal notranslate"><span class="pre">&lt;mqueue.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id754">28.9. <code class="docutils literal notranslate"><span class="pre">&lt;pthread.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id755">28.10. <code class="docutils literal notranslate"><span class="pre">&lt;semaphore.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id756">28.11. <code class="docutils literal notranslate"><span class="pre">&lt;signal.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id757">28.12. <code class="docutils literal notranslate"><span class="pre">&lt;stdarg.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id758">28.13. <code class="docutils literal notranslate"><span class="pre">&lt;stdio.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id759">28.14. <code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id760">28.15. <code class="docutils literal notranslate"><span class="pre">&lt;string.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id761">28.16. <code class="docutils literal notranslate"><span class="pre">&lt;sys/select.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id762">28.17. <code class="docutils literal notranslate"><span class="pre">&lt;sys/socket.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id763">28.18. <code class="docutils literal notranslate"><span class="pre">&lt;sys/stat.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id764">28.19. <code class="docutils literal notranslate"><span class="pre">&lt;time.h&gt;</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="posix-compliance.html#id765">28.20. <code class="docutils literal notranslate"><span class="pre">&lt;unistd.h&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">29. Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">30. References</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS POSIX 1003.1 Compliance Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">29. </span>Glossary</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="glossary">
+<h1><span class="section-number">29. </span>Glossary<a class="headerlink" href="#glossary" title="Permalink to this heading">¶</a></h1>
+<dl class="glossary simple">
+<dt id="term-POSIX">POSIX<a class="headerlink" href="#term-POSIX" title="Permalink to this term">¶</a></dt><dd><p>Portable Operating System Interface is a family of standards specified
+by the IEEE Computer Society for maintaining compatibility between
+operating systems.</p>
+</dd>
+</dl>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="zreferences.html" class="btn btn-neutral float-right" title="30. References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="posix-compliance.html" class="btn btn-neutral float-left" title="3. RTEMS Complete Profile" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

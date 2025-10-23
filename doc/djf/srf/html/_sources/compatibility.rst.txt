@@ -1,0 +1,82 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Compatibility_of_existing_software_with_project_requirements:
+
+Compatibility of existing software with project requirements
+************************************************************
+
+Qualification Toolchain
+=======================
+
+The following SOW/RB requirements (they are available in Qualification Toolchain SRS document, :cite:`QTSRS`) are fully or partially implemented through software reuse.
+In the list below it also indicates the main reused components (not exhaustively) responsible to perform the requirement functionality. 
+
+* spec:/tc-7 - The processing of the set of the requirements files, write in YAML will be performed using the PyYAML package, which allows to read the fields in the YAML files.
+* spec:/tc-8 - See spec:/tc-7.
+* spec:/tc-9 - See spec:/tc-7.
+* spec:/tc-10 - See spec:/tc-7.
+* spec:/tc-13 - See spec:/tc-7.
+* spec:/tc-15 - The documentation will be generated using Sphinx packages (see \*sphinx\* packages in section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`) and, for PDF documents, also latex and auxiliary PDF packages (see latexmk, texinfo, pdftk and \*tex\* packages in section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`).
+* spec:/tc-16 - See spec:/tc-15.
+* spec:/tc-17 - See spec:/tc-15.
+* spec:/tc-18 - The set of tools used to analyze the quality of the source code, will be external tools invoked by the Qualification Toolchain (metrixpp, cppcheck and clang-tools).
+* spec:/tc-19 - The qualification environment will be managed by the RTEMS Tester or the ESA Platform, which will need to be accessed through the git (git and git-lfs).
+
+  **Note:** A context description of the ESA Platform and RTEMS Tester in the Qualification Toolchain is provided in section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`.
+* spec:/tc-20 - This functionality is implemented in RTEMS Tester.
+* spec:/tc-21 - This functionality is implemented using git.
+* spec:/tc-22 - See spec:/tc-21.
+* spec:/tc-23 - Each qualification configuration and each qualification test environment is represented through YAML files. Hence, see spec:/tc-7.
+* spec:/tc-24 - RTEMS Tester and ESA Platform provide this capability. Hence, see spec:/tc-19.
+* spec:/tc-25 - This requirement only applies to ESA Platform, see spec:/tc-19.
+* spec:/tc-26 - RTEMS Tester provides this capability.
+* spec:/tc-27 - See spec:/tc-26.
+* spec:/tc-29 - See spec:/tc-18.
+* spec:/tc-30 - See spec:/tc-18, in addition the reports will be provided as referred in spec:/tc-15.
+* spec:/tc-38 - See spec:/tc-19.
+* spec:/tc-39 - See spec:/tc-19.
+* spec:/tc-40 - The coverage is processed, using gcovr.
+* spec:/tc-41 - See spec:/tc-40.
+* spec:/tc-42 - The management of performance metrics will be done through YAML files (PyYAML pacage), in addition graphics will be generated using graphic packages (matplotlib).
+* spec:/tc-44 - See spec:/tc-40 and spec:/tc-42.
+* spec:/tc-47 - See spec:/tc-19.
+* spec:/tc-48 - Use of git package.
+* spec:/tc-49 - The beautifulsoup4 will be used to parse the RTEMS Ticket systems html issues, which are stored in the documents (see spec:/tc-15) and YAML reports (use of PyYAML).
+* spec:/tc-50 - See spec:/tc-49.
+* spec:/tc-51 - This requires the packages pylint and flake8.
+* spec:/tc-52 - See spec:/tc-15.
+
+The documentation/information concerning the software life-cycle for each of the Debian 10 and python packages can be found in the links provided in the previous subsection.
+Typically these packages do not provide full software life-cycle documentation, except the User Manual, which may be a standalone document or written in the package's web page itself. Also, some packages may have a battery of validation/unit tests possibly with coverage information (this is true specially with python packages, which uses pytest with coverage).
+For all of this software, although the documentation quality level is good enough to understand the tool functionality, it is still away from what is required from ECSS for a software project.
+
+As already referred in section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`, concerning RTEMS Tester the documentation available is:
+
+* sections 10 and 13.5 in RTEMS User Manual :cite:`RTEMS:User`.
+* rtems-tools/README
+* rtems-tools/doc/rtems-tester.txt.
+
+This information is essentially User Manual, although some design information can be also found (ex: diagrams in RTEMS User Manual, section 10.4).
+Also, in the RTEMS mailing list may also be found information about RTEMS Tester in form of Q&A by the RTEMS community. 
+
+The presented documentation found was correct, but not tangible to audience out of RTEMS project.
+Hence, in the scope of this project, improvements were made to complete the documentation and make it more clear for start users:
+
+* `[PATCH 0/5] Proposes fixes for RTEMS Tester documentation page <https://www.mail-archive.com/devel@rtems.org/msg23907.html>`_
+* `[PATCH 1/5] user/tools/tester.rst: Cleans up text <https://www.mail-archive.com/devel@rtems.org/msg23904.html>`_
+* `[PATCH 2/5] user/tools/tester.rst: Removes wrong reference to GDB <https://www.mail-archive.com/devel@rtems.org/msg23906.html>`_
+* `[PATCH 3/5] user/tools/tester.rst: Clarifies the need of --rtems-tools in rtems-test command line <https://www.mail-archive.com/devel@rtems.org/msg23903.html>`_
+* `[PATCH 4/5] user/tools/tester.rst: Removes example using 'sparc-rtems5-run' <https://www.mail-archive.com/devel@rtems.org/msg23908.html>`_
+* `[PATCH 5/5] user/tools/tester.rst: Removes text references to 'erc32-run' and replaces the example with 'erc32-sis' <https://www.mail-archive.com/devel@rtems.org/msg23905.html>`_
+
+In addition to the referred documentation, RTEMS community maintains a `ticket system <https://devel.rtems.org/query>`_, where software problems for RTEMS Tester can be reported.
+
+As a conclusion, for RTEMS Tester, as for the Debian and python packages, once again, full software life-cycle documentation is not existent.
+
+RTEMS
+=====
+
+Not applicable, see section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`.
+

@@ -1,0 +1,1259 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>8. Language-Specific Services for the C Programming Language Manager &mdash; RTEMS POSIX API Guide 6.fb1caee (22nd November 2023) documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/my-styles.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="9. System Databases Manager" href="system_database.html" />
+    <link rel="prev" title="7. Device- and Class- Specific Functions Manager" href="device_and_class_specific.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+    <a href="https://docs.rtems.org/">RTEMS Documentation Project</a>
+    
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> RTEMS POSIX API Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                6.fb1caee
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+  
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="preface.html">1. Preface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preface.html#acknowledgements">1.1. Acknowledgements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="process_creation_and_execution.html">2. Process Creation and Execution Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="process_creation_and_execution.html#introduction">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process_creation_and_execution.html#background">2.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process_creation_and_execution.html#operations">2.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process_creation_and_execution.html#directives">2.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#fork-create-a-process">2.4.1. fork - Create a Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execl-execute-a-file">2.4.2. execl - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execv-execute-a-file">2.4.3. execv - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execle-execute-a-file">2.4.4. execle - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execve-execute-a-file">2.4.5. execve - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execlp-execute-a-file">2.4.6. execlp - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#execvp-execute-a-file">2.4.7. execvp - Execute a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#pthread-atfork-register-fork-handlers">2.4.8. pthread_atfork - Register Fork Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#wait-wait-for-process-termination">2.4.9. wait - Wait for Process Termination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#waitpid-wait-for-process-termination">2.4.10. waitpid - Wait for Process Termination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_creation_and_execution.html#exit-terminate-a-process">2.4.11. _exit - Terminate a Process</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="signal.html">3. Signal Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#introduction">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#background">3.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#signals">3.2.1. Signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#signal-delivery">3.2.2. Signal Delivery</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#operations">3.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#signal-set-management">3.3.1. Signal Set Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#blocking-until-signal-generation">3.3.2. Blocking Until Signal Generation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sending-a-signal">3.3.3. Sending a Signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#directives">3.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigaddset-add-a-signal-to-a-signal-set">3.4.1. sigaddset - Add a Signal to a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigdelset-delete-a-signal-from-a-signal-set">3.4.2. sigdelset - Delete a Signal from a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigfillset-fill-a-signal-set">3.4.3. sigfillset - Fill a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigismember-is-signal-a-member-of-a-signal-set">3.4.4. sigismember - Is Signal a Member of a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigemptyset-empty-a-signal-set">3.4.5. sigemptyset - Empty a Signal Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigaction-examine-and-change-signal-action">3.4.6. sigaction - Examine and Change Signal Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#pthread-kill-send-a-signal-to-a-thread">3.4.7. pthread_kill - Send a Signal to a Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigprocmask-examine-and-change-process-blocked-signals">3.4.8. sigprocmask - Examine and Change Process Blocked Signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#pthread-sigmask-examine-and-change-thread-blocked-signals">3.4.9. pthread_sigmask - Examine and Change Thread Blocked Signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#kill-send-a-signal-to-a-process">3.4.10. kill - Send a Signal to a Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigpending-examine-pending-signals">3.4.11. sigpending - Examine Pending Signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigsuspend-wait-for-a-signal">3.4.12. sigsuspend - Wait for a Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#pause-suspend-process-execution">3.4.13. pause - Suspend Process Execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigwait-synchronously-accept-a-signal">3.4.14. sigwait - Synchronously Accept a Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigwaitinfo-synchronously-accept-a-signal">3.4.15. sigwaitinfo - Synchronously Accept a Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigtimedwait-synchronously-accept-a-signal-with-timeout">3.4.16. sigtimedwait - Synchronously Accept a Signal with Timeout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#sigqueue-queue-a-signal-to-a-process">3.4.17. sigqueue - Queue a Signal to a Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#alarm-schedule-alarm">3.4.18. alarm - Schedule Alarm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal.html#ualarm-schedule-alarm-in-microseconds">3.4.19. ualarm - Schedule Alarm in Microseconds</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="process_environment.html">4. Process Environment Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="process_environment.html#introduction">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process_environment.html#background">4.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#users-and-groups">4.2.1. Users and Groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#user-and-group-names">4.2.2. User and Group Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#environment-variables">4.2.3. Environment Variables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="process_environment.html#operations">4.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#accessing-user-and-group-ids">4.3.1. Accessing User and Group Ids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#accessing-environment-variables">4.3.2. Accessing Environment Variables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="process_environment.html#directives">4.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getpid-get-process-id">4.4.1. getpid - Get Process ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getppid-get-parent-process-id">4.4.2. getppid - Get Parent Process ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getuid-get-user-id">4.4.3. getuid - Get User ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#geteuid-get-effective-user-id">4.4.4. geteuid - Get Effective User ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getgid-get-real-group-id">4.4.5. getgid - Get Real Group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getegid-get-effective-group-id">4.4.6. getegid - Get Effective Group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#setuid-set-user-id">4.4.7. setuid - Set User ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#setgid-set-group-id">4.4.8. setgid - Set Group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getgroups-get-supplementary-group-ids">4.4.9. getgroups - Get Supplementary Group IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getlogin-get-user-name">4.4.10. getlogin - Get User Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getlogin-r-reentrant-get-user-name">4.4.11. getlogin_r - Reentrant Get User Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getpgrp-get-process-group-id">4.4.12. getpgrp - Get Process Group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#setsid-create-session-and-set-process-group-id">4.4.13. setsid - Create Session and Set Process Group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#setpgid-set-process-group-id-for-job-control">4.4.14. setpgid - Set Process Group ID for Job Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#uname-get-system-name">4.4.15. uname - Get System Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#times-get-process-times">4.4.16. times - Get process times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#getenv-get-environment-variables">4.4.17. getenv - Get Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#setenv-set-environment-variables">4.4.18. setenv - Set Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#ctermid-generate-terminal-pathname">4.4.19. ctermid - Generate Terminal Pathname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#ttyname-determine-terminal-device-name">4.4.20. ttyname - Determine Terminal Device Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#ttyname-r-reentrant-determine-terminal-device-name">4.4.21. ttyname_r - Reentrant Determine Terminal Device Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#isatty-determine-if-file-descriptor-is-terminal">4.4.22. isatty - Determine if File Descriptor is Terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process_environment.html#sysconf-get-configurable-system-variables">4.4.23. sysconf - Get Configurable System Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="files_and_directory.html">5. Files and Directories Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="files_and_directory.html#introduction">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files_and_directory.html#background">5.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#path-name-evaluation">5.2.1. Path Name Evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="files_and_directory.html#operations">5.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files_and_directory.html#directives">5.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#opendir-open-a-directory">5.4.1. opendir - Open a Directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#readdir-reads-a-directory">5.4.2. readdir - Reads a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#rewinddir-resets-the-readdir-pointer">5.4.3. rewinddir - Resets the readdir() pointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#scandir-scan-a-directory-for-matching-entries">5.4.4. scandir - Scan a directory for matching entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#telldir-return-current-location-in-directory-stream">5.4.5. telldir - Return current location in directory stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#closedir-ends-directory-read-operation">5.4.6. closedir - Ends directory read operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#chdir-changes-the-current-working-directory">5.4.7. chdir - Changes the current working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#fchdir-changes-the-current-working-directory">5.4.8. fchdir - Changes the current working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#getcwd-gets-current-working-directory">5.4.9. getcwd - Gets current working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#open-opens-a-file">5.4.10. open - Opens a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#creat-create-a-new-file-or-rewrite-an-existing-one">5.4.11. creat - Create a new file or rewrite an existing one</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#umask-sets-a-file-creation-mask">5.4.12. umask - Sets a file creation mask.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#link-creates-a-link-to-a-file">5.4.13. link - Creates a link to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#symlink-creates-a-symbolic-link-to-a-file">5.4.14. symlink - Creates a symbolic link to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#readlink-obtain-the-name-of-a-symbolic-link-destination">5.4.15. readlink - Obtain the name of a symbolic link destination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#mkdir-makes-a-directory">5.4.16. mkdir - Makes a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#mkfifo-makes-a-fifo-special-file">5.4.17. mkfifo - Makes a FIFO special file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#unlink-removes-a-directory-entry">5.4.18. unlink - Removes a directory entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#rmdir-delete-a-directory">5.4.19. rmdir - Delete a directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#rename-renames-a-file">5.4.20. rename - Renames a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#stat-gets-information-about-a-file">5.4.21. stat - Gets information about a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#fstat-gets-file-status">5.4.22. fstat - Gets file status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#lstat-gets-file-status">5.4.23. lstat - Gets file status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#access-check-permissions-for-a-file">5.4.24. access - Check permissions for a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#chmod-changes-file-mode">5.4.25. chmod - Changes file mode.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#fchmod-changes-permissions-of-a-file">5.4.26. fchmod - Changes permissions of a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#getdents-get-directory-entries">5.4.27. getdents - Get directory entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#chown-changes-the-owner-and-or-group-of-a-file">5.4.28. chown - Changes the owner and/or group of a file.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#utime-change-access-and-or-modification-times-of-an-inode">5.4.29. utime - Change access and/or modification times of an inode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#ftruncate-truncate-a-file-to-a-specified-length">5.4.30. ftruncate - truncate a file to a specified length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#truncate-truncate-a-file-to-a-specified-length">5.4.31. truncate - truncate a file to a specified length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#pathconf-gets-configuration-values-for-files">5.4.32. pathconf - Gets configuration values for files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#fpathconf-gets-configuration-values-for-files">5.4.33. fpathconf - Gets configuration values for files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files_and_directory.html#mknod-create-a-directory">5.4.34. mknod - create a directory</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input_and_output.html">6. Input and Output Primitives Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input_and_output.html#introduction">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_and_output.html#background">6.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_and_output.html#operations">6.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_and_output.html#directives">6.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#pipe-create-an-inter-process-channel">6.4.1. pipe - Create an Inter-Process Channel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#dup-duplicates-an-open-file-descriptor">6.4.2. dup - Duplicates an open file descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#dup2-duplicates-an-open-file-descriptor">6.4.3. dup2 - Duplicates an open file descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#close-closes-a-file">6.4.4. close - Closes a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#read-reads-from-a-file">6.4.5. read - Reads from a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#write-writes-to-a-file">6.4.6. write - Writes to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#fcntl-manipulates-an-open-file-descriptor">6.4.7. fcntl - Manipulates an open file descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#lseek-reposition-read-write-file-offset">6.4.8. lseek - Reposition read/write file offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#fsync-synchronize-file-complete-in-core-state-with-that-on-disk">6.4.9. fsync - Synchronize file complete in-core state with that on disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#fdatasync-synchronize-file-in-core-data-with-that-on-disk">6.4.10. fdatasync - Synchronize file in-core data with that on disk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#sync-schedule-file-system-updates">6.4.11. sync - Schedule file system updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#mount-mount-a-file-system">6.4.12. mount - Mount a file system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#unmount-unmount-file-systems">6.4.13. unmount - Unmount file systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#readv-vectored-read-from-a-file">6.4.14. readv - Vectored read from a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#writev-vectored-write-to-a-file">6.4.15. writev - Vectored write to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-read-asynchronous-read">6.4.16. aio_read - Asynchronous Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-write-asynchronous-write">6.4.17. aio_write - Asynchronous Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#lio-listio-list-directed-i-o">6.4.18. lio_listio - List Directed I/O</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-error-retrieve-error-status-of-asynchronous-i-o-operation">6.4.19. aio_error - Retrieve Error Status of Asynchronous I/O Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-return-retrieve-return-status-asynchronous-i-o-operation">6.4.20. aio_return - Retrieve Return Status Asynchronous I/O Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-cancel-cancel-asynchronous-i-o-request">6.4.21. aio_cancel - Cancel Asynchronous I/O Request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-suspend-wait-for-asynchronous-i-o-request">6.4.22. aio_suspend - Wait for Asynchronous I/O Request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_and_output.html#aio-fsync-asynchronous-file-synchronization">6.4.23. aio_fsync - Asynchronous File Synchronization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="device_and_class_specific.html">7. Device- and Class- Specific Functions Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="device_and_class_specific.html#introduction">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_and_class_specific.html#background">7.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_and_class_specific.html#operations">7.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_and_class_specific.html#directives">7.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#cfgetispeed-reads-terminal-input-baud-rate">7.4.1. cfgetispeed - Reads terminal input baud rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#cfgetospeed-reads-terminal-output-baud-rate">7.4.2. cfgetospeed - Reads terminal output baud rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#cfsetispeed-sets-terminal-input-baud-rate">7.4.3. cfsetispeed - Sets terminal input baud rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#cfsetospeed-sets-terminal-output-baud-rate">7.4.4. cfsetospeed - Sets terminal output baud rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcgetattr-gets-terminal-attributes">7.4.5. tcgetattr - Gets terminal attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcsetattr-set-terminal-attributes">7.4.6. tcsetattr - Set terminal attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcsendbreak-sends-a-break-to-a-terminal">7.4.7. tcsendbreak - Sends a break to a terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcdrain-waits-for-all-output-to-be-transmitted-to-the-terminal">7.4.8. tcdrain - Waits for all output to be transmitted to the terminal.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcflush-discards-terminal-data">7.4.9. tcflush - Discards terminal data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcflow-suspends-restarts-terminal-output">7.4.10. tcflow - Suspends/restarts terminal output.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcgetpgrp-gets-foreground-process-group-id">7.4.11. tcgetpgrp - Gets foreground process group ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_and_class_specific.html#tcsetpgrp-sets-foreground-process-group-id">7.4.12. tcsetpgrp - Sets foreground process group ID</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. Language-Specific Services for the C Programming Language Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#background">8.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#operations">8.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#directives">8.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#setlocale-set-the-current-locale">8.4.1. setlocale - Set the Current Locale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fileno-obtain-file-descriptor-number-for-this-file">8.4.2. fileno - Obtain File Descriptor Number for this File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fdopen-associate-stream-with-file-descriptor">8.4.3. fdopen - Associate Stream with File Descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flockfile-acquire-ownership-of-file-stream">8.4.4. flockfile - Acquire Ownership of File Stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ftrylockfile-poll-to-acquire-ownership-of-file-stream">8.4.5. ftrylockfile - Poll to Acquire Ownership of File Stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#funlockfile-release-ownership-of-file-stream">8.4.6. funlockfile - Release Ownership of File Stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getc-unlocked-get-character-without-locking">8.4.7. getc_unlocked - Get Character without Locking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getchar-unlocked-get-character-from-stdin-without-locking">8.4.8. getchar_unlocked - Get Character from stdin without Locking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#putc-unlocked-put-character-without-locking">8.4.9. putc_unlocked - Put Character without Locking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#putchar-unlocked-put-character-to-stdin-without-locking">8.4.10. putchar_unlocked - Put Character to stdin without Locking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setjmp-save-context-for-non-local-goto">8.4.11. setjmp - Save Context for Non-Local Goto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#longjmp-non-local-jump-to-a-saved-context">8.4.12. longjmp - Non-Local Jump to a Saved Context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sigsetjmp-save-context-with-signal-status-for-non-local-goto">8.4.13. sigsetjmp - Save Context with Signal Status for Non-Local Goto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#siglongjmp-non-local-jump-with-signal-status-to-a-saved-context">8.4.14. siglongjmp - Non-Local Jump with Signal Status to a Saved Context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tzset-initialize-time-conversion-information">8.4.15. tzset - Initialize Time Conversion Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#strtok-r-reentrant-extract-token-from-string">8.4.16. strtok_r - Reentrant Extract Token from String</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#asctime-r-reentrant-struct-tm-to-ascii-time-conversion">8.4.17. asctime_r - Reentrant struct tm to ASCII Time Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ctime-r-reentrant-time-t-to-ascii-time-conversion">8.4.18. ctime_r - Reentrant time_t to ASCII Time Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gmtime-r-reentrant-utc-time-conversion">8.4.19. gmtime_r - Reentrant UTC Time Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#localtime-r-reentrant-local-time-conversion">8.4.20. localtime_r - Reentrant Local Time Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rand-r-reentrant-random-number-generation">8.4.21. rand_r - Reentrant Random Number Generation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="system_database.html">9. System Databases Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="system_database.html#introduction">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_database.html#background">9.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_database.html#operations">9.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_database.html#directives">9.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getgrgid-get-group-file-entry-for-id">9.4.1. getgrgid - Get Group File Entry for ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getgrgid-r-reentrant-get-group-file-entry">9.4.2. getgrgid_r - Reentrant Get Group File Entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getgrnam-get-group-file-entry-for-name">9.4.3. getgrnam - Get Group File Entry for Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getgrnam-r-reentrant-get-group-file-entry-for-name">9.4.4. getgrnam_r - Reentrant Get Group File Entry for Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getpwuid-get-password-file-entry-for-uid">9.4.5. getpwuid - Get Password File Entry for UID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getpwuid-r-reentrant-get-password-file-entry-for-uid">9.4.6. getpwuid_r - Reentrant Get Password File Entry for UID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getpwnam-password-file-entry-for-name">9.4.7. getpwnam - Password File Entry for Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="system_database.html#getpwnam-r-reentrant-get-password-file-entry-for-name">9.4.8. getpwnam_r - Reentrant Get Password File Entry for Name</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="semaphore.html">10. Semaphore Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="semaphore.html#introduction">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="semaphore.html#background">10.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#theory">10.2.1. Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-t-structure">10.2.2. “sem_t” Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#building-a-semaphore-attribute-set">10.2.3. Building a Semaphore Attribute Set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="semaphore.html#operations">10.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#using-as-a-binary-semaphore">10.3.1. Using as a Binary Semaphore</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="semaphore.html#directives">10.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-init-initialize-an-unnamed-semaphore">10.4.1. sem_init - Initialize an unnamed semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-destroy-destroy-an-unnamed-semaphore">10.4.2. sem_destroy - Destroy an unnamed semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-open-open-a-named-semaphore">10.4.3. sem_open - Open a named semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-close-close-a-named-semaphore">10.4.4. sem_close - Close a named semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-unlink-unlink-a-semaphore">10.4.5. sem_unlink - Unlink a semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-wait-wait-on-a-semaphore">10.4.6. sem_wait - Wait on a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-trywait-non-blocking-wait-on-a-semaphore">10.4.7. sem_trywait - Non-blocking Wait on a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-timedwait-wait-on-a-semaphore-for-a-specified-time">10.4.8. sem_timedwait - Wait on a Semaphore for a Specified Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-post-unlock-a-semaphore">10.4.9. sem_post - Unlock a Semaphore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="semaphore.html#sem-getvalue-get-the-value-of-a-semaphore">10.4.10. sem_getvalue - Get the value of a semaphore</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mutex.html">11. Mutex Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mutex.html#introduction">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mutex.html#background">11.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#mutex-attributes">11.2.1. Mutex Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-initializer">11.2.2. PTHREAD_MUTEX_INITIALIZER</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mutex.html#operations">11.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mutex.html#services">11.4. Services</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-init-initialize-a-mutex-attribute-set">11.4.1. pthread_mutexattr_init - Initialize a Mutex Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-destroy-destroy-a-mutex-attribute-set">11.4.2. pthread_mutexattr_destroy - Destroy a Mutex Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-setprotocol-set-the-blocking-protocol">11.4.3. pthread_mutexattr_setprotocol - Set the Blocking Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-getprotocol-get-the-blocking-protocol">11.4.4. pthread_mutexattr_getprotocol - Get the Blocking Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-setprioceiling-set-the-priority-ceiling">11.4.5. pthread_mutexattr_setprioceiling - Set the Priority Ceiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-getprioceiling-get-the-priority-ceiling">11.4.6. pthread_mutexattr_getprioceiling - Get the Priority Ceiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-setpshared-set-the-visibility">11.4.7. pthread_mutexattr_setpshared - Set the Visibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutexattr-getpshared-get-the-visibility">11.4.8. pthread_mutexattr_getpshared - Get the Visibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-init-initialize-a-mutex">11.4.9. pthread_mutex_init - Initialize a Mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-destroy-destroy-a-mutex">11.4.10. pthread_mutex_destroy - Destroy a Mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-lock-lock-a-mutex">11.4.11. pthread_mutex_lock - Lock a Mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-trylock-poll-to-lock-a-mutex">11.4.12. pthread_mutex_trylock - Poll to Lock a Mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-timedlock-lock-a-mutex-with-timeout">11.4.13. pthread_mutex_timedlock - Lock a Mutex with Timeout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-unlock-unlock-a-mutex">11.4.14. pthread_mutex_unlock - Unlock a Mutex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-setprioceiling-dynamically-set-the-priority-ceiling">11.4.15. pthread_mutex_setprioceiling - Dynamically Set the Priority Ceiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html#pthread-mutex-getprioceiling-get-the-current-priority-ceiling">11.4.16. pthread_mutex_getprioceiling - Get the Current Priority Ceiling</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="condition_variable.html">12. Condition Variable Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="condition_variable.html#introduction">12.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="condition_variable.html#background">12.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="condition_variable.html#operations">12.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="condition_variable.html#directives">12.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-condattr-init-initialize-a-condition-variable-attribute-set">12.4.1. pthread_condattr_init - Initialize a Condition Variable Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-condattr-destroy-destroy-a-condition-variable-attribute-set">12.4.2. pthread_condattr_destroy - Destroy a Condition Variable Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-condattr-setpshared-set-process-shared-attribute">12.4.3. pthread_condattr_setpshared - Set Process Shared Attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-condattr-getpshared-get-process-shared-attribute">12.4.4. pthread_condattr_getpshared - Get Process Shared Attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-init-initialize-a-condition-variable">12.4.5. pthread_cond_init - Initialize a Condition Variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-destroy-destroy-a-condition-variable">12.4.6. pthread_cond_destroy - Destroy a Condition Variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-signal-signal-a-condition-variable">12.4.7. pthread_cond_signal - Signal a Condition Variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-broadcast-broadcast-a-condition-variable">12.4.8. pthread_cond_broadcast - Broadcast a Condition Variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-wait-wait-on-a-condition-variable">12.4.9. pthread_cond_wait - Wait on a Condition Variable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="condition_variable.html#pthread-cond-timedwait-wait-with-timeout-a-condition-variable">12.4.10. pthread_cond_timedwait - Wait with Timeout a Condition Variable</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_managment.html">13. Memory Management Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_managment.html#introduction">13.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_managment.html#background">13.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_managment.html#operations">13.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_managment.html#directives">13.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#mlockall-lock-the-address-space-of-a-process">13.4.1. mlockall - Lock the Address Space of a Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#munlockall-unlock-the-address-space-of-a-process">13.4.2. munlockall - Unlock the Address Space of a Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#mlock-lock-a-range-of-the-process-address-space">13.4.3. mlock - Lock a Range of the Process Address Space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#munlock-unlock-a-range-of-the-process-address-space">13.4.4. munlock - Unlock a Range of the Process Address Space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#mmap-map-process-addresses-to-a-memory-object">13.4.5. mmap - Map Process Addresses to a Memory Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#munmap-unmap-previously-mapped-addresses">13.4.6. munmap - Unmap Previously Mapped Addresses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#mprotect-change-memory-protection">13.4.7. mprotect - Change Memory Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#msync-memory-object-synchronization">13.4.8. msync - Memory Object Synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#shm-open-open-a-shared-memory-object">13.4.9. shm_open - Open a Shared Memory Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_managment.html#shm-unlink-remove-a-shared-memory-object">13.4.10. shm_unlink - Remove a Shared Memory Object</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scheduler.html">14. Scheduler Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scheduler.html#introduction">14.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scheduler.html#background">14.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#priority">14.2.1. Priority</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#scheduling-policies">14.2.2. Scheduling Policies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scheduler.html#operations">14.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scheduler.html#directives">14.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#sched-get-priority-min-get-minimum-priority-value">14.4.1. sched_get_priority_min - Get Minimum Priority Value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#sched-get-priority-max-get-maximum-priority-value">14.4.2. sched_get_priority_max - Get Maximum Priority Value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#sched-rr-get-interval-get-timeslicing-quantum">14.4.3. sched_rr_get_interval - Get Timeslicing Quantum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scheduler.html#sched-yield-yield-the-processor">14.4.4. sched_yield - Yield the Processor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">15. Clock Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#introduction">15.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#background">15.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#operations">15.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clock.html#directives">15.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-gettime-obtain-time-of-day">15.4.1. clock_gettime - Obtain Time of Day</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-settime-set-time-of-day">15.4.2. clock_settime - Set Time of Day</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#clock-getres-get-clock-resolution">15.4.3. clock_getres - Get Clock Resolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#sleep-delay-process-execution">15.4.4. sleep - Delay Process Execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#usleep-delay-process-execution-in-microseconds">15.4.5. usleep - Delay Process Execution in Microseconds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#nanosleep-delay-with-high-resolution">15.4.6. nanosleep - Delay with High Resolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#gettimeofday-get-the-time-of-day">15.4.7. gettimeofday - Get the Time of Day</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clock.html#time-get-time-in-seconds">15.4.8. time - Get time in seconds</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">16. Timer Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#introduction">16.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#background">16.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#operations">16.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html#system-calls">16.4. System Calls</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#timer-create-create-a-per-process-timer">16.4.1. timer_create - Create a Per-Process Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#timer-delete-delete-a-per-process-timer">16.4.2. timer_delete - Delete a Per-Process Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#timer-settime-set-next-timer-expiration">16.4.3. timer_settime - Set Next Timer Expiration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#timer-gettime-get-time-remaining-on-timer">16.4.4. timer_gettime - Get Time Remaining on Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html#timer-getoverrun-get-timer-overrun-count">16.4.5. timer_getoverrun - Get Timer Overrun Count</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="message_passing.html">17. Message Passing Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="message_passing.html#introduction">17.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message_passing.html#background">17.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#theory">17.2.1. Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#messages">17.2.2. Messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#message-queues">17.2.3. Message Queues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#building-a-message-queue-attribute-set">17.2.4. Building a Message Queue Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#notification-of-a-message-on-the-queue">17.2.5. Notification of a Message on the Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#posix-interpretation-issues">17.2.6. POSIX Interpretation Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="message_passing.html#operations">17.3. Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#opening-or-creating-a-message-queue">17.3.1. Opening or Creating a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#closing-a-message-queue">17.3.2. Closing a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#removing-a-message-queue">17.3.3. Removing a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#sending-a-message-to-a-message-queue">17.3.4. Sending a Message to a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#receiving-a-message-from-a-message-queue">17.3.5. Receiving a Message from a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#notification-of-receipt-of-a-message-on-an-empty-queue">17.3.6. Notification of Receipt of a Message on an Empty Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#setting-the-attributes-of-a-message-queue">17.3.7. Setting the Attributes of a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#getting-the-attributes-of-a-message-queue">17.3.8. Getting the Attributes of a Message Queue</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="message_passing.html#directives">17.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-open-open-a-message-queue">17.4.1. mq_open - Open a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-close-close-a-message-queue">17.4.2. mq_close - Close a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-unlink-remove-a-message-queue">17.4.3. mq_unlink - Remove a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-send-send-a-message-to-a-message-queue">17.4.4. mq_send - Send a Message to a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-receive-receive-a-message-from-a-message-queue">17.4.5. mq_receive - Receive a Message from a Message Queue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-notify-notify-process-that-a-message-is-available">17.4.6. mq_notify - Notify Process that a Message is Available</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-setattr-set-message-queue-attributes">17.4.7. mq_setattr - Set Message Queue Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="message_passing.html#mq-getattr-get-message-queue-attributes">17.4.8. mq_getattr - Get Message Queue Attributes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="thread.html">18. Thread Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="thread.html#introduction">18.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thread.html#background">18.2. Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#thread-attributes">18.2.1. Thread Attributes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thread.html#operations">18.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thread.html#services">18.4. Services</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-init-initialize-a-thread-attribute-set">18.4.1. pthread_attr_init - Initialize a Thread Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-destroy-destroy-a-thread-attribute-set">18.4.2. pthread_attr_destroy - Destroy a Thread Attribute Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setdetachstate-set-detach-state">18.4.3. pthread_attr_setdetachstate - Set Detach State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getdetachstate-get-detach-state">18.4.4. pthread_attr_getdetachstate - Get Detach State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setstacksize-set-thread-stack-size">18.4.5. pthread_attr_setstacksize - Set Thread Stack Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getstacksize-get-thread-stack-size">18.4.6. pthread_attr_getstacksize - Get Thread Stack Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setstackaddr-set-thread-stack-address">18.4.7. pthread_attr_setstackaddr - Set Thread Stack Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getstackaddr-get-thread-stack-address">18.4.8. pthread_attr_getstackaddr - Get Thread Stack Address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setscope-set-thread-scheduling-scope">18.4.9. pthread_attr_setscope - Set Thread Scheduling Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getscope-get-thread-scheduling-scope">18.4.10. pthread_attr_getscope - Get Thread Scheduling Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setinheritsched-set-inherit-scheduler-flag">18.4.11. pthread_attr_setinheritsched - Set Inherit Scheduler Flag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getinheritsched-get-inherit-scheduler-flag">18.4.12. pthread_attr_getinheritsched - Get Inherit Scheduler Flag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setschedpolicy-set-scheduling-policy">18.4.13. pthread_attr_setschedpolicy - Set Scheduling Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getschedpolicy-get-scheduling-policy">18.4.14. pthread_attr_getschedpolicy - Get Scheduling Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setschedparam-set-scheduling-parameters">18.4.15. pthread_attr_setschedparam - Set Scheduling Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getschedparam-get-scheduling-parameters">18.4.16. pthread_attr_getschedparam - Get Scheduling Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-getaffinity-np-get-thread-affinity-attribute">18.4.17. pthread_attr_getaffinity_np - Get Thread Affinity Attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-attr-setaffinity-np-set-thread-affinity-attribute">18.4.18. pthread_attr_setaffinity_np - Set Thread Affinity Attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-create-create-a-thread">18.4.19. pthread_create - Create a Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-exit-terminate-the-current-thread">18.4.20. pthread_exit - Terminate the Current Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-detach-detach-a-thread">18.4.21. pthread_detach - Detach a Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-getconcurrency-obtain-thread-concurrency">18.4.22. pthread_getconcurrency - Obtain Thread Concurrency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-setconcurrency-set-thread-concurrency">18.4.23. pthread_setconcurrency - Set Thread Concurrency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-getattr-np-get-thread-attributes">18.4.24. pthread_getattr_np - Get Thread Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-join-wait-for-thread-termination">18.4.25. pthread_join - Wait for Thread Termination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-self-get-thread-id">18.4.26. pthread_self - Get Thread ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-equal-compare-thread-ids">18.4.27. pthread_equal - Compare Thread IDs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-once-dynamic-package-initialization">18.4.28. pthread_once - Dynamic Package Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-setschedparam-set-thread-scheduling-parameters">18.4.29. pthread_setschedparam - Set Thread Scheduling Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-getschedparam-get-thread-scheduling-parameters">18.4.30. pthread_getschedparam - Get Thread Scheduling Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-getaffinity-np-get-thread-affinity">18.4.31. pthread_getaffinity_np - Get Thread Affinity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread.html#pthread-setaffinity-np-set-thread-affinity">18.4.32. pthread_setaffinity_np - Set Thread Affinity</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="key.html">19. Key Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="key.html#introduction">19.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="key.html#background">19.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="key.html#operations">19.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="key.html#directives">19.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="key.html#pthread-key-create-create-thread-specific-data-key">19.4.1. pthread_key_create - Create Thread Specific Data Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html#pthread-key-delete-delete-thread-specific-data-key">19.4.2. pthread_key_delete - Delete Thread Specific Data Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html#pthread-setspecific-set-thread-specific-key-value">19.4.3. pthread_setspecific - Set Thread Specific Key Value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html#pthread-getspecific-get-thread-specific-key-value">19.4.4. pthread_getspecific - Get Thread Specific Key Value</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="thread_cancellation.html">20. Thread Cancellation Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="thread_cancellation.html#introduction">20.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thread_cancellation.html#background">20.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thread_cancellation.html#operations">20.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thread_cancellation.html#directives">20.4. Directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-cancel-cancel-execution-of-a-thread">20.4.1. pthread_cancel - Cancel Execution of a Thread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-setcancelstate-set-cancelability-state">20.4.2. pthread_setcancelstate - Set Cancelability State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-setcanceltype-set-cancelability-type">20.4.3. pthread_setcanceltype - Set Cancelability Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-testcancel-create-cancellation-point">20.4.4. pthread_testcancel - Create Cancellation Point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-cleanup-push-establish-cancellation-handler">20.4.5. pthread_cleanup_push - Establish Cancellation Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thread_cancellation.html#pthread-cleanup-pop-remove-cancellation-handler">20.4.6. pthread_cleanup_pop - Remove Cancellation Handler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="services_provided_by_c.html">21. Services Provided by C Library (libc)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#introduction">21.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#standard-utility-functions-stdlib-h">21.2. Standard Utility Functions (stdlib.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#character-type-macros-and-functions-ctype-h">21.3. Character Type Macros and Functions (ctype.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#input-and-output-stdio-h">21.4. Input and Output (stdio.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#strings-and-memory-string-h">21.5. Strings and Memory (string.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#signal-handling-signal-h">21.6. Signal Handling (signal.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#time-functions-time-h">21.7. Time Functions (time.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#locale-locale-h">21.8. Locale (locale.h)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#reentrant-versions-of-functions">21.9. Reentrant Versions of Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#miscellaneous-macros-and-functions">21.10. Miscellaneous Macros and Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#variable-argument-lists">21.11. Variable Argument Lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_c.html#reentrant-system-calls">21.12. Reentrant System Calls</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="services_provided_by_math.html">22. Services Provided by the Math Library (libm)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_math.html#introduction">22.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_provided_by_math.html#standard-math-functions-math-h">22.2. Standard Math Functions (math.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="devctl.html">23. Device Control</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="devctl.html#introduction">23.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="devctl.html#background">23.2. Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="devctl.html#operations">23.3. Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="devctl.html#system-calls">23.4. System Calls</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="devctl.html#posix-devctl-control-a-device">23.4.1. posix_devctl - Control a Device</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="status_of_implementation.html">24. Status of Implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command.html">25. Command and Variable Index</a></li>
+</ul>
+
+            
+          
+  <a class="reference internal" href="genindex.html"><b>Index</b></a>
+
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS POSIX API Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li><span class="section-number">8. </span>Language-Specific Services for the C Programming Language Manager</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="language-specific-services-for-the-c-programming-language-manager">
+<h1><span class="section-number">8. </span>Language-Specific Services for the C Programming Language Manager<a class="headerlink" href="#language-specific-services-for-the-c-programming-language-manager" title="Permalink to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">8.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">¶</a></h2>
+<p>The language-specific services for the C programming language manager is …</p>
+<p>The directives provided by the language-specific services for the C programming language manager are:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#setlocale">setlocale</a> - Set the Current Locale</p></li>
+<li><p><a class="reference internal" href="#fileno">fileno</a> - Obtain File Descriptor Number for this File</p></li>
+<li><p><a class="reference internal" href="#fdopen">fdopen</a> - Associate Stream with File Descriptor</p></li>
+<li><p><a class="reference internal" href="#flockfile">flockfile</a> - Acquire Ownership of File Stream</p></li>
+<li><p><a class="reference internal" href="#ftrylockfile">ftrylockfile</a> - Poll to Acquire Ownership of File Stream</p></li>
+<li><p><a class="reference internal" href="#funlockfile">funlockfile</a> - Release Ownership of File Stream</p></li>
+<li><p><a class="reference internal" href="#getc-unlocked">getc_unlocked</a> - Get Character without Locking</p></li>
+<li><p><a class="reference internal" href="#getchar-unlocked">getchar_unlocked</a> - Get Character from stdin without Locking</p></li>
+<li><p><a class="reference internal" href="#putc-unlocked">putc_unlocked</a> - Put Character without Locking</p></li>
+<li><p><a class="reference internal" href="#putchar-unlocked">putchar_unlocked</a> - Put Character to stdin without Locking</p></li>
+<li><p><a class="reference internal" href="#setjmp">setjmp</a> - Save Context for Non-Local Goto</p></li>
+<li><p><a class="reference internal" href="#longjmp">longjmp</a> - Non-Local Jump to a Saved Context</p></li>
+<li><p><a class="reference internal" href="#sigsetjmp">sigsetjmp</a> - Save Context with Signal Status for Non-Local Goto</p></li>
+<li><p><a class="reference internal" href="#siglongjmp">siglongjmp</a> - Non-Local Jump with Signal Status to a Saved Context</p></li>
+<li><p><a class="reference internal" href="#tzset">tzset</a> - Initialize Time Conversion Information</p></li>
+<li><p><a class="reference internal" href="#strtok-r">strtok_r</a> - Reentrant Extract Token from String</p></li>
+<li><p><a class="reference internal" href="#asctime-r">asctime_r</a> - Reentrant struct tm to ASCII Time Conversion</p></li>
+<li><p><a class="reference internal" href="#ctime-r">ctime_r</a> - Reentrant time_t to ASCII Time Conversion</p></li>
+<li><p><a class="reference internal" href="#gmtime-r">gmtime_r</a> - Reentrant UTC Time Conversion</p></li>
+<li><p><a class="reference internal" href="#localtime-r">localtime_r</a> - Reentrant Local Time Conversion</p></li>
+<li><p><a class="reference internal" href="#rand-r">rand_r</a> - Reentrant Random Number Generation</p></li>
+</ul>
+</section>
+<section id="background">
+<h2><span class="section-number">8.2. </span>Background<a class="headerlink" href="#background" title="Permalink to this heading">¶</a></h2>
+<p>There is currently no text in this section.</p>
+</section>
+<section id="operations">
+<h2><span class="section-number">8.3. </span>Operations<a class="headerlink" href="#operations" title="Permalink to this heading">¶</a></h2>
+<p>There is currently no text in this section.</p>
+</section>
+<section id="directives">
+<h2><span class="section-number">8.4. </span>Directives<a class="headerlink" href="#directives" title="Permalink to this heading">¶</a></h2>
+<p>This section details the language-specific services for the C programming
+language manager’s directives.  A subsection is dedicated to each of this
+manager’s directives and describes the calling sequence, related constants,
+usage, and status codes.</p>
+<section id="setlocale-set-the-current-locale">
+<span id="setlocale"></span><h3><span class="section-number">8.4.1. </span>setlocale - Set the Current Locale<a class="headerlink" href="#setlocale-set-the-current-locale" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-0"></span><p id="index-1"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;locale.h&gt;</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">setlocale</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">locale</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="fileno-obtain-file-descriptor-number-for-this-file">
+<span id="fileno"></span><h3><span class="section-number">8.4.2. </span>fileno - Obtain File Descriptor Number for this File<a class="headerlink" href="#fileno-obtain-file-descriptor-number-for-this-file" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-2"></span><p id="index-3"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">fileno</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="fdopen-associate-stream-with-file-descriptor">
+<span id="fdopen"></span><h3><span class="section-number">8.4.3. </span>fdopen - Associate Stream with File Descriptor<a class="headerlink" href="#fdopen-associate-stream-with-file-descriptor" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-4"></span><p id="index-5"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="nf">fdopen</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fildes</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">mode</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="flockfile-acquire-ownership-of-file-stream">
+<span id="flockfile"></span><h3><span class="section-number">8.4.4. </span>flockfile - Acquire Ownership of File Stream<a class="headerlink" href="#flockfile-acquire-ownership-of-file-stream" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-6"></span><p id="index-7"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">flockfile</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="ftrylockfile-poll-to-acquire-ownership-of-file-stream">
+<span id="ftrylockfile"></span><h3><span class="section-number">8.4.5. </span>ftrylockfile - Poll to Acquire Ownership of File Stream<a class="headerlink" href="#ftrylockfile-poll-to-acquire-ownership-of-file-stream" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-8"></span><p id="index-9"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">ftrylockfile</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="funlockfile-release-ownership-of-file-stream">
+<span id="funlockfile"></span><h3><span class="section-number">8.4.6. </span>funlockfile - Release Ownership of File Stream<a class="headerlink" href="#funlockfile-release-ownership-of-file-stream" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-10"></span><p id="index-11"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">funlockfile</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="getc-unlocked-get-character-without-locking">
+<span id="getc-unlocked"></span><h3><span class="section-number">8.4.7. </span>getc_unlocked - Get Character without Locking<a class="headerlink" href="#getc-unlocked-get-character-without-locking" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-12"></span><p id="index-13"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">getc_unlocked</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="getchar-unlocked-get-character-from-stdin-without-locking">
+<span id="getchar-unlocked"></span><h3><span class="section-number">8.4.8. </span>getchar_unlocked - Get Character from stdin without Locking<a class="headerlink" href="#getchar-unlocked-get-character-from-stdin-without-locking" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-14"></span><p id="index-15"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">getchar_unlocked</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="putc-unlocked-put-character-without-locking">
+<span id="putc-unlocked"></span><h3><span class="section-number">8.4.9. </span>putc_unlocked - Put Character without Locking<a class="headerlink" href="#putc-unlocked-put-character-without-locking" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-16"></span><p id="index-17"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">putc_unlocked</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="putchar-unlocked-put-character-to-stdin-without-locking">
+<span id="putchar-unlocked"></span><h3><span class="section-number">8.4.10. </span>putchar_unlocked - Put Character to stdin without Locking<a class="headerlink" href="#putchar-unlocked-put-character-to-stdin-without-locking" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-18"></span><p id="index-19"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">putchar_unlocked</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="setjmp-save-context-for-non-local-goto">
+<span id="setjmp"></span><h3><span class="section-number">8.4.11. </span>setjmp - Save Context for Non-Local Goto<a class="headerlink" href="#setjmp-save-context-for-non-local-goto" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-20"></span><p id="index-21"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;setjmp.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">setjmp</span><span class="p">(</span><span class="kt">jmp_buf</span><span class="w"> </span><span class="n">env</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="longjmp-non-local-jump-to-a-saved-context">
+<span id="longjmp"></span><h3><span class="section-number">8.4.12. </span>longjmp - Non-Local Jump to a Saved Context<a class="headerlink" href="#longjmp-non-local-jump-to-a-saved-context" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-22"></span><p id="index-23"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;setjmp.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">longjmp</span><span class="p">(</span><span class="kt">jmp_buf</span><span class="w"> </span><span class="n">env</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="sigsetjmp-save-context-with-signal-status-for-non-local-goto">
+<span id="sigsetjmp"></span><h3><span class="section-number">8.4.13. </span>sigsetjmp - Save Context with Signal Status for Non-Local Goto<a class="headerlink" href="#sigsetjmp-save-context-with-signal-status-for-non-local-goto" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-24"></span><p id="index-25"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;setjmp.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">sigsetjmp</span><span class="p">(</span><span class="n">sigjmp_buf</span><span class="w"> </span><span class="n">env</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">savemask</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="siglongjmp-non-local-jump-with-signal-status-to-a-saved-context">
+<span id="siglongjmp"></span><h3><span class="section-number">8.4.14. </span>siglongjmp - Non-Local Jump with Signal Status to a Saved Context<a class="headerlink" href="#siglongjmp-non-local-jump-with-signal-status-to-a-saved-context" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-26"></span><p id="index-27"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;setjmp.h&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">siglongjmp</span><span class="p">(</span><span class="n">sigjmp_buf</span><span class="w"> </span><span class="n">env</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="tzset-initialize-time-conversion-information">
+<span id="tzset"></span><h3><span class="section-number">8.4.15. </span>tzset - Initialize Time Conversion Information<a class="headerlink" href="#tzset-initialize-time-conversion-information" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-28"></span><p id="index-29"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">daylight</span><span class="p">;</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">timezone</span><span class="p">;</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">tzname</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tzset</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="strtok-r-reentrant-extract-token-from-string">
+<span id="strtok-r"></span><h3><span class="section-number">8.4.16. </span>strtok_r - Reentrant Extract Token from String<a class="headerlink" href="#strtok-r-reentrant-extract-token-from-string" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-30"></span><p id="index-31"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">strtok_r</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">sep</span><span class="p">,</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="kr">restrict</span><span class="w"> </span><span class="n">state</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="asctime-r-reentrant-struct-tm-to-ascii-time-conversion">
+<span id="asctime-r"></span><h3><span class="section-number">8.4.17. </span>asctime_r - Reentrant struct tm to ASCII Time Conversion<a class="headerlink" href="#asctime-r-reentrant-struct-tm-to-ascii-time-conversion" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-32"></span><p id="index-33"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">asctime_r</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">tm</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="ctime-r-reentrant-time-t-to-ascii-time-conversion">
+<span id="ctime-r"></span><h3><span class="section-number">8.4.18. </span>ctime_r - Reentrant time_t to ASCII Time Conversion<a class="headerlink" href="#ctime-r-reentrant-time-t-to-ascii-time-conversion" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-34"></span><p id="index-35"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">ctime_r</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="o">*</span><span class="n">clock</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="gmtime-r-reentrant-utc-time-conversion">
+<span id="gmtime-r"></span><h3><span class="section-number">8.4.19. </span>gmtime_r - Reentrant UTC Time Conversion<a class="headerlink" href="#gmtime-r-reentrant-utc-time-conversion" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-36"></span><p id="index-37"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="o">*</span><span class="n">gmtime_r</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">result</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="localtime-r-reentrant-local-time-conversion">
+<span id="localtime-r"></span><h3><span class="section-number">8.4.20. </span>localtime_r - Reentrant Local Time Conversion<a class="headerlink" href="#localtime-r-reentrant-local-time-conversion" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-38"></span><p id="index-39"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="o">*</span><span class="n">localtime_r</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="o">*</span><span class="kr">restrict</span><span class="w"> </span><span class="n">result</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+<section id="rand-r-reentrant-random-number-generation">
+<span id="rand-r"></span><h3><span class="section-number">8.4.21. </span>rand_r - Reentrant Random Number Generation<a class="headerlink" href="#rand-r-reentrant-random-number-generation" title="Permalink to this heading">¶</a></h3>
+<span class="target" id="index-40"></span><p id="index-41"><strong>CALLING SEQUENCE:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">rand_r</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="o">*</span><span class="n">seed</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>STATUS CODES:</strong></p>
+<table class="rtems-table docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>The</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>DESCRIPTION:</strong></p>
+<p><strong>NOTES:</strong></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="system_database.html" class="btn btn-neutral float-right" title="9. System Databases Manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="device_and_class_specific.html" class="btn btn-neutral float-left" title="7. Device- and Class- Specific Functions Manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 1988, 2023 RTEMS Project and contributors
+
+    </p>
+  </div>
+    
+    
+      Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

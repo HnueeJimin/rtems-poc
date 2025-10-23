@@ -1,0 +1,152 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2020 EDISOFT
+
+.. _section_Configuration_status:
+
+Configuration status
+********************
+
+Qualification Toolchain
+=======================
+
+The following sections, describe for each type of reused software the configuration status and the necessary procedures to update to newer versions through the project.
+
+Debian packages
+---------------
+
+The Debian packages configuration management is made by the Debian community itself.
+The updates to the Debian packages shall be fetched and installed by the user, by running the following commands:
+
+* *sudo apt-get update*
+* *sudo apt-get upgrade*
+
+In the context of this project, this shall be run every month.
+
+.. _section_pypi_configuration:
+
+pypi packages
+-------------
+
+The pypi packages configuration management is made by the Python community itself.
+In the Qualification Toolchain these packages are listed in requirements.txt file.
+In the context of this project, this file shall be updated every month and using the next procedure:
+
+* Delete the versions of all packages in requirements.txt (search and replace the regular expression "==.*", by "").
+  This shall be done for all packages, except the ones that need to be a specific version.
+* Regenerate the new environment (since the versions had gone away, the pypi will fetch the latest package).
+  Run in the Qualification Toolchain repository:
+
+  - make env
+  - . env/bin/activate
+
+* Run the Qualification Toolchain and its testsuite. If any errors were found due to the updates, correct them accordingly.
+* After verifying that the Qualification Toolchain works correctly with the updates, re-generate the new requirements.txt, based on the new environment. Run:
+
+  - pip3 freeze > requirements.txt
+
+* Optionally it may be necessary to remove in the requirements.txt packages no longer used by the Qualification Toolchain.
+  For that purpose, the pipdeptree can be used to check for all dependency tree. Example, find the dependent packages of py:
+
+  - pipdeptree --reverse --packages py
+
+  It will provide the result:
+
+.. code-block:: text
+
+   py==1.10.0
+     - pytest==6.2.3 [requires: py>=1.8.2]
+
+This means that the py is used by pytest.
+
+Note that, the packages in the requirements.txt shall be python 3.6 compatible, hence when updating the packages, it shall be verified if the updated version is compatible with python 3.6, in the package's pypi webpage.
+
+Also, if the native python3 of Qualification Toolchain host system is not python3.6 (ex: on Debian 10, the native python3 is 3.7.3), the following procedure, using pyenv, can be done to have a python3.6 in the host system.
+The instructions were taken from `intro-to-pyenv <https://realpython.com/intro-to-pyenv/>`_, below are replicated the instructions for the Debian host system: 
+
+1. Install the necessary packages:
+
+.. code-block:: shell
+
+   $ sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python-openssl
+
+2. Fetch and install pyenv:
+
+.. code-block:: shell
+
+   $ curl https://pyenv.run | bash
+
+3. After the above step, a warning as below will appear. Follow the instructions to add the pyenv path into the .bashrc:
+
+.. code-block:: shell
+
+   WARNING: seems you still have not added 'pyenv' to the load path.
+   
+   Load pyenv automatically by adding
+   the following to ~/.bashrc:
+   
+   export PATH="$HOME/.pyenv/bin:$PATH"
+   eval "$(pyenv init -)"
+   eval "$(pyenv virtualenv-init -)"
+
+4. Reload the shell for the changes above take effect:
+
+.. code-block:: shell
+
+   $ exec "$SHELL" # Or just restart your terminal
+
+5. After installing pyenv, a specific python version can be installed.
+   The following command allows to check the available python versions (this command, specifically checks the available python 3.6, 3.7 and 3.8 versions available):
+
+.. code-block:: shell
+
+   $ pyenv install --list | grep " 3\.[678]"
+
+
+6. To install a specific version, run the following command:
+
+.. code-block:: shell
+
+   $ pyenv install 3.6.9
+
+7. As suggested `here <https://stackoverflow.com/questions/58116318/set-two-different-python-versions-with-pyenv-with-different-names>`_, create the following script (shall be named python3) to set the python3 system executable to the installed version and add its location to the .bashrc file (after this, re-execute the step 4 command or open a new shell):
+
+.. code-block:: shell
+
+   ~/bin$ touch python3
+
+.. code-block:: shell
+
+   #!/bin/sh
+
+   # PYENV_VERSION="$( pyenv versions | tr -d ' ' | awk '/^3\./ { print $1 }' | tail -n 1 )" pyenv exec python3 $@
+   # Or simply,
+   PYENV_VERSION="3.6.9" pyenv exec python3 $@
+
+.. code-block:: shell
+
+   ~$ vi .bashrc
+
+.. code-block:: shell
+
+   # ~/.bashrc: executed by bash(1) for non-login shells.
+   # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
+   # for examples
+   
+   ...
+   
+   export PATH="~/bin:$PATH"
+
+The python3 system executable is now set to the python 3.6.9.
+
+RTEMS Tester
+------------
+
+The Qualification Toolchain fetches a specific configured commit of the RTEMS Tester on each build.
+This commit number shall be updated in the Qualification Toolchain every month or after a major RTEMS Tester update, which shall me monitored through the RTEMS mailing list.
+
+RTEMS
+=====
+
+Not applicable, see section :numref:`%s <section_Presentation_of_the_software_intended_to_be_reused>`.
+

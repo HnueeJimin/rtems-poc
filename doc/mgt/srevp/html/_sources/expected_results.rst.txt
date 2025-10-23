@@ -1,0 +1,91 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021 EDISOFT
+
+Expected results
+****************
+
+The review success criteria shall be:
+
+ * Review objectives are met
+ * Actions agreed to be closed have been closed
+ * Reviews Items Discrepancy (RIDs) have been discussed, clarified, agreed or action items associated to it.
+
+The review conclusions could be:
+
+ * **Successful**: review success criteria have been met. Authorisation to proceed with next life cycle phase is granted
+ * **Successful with rework to be done**: review success criteria have been partially met. There are pending corrections. 
+   Corrections are to be done according to actions agreed. Authorisation to proceed with next life cycle phase is granted. 
+   Dates for closure of open actions are agreed in the review.
+ * **Not successful**: review success criteria have not been met. Documents to be baseline at the review cannot be baseline. 
+   Authorisation to proceed with next life cycle phase is not granted.
+
+The expected results of the FR review are:
+
+* The Qualification Toolchain documents and current software were reviewed and accepted as in a good status by ESA
+* The QDP produced - approved FR artifact available via a dedicated project web-site hosted on gitlab.esa.int
+* The Qualification Toolchain Test platform modules are correct and capable of running apllications/tests
+* The work in formal methods artifacts was analysed and agreed
+* The porting the RVS-3000 application to RTEMS SMP, with current QDP and test the application, using the Qualification Toolchain Test platforms was analysed and agreed.
+* The known unsolved issues which can have major impacts were reviewed
+* Ready to close the project
+
+Self-assessment
+================
+
+For each Task, the following activities were set for the FR.
+All tasks are marked as [x], meaning they are concluded.
+
+Task 1
+------
+
+* [x] Implement functionality to allow RTEMS qualification (by end users) in the QDP
+* [x] Correct SRS/ICD validation table
+* [x] Correct Requirements to Design and Design to Code traceability
+* [x] Correct performance specification and tests processing
+* [x] Add versioning to the SDD
+
+Task 2
+------
+
+* [x] Get code coverage from 99% to 100% on gr740/smp.
+* [x] ESA to provide code coverage from hardware
+* [x] Get branch coverage from 93% to 100% gr740/smp.
+* [x] Add justification for not 100% coverage on gr712rc/smp to SVR/SPAMR.
+* [x] Finalize specification so that
+
+  * every interface of the pre-qualified feature set is specified and validated, and
+  * every interface not included in the pre-qualified feature set is marked as such with a constraint.
+
+* [x] Review code metrics, fix code or add a justification to the SPAMR.
+* [x] Review Coverity findings, fix code or add a justification to the SPAMR.
+* [x] CLANG Static Analyzer: fix one possible NULL-pointer or add a justification to the SPAMR.
+* [x] Five open RTEMS tickets must be closed or explained in SPAMR.
+
+  * https://devel.rtems.org/ticket/3963
+  * https://devel.rtems.org/ticket/4019
+  * https://devel.rtems.org/ticket/4322
+  * https://devel.rtems.org/ticket/4356
+  * https://devel.rtems.org/ticket/4459
+
+* [x] CppCheck: fix one ``prinf()`` format error (SPAMR).
+* [x] Specify and implement performance scenarios: #743.
+* [x] Finalize ICD.
+* [x] Finalize SRS.
+* [x] Finalize SDD.
+* [x] Finalize SVR.
+* [x] Finalize SPAMR.
+
+Task 3
+------
+
+* [x] Finish Off Event Manager (conclusion - #576) see also RID #753
+* [x] Thread Q Challenge (conclusion - #667)
+* [x] Integration into RTEMS 6 workflow (#642)
+
+Task 4
+------
+
+* [x] Run the QDP qualification test-suite on GR712 qualification target
+* [x] TN AP3-402: Report of the outcome of the porting activity (final version)
+

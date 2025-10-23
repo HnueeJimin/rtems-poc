@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Software unit and integration test case specification &mdash; RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6] 4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="10. Software unit and integration test procedures" href="test_procedures.html" />
+    <link rel="prev" title="8. Software unit test / integration test design" href="test-design.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]
+          </a>
+              <div class="version">
+                4
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appl-ref-docs.html">2. Applicable and Reference Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">3. Terms, definitions and abbreviated terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">4. Software Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unit_integration_testing.html">5. Software unit testing and software integration testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control_procedures.html">6. Control procedures for software unit testing / integration testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing_approach.html">7. Software unit testing and integration testing approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-design.html">8. Software unit test / integration test design</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. Software unit and integration test case specification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#spec-compiler-unit-builtins">9.1. spec:/compiler/unit/builtins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inputs-outputs">9.1.1. Inputs/Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-pass-fail-criteria">9.1.2. Test pass-fail criteria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#environmental-needs">9.1.3. Environmental needs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#special-procedural-constraints">9.1.4. Special procedural constraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interface-dependencies">9.1.5. Interface dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-procedures">9.1.6. Test procedures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-items">9.1.7. Test items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-script">9.1.8. Test script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#associated-test-designs">9.1.9. Associated test designs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-rtems-config-unit-config">9.2. spec:/rtems/config/unit/config</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">9.2.1. Inputs/Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">9.2.2. Test pass-fail criteria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">9.2.3. Environmental needs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">9.2.4. Special procedural constraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">9.2.5. Interface dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">9.2.6. Test procedures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">9.2.7. Test items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">9.2.8. Test script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">9.2.9. Associated test designs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-score-msgq-unit-msgq">9.3. spec:/score/msgq/unit/msgq</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">9.3.1. Inputs/Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">9.3.2. Test pass-fail criteria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">9.3.3. Environmental needs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">9.3.4. Special procedural constraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">9.3.5. Interface dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">9.3.6. Test procedures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">9.3.7. Test items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">9.3.8. Test script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">9.3.9. Associated test designs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#spec-score-rbtree-unit-rbtree">9.4. spec:/score/rbtree/unit/rbtree</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id19">9.4.1. Inputs/Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">9.4.2. Test pass-fail criteria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">9.4.3. Environmental needs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">9.4.4. Special procedural constraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23">9.4.5. Interface dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">9.4.6. Test procedures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">9.4.7. Test items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">9.4.8. Test script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">9.4.9. Associated test designs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="test_procedures.html">10. Software unit and integration test procedures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_information.html">11. Software test plan additional information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">12. Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RTEMS Qualification Software Unit and Integration Test Plan [sparc/gr740/smp/6]</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>Software unit and integration test case specification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/test_case_specification.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="software-unit-and-integration-test-case-specification">
+<span id="testspecification"></span><h1><span class="section-number">9. </span>Software unit and integration test case specification<a class="headerlink" href="#software-unit-and-integration-test-case-specification" title="Permalink to this heading"></a></h1>
+<section id="spec-compiler-unit-builtins">
+<span id="speccompilerunitbuiltins"></span><h2><span class="section-number">9.1. </span>spec:/compiler/unit/builtins<a class="headerlink" href="#spec-compiler-unit-builtins" title="Permalink to this heading"></a></h2>
+<p>These unit tests check compiler builtins.</p>
+<dl class="simple">
+<dt>Description:</dt><dd><p>Explicitly test the 64-bit integer division and modulo operations.  They are
+essential for the timekeeping services.  On most 32-bit targets, they need a
+software implementation.</p>
+</dd>
+<dt>Associated test target:</dt><dd><p>testsuites/unit/tc-compiler-builtins.c</p>
+</dd>
+</dl>
+<section id="inputs-outputs">
+<h3><span class="section-number">9.1.1. </span>Inputs/Outputs<a class="headerlink" href="#inputs-outputs" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_clz() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">63</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">63</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_clzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_clzll() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctz</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_ctz() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">63</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">63</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ctzll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_ctzll() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffs</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffs</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffs</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_ffs() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffsll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffsll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffsll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">33</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">63</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffsll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_ffsll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_ffsll() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_parity</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_parity</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_parity() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_parityll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_parityll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_parityll() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_popcount() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcountll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcountll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="mi">0ULL</span><span class="p">;</span>
+
+<span class="n">T_eq_int</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_popcountll</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_popcountll() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT32_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u32</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap32</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT32_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u32</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap32</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT32_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x12345678</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u32</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap32</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">UINT32_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x78563412</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="n">UINT32_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u32</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap32</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_bswap32() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">56</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x123456789abcdef0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xf0debc9a78563412</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">__builtin_bswap64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check the return value of __builtin_bswap64() for a sample set of inputs.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x123456789abcdef0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xf0debc9a78563412</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xf0debc9a78563412</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x123456789abcdef0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit comparisons for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x123456789abcdef0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xf0debc9a78563412</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xf0debc9a78563412</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x123456789abcdef0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check unsigned 64-bit comparisons for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit arithmetic left shift for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit arithmetic right shift for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check unsigned 64-bit logical right shift for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit multiplication for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit negation for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">9223372036854775807</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x8000000000000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000080000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000000f0000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2290649224</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000001ffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000000f0000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000fffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000000000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">4581298449</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000100000001</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000f00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000f0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000ff0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit divisions for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x8000000000000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000100000001</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000f00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffff0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000010000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">4294967280</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check unsigned 64-bit divisions for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffff00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x8000000000000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000080000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2147483647</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x7fffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000000f0000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2147483647</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000001ffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x00000000f0000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">536870911</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000fffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000000000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000100000001</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000f00000000</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">4294967297</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x0000000f0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000ff0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_i64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">64424509455</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="cp">#if defined(TEST_UDIVMODDI4)</span>
+<span class="cm">/*</span>
+<span class="cm"> * The above test cases may use __udivmoddi4().  However, the below</span>
+<span class="cm"> * parameter values for __udivmoddi4() cannot be obtained through the</span>
+<span class="cm"> * signed modulo or division operations.  On some targets, calls to</span>
+<span class="cm"> * __udivmoddi4() may result from complex optimizations.</span>
+<span class="cm"> */</span>
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffff0000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0x000000010000000f</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">__udivmoddi4</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">INT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">4294967280</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check signed 64-bit modulo operations for a sample set of values.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">do_longjmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">setjmp</span><span class="p">(</span><span class="w"> </span><span class="n">exception_return_context</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+
+<span class="p">}</span>
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mh">0xffffffffffffffff</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_u64</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64_C</span><span class="p">(</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check unsigned 64-bit modulo operations for a sample set of values.</p>
+</section>
+<section id="test-pass-fail-criteria">
+<h3><span class="section-number">9.1.2. </span>Test pass-fail criteria<a class="headerlink" href="#test-pass-fail-criteria" title="Permalink to this heading"></a></h3>
+<p>All steps output is the same as the expected output</p>
+</section>
+<section id="environmental-needs">
+<h3><span class="section-number">9.1.3. </span>Environmental needs<a class="headerlink" href="#environmental-needs" title="Permalink to this heading"></a></h3>
+<p>This test shall run in a gr740 target.</p>
+</section>
+<section id="special-procedural-constraints">
+<h3><span class="section-number">9.1.4. </span>Special procedural constraints<a class="headerlink" href="#special-procedural-constraints" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="interface-dependencies">
+<h3><span class="section-number">9.1.5. </span>Interface dependencies<a class="headerlink" href="#interface-dependencies" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="test-procedures">
+<h3><span class="section-number">9.1.6. </span>Test procedures<a class="headerlink" href="#test-procedures" title="Permalink to this heading"></a></h3>
+<p>This test case uses the following test procedure(s):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextraboard"><span class="std std-ref">spec:/qdp/steps/test-extra-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextrasimulator"><span class="std std-ref">spec:/qdp/steps/test-extra-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlyboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoverageboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoveragesimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlysimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-simulator</span></a></p></li>
+</ul>
+</section>
+<section id="test-items">
+<h3><span class="section-number">9.1.7. </span>Test items<a class="headerlink" href="#test-items" title="Permalink to this heading"></a></h3>
+<p>Traced design component(s):</p>
+</section>
+<section id="test-script">
+<h3><span class="section-number">9.1.8. </span>Test script<a class="headerlink" href="#test-script" title="Permalink to this heading"></a></h3>
+<p>The test case was executed by the following test script(s):</p>
+<ul class="simple">
+<li><p>testsuites/unit/ts-unit-no-clock-0.exe</p></li>
+</ul>
+</section>
+<section id="associated-test-designs">
+<h3><span class="section-number">9.1.9. </span>Associated test designs<a class="headerlink" href="#associated-test-designs" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test-design.html#spectestsuitesunitnoclock0"><span class="std std-ref">spec:/testsuites/unit-no-clock-0</span></a></p></li>
+</ul>
+</section>
+</section>
+<section id="spec-rtems-config-unit-config">
+<span id="specrtemsconfigunitconfig"></span><h2><span class="section-number">9.2. </span>spec:/rtems/config/unit/config<a class="headerlink" href="#spec-rtems-config-unit-config" title="Permalink to this heading"></a></h2>
+<p>Unit tests for the configuration manager.</p>
+<dl class="simple">
+<dt>Description:</dt><dd><p>Parts of the file <code class="docutils literal notranslate"><span class="pre">cpukit/sapi/src/getconfigmax.c</span></code>
+are only executed when unlimited objects are configured.  The
+space qualified code subset does not support this feature.  This test
+exercises the code parts otherwise not reached in order to achieve full
+code coverage.</p>
+</dd>
+<dt>Associated test target:</dt><dd><p>testsuites/unit/tc-config.c</p>
+</dd>
+</dl>
+<section id="id1">
+<h3><span class="section-number">9.2.1. </span>Inputs/Outputs<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtems_configuration_get_maximum_semaphores</span><span class="p">();</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Call get_config_max() indirectly through
+rtems_configuration_get_maximum_semaphores() with a specially manipulated
+argument to enter an if-branch only accessed when unlimited objects
+are configured.</p>
+<dl>
+<dt>step 1:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_eq_u32</span><span class="p">(</span><span class="w"> </span><span class="n">max</span><span class="p">,</span><span class="w"> </span><span class="n">SEMAPHORES_PER_BLOCK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">RTEMS_UNLIMITED_OBJECTS</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>The value returned by the function call must be the one artificially
+injected by this test.</p>
+</section>
+<section id="id2">
+<h3><span class="section-number">9.2.2. </span>Test pass-fail criteria<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<p>All steps output is the same as the expected output</p>
+</section>
+<section id="id3">
+<h3><span class="section-number">9.2.3. </span>Environmental needs<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
+<p>This test shall run in a gr740 target.</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">9.2.4. </span>Special procedural constraints<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">9.2.5. </span>Interface dependencies<a class="headerlink" href="#id5" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">9.2.6. </span>Test procedures<a class="headerlink" href="#id6" title="Permalink to this heading"></a></h3>
+<p>This test case uses the following test procedure(s):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextraboard"><span class="std std-ref">spec:/qdp/steps/test-extra-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextrasimulator"><span class="std std-ref">spec:/qdp/steps/test-extra-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlyboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoverageboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoveragesimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlysimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-simulator</span></a></p></li>
+</ul>
+</section>
+<section id="id7">
+<h3><span class="section-number">9.2.7. </span>Test items<a class="headerlink" href="#id7" title="Permalink to this heading"></a></h3>
+<p>Traced design component(s):</p>
+<ul class="simple">
+<li><p><a class="reference external" href="file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/getconfigmax_8c.html#a6de86572d4c0c959f94fc8659aa1e250">getconfigmax_8c - get_config_max</a></p></li>
+</ul>
+</section>
+<section id="id8">
+<h3><span class="section-number">9.2.8. </span>Test script<a class="headerlink" href="#id8" title="Permalink to this heading"></a></h3>
+<p>The test case was executed by the following test script(s):</p>
+<ul class="simple">
+<li><p>testsuites/unit/ts-unit-no-clock-0.exe</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3><span class="section-number">9.2.9. </span>Associated test designs<a class="headerlink" href="#id9" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test-design.html#spectestsuitesunitnoclock0"><span class="std std-ref">spec:/testsuites/unit-no-clock-0</span></a></p></li>
+</ul>
+</section>
+</section>
+<section id="spec-score-msgq-unit-msgq">
+<span id="specscoremsgqunitmsgq"></span><h2><span class="section-number">9.3. </span>spec:/score/msgq/unit/msgq<a class="headerlink" href="#spec-score-msgq-unit-msgq" title="Permalink to this heading"></a></h2>
+<p>Unit tests for the Message Queue Handler.</p>
+<dl class="simple">
+<dt>Description:</dt><dd><p>Parts of the files <code class="docutils literal notranslate"><span class="pre">cpukit/score/src/coremsginsert.c</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cpukit/score/src/coremsgseize.c</span></code>, and <code class="docutils literal notranslate"><span class="pre">cpukit/score/src/coremsgsubmit.c</span></code>
+are only executed by the POSIX API.  Currently, the pre-qualified subset of
+RTEMS does not contain the POSIX API.  This test exercises the code parts
+otherwise only reached by the POSIX API to achieve full code coverage.</p>
+</dd>
+<dt>Associated test target:</dt><dd><p>testsuites/unit/tc-score-msgq.c</p>
+</dd>
+</dl>
+<section id="id10">
+<h3><span class="section-number">9.3.1. </span>Inputs/Outputs<a class="headerlink" href="#id10" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_submit_low</span><span class="p">;</span>
+
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_submit_high</span><span class="p">;</span>
+
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_receive_low</span><span class="p">;</span>
+
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_receive_high</span><span class="p">;</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">message_low</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MESSAGE_CONTENT_LOW</span><span class="p">;</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">message_high</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MESSAGE_CONTENT_HIGH</span><span class="p">;</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">message_buffer_low</span><span class="p">[</span><span class="w"> </span><span class="n">MAXIMUM_MESSAGE_SIZE</span><span class="w"> </span><span class="p">];</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">message_buffer_high</span><span class="p">[</span><span class="w"> </span><span class="n">MAXIMUM_MESSAGE_SIZE</span><span class="w"> </span><span class="p">];</span>
+
+<span class="kt">size_t</span><span class="w"> </span><span class="n">message_size_low</span><span class="p">;</span>
+
+<span class="kt">size_t</span><span class="w"> </span><span class="n">message_size_high</span><span class="p">;</span>
+
+
+<span class="n">status_submit_low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SubmitMessage</span><span class="p">(</span>
+<span class="w">  </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message_queue_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">message_low</span><span class="p">,</span>
+<span class="w">  </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">message_low</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="n">MESSAGE_PRIORITY_LOW</span>
+<span class="p">);</span>
+
+
+<span class="n">status_submit_high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SubmitMessage</span><span class="p">(</span>
+<span class="w">  </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message_queue_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">message_high</span><span class="p">,</span>
+<span class="w">  </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">message_high</span><span class="w"> </span><span class="p">),</span>
+<span class="w">  </span><span class="n">MESSAGE_PRIORITY_HIGH</span>
+<span class="p">);</span>
+
+
+<span class="n">status_receive_high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReceiveMessage</span><span class="p">(</span>
+<span class="w">  </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message_queue_id</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&amp;</span><span class="n">message_buffer_high</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&amp;</span><span class="n">message_size_high</span>
+<span class="p">);</span>
+
+
+<span class="n">status_receive_low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReceiveMessage</span><span class="p">(</span>
+<span class="w">  </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message_queue_id</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&amp;</span><span class="n">message_buffer_low</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&amp;</span><span class="n">message_size_low</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Use _CORE_message_queue_Insert_message() to insert two messages into
+a message queue and use the POSIX message priority
+to define their order in the queue.</p>
+<dl>
+<dt>step 1:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_submit_low</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_submit_high</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that _CORE_message_queue_Submit() was executed successfully.</p>
+<dl>
+<dt>step 2:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_receive_high</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_sz</span><span class="p">(</span><span class="w"> </span><span class="n">message_size_high</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">message_high</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_mem</span><span class="p">(</span><span class="w"> </span><span class="n">message_buffer_high</span><span class="p">,</span><span class="w"> </span><span class="n">message_high</span><span class="p">,</span><span class="w"> </span><span class="n">message_size_high</span><span class="w"> </span><span class="p">);</span>
+
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_receive_low</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_sz</span><span class="p">(</span><span class="w"> </span><span class="n">message_size_low</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="w"> </span><span class="n">message_low</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_eq_mem</span><span class="p">(</span><span class="w"> </span><span class="n">message_buffer_low</span><span class="p">,</span><span class="w"> </span><span class="n">message_low</span><span class="p">,</span><span class="w"> </span><span class="n">message_size_low</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the messages are in the right order in the
+message queue.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="n">is_worker_blocked_after_third_send</span><span class="p">;</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">is_worker_blocked_after_first_receive</span><span class="p">;</span>
+
+
+<span class="n">WorkerSendMessage</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">WorkerSendMessage</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">WorkerSendMessage</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">is_worker_blocked_after_third_send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">is_worker_working</span><span class="p">;</span>
+
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">ReceiveOneMessages</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">is_worker_blocked_after_first_receive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">is_worker_working</span><span class="p">;</span>
+
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">ReceiveOneMessages</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">ReceiveOneMessages</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Submit three messages into a message queue which can
+only store two and have the third submit() blocked till a seize() occurs.</p>
+<dl>
+<dt>step 3:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">is_worker_blocked_after_third_send</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="n">is_worker_blocked_after_first_receive</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the third _CORE_message_queue_Submit() did actually block
+till there was room for the message in the
+message queue.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_send_first_message</span><span class="p">;</span>
+
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_send_second_message</span><span class="p">;</span>
+
+<span class="n">rtems_status_code</span><span class="w"> </span><span class="n">status_send_third_message</span><span class="p">;</span>
+
+
+<span class="n">CallWithinISR</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">SendMessage</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">status_send_first_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">send_status</span><span class="p">;</span>
+
+<span class="n">CallWithinISR</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">SendMessage</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">status_send_second_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">send_status</span><span class="p">;</span>
+
+<span class="n">CallWithinISR</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">SendMessage</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">status_send_third_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">send_status</span><span class="p">;</span>
+
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">ReceiveOneMessages</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">ReceiveOneMessages</span><span class="p">(</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Submit messages in the queue from within an ISR.</p>
+<dl>
+<dt>step 4:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_assert_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_send_first_message</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_assert_rsc_success</span><span class="p">(</span><span class="w"> </span><span class="n">status_send_second_message</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the first two messages were successfully send.</p>
+<dl>
+<dt>step 5:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_rsc</span><span class="p">(</span><span class="w"> </span><span class="n">status_send_third_message</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS_CLASSIC_INTERNAL_ERROR</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that trying to send the third message from ISR when the
+message queue was full was rejected.</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">9.3.2. </span>Test pass-fail criteria<a class="headerlink" href="#id11" title="Permalink to this heading"></a></h3>
+<p>All steps output is the same as the expected output</p>
+</section>
+<section id="id12">
+<h3><span class="section-number">9.3.3. </span>Environmental needs<a class="headerlink" href="#id12" title="Permalink to this heading"></a></h3>
+<p>This test shall run in a gr740 target.</p>
+</section>
+<section id="id13">
+<h3><span class="section-number">9.3.4. </span>Special procedural constraints<a class="headerlink" href="#id13" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">9.3.5. </span>Interface dependencies<a class="headerlink" href="#id14" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">9.3.6. </span>Test procedures<a class="headerlink" href="#id15" title="Permalink to this heading"></a></h3>
+<p>This test case uses the following test procedure(s):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextraboard"><span class="std std-ref">spec:/qdp/steps/test-extra-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextrasimulator"><span class="std std-ref">spec:/qdp/steps/test-extra-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlyboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoverageboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoveragesimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlysimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-simulator</span></a></p></li>
+</ul>
+</section>
+<section id="id16">
+<h3><span class="section-number">9.3.7. </span>Test items<a class="headerlink" href="#id16" title="Permalink to this heading"></a></h3>
+<p>Traced design component(s):</p>
+<ul class="simple">
+<li><p><a class="reference external" href="file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/group__RTEMSScoreMessageQueue.html#ga21d41409ac30931f90043fe02a53a411">RTEMSScoreMessageQueue - _CORE_message_queue_Insert_message</a></p></li>
+</ul>
+</section>
+<section id="id17">
+<h3><span class="section-number">9.3.8. </span>Test script<a class="headerlink" href="#id17" title="Permalink to this heading"></a></h3>
+<p>The test case was executed by the following test script(s):</p>
+<ul class="simple">
+<li><p>testsuites/unit/ts-unit-no-clock-0.exe</p></li>
+</ul>
+</section>
+<section id="id18">
+<h3><span class="section-number">9.3.9. </span>Associated test designs<a class="headerlink" href="#id18" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test-design.html#spectestsuitesunitnoclock0"><span class="std std-ref">spec:/testsuites/unit-no-clock-0</span></a></p></li>
+</ul>
+</section>
+</section>
+<section id="spec-score-rbtree-unit-rbtree">
+<span id="specscorerbtreeunitrbtree"></span><h2><span class="section-number">9.4. </span>spec:/score/rbtree/unit/rbtree<a class="headerlink" href="#spec-score-rbtree-unit-rbtree" title="Permalink to this heading"></a></h2>
+<p>Unit tests for the red-black tree implementation.</p>
+<dl class="simple">
+<dt>Description:</dt><dd><p>The red-black trees are used by various handlers for priority queues and the
+timers.</p>
+</dd>
+<dt>Associated test target:</dt><dd><p>testsuites/unit/tc-score-rbtree.c</p>
+</dd>
+</dl>
+<section id="id19">
+<h3><span class="section-number">9.4.1. </span>Inputs/Outputs<a class="headerlink" href="#id19" title="Permalink to this heading"></a></h3>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">RBTree_Control</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>
+
+<span class="n">RBTree_Node</span><span class="w">    </span><span class="n">node</span><span class="p">;</span>
+
+
+<span class="n">_RBTree_Initialize_node</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">_RBTree_Initialize_one</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Call _RBTree_Initialize_one() and check the tree properties.</p>
+<dl>
+<dt>step 1:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Is_empty</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the tree is not emtpy.</p>
+<dl>
+<dt>step 2:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Is_root</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the tree root is is the only node.</p>
+<dl>
+<dt>step 3:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Is_node_off_tree</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node is not off the tree.</p>
+<dl>
+<dt>step 4:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_null</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Left</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node has no left child.</p>
+<dl>
+<dt>step 5:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_null</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Right</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node has no right child.</p>
+<dl>
+<dt>step 6:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_null</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Parent</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node has no parent.</p>
+<dl>
+<dt>step 7:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_null</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Successor</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node has no successor.</p>
+<dl>
+<dt>step 8:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_null</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Predecessor</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the node has no predecessor.</p>
+<dl>
+<dt>step 9:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_eq_ptr</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Minimum</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the minimum node is the node.</p>
+<dl>
+<dt>step 10:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">T_eq_ptr</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Maximum</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the maximum node is the node.</p>
+<dl>
+<dt>step 11:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">_RBTree_Extract</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">node</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">_RBTree_Is_empty</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Check that the tree is emtpy after extraction of the node.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">RBTree_Control</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>
+
+<span class="n">TestNode</span><span class="w">       </span><span class="n">a</span><span class="p">;</span>
+
+<span class="n">TestNode</span><span class="w">       </span><span class="n">b</span><span class="p">;</span>
+
+<span class="n">TestNode</span><span class="w">       </span><span class="n">c</span><span class="p">;</span>
+
+<span class="kt">bool</span><span class="w">           </span><span class="n">is_new_minimum</span><span class="p">;</span>
+
+
+<span class="n">_RBTree_Initialize_empty</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Call _RBTree_Insert_inline() and check the return status for a sample set
+of nodes.</p>
+<dl>
+<dt>step 12:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">_RBTree_Initialize_node</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">.</span><span class="n">Node</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">b</span><span class="p">.</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+
+<span class="n">is_new_minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_RBTree_Insert_inline</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">.</span><span class="n">Node</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">Less</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">is_new_minimum</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Insert the first node.  Check that it is the new minimum node.</p>
+<dl>
+<dt>step 13:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">_RBTree_Initialize_node</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">.</span><span class="n">Node</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">c</span><span class="p">.</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="n">is_new_minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_RBTree_Insert_inline</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">.</span><span class="n">Node</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">Less</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_false</span><span class="p">(</span><span class="w"> </span><span class="n">is_new_minimum</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Insert the second node.  Check that it is not the new minimum node.</p>
+<dl>
+<dt>step 14:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">_RBTree_Initialize_node</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">.</span><span class="n">Node</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">a</span><span class="p">.</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="n">is_new_minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_RBTree_Insert_inline</span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">.</span><span class="n">Node</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">Less</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">T_true</span><span class="p">(</span><span class="w"> </span><span class="n">is_new_minimum</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Insert the third node.  Check that it is the new minimum node.</p>
+<dl>
+<dt>action:</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">RTEMS_ARRAY_SIZE</span><span class="p">(</span><span class="w"> </span><span class="n">random_ops_trees</span><span class="w"> </span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">RandomOps</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">RandomOps</span><span class="p">(</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="p">);</span>
+
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p>Call _RBTree_Insert_inline() and _RBTree_Extract() for a sample set of
+trees.</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">9.4.2. </span>Test pass-fail criteria<a class="headerlink" href="#id20" title="Permalink to this heading"></a></h3>
+<p>All steps output is the same as the expected output</p>
+</section>
+<section id="id21">
+<h3><span class="section-number">9.4.3. </span>Environmental needs<a class="headerlink" href="#id21" title="Permalink to this heading"></a></h3>
+<p>This test shall run in a gr740 target.</p>
+</section>
+<section id="id22">
+<h3><span class="section-number">9.4.4. </span>Special procedural constraints<a class="headerlink" href="#id22" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id23">
+<h3><span class="section-number">9.4.5. </span>Interface dependencies<a class="headerlink" href="#id23" title="Permalink to this heading"></a></h3>
+<p>Not applicable</p>
+</section>
+<section id="id24">
+<h3><span class="section-number">9.4.6. </span>Test procedures<a class="headerlink" href="#id24" title="Permalink to this heading"></a></h3>
+<p>This test case uses the following test procedure(s):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextraboard"><span class="std std-ref">spec:/qdp/steps/test-extra-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestextrasimulator"><span class="std std-ref">spec:/qdp/steps/test-extra-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlyboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoverageboard"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-board</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlycoveragesimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-coverage-simulator</span></a></p></li>
+<li><p><a class="reference internal" href="test_procedures.html#qdpstepstestqualonlysimulator"><span class="std std-ref">spec:/qdp/steps/test-qual-only-simulator</span></a></p></li>
+</ul>
+</section>
+<section id="id25">
+<h3><span class="section-number">9.4.7. </span>Test items<a class="headerlink" href="#id25" title="Permalink to this heading"></a></h3>
+<p>Traced design component(s):</p>
+<ul class="simple">
+<li><p><a class="reference external" href="file:////opt/rtems/rtems-6-sparc-gr740-smp-6/doc/ddf/sdd/group__RTEMSScoreRBTree.html#ga9876a0e3c409691fa1bc3df5017675a7">RTEMSScoreRBTree - _RBTree_Is_empty</a></p></li>
+</ul>
+</section>
+<section id="id26">
+<h3><span class="section-number">9.4.8. </span>Test script<a class="headerlink" href="#id26" title="Permalink to this heading"></a></h3>
+<p>The test case was executed by the following test script(s):</p>
+<ul class="simple">
+<li><p>testsuites/unit/ts-unit-no-clock-0.exe</p></li>
+</ul>
+</section>
+<section id="id27">
+<h3><span class="section-number">9.4.9. </span>Associated test designs<a class="headerlink" href="#id27" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="test-design.html#spectestsuitesunitnoclock0"><span class="std std-ref">spec:/testsuites/unit-no-clock-0</span></a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="test-design.html" class="btn btn-neutral float-left" title="8. Software unit test / integration test design" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="test_procedures.html" class="btn btn-neutral float-right" title="10. Software unit and integration test procedures" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, 2023 embedded brains GmbH &amp; Co. KG. This document relates to ESA Contract No. 4000140680/23/NL/AS..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

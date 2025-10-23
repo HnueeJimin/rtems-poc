@@ -1,0 +1,556 @@
+.. SPDX-License-Identifier: CC-BY-SA-4.0
+
+.. Copyright (C) 2021, 2023 embedded brains GmbH & Co. KG
+
+.. include:: ../include/abbreviations.rst
+
+Status of the software configuration item
+*****************************************
+
+.. _Changes:
+
+Evolution since previous version
+================================
+
+This section describes only the changes since the previous package version.
+For a list of changes which includes all previous versions, see the *Change
+List* section of the |SCF| :cite:`QDP:SCF`.
+
+The sixth version of the QDP contains the final release issued for project
+*RTEMS SMP SINGLE-CORE* with ESA Contract No.  4000140680/23/NL/AS.  The
+following changes were implemented:
+
+* The RTEMS baseline changed.  In package version 5, we had about 55
+  QDP-specific patches on top of the RTEMS baseline.  Now, there are only
+  24 patches left.  These patches fall into two categories
+
+  * static memory benchmarks and formal methods tests, and
+
+  * changes in the build system to support building the pre-qualified only
+    feature set.
+
+  In particular, all BSP-specific patches were reviewed by Frontgrade
+  Gaisler and integrated in the RTEMS baseline.  The current RTEMS baseline
+  is expected to be close to the RTEMS 6.1 release version.
+  See *Annex B* of the SVR for a comparison of the RTEMS sources of this
+  package version to the previous package version for the files
+  contributing to the pre-qualified feature set of RTEMS.
+
+* Applications using only the pre-qualified feature set of RTEMS, should
+  configure the task storage area of :term:`IDLE tasks <IDLE task>` using
+  the new application configuration option
+  :c:data:`CONFIGURE_IDLE_TASK_STORAGE_SIZE`.
+
+* For the :term:`GR712RC`, the clock driver and CPU counter
+  support use now the time tag register of the Debug Support Unit (DSU).
+  In general, using the DSU is not recommended for the clock driver and CPU
+  counter implementation.  However, for the GR712RC, the DSU cannot be
+  disabled and is always available in flight models.  The time tag register
+  is implemented in radiation hardened flip-flops.  The version 2.16 of the
+  `GR712RC User Manual <https://www.gaisler.com/doc/gr712rc-usermanual-2_16.pdf>`__
+  contains some updates with respect to the DSU usage.
+
+* The specification was updated to fully cover the uniprocessor
+  configuration of RTEMS for the pre-qualified feature set.  With the new
+  validation tests, the 100% branch and code coverage goal is met also for
+  the uniprocessor configuration.
+
+* QDPs for several other targets were built by embedded brains.  They are
+  available on request.  This work exposed some shortcomings in the
+  functional specification of RTEMS which were fixed for this package
+  version.  See *Annex C* of the SVR for a detailed list of specification
+  changes.
+
+* In the SVR section *4.6.1.1 Software Validation Specifications to TS*,
+  the rules to determine if a requirement or interface is *validated* were
+  clarified.  The specification and the qualification toolchain was
+  restructured, to use this simple rule set.  The table in this section was
+  modified to show for each requirement or interface, the validation
+  status, the associated refinements or validations, and the role of the
+  refinement or validation.
+
+* As a preparation to pre-qualify :term:`POSIX` interfaces,
+  Newlib was modified to use thread-local storage objects for its internal
+  data structures instead of one giant thread-specific object.
+
+* GCC was updated to version 13.2.  This update includes a fix for the
+  critical bug `PR 107248
+  <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=107248>`__ which is not
+  fixed in previous package versions.  This GCC release includes a
+  significantly improved support to get `profiling and test coverage in
+  freestanding environments
+  <https://gcc.gnu.org/onlinedocs/gcc/Freestanding-Environments.html>`__.
+  This new GCC feature was specifically added for this activity.  The
+  qualification toolchain was updated to use it.
+
+* GCC was configured with Ada language support.
+
+* Binutils was updated to version 2.41 as a maintenance activity.
+
+* GDB was updated to version 13.2 as a maintenance activity.
+
+* Doxgyen 1.9.7 was used to build the QDP.  To improve the traceability
+  between the specification and the software design several Doxygen
+  improvements were implemented:
+  `#9926 <https://github.com/doxygen/doxygen/pull/9926>`__,
+  `#9948 <https://github.com/doxygen/doxygen/pull/9948>`__,
+  `#9952 <https://github.com/doxygen/doxygen/pull/9952>`__, and
+  `#9965 <https://github.com/doxygen/doxygen/pull/9965>`__.
+  The improvements are included in this release.
+
+* The QDP host environment changed from Debian to Ubuntu 22.04 LTS.
+
+* The RTEMS Software Engineering manual contains now a *Formal
+  Verification* chapter :cite:`RTEMS:Engineering`.
+
+
+.. _Problems:
+
+Known problems or limitations
+=============================
+
+This section lists the new issues since the previous package version, the open
+issues at the time of the package creation, and the closed issues with respect
+to the previous package version.  The issues were queried from external
+databases.  Please note their respective terms of use.
+
+.. _NewIssues:
+
+New issues
+----------
+
+When the QDP of this package version was produced, there were the following new issues associated:
+
+.. table::
+    :class: longtable
+    :widths: 27,14,59
+
+    +--------------+-----------------------------------------------+---------------------------------------------------------------+
+    | Database     | Identifier                                    | Subject                                                       |
+    +==============+===============================================+===============================================================+
+    | RTEMS Ticket | `4920 <https://devel.rtems.org/ticket/4920>`_ | libdl does not support TLS                                    |
+    +--------------+-----------------------------------------------+---------------------------------------------------------------+
+    | RTEMS Ticket | `4961 <https://devel.rtems.org/ticket/4961>`_ | Document and test CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY |
+    +--------------+-----------------------------------------------+---------------------------------------------------------------+
+    | RTEMS Ticket | `4963 <https://devel.rtems.org/ticket/4963>`_ | New build configuration option RTEMS_QUALIFIED                |
+    +--------------+-----------------------------------------------+---------------------------------------------------------------+
+
+.. _OpenIssues:
+
+Open issues
+-----------
+
+When the QDP of this package version was produced, there were the following open issues associated:
+
+.. table::
+    :class: longtable
+    :widths: 27,14,59
+
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | Database     | Identifier                                                                            | Subject                                                                                                |
+    +==============+=======================================================================================+========================================================================================================+
+    | ESA Issue    | `742 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/742>`_ | QDP and Coverity Results contain personal information                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `803 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/803>`_ | RTEMS-SMP-REQ-VER-004 - Incomplete Requirements                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `804 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/804>`_ | RTEMS-SMP-REQ-VER-032 - Incorrect definition of inner elements of structs                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `805 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/805>`_ | RTEMS-SMP-REQ-VER-037 - Missing interfaces                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `806 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/806>`_ | RTEMS-SMP-TS-VER-001 - No Test cases descriptions                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `807 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/807>`_ | RTEMS-SMP-REQ-VER-001 - SRS typos and small mistakes                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `808 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/808>`_ | RTEMS-SMP-REQ-VER-002 - Contradictory constraints                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `809 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/809>`_ | RTEMS-SMP-REQ-VER-003 - Time margins                                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `810 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/810>`_ | RTEMS-SMP-REQ-VER-005 - "Will" verb within requirements                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `811 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/811>`_ | RTEMS-SMP-REQ-VER-006 - Confusing wording                                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `812 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/812>`_ | RTEMS-SMP-REQ-VER-007 - Unclear connections                                                            |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `813 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/813>`_ | RTEMS-SMP-REQ-VER-009 - Too many dependent requirements                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `814 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/814>`_ | RTEMS-SMP-REQ-VER-011 - Differing wording between GR740 and GR712                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `815 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/815>`_ | RTEMS-SMP-REQ-VER-012 - Typos/small mistakes                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `816 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/816>`_ | RTEMS-SMP-REQ-VER-013 - Formatting of parameters and directives                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `817 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/817>`_ | RTEMS-SMP-REQ-VER-014 - Missing references in bibliography and links                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `818 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/818>`_ | RTEMS-SMP-REQ-VER-015 - Incorrect verb for a requirement                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `819 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/819>`_ | RTEMS-SMP-REQ-VER-016 - Directive not specified                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `820 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/820>`_ | RTEMS-SMP-REQ-VER-017 - Inconsistent dates                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `821 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/821>`_ | RTEMS-SMP-REQ-VER-019 - Repeated descriptions                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `822 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/822>`_ | RTEMS-SMP-REQ-VER-020 - Colliding descriptions                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `823 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/823>`_ | RTEMS-SMP-REQ-VER-021 - Bibliography references                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `824 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/824>`_ | RTEMS-SMP-REQ-VER-023 - Inconsistency between requirements sections                                    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `825 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/825>`_ | RTEMS-SMP-REQ-VER-025 - ICD references                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `826 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/826>`_ | RTEMS-SMP-REQ-VER-026 - Constraints sections                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `827 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/827>`_ | RTEMS-SMP-REQ-VER-027 - Missing presentations                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `828 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/828>`_ | RTEMS-SMP-REQ-VER-028 - HW documentation                                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `829 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/829>`_ | RTEMS-SMP-REQ-VER-029 - Too many conditions / very complex requirement                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `830 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/830>`_ | RTEMS-SMP-REQ-VER-030 - ICD typos/small mistakes                                                       |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `831 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/831>`_ | RTEMS-SMP-REQ-VER-031 - Merge requirements                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `832 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/832>`_ | RTEMS-SMP-REQ-VER-034 - Duplicated line                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `833 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/833>`_ | RTEMS-SMP-REQ-VER-035 - ICD undefined acronyms                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `834 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/834>`_ | RTEMS-SMP-REQ-VER-036 - Undescribed interface enumerator definitions                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `835 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/835>`_ | RTEMS-SMP-REQ-VER-038 - Unspecified interface-types                                                    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `836 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/836>`_ | RTEMS-SMP-REQ-VER-039 - Sentence construction                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `837 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/837>`_ | RTEMS-SMP-REQ-VER-040 - ICD is very tied to a specific C compiler                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `838 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/838>`_ | RTEMS-SMP-DESIGN-VER-001 - Document vs QDP releases                                                    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `839 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/839>`_ | RTEMS-SMP-DESIGN-VER-002 - RTEMS version from which QDPs have been derived                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `840 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/840>`_ | RTEMS-SMP-DESIGN-VER-003 - Unclear SUM                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `841 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/841>`_ | RTEMS-SMP-DESIGN-VER-004 - No SUM which follows ECSS clauses                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `842 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/842>`_ | RTEMS-SMP-DESIGN-VER-005 - SCF missing acronyms                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `843 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/843>`_ | RTEMS-SMP-DESIGN-VER-006 - SCF typos                                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `844 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/844>`_ | RTEMS-SMP-DESIGN-VER-007 - SCF conflicting information                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `845 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/845>`_ | RTEMS-SMP-DESIGN-VER-008 - Memory usage benchmarks                                                     |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `847 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/847>`_ | RTEMS-SMP-DESIGN-VER-011 - Requirements not traced to design                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `848 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/848>`_ | RTEMS-SMP-DESIGN-VER-012 - No abbreviations/ acronym list                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `849 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/849>`_ | RTEMS-SMP-DESIGN-VER-013 - Unclear traced requirements                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `850 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/850>`_ | RTEMS-SMP-DESIGN-VER-014 - No tracing matrix                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `851 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/851>`_ | RTEMS-SMP-DESIGN-VER-015 - No verification method                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `852 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/852>`_ | RTEMS-SMP-DESIGN-VER-017 - Missing descriptions                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `853 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/853>`_ | RTEMS-SMP-DESIGN-VER-019 - Incorrect macro                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `854 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/854>`_ | RTEMS-SMP-DESIGN-VER-020 - Untraced requirement                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `855 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/855>`_ | RTEMS-SMP-DESIGN-VER-021 - Requirement wording                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `856 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/856>`_ | RTEMS-SMP-DESIGN-VER-022 - Incomplete/empty design                                                     |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `857 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/857>`_ | RTEMS-SMP-DESIGN-VER-023 - Unexplained text                                                            |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `858 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/858>`_ | RTEMS-SMP-DESIGN-VER-024 - Complex requirement                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `859 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/859>`_ | RTEMS-SMP-DESIGN-VER-025 - Untraced requirements                                                       |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `860 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/860>`_ | RTEMS-SMP-DESIGN-VER-026 - Incomplete requirements                                                     |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `861 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/861>`_ | RTEMS-SMP-DESIGN-VER-028 - Design element names                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `862 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/862>`_ | RTEMS-SMP-DESIGN-VER-029 - Empty section                                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `863 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/863>`_ | RTEMS-SMP-DESIGN-VER-030 - Requirement naming                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `864 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/864>`_ | RTEMS-SMP-DESIGN-VER-031 - Incomplete                                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `865 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/865>`_ | RTEMS-SMP-DESIGN-VER-032 - Naming of design elements                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `866 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/866>`_ | RTEMS-SMP-DESIGN-VER-033 - Unspecified elements                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `867 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/867>`_ | RTEMS-SMP-DESIGN-VER-034 - Language and compiler requirements                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `868 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/868>`_ | RTEMS-SMP-DESIGN-VER-035 - Untraced design components                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `869 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/869>`_ | RTEMS-SMP-DESIGN-VER-036 - Hyperlinks not working                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `870 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/870>`_ | RTEMS-SMP-DESIGN-VER-037 - Multiple traced Requirements                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `871 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/871>`_ | RTEMS-SMP-VAL-001 - "Timer Server" not directly usable                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `872 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/872>`_ | RTEMS-SMP-VAL-003 - Some functions are listed as unspecified on ICD                                    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `873 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/873>`_ | RTEMS-SMP-VAL-004 - Documentation refers undefined behaviour on cases where an error is to be expected |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `874 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/874>`_ | RTEMS-SMP-VAL-005 - Missing NULL pointer check for clock manager directives                            |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `875 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/875>`_ | RTEMS-SMP-TS-VER-002 - Potential typing error                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `876 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/876>`_ | RTEMS-SMP-TS-VER-003 - Testcase 7.13 not found in test matrix                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `877 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/877>`_ | RTEMS-SMP-TS-VER-004 - Testcase 7.31 too long                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `878 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/878>`_ | RTEMS-SMP-TS-VER-005 - Testcase 7.32 too long                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `879 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/879>`_ | RTEMS-SMP-TS-VER-007 - Linking between testcases and test requirements                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `880 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/880>`_ | RTEMS-SMP-TS-VER-008 - Testcase dependency on Detailed Design                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `881 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/881>`_ | RTEMS-SMP-TS-VER-015 - Non-human readable test report                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `882 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/882>`_ | RTEMS-SMP-TS-VER-016 - Document Identifiers not available                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `883 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/883>`_ | RTEMS-SMP-TS-VER-018 - Analysis, inspection or review testcases not reported                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `884 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/884>`_ | RTEMS-SMP-CODE-VER-004 - No SPDX License                                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `885 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/885>`_ | RTEMS-SMP-CODE-VER-005 - SPDX License misplaced                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `886 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/886>`_ | RTEMS-SMP-CODE-VER-006 - Header Files Format ""extern C"" missing                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `887 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/887>`_ | RTEMS-SMP-CODE-VER-007 - Two paragraphs                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `888 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/888>`_ | RTEMS-SMP-CODE-VER-008 - Format of ""if"", ""while"" or ""for"" statements are not properly defined    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `889 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/889>`_ | RTEMS-SMP-CODE-VER-009 - Format of ""!"" statements might not be properly defined                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `890 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/890>`_ | RTEMS-SMP-CODE-VER-010 - TODO section left undone                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `891 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/891>`_ | RTEMS-SMP-CODE-VER-011 - FIXME                                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `892 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/892>`_ | RTEMS-SMP-CODE-VER-013 - Macro defined but magic number used instead                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `893 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/893>`_ | RTEMS-SMP-CODE-VER-014 - Macros wrongly defined                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `894 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/894>`_ | RTEMS-SMP-CODE-VER-018 - Deprecated Functions                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `895 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/895>`_ | RTEMS-SMP-CODE-VER-021 - Unclear comments                                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `896 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/896>`_ | RTEMS-SMP-CODE-VER-022 - Comments not in accordance with template                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `897 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/897>`_ | RTEMS-SMP-CODE-VER-023 - Code not in accordance with comments                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `898 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/898>`_ | RTEMS-SMP-CODE-VER-024 - Inaccurate comments at the beginning of file                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `899 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/899>`_ | RTEMS-SMP-CODE-VER-025 - Incorrect Copyright License Information                                       |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `900 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/900>`_ | RTEMS-SMP-CODE-VER-026 - Function defined in header file                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `901 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/901>`_ | RTEMS-SMP-CODE-VER-028 - Unused input parameter                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `902 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/902>`_ | RTEMS-SMP-CODE-VER-029 - Input validity unchecked                                                      |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `903 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/903>`_ | RTEMS-SMP-CODE-VER-030 - Wrong data type                                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `904 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/904>`_ | RTEMS-SMP-CODE-VER-032 - Output value not assigned                                                     |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `905 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/905>`_ | RTEMS-SMP-CODE-VER-033 - Wrong output type                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `908 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/908>`_ | RTEMS-SMP-CODE-VER-044 - Code for test software                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `909 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/909>`_ | RTEMS-SMP-CODE-VER-052 - #pragmas to ignore warnings                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `910 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/910>`_ | RTEMS-SMP-CODE-VER-062 - CLANG flagged error                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `911 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/911>`_ | RTEMS-SMP-CODE-VER-063 - Missing design details                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `912 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/912>`_ | RTEMS-SMP-CODE-VER-071 - Confusing #IF 1 clause                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `913 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/913>`_ | RTEMS-SMP-CODE-VER-073 - Low power Power-down workaround                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | ESA Issue    | `914 <https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/914>`_ | RTEMS-SMP-CODE-VER-078 - Bitwise operator applied to a signed operand                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `2986 <https://devel.rtems.org/ticket/2986>`_                                         | Convert Coding Style to Sphinx Document                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3700 <https://devel.rtems.org/ticket/3700>`_                                         | Add rtems_rate_monotonic_deadline()                                                                    |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3701 <https://devel.rtems.org/ticket/3701>`_                                         | RTEMS Pre-Qualification (ECSS) for SMP                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3703 <https://devel.rtems.org/ticket/3703>`_                                         | Technical Specification (TS) for space profile                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3716 <https://devel.rtems.org/ticket/3716>`_                                         | Unit, integration and validation tests for space profile                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3923 <https://devel.rtems.org/ticket/3923>`_                                         | Add traceability information to the application configuration options                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3963 <https://devel.rtems.org/ticket/3963>`_                                         | Add build specification item verification                                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4805 <https://devel.rtems.org/ticket/4805>`_                                         | SPDX Licenses and Header File Formatting                                                               |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4806 <https://devel.rtems.org/ticket/4806>`_                                         | Header Source files format "extern C" missing                                                          |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4807 <https://devel.rtems.org/ticket/4807>`_                                         | Two consecutive paragraphs                                                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4808 <https://devel.rtems.org/ticket/4808>`_                                         | Incorrect Formatting of "if", "while", or "for" Statements                                             |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4809 <https://devel.rtems.org/ticket/4809>`_                                         | Incorrect Formatting of "!" Statements                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4810 <https://devel.rtems.org/ticket/4810>`_                                         | Unfinished TODO section                                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4811 <https://devel.rtems.org/ticket/4811>`_                                         | Non-compliant Comments with Templates                                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4812 <https://devel.rtems.org/ticket/4812>`_                                         | Discrepancy between Code and Comments                                                                  |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4813 <https://devel.rtems.org/ticket/4813>`_                                         | Inaccurate comments at the beginning of file                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4814 <https://devel.rtems.org/ticket/4814>`_                                         | Incorrect Copyright License Information                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4815 <https://devel.rtems.org/ticket/4815>`_                                         | Function defined in header file                                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4816 <https://devel.rtems.org/ticket/4816>`_                                         | Wrong data type                                                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4819 <https://devel.rtems.org/ticket/4819>`_                                         | Unclear #IF 1 Clause in File: Possible Error                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4827 <https://devel.rtems.org/ticket/4827>`_                                         | Section left to be fixed in kern_tc.c and tls.h (FIXME)                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4829 <https://devel.rtems.org/ticket/4829>`_                                         | Unclear comments                                                                                       |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4830 <https://devel.rtems.org/ticket/4830>`_                                         | Output value not assigned                                                                              |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4831 <https://devel.rtems.org/ticket/4831>`_                                         | #pragmas to ignore warnings                                                                            |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4844 <https://devel.rtems.org/ticket/4844>`_                                         | Unchecked boundaries                                                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4846 <https://devel.rtems.org/ticket/4846>`_                                         | Code for test software                                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4849 <https://devel.rtems.org/ticket/4849>`_                                         | "Timer Server" Cannot be Used in Systems with Static Memory Allocation                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4852 <https://devel.rtems.org/ticket/4852>`_                                         | Deprecated Functions                                                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4862 <https://devel.rtems.org/ticket/4862>`_                                         | score/ & bsps/: Unused input parameters                                                                |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4864 <https://devel.rtems.org/ticket/4864>`_                                         | Bitwise operator applied to a signed operand                                                           |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4875 <https://devel.rtems.org/ticket/4875>`_                                         | LEON3FT - Power-down workaround                                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4918 <https://devel.rtems.org/ticket/4918>`_                                         | Some functions are listed as unspecified on ICD                                                        |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4925 <https://devel.rtems.org/ticket/4925>`_                                         | Deal with GR740 errata: Level-2 Cache Issues H1 2023 (GRLIB-TN-0021)                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4928 <https://devel.rtems.org/ticket/4928>`_                                         | Upgrade Version of Sphinx to 7                                                                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4932 <https://devel.rtems.org/ticket/4932>`_                                         | Monitor GCC Bug 108658                                                                                 |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4936 <https://devel.rtems.org/ticket/4936>`_                                         | Building sphinx 7.0.1 fails (cloned)                                                                   |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4953 <https://devel.rtems.org/ticket/4953>`_                                         | Use of symbol addresses for arbitrary values may not work for some code models                         |
+    +--------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+
+
+.. _ClosedIssues:
+
+Closed issues
+-------------
+
+The following issues were closed for this package version.
+
+.. table::
+    :class: longtable
+    :widths: 27,14,59
+
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | Database     | Identifier                                    | Subject                                                                                         |
+    +==============+===============================================+=================================================================================================+
+    | RTEMS Ticket | `2348 <https://devel.rtems.org/ticket/2348>`_ | Timecounter: Add NTP support                                                                    |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `2349 <https://devel.rtems.org/ticket/2349>`_ | Timecounter: Add PPS support                                                                    |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3456 <https://devel.rtems.org/ticket/3456>`_ | Add support for CPU counter timestamps                                                          |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3704 <https://devel.rtems.org/ticket/3704>`_ | Review and update Doxygen recommendations                                                       |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3705 <https://devel.rtems.org/ticket/3705>`_ | Software Design Document (SDD) for space profile                                                |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3706 <https://devel.rtems.org/ticket/3706>`_ | Create a hierarchy of RTEMS software components using Doxygen groups                            |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3707 <https://devel.rtems.org/ticket/3707>`_ | Assign each code file to a Doxygen group                                                        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3715 <https://devel.rtems.org/ticket/3715>`_ | Add Requirements Engineering chapter to RTEMS Software Engineering Handbook                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3717 <https://devel.rtems.org/ticket/3717>`_ | Add test guidelines chapter to RTEMS Software Engineering Handbook                              |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3719 <https://devel.rtems.org/ticket/3719>`_ | Update libcrypt to latest FreeBSD to address Coverity Scan Issues                               |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `3935 <https://devel.rtems.org/ticket/3935>`_ | Remove use of RTEMS_INLINE_ROUTINE in the RTEMS sources                                         |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4267 <https://devel.rtems.org/ticket/4267>`_ | Add rtems_get_target_hash()                                                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4269 <https://devel.rtems.org/ticket/4269>`_ | Add rtems_get_build_label()                                                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4560 <https://devel.rtems.org/ticket/4560>`_ | Use thread-local storage for Newlib reentrancy objects                                          |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4662 <https://devel.rtems.org/ticket/4662>`_ | Fix GCC 12 warnings                                                                             |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4667 <https://devel.rtems.org/ticket/4667>`_ | include/sys/_bitset.h defines struct bitset, pollutes namespace                                 |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4668 <https://devel.rtems.org/ticket/4668>`_ | Use thread-local storage in libstdc++                                                           |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4669 <https://devel.rtems.org/ticket/4669>`_ | clock_nanosleep() uses the wrong clock to determine the start time point                        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4672 <https://devel.rtems.org/ticket/4672>`_ | Thread-local storage should be usable once an idle thread exists                                |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4677 <https://devel.rtems.org/ticket/4677>`_ | incorrect handling of "inactive_per_block" from "Objects_Information" structure (cloned)        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4678 <https://devel.rtems.org/ticket/4678>`_ | System initialization time increased compared to RTEMS 4.11                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4679 <https://devel.rtems.org/ticket/4679>`_ | Use priority inheritance for thread join                                                        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4680 <https://devel.rtems.org/ticket/4680>`_ | POSIX tasks cancelled through rtems_task_delete() should have an exit value of PTHREAD_CANCELED |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4690 <https://devel.rtems.org/ticket/4690>`_ | CLOCK_REALTIME thread queue not updated as part of clock_settime call                           |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4691 <https://devel.rtems.org/ticket/4691>`_ | Add support for FACE Technical Standard Restriction on POSIX Absolute Timers                    |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4706 <https://devel.rtems.org/ticket/4706>`_ | Installed header break C++                                                                      |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4741 <https://devel.rtems.org/ticket/4741>`_ | Fix GCC PR 107248                                                                               |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4817 <https://devel.rtems.org/ticket/4817>`_ | Wrong output type                                                                               |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4818 <https://devel.rtems.org/ticket/4818>`_ | Incomplete Statement in “cpu->heir”                                                             |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4820 <https://devel.rtems.org/ticket/4820>`_ | Hazardous cast                                                                                  |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4822 <https://devel.rtems.org/ticket/4822>`_ | Function returning unchanged function input                                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4828 <https://devel.rtems.org/ticket/4828>`_ | Macro defined but magic number used instead                                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4832 <https://devel.rtems.org/ticket/4832>`_ | CLANG flagged error                                                                             |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4842 <https://devel.rtems.org/ticket/4842>`_ | SPARC/grlib - Registers definitions wrongly defined when there are reserved bits                |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4843 <https://devel.rtems.org/ticket/4843>`_ | Output value not assigned                                                                       |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4845 <https://devel.rtems.org/ticket/4845>`_ | Global variable declared/defined in the wrong file                                              |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4847 <https://devel.rtems.org/ticket/4847>`_ | Goto statements                                                                                 |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4850 <https://devel.rtems.org/ticket/4850>`_ | LEON3 - Variable not initialized in any file / missing #ifdefs                                  |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4851 <https://devel.rtems.org/ticket/4851>`_ | Variable not initialized in any file / missing #ifdefs                                          |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4854 <https://devel.rtems.org/ticket/4854>`_ | Deprecated Functions                                                                            |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4855 <https://devel.rtems.org/ticket/4855>`_ | Input validity unchecked                                                                        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4863 <https://devel.rtems.org/ticket/4863>`_ | Operations evaluation order.                                                                    |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4874 <https://devel.rtems.org/ticket/4874>`_ | Undefined behaviour                                                                             |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4900 <https://devel.rtems.org/ticket/4900>`_ | PowerPC score warnings in score headers                                                         |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4909 <https://devel.rtems.org/ticket/4909>`_ | Multiple Protected Heap Functions are Ununused                                                  |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4915 <https://devel.rtems.org/ticket/4915>`_ | Building sphinx 7.0.1 fails                                                                     |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4954 <https://devel.rtems.org/ticket/4954>`_ | sparc: Simplify the clock driver and CPU counter support                                        |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
+    | RTEMS Ticket | `4955 <https://devel.rtems.org/ticket/4955>`_ | sparc: Potential stack corruption in uniprocessor configurations during start multitasking      |
+    +--------------+-----------------------------------------------+-------------------------------------------------------------------------------------------------+
